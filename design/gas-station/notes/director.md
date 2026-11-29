@@ -146,3 +146,10 @@ Read these before judging anything.
 - **Calibration added:** answering "too bright" with a tone floor everywhere trades one fault for his oldest one ("hard to make out objects"). Values separate surfaces; grain shapes inside them. Also: measure the proof still yourself. The seam-check frame showed the seam it was meant to rule out, and the designer's notes said "nothing".
 - **Private placing:** night 8.5; pumps by day 8.5–9; day arrival 6.5.
 - **Next:** the designer fixes the two blockers and re-shoots the day stands with measured ink per surface, plus seam-check with its profile. Then it goes to him as the answer to §49.
+
+### Look judge 4, second look (same day)
+
+- **Verdict: yes, it goes to him as the answer to §49.** Both blockers fixed, checked by my own measurements. The night seam is flat within 0.8 points per band (it was up to 7). Day has a value plan: lit wall near white, deep shade, dark road, sky opening toward the horizon, light dirt with clumps. Bare paper is 6 % of the frame (64 % in what he saw). The moon has a hard edge. Night ink is unchanged.
+- **Fix next, not blocking:** lit wall against low sky by day is a weak step (9 against 11), so check it from other stands; the dirt patches may read as stains; a soft blob in the overhead night still (probably moon glow), to confirm; the day sky straight up is flat; the day-only dirt matter is a cheat, to be extended to night later.
+- **Private placing:** day 8.5, pumps 9, night 8.5.
+- **To him:** one question ("is this the grain you meant, made of the things?"), plus a plain line that only his phone can show motion, fizz and frame rate.

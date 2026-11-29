@@ -3,11 +3,12 @@
 
 ## Latest
 
-- The station is redrawn in fine grain, after the DKNG pictures, by day and at night. It opens across the road with the desert round it.
-- Not finished: the grain is still coarser than it should be, night ground is noisy, and the building's front and the sign aren't redrawn. Fixes are queued.
-- It has the new controls: swipe to look, pinch to move, two fingers to slide, tap to go.
+- The grain is now on the things themselves, not laid over the picture. It is finer, and the day is no longer blinding. Night is as it was.
+- Only a phone can show: whether the grain stays on things as you move, whether the ground near you fizzes, and whether it runs smoothly.
+- To compare with the old grain, add `-screen` to the address, for example `#place-night-screen`.
+- Still not redrawn: the building's front and the sign.
 - A sound test page: https://adamtrabold.github.io/gas/sound-test/ (tap Sound on).
 
 ## One thing to try
 
-Open the station and look around, then tap "night". Is this the right direction for the grain?
+Open the station and move around a bit, by day and at night. Do the things feel made of the grain now?

@@ -52,3 +52,46 @@ Required: the crossover must keep the tone. Re-shoot `surf-seam-check` and repor
 ## Placing (private)
 
 Night 8.5 (finer, kept). Pumps by day 8.5–9. Day as it opens 6.5: the value collapse costs more than the highlights it fixed. Once the two blocking fixes are done, this goes to him as the answer to §49, with a plain line on what only his phone can show.
+
+---
+
+## Second look (same day, after the designer's second pass)
+
+Stills only, at true pixels beside refs 26–28: `surf-arrive-day`, `surf-pumps-day`, `surf-pair-day-after`, `surf-ground-along`, `surf-seam-check`, `surf-overhead-day`, `surf-overhead-night`, `surf-moon`, `surf-arrive-night`, `surf-pair-night-after`. I checked the designer's numbers myself rather than taking them on trust.
+
+### Verdict: yes. It goes to him as the answer to §49.
+
+Day now has a value plan. The lit wall is near white, the shade is deep, the road is a dark band, the sky opens toward the horizon, and the dirt is light with its own clumps. The station reads as a light thing on the ground again, and nothing large is bare paper (6 % of the frame in 8 × 8 blocks, against 64 % in what he saw). The night stripe is gone and the moon has a hard edge. Night is unchanged.
+
+### Blocker 1, day values: fixed
+
+- Arrival by day (crop rows 850–1350): the lit wall, the canopy shadow, the slab, the road and the far land each have their own tone. The grain shapes inside each one, as in ref 27. The weakest step is the lit wall against the low sky (9 against 11). The far land sits between them, so it holds in this frame. It may not from another stand.
+- The dirt beside ref 28 at true size: light, sparse grain, with pebble clumps and metre-sized patches. Close up it reads as ground. From the arrival and along the road the patches read a little like cloud shadow or stains. That is a risk, not a block. He will say if it bothers him.
+- Pumps by day: still the best frame.
+- Straight overhead the day sky is one flat 60 % field (`surf-overhead-day`). He rarely looks straight up. Not blocking.
+
+### Blocker 2, the stripe: fixed
+
+- Column ink across `surf-seam-check`, which I measured myself: rows 0–400 spread 0.7 points, rows 400–800 0.8, rows 800–1180 0.7 (it was up to 7). Below the horizon the column variation comes from tufts, not a band.
+- `surf-overhead-night`: flat except a soft blob, about 2.5 points lighter, at the bottom left. It is round, not a stripe, and is most likely moon glow from below the frame. Confirm it next turn. Not blocking.
+
+### Moon: fixed
+
+Clean disc with a hard edge against the glow. The seas still soften the edge where they reach it (they are placeholders).
+
+### Fix next (does not block showing him)
+
+1. The low step between the lit wall and the low sky by day: check it from the pumps stand and from round the side.
+2. The dirt patches: if he reads them as stains, make them larger and softer, or give them less contrast.
+3. Confirm the overhead night blob is moon glow.
+4. The day sky straight up: let the gradient carry on overhead.
+5. The day-only dirt matter is a cheat (the dirt's matter should not change with the hour). Move it to both day and night once night is open for changes again.
+6. Carried over: the large bare lit slab at night; the near ground at night still the busiest; seams on the posts.
+
+### Tell him plainly when it goes
+
+Only his phone can show whether the grain stays on things as he moves, whether the near ground fizzes, whether the far ground slides, and the frame rate. The old screen-fixed grain is kept behind `-screen` for comparison. Ask only the one question: is this the grain he meant, made of the things?
+
+### Placing (private)
+
+Day as it opens 8.5. Pumps by day 9. Night 8.5. Changed since the first look: day yes, night no (and it should not have).
