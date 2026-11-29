@@ -135,3 +135,14 @@ Read these before judging anything.
 - **Private placing:** day 8 as it opens (8.5 to 9 at the pumps with one-pixel grain); night 6.5 as it opens, about 8 with the fixes.
 - **Calibration added:** judge grain beside his reference at the same size on screen, at true pixels. A still at reduced size hides exactly what he sees. And look for a parameter before asking for a redesign.
 - **Not seen by anyone:** motion, frame rate, his phone. Don't use the word "sheet" with him; this file's older sections still do.
+
+## Look judge 4, 2026-11-29 (`concepts/look-judge-4.md`). Fifth director.
+
+- **What he said (owner.md 49):** day "too much blinding highlights"; night "gorgeous"; grain right but "per surface not on top… the objects are made of it"; overlay only if needed, objects first; "maybe too coarse still".
+- **Verdict: no. Back to visual.** Finer grain: yes. Night kept: yes. Grain fixed to each surface: built and measured, to be proven on his phone. No overlay: right.
+- **Blocking 1: day collapsed to one grey static.** Sky 25 % ink, near ground 28–29 %, wall, slab and far floor in the same band. Bare paper went from 65 % to 5 %, and the surfaces stopped separating. At 25–30 % ink, 1.25 px specks read as TV static. Fix: a different value for each big surface, the sky as a gradient, sunlit faces light and sparse (not grey), open ground with its own matter at a larger scale (like DKNG's gravel). Dials first: `dfloor`, `dex`, `dhi0/1`, `farday`, `skyA.w`.
+- **Blocking 2: a stripe in the night sky looking south.** `surf-seam-check` shows a band ~150 px wide, up to 7 points lighter, from the zenith into the far ground. It is fixed to the world. The blend of two grain readings loses tone. Fix: keep tone through every crossover, and prove it with a flat column profile. Also shoot the overhead crossover.
+- **Not blocking:** moon edge breaks up into grain (blocking if it changed this turn); large bare lit slab under the canopy at night; near ground at night still the busiest; post seams.
+- **Calibration added:** answering "too bright" with a tone floor everywhere trades one fault for his oldest one ("hard to make out objects"). Values separate surfaces; grain shapes inside them. Also: measure the proof still yourself. The seam-check frame showed the seam it was meant to rule out, and the designer's notes said "nothing".
+- **Private placing:** night 8.5; pumps by day 8.5–9; day arrival 6.5.
+- **Next:** the designer fixes the two blockers and re-shoots the day stands with measured ink per surface, plus seam-check with its profile. Then it goes to him as the answer to §49.
