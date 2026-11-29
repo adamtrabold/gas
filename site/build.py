@@ -161,7 +161,7 @@ if os.path.isfile(G(PROTO, "index.html")):
     m = re.search(r"^// Views, by name after the #:(.*)$", page, flags=re.M)     # its own words for each view
     said = dict(re.findall(r"([a-z]+) \(([^)]*)\)", m.group(1))) if m else {}
     protos.append({"key": "station", "title": "The station", "href": "try/",
-                   "line": "The place in 3D. It still has the old controls for now: drag to look, hold to walk.",
+                   "line": "The place in 3D. Swipe to look, pinch to move, two fingers to slide, tap to go.",
                    "views": [{"hash": n, "line": said.get(n, "")} for n in names], "hours": hours})
 CT = "sketches/controls-test/index.html"
 if os.path.isfile(G(CT)) and protos:

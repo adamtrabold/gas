@@ -47,12 +47,12 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 - DONE (unseen by him) — **Sound list** (`sound.md`) (like the element and lights lists): what the place sounds like idle, and what each act sounds like. Owner: "we need sound effects at least"; "yes but idk how to even begin there". Systems designer.
 - DONE (unheard by anyone) — **Sound test page** (`sketches/sound-test/index.html`, one file; 16 slots; his recordings go in `sounds/` beside it). Machine-checked only: signal, levels, stop, no clipping.
 - LATER — Sound test page: 48 harmless 'not found' console lines per load from looking for his recordings; a list file would remove them.
-- NEXT — **Put `sound.md` and the sound test page on the site** (how it works; try). After the prototype split lands (same `site/build.py`).
+- DONE — `sound.md` and the sound test page are on the site (how it works → sound; try).
 - NEXT — **Canopy lamp**: `lights.md` says a bulb under a shade (silent), an older plan gave it a tube hum; sound list kept the bulb. Confirm.
 
 ## Documentation
 
-- NEXT — **Architecture and rendering doc** (owner 47): how the site and the station are put together; how an object gets from a model to the picture (surfaces → light and wear → the printing pass → grain); how objects work (the element contract, what is solid, lights they own, the 3D viewer, time of day); the controls; how the site is built and published; how his own models, textures and sounds will slot in. Plain words, diagrams where they help, on the site under "how it works". Builder who did the split, then the director reads it cold.
+- DONE (unread by him) — **Architecture and rendering doc** (`architecture.md`; on the site under how it works → how it's built). Section 3 will need rewriting once grain is on surfaces.
 
 ## The site
 
@@ -67,6 +67,14 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 4. The sign: a neon picture on it (all three of your photos have one)? A blank lit board under the name?
 5. Your things in the station, as the squatter.
 6. Brand names, when you're ready.
+
+## Found in the code, not fixed (from the split)
+
+- LATER — Paint (plates, globes, lettering, fence, scrub) ignores light entirely; "light is real on everything" isn't true of it.
+- LATER — Scrub stands in different places by day and by night (shared random stream).
+- LATER — Every load builds things only `#team` shows (old stroke sheet, a 4096-wide horizon picture, 36 star meshes); four stock materials unused. Cheap win for phones.
+- LATER — Road's gravel shoulder is drawn in the dirt's shader and the island's sand in the concrete's, at fixed coordinates; inside-walking logic lives in `controls.js`.
+- LATER — `notes/visual.md` is out of date on file locations and draw-call counts (171 day / 219 night for the place).
 
 ## Housekeeping
 

@@ -5,13 +5,14 @@ It looks and works like the synths-to-go site. It is for the prototypes and for 
 (owner record, section 37). Three items in the nav, nothing else:
 
 - **try** — the first page. The short note from `site/now.md` at the top, then the prototypes: the station
-  (its views and hours are read from how `sketches/place/index.html` routes its plain `#names`) and the
-  controls test page.
+  (its views and hours are read from how `sketches/place/core/routes.js` routes its plain `#names`), the
+  controls test page and the sound test page.
 - **elements** — what the place is made of: `elements.md`, then `lights.md` as a section after it. Where the
   station prototype has a view of one element (`try/#view-pump`), that view is embedded under the element's
   heading so it can be turned and zoomed (owner record, section 38). See "Elements in 3D" below.
 - **how it works** — `concepts/05-left-on.md` (the concept), `concepts/controls.md` (moving and looking),
-  `concepts/00-shared.md` (the shared place), as three tabs under the one item.
+  `concepts/00-shared.md` (the shared place), `sound.md` (sound) and `architecture.md` (how it's built), as tabs
+  under the one item.
 
 Everything else stays in the repo and is not published: sheets and stills, notes, scores and judgments, the owner
 record, jobs, history, earlier concepts, and everything under `inspo/`. No images are published; the only image
@@ -27,8 +28,9 @@ files in the output are the prototype's own paper textures. Addresses of pages t
 
 ## What is where
 
-- `build.py` renders the records above to HTML, copies the two prototypes with their three.js import path fixed
-  (behaviour untouched; the build stops if either starts loading files it doesn't know about), and writes one
+- `build.py` renders the records above to HTML, copies the prototypes (the station is `index.html` plus the modules in
+  `core/` and `elements/`; the two test pages are one file each) with the three.js import path fixed
+  (behaviour untouched; the build stops if one starts loading files it doesn't know about), and writes one
   `index.html`. The nav words are the `WORDS` table at its top.
 - `app.html` is the viewer: styles and script, with the data dropped in by the build.
 - `now.md` is the one hand-kept file: a few lines on what changed last and the one thing being asked. It is shown
