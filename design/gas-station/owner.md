@@ -409,6 +409,13 @@ With a screenshot from his iPhone of the moon in the station ("night, light dots
 - "I just want to make sure we're working as smart as we can and using the appropriate model for all these tasks. You as fable are expensive" (Teammates now run on the lightest model that fits the task; see `notes/orchestrator.md`.)
 - "Here's Really good shader repo https://github.com/gokayfem/glsl-studies" (A reference for shader technique. To be surveyed for what bears on the grain, paper, light and night; its licence checked before any code is taken from it.)
 
+## 49. The grain station, on his phone (verbatim)
+
+Asked: looking at the station by day and at night, is this the right direction for the grain? —
+"Let's just start with texture. Day has too much blinding highlights. Night is gorgeous. Grain is right but it should be per surface not on top. I'm not interacting with something on paper. The objects are made of it. Maybe there could be a more subtle overlay texture if necessary, but objects first. This is maybe too coarse still also"
+
+(Settled: grain is the hand — "Grain is right"; "Night is gorgeous". To change: the grain must belong to each surface, in the world — "The objects are made of it" — not sit on the screen like paper over the picture; this overrules the designer's call, accepted by the director, to fix the fine grain to the paper. A subtler screen overlay texture is allowed only as a secondary layer if needed: "objects first". Day has too many blinding highlights — too much bare bright paper. The grain is "maybe" still too coarse. "Let's just start with texture": texture is the place to begin.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
