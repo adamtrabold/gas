@@ -120,10 +120,10 @@ Every thing you can use indoors is a light and a sound. The room's drawing is th
 |---|---|---|
 | Cord by the door | The counter | A tube: it stutters, then hums |
 | Aisle cords | A stretch of aisle each | A tube each, a little different |
-| Cooler | The floor in front of it | Compressor |
+| Cooler | The floor in front of it | Compressor, plainer with the lid up. (PROPOSED in `sound.md`: the compressor cycles by itself at all times, as one of his things left on; opening the lid adds the light and lets the sound out) |
 | Radio | Its dial, and what's next to it | Static; a station that won't come in |
 | Register | Its small window | The drawer |
-| Payphone | Its lamp | Dial tone |
+| Payphone | Its lamp | Dial tone, then the phone box outside, down a wire (`sound.md`, PROPOSED) |
 | Light at the aisle mouth | The opening | — (it's his; it was on when you came) |
 
 Switches have their light and their sound and no word in the picture.
@@ -138,9 +138,9 @@ Some things aren't lights. They're how you'd call a person. Nobody comes. The pl
 
 | Thing | You | It |
 |---|---|---|
-| Bell line across the forecourt | Cross it, however you're moving | A bell, from inside the building |
+| Bell line across the forecourt | Cross it, however you're moving | A bell, once, from inside the building |
 | Counter bell | Tap | DING. The radio slips off its station |
-| Pump handle | Tap | The numbers roll and stop |
+| Pump handle | Tap | The numbers roll, a small bell as a gallon goes by, and stop |
 | Payphone receiver | Tap, and keep it | Dial tone; then something that isn't one |
 
 The counter bell is the only thing in the place that lands a word, and it lands flat and sits there. After any of these the place is quieter for a few seconds.
@@ -152,10 +152,11 @@ One sequence, wherever you are. **Still means you are not being moved and not us
 | Since you stopped | What happens |
 |---|---|
 | 10–15 s | Outdoors at night: the stars, one mark each, with tails as long as the night is old |
-| 15 s | **The first small thing**, near you and not in the middle of your view. The steam off the cup stops. A pump's numbers tick over once |
-| 45 s | One thing further off. The radio finds a station for a few seconds. The bell line rings with nobody on it |
+| 1–10 s | Nothing to see. To hear: the far, quiet things come up, as ears adjust (`sound.md`) |
+| 15 s | **The first small thing**, near you and not in the middle of your view. The steam off the cup stops. A pump's numbers tick over once. Indoors, the cooler's compressor cuts out |
+| 45 s | One thing further off. The bell line rings with nobody on it: twice, as for a car. Or, if you turned the radio on, it finds a station for a few seconds (it never turns itself on) |
 | 2 min | The payphone rings at the far end of the aisle. You hear it from anywhere, through the wall if you're outside |
-| 4 min | The canopy lamp goes out. A patch of light crosses the forecourt from nothing overhead. The lamp comes back |
+| 4 min | The canopy lamp goes out. A patch of light crosses the forecourt from nothing overhead, silent, and the sounds near it stop as it passes. The lamp comes back |
 
 Gone from this table: the view levelling at 1 s (the view now stays where you left it; see "Where this goes against the concept as written"), and the lamp closing at 4 s and 8 s.
 
@@ -245,7 +246,7 @@ Light with nothing to cast it. Everything else in the place is lit the way it re
 
 ## Sound, here
 
-The shared plan is this concept's plan: the place's sound is the sum of the lights. Here the visitor plays it. Each cord adds a hum; the main takes them away one at a time. If each lamp has a note (shared), walking through the shop turning things on builds a chord, and leaving them on leaves it sounding for next time.
+The list is `sound.md`. The shared plan is this concept's plan: sound works as in the real world, and the place's sound is the sum of what is on. Here the visitor plays it. Each cord adds a hum; the main takes them away one at a time. Whether the hums are as mains really is, in a key of his choosing, or a note per light (so that walking through the shop turning things on builds a chord, and leaving them on leaves it sounding for next time) is his to pick; the three are laid out there. The other thing is, in sound, a silence: it makes none, and takes away what is near it.
 
 ## Adam makes it into something
 
@@ -265,7 +266,7 @@ The shared plan is this concept's plan: the place's sound is the sum of the ligh
 | 3 Go in | Come up to the door, then one more pinch or a tap; off the latch at midday |
 | 4 Walk around, in and out | Pinch, tap, keys or wheel: the lot, the room, the aisle, out the back, round; off into the desert and back |
 | 5 Each touch means something | Every act puts light somewhere or takes it away; or asks for someone who doesn't come. Moving itself is the pinch: you go to what you touched |
-| 6 Hear it, also when doing nothing | The sum of the lights; your steps; the list, heard first |
+| 6 Hear it, also when doing nothing | The sum of what is on, over the weather; the step you arrive with; ears adjusting from the first second of standing still; the list, heard first (`sound.md`) |
 | 7 Different at another hour | How much is the sun's; where the patches fall; night; twilight |
 | 8 Alien things | The patch with no lamp over it; one left on; the light at four minutes; the circles; the chart |
 | 9 Do nothing | The sky, then the list |
@@ -280,7 +281,7 @@ The shared plan is this concept's plan: the place's sound is the sum of the ligh
 
 One is left.
 
-1. **The hums tuned to notes, or just hums.**
+1. **The hums: as mains really is, in a key, or a note per light** (`sound.md`, H1 to H3).
 
 Settled since round 2: the canopy (his answer: yes); the sign carries his name and nothing else ("Gas is unnecessary"); the shadow has a person's proportions (ruled). Settled since: no lamp ("The light that follows where I look"); light as in the real world; swipe, pinch, tap, tilt.
 
@@ -348,7 +349,7 @@ Everything in this half and in `00-shared.md` that makes or uses light, against 
 
 ## Where this goes against the concept as written
 
-1. **"Walking" is no longer continuous.** You are carried by a pinch: three to the door where there were nine seconds of walking. "The door is about nine seconds' walk", "four metres a second" and "half a minute out and back" described a pace the phone no longer has (the keyboard keeps it). Footsteps as a sound have to be rethought with it.
+1. **"Walking" is no longer continuous.** You are carried by a pinch: three to the door where there were nine seconds of walking. "The door is about nine seconds' walk", "four metres a second" and "half a minute out and back" described a pace the phone no longer has (the keyboard keeps it). Footsteps as a sound are rethought with it in `sound.md`: none while a pinch carries you, one scuff and a step when you stop.
 2. **The view no longer levels when you stop.** It was the first row of standing still, and the director's steer keeps it ("the list starts with the view levelling"). I've taken it out: with swipe and tilt the view is where your hand put it, and a picture that drifts by itself is not "like photos". If you've tilted up to read the name, it should stay read. Director to overrule if wanted.
 3. **"Keep walking into it for a second" is gone.** The door is arrive, then one more pinch or tap.
 4. **"Nothing needs an interface" has two small exceptions:** two or three words in the margin on a first visit, and the word **tilt**, which on an iPhone has to be tapped before the phone will share its motion. Both are in the margin, not on the picture.

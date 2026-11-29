@@ -191,41 +191,23 @@ Dropped from 04: the ledger, WET INK cards, the roughed-in look. `04-the-makeove
 
 ## Sound: where to begin
 
-The owner: "yes but idk how to even begin there." And earlier: "we need sound effects at least." So this is a beginning he can change, built the way the strokes are.
+The owner: "yes but idk how to even begin there." And earlier: "we need sound effects at least."
 
-**The principle** (the visual designer's, and it's right): every light has a sound, and the place's own sound is the sum of the lights that are on. By day one light, the sun: wind and hot metal. At night the lamps. Under stars alone, almost nothing.
+**The list is `sound.md`** (beside `elements.md` and `lights.md`): every sound, what makes it, where, when, and how its stand-in is generated. This section is only the summary; where the two differ, `sound.md` is right.
 
-**Three kinds of sound, and where each comes from.**
+**The rule.** Sound works as in the real world, as light does. Every sound is made by a thing on the lists, at that thing's spot; it is louder near, duller behind you and through a wall; where nothing makes a sound there is none. Nothing plays for atmosphere. The one exception is the alien material, which makes no sound and takes the sound away round it.
 
-| Kind | What | Heard |
-|---|---|---|
-| The bed | The lights that are on | From where each light is. Walk toward the sign and its buzz grows; walk away and it's wind |
-| Your own | Footsteps | Under you. Stop and they stop, so Wait is something you hear yourself begin. (A pinch can cover twenty metres in half a second; what your steps sound like then is open) |
-| Answers and events | The bell, the latch, a switch; and the things the place does by itself | From where the thing is, left or right, near or far. You hear it and turn |
+**The place's own sound is the sum of what is on** (the visual designer's principle, kept), over the weather: wind by day, insects and electricity by night.
 
-That third line matters more now that you walk. A sound behind you is the plainest reason to turn round, and most of what the place does when you're still should be heard before it's seen.
+**Your own sound is the step you arrive with.** No footsteps while a pinch carries you (twenty metres in half a second can't be twenty-five steps); the place coming toward you is the sound of moving. When you stop, one scuff and one step on whatever you're standing on, so Wait is still something you hear yourself begin. The keyboard, which walks at a real pace, keeps real steps.
 
-**Day one: eleven sounds.**
+**Answers and events** come from where the thing is. A sound behind you is the plainest reason to turn round, and most of what the place does when you're still is heard before it's seen. Standing still also has a sound from the first second: the far, quiet things come up, as ears adjust.
 
-| Sound | For |
-|---|---|
-| Wind | The sun; the bed by day and the floor under everything |
-| Heat tick | Metal in the sun: pumps, canopy |
-| Sign buzz | The name and the arrow, lit |
-| Relay click | Each bulb as the arrow runs |
-| Tube hum | The canopy lamp; the lights indoors |
-| Compressor | The cooler |
-| Steps on gravel, on concrete, on lino | You, in the desert, on the slab, indoors |
-| Latch | The door giving |
-| Bell | The door; the counter |
+**Generated first, then his.** Every sound is a named slot, made in the browser from a shared mains hum, shared noise, struck tones and sliding tones. A recording dropped in under the slot's name replaces it everywhere; the rest stay generated. The same route as his drawings and papers.
 
-**Generate for now.** Every one of these can be made in the browser from noise and tone, with no recordings: wind is filtered noise; a buzz or hum is a low tone with its overtones; a click or a step is a short burst; a bell is two tones dying away. So sound starts exactly where the strokes start: generated stand-ins, readable, not precise.
+**Open, his to pick** (laid out in `sound.md`, not chosen): the hums as they really are, in a key, or a note per light; whether there is any music; what the radio almost picks up at night.
 
-**Then his own, one at a time.** Each sound is a named slot. Drop a recording in with that name and it replaces the generated one everywhere it's used; the rest stay generated until he gets to them. Same as the stroke sheet, and as easy.
-
-**One thing to offer a musician.** A hum has a pitch. If each lamp is tuned to one note, the lights that are on make a chord, and the place's sound at any moment is a chord nobody arranged: the sign alone at dusk, more notes as the lamps come on, one note left when you've put the rest out. He picks the notes. It needs no music written, it follows from the rule we already have, and if he doesn't want it the hums are just hums. (The visual designer's offer of a tone that follows the sun's height is the daytime half of the same idea.)
-
-**Rules.** Sound starts with your first touch, never before. One switch, in the margin. Nothing depends on hearing: with sound off, a light that's on shows a short repeating stroke where its hum would be, and anything heard-first leaves a small mark where it happened. Only the counter bell lands a word. Music, and whether the radio plays his, is still "idk yet"; the radio gives static and a station that won't quite come in.
+**Rules.** Sound starts with your first touch, never before. One switch, in the margin. A phone on silent stays silent. Nothing depends on hearing: with sound off, a light that's on shows a short repeating stroke where its hum would be, and anything heard-first leaves a small mark where it happened. Only the counter bell lands a word.
 
 ## States, common to all
 

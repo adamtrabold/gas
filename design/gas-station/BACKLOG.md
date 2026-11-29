@@ -43,8 +43,10 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 
 ## Sound
 
-- NOW — **Sound list** (like the element and lights lists): what the place sounds like idle, and what each act sounds like. Owner: "we need sound effects at least"; "yes but idk how to even begin there". Systems designer.
-- LATER — **Sound test page** with generated sounds he can swap for his own. Builder.
+- DONE (unseen by him) — **Sound list** (`sound.md`) (like the element and lights lists): what the place sounds like idle, and what each act sounds like. Owner: "we need sound effects at least"; "yes but idk how to even begin there". Systems designer.
+- NOW — **Sound test page** with generated sounds he can swap for his own (`sketches/sound-test/`). Builder.
+- NEXT — **Put `sound.md` and the sound test page on the site** (how it works; try). After the prototype split lands (same `site/build.py`).
+- NEXT — **Canopy lamp**: `lights.md` says a bulb under a shade (silent), an older plan gave it a tube hum; sound list kept the bulb. Confirm.
 
 ## The site
 

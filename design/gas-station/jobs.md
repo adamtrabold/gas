@@ -14,7 +14,7 @@ What a person needs to be able to do here. Written from the owner's words; anyth
 - "Nowhere in particular. Middle of the desert." No real location; the sun and sky are a desert's, not a town's.
 - No receipt, and no choosing what shows in office hours versus night. Both dropped.
 - "Walk around." Job 4 is walking, outside and in, not moving between set views.
-- The place has its own sound when you're doing nothing: "yes but idk how to even begin there." Job 6 stands as written; a way to begin is in `concepts/00-shared.md`.
+- The place has its own sound when you're doing nothing: "yes but idk how to even begin there." Job 6 stands as written; a way to begin is the sound list, `sound.md`.
 - Public, with no note of whose it is beyond the sign: "yes but no."
 - "Canopy over pumps yes." Settled.
 - "Gas is unnecessary." The sign carries his name and nothing else.

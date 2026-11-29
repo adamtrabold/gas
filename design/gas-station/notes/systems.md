@@ -1,18 +1,70 @@
 # Systems notes — gas station portfolio
 
-Handover. Rewritten 2026-11-28 by the second systems designer (the first retired at heavy context). Read `owner.md` first, all of it; his words win. He wants **one question per message**, short, plain.
+Handover. Rewritten 2026-11-29 by the third systems designer (the second retired at heavy context after controls, lights, the sign and the squatter proposal; the first after the concept). Read `owner.md` first, all of it; his words win. He wants **one question per message**, short, plain. Never say "sheet" to him (37): it was our export format, not a thing he thinks in.
 
 ## Where things stand
 
-One concept: **Left on** (`concepts/05-left-on.md`, how-it-works half is mine; `concepts/00-shared.md` for the place). Scored 9 by the director in round 3, sent back by the owner **on the look**, never on the idea. Since then the work has been element by element (`elements.md`, drawings by the visual designer, now shown in the prototype not as sheets), and in the last day the owner changed three things that are mine:
+One concept: **Left on** (`concepts/05-left-on.md`, how-it-works half is ours; `concepts/00-shared.md` for the place). Scored 9 by the director in round 3, sent back by the owner **on the look**, never on the idea. Work is now organised by `BACKLOG.md` (orchestrator's): the look is moving from dots to fine grain (visual, in the prototype); the controls are settled and confirmed on his phone on the test page; lights and elements are lists he reacts to.
 
-1. **Controls** (`owner.md` 24, 27): no press-and-hold; swipe turns; pinch out goes in, pinch in backs up, "like photos"; phone gyro turns the camera. → `concepts/controls.md` (the spec), `sketches/controls-test/` (a working copy on boxes).
-2. **The lamp is out** (26, 28): "The light that follows where I look". Director's ruling: `concepts/steer-5.md`, Left on stands. Applied.
-3. **"Lighting should work as in the real world"** (30) and **"we need to establish proper scene lights"** (31). → THE rule for light in both concept files; `lights.md` (every light, positions, reach, states).
+The systems files, in the order to read them:
 
-Also done this turn: the sign's entry in `elements.md` rewritten from his three photos (29) and the article; element 10 struck; `jobs.md` flows reworded (no job changed); a dated note at the top of `concepts/coverage-05.md` (not re-run line by line).
+- `jobs.md` — jobs 1–14 the world, 15–19 parked. Unchanged this turn except one pointer (job 6's "way to begin" now names `sound.md`).
+- `concepts/05-left-on.md` (first half), `concepts/00-shared.md` (first half) — the concept and the place.
+- `concepts/controls.md` — the gesture spec. `sketches/controls-test/` is the working copy on boxes.
+- `elements.md` — every element; visual fills the drawing-needs slots. Never rewrite it wholesale.
+- `lights.md` — every light.
+- **`sound.md` — every sound. New this turn. Not yet seen by the owner or the director.**
 
-I did not touch: the look-and-feel halves, the drawing-needs slots, `sketches/place/` (the visual designer implements the controls there after their current turn).
+## Sound: what I did this turn, and why
+
+Task: the sound list, "so he can begin from something concrete and say wrong / missing / strike". He has said only: "we need sound effects at least" (2) and, on the place having its own sound, "yes but idk how to even begin there" (6); music as work or atmosphere "idk yet" (2). He is a musician.
+
+**The file.** `sound.md`, in the manner of `lights.md`: one sound per line with a slot name (which is its file name), what makes it, when, how far it carries, a source tag, and how its stand-in is generated. Sections: the place idle by where you are; the day as a tide table; every act; standing still; how sound follows the real world; the odd ones (alien, payphone, radio); music and the hums (options, not chosen); practical rules; how sounds get made; not known; a test page spec; one question.
+
+**The decisions in it, and the reasons.**
+
+1. **The rule: sound works as in the real world.** His rule for light (30), carried over. Every sound has a thing on the lists making it, at that thing's spot; louder near, duller behind and through a wall; no echo in the open; nothing "for atmosphere". It makes the list checkable against `elements.md`/`lights.md` the same way lights were, and it gives the alien material its sound for free (below). Kept from my predecessor and the visual designer: the place's sound is the sum of what is on.
+2. **By day weather, by night electricity.** Wind follows the sun (still at dawn, strongest mid-afternoon, dead at night: true of deserts), so "the sun's sound is wind" is real. Metal ticks warming and again cooling at dusk. Crickets at night slow as it cools (true: the sound twin of the stars' tails). No insects in winter (the date is known). A radio only gets far stations after dark (true of AM). Laid out as a tide table. This came from a real random draw ("tide tables" as the borrowed field) and it organised the hour better than a day/dusk/night list.
+3. **No footsteps on a pinch; a settle step on stopping.** The open problem from `controls.md` ("twenty metres in half a second can't be twenty-five steps"). The sound of moving is the place coming toward you; when you come to rest, one scuff and one step on that ground. Keyboard (a real 4 m/s) keeps real steps. "Wait is something you hear yourself begin" survives. The settle near a thing is shorter and duller, which also answers "in the dark, no sign you've arrived" from the lamp table. Rejected: steps all the way (machine-gun), a whoosh (makes it a zoom), pitch bend (makes you a vehicle; kept as a test-page switch).
+4. **Ears adjust.** From the first second of standing still, the far quiet things come up over ten seconds. Fills the hole my predecessor listed as "stillness showing before 10–15 s: left with nothing" once the lamp went. Sound-only; with sound off the hole stays, and the file says so.
+5. **The alien material is a silence.** Light with nothing to cast it ↔ no sound, and the sounds near it stop. The patch thins what's near; the light at four minutes is a hole that crosses the forecourt. Never a sound *of* the thing. Keeps "liminal not funny" and "evidence only". Risk, listed: it may read as the page glitching.
+6. **Small real things as Easter eggs:** the bell line rings once for you on foot and **twice** when it rings with nobody on it (a driveway bell rings per axle: it rang for a car); the pump dings once as a gallon goes by (old pumps did); crickets stop near you and on the side the patch is on; far double thump by day (strikeable).
+7. **The arrow is a rhythm:** relay clicks in bulb order, the dead third are rests. **The name is seven letters:** at dusk a letter a second, so if tuned the sign plays seven notes once a day (music option M2).
+8. **The mains.** Every hum is the same electricity. H1 real 60 Hz (between B flat and B) with each device stressing different overtones; H2 same but he picks the pitch the station's power runs at; H3 a note per light (my predecessor's chord offer). Not chosen. Building it as one shared hum through per-thing filters is both true and cheap on a phone.
+9. **The radio keeps real radio's hours** (hiss by day, far stations at night, never resolving). What comes in is his: R1 static only, R2 a voice you can't make out (generated, no words), R3 his music. Hard line written in: never Art Bell's real voice or a recording of the show. `elements.md` already says "the radio does not play him"; unchanged.
+10. **The payphone's "something that isn't one"** = the phone box outside, heard down a wire, live at this hour. PROPOSED. The place calling itself; no voice, nobody hiding.
+11. **The aisle's join, in sound:** indoors the payphone is 28 m down the aisle; outdoors it is just behind the back door. Never both at once, as with the picture.
+12. **Practical:** silent until first touch (browser rule, and "place first"); on from the first touch unless turned off before; one margin switch; phone on silent stays silent (PROPOSED: don't override); quiet, limiter; must survive a phone speaker (no reliance on bass; front/back by dullness because left/right barely exists on an upright phone); at most 8 steady + 4 short sounds at once; one echo set by which of five places you're in; stops when hidden.
+13. **Nothing depends on hearing** (jobs 6, 12): restated per kind; the two honest limits are named (heard-first things are noticed later; ears-adjusting has no picture).
+14. **Made how:** four generated sources (mains, noise, struck, sliding tone); each slot replaceable file-for-file by his recording; takes numbered `-1 -2 -3`; mono; loops for steady sounds.
+
+**Where `sound.md` goes against what was written before** (I edited the two concept files in place where they contradicted):
+
+- **The canopy lamp has no hum.** `lights.md` makes it a bulb under an enamel shade; a bulb is silent. My predecessor's eleven sounds gave it "tube hum". I kept `lights.md` and gave it a faint ring, moths and the shade ticking, and said so to him in the list. If he wants a hum there, the lamp changes. Not edited in `lights.md`.
+- **The cooler's compressor runs by itself** (PROPOSED), cycling 40 s on / 90 s off, as one of his things left on; the lid is still the visitor's. The concept had it as a plain switch that adds its sound. Reason: a sound in a dark room you've never entered; and the silence when it cuts out is the 15 s indoor event. Marked in the concept's lights table as PROPOSED, strikeable. Consequence: after the main, the room is not silent (compressor, clock).
+- **The radio never turns itself on.** The concept's 45 s row had "the radio finds a station"; now only if the visitor turned it on, otherwise the bell line. And by my radio rule it mostly finds things at night.
+- **Footsteps** as above. `00-shared.md`'s sound section is replaced by a summary pointing at `sound.md` (the "eleven sounds" table is gone; all eleven survive in the list under slot names).
+- **A wall clock that ticks** (PROPOSED) and a **door bell on a spring** (from the predecessor's "Bell: the door") are new small sounds on existing elements.
+- Left out on purpose and said so: sound lagging light; pitch bend.
+
+**Edits made outside `sound.md`:** `00-shared.md` "Sound: where to begin" (rewritten as summary); `05-left-on.md` lights table (cooler, payphone rows), asking table (bell once; pump's ding), standing-still table (1–10 s row added; 15 s, 45 s, 4 min rows), "Sound, here", jobs row 6, "Choices for the owner" item 1, footsteps line in "Where this goes against"; `jobs.md` one pointer. Look-and-feel halves, `elements.md`, `lights.md`, `sketches/` untouched.
+
+**Not checked by anyone:** the director hasn't seen the alien-as-silence or the compressor change; visual hasn't seen what "a small repeating mark where its hum would be" has to be in grain. Nothing is audible.
+
+**The test page** is specified at the end of `sound.md` (ten sounds on the controls-test boxes, six switches, a solo list). Builder's. It must be tried on his iPhone: whether Web Audio starts on the end of the first touch, and what the silent switch does (I believe Safari mutes Web Audio on silent unless the page asks for the playback audio session; unverified here, no iOS).
+
+**The one question sent up with the list:** "At night, should the radio almost pick up a late-night talk show: a voice you can never quite make out?"
+
+**Queued sound questions, in the order I'd ask** (after he has heard the test page, not before):
+
+1. The hums: as they really are, in a key, or a note per light? (Better asked by ear, with the page's switch.)
+2. When you stop, one step. Right, or do you want to hear yourself walk?
+3. Should the cooler already be running when you first come in?
+4. Under the canopy: silent bulb and moths, or a lamp that hums?
+5. The payphone: after the dial tone you hear the phone box outside. Right kind of thing?
+6. Music: any, beyond what the place makes? (M0–M5.) Only once he's heard the hums.
+7. Phone on silent: stay silent? (Lean yes; ask only if he trips over it.)
+8. Will you record these yourself? (Assumed yes.)
 
 ## Controls: what was decided and why
 
@@ -68,30 +120,28 @@ Neon letters in dark boxes, one per box, stacked down a pole (his diver MOTEL ph
 
 - The lot: sign at the road, door 16 m north of it, canopy and pumps west, bench east of door, phone box off the slab east; arrive 21 m south of the sign. Reason: where a 12 m sign's shadow falls.
 - Inside bigger than outside: real 8 m front room, then a 28 m aisle (14 bays), payphone and back door at the end; the door stroke hides the join. Back/Escape = outside the last door. Links land on the road.
-- World's edge: lost past ~100 m; at 130 m you're put on the far side keeping your heading; centre is the sign's foot. Ground marks must obey the join.
-- Standing-still list: stars 10–15 s (night, outdoors), first small thing 15 s, 45 s, payphone 2 min, light across the forecourt 4 min. Nothing moves while looked at; each once a visit; moving or using stops everything.
-- "Who isn't here" = Adam, squatting; out, not hiding (proposal he hasn't checked).
-- Sound plan: bed = sum of lights; eleven generated sounds; named slots he replaces. Nothing audible yet.
-- No-3D / screen reader: the named places as a list. The shadow has no version there.
+- World's edge: lost past ~100 m; at 130 m you're put on the far side keeping your heading; centre is the sign's foot. Ground marks must obey the join. Sounds too: nothing with a place may be audible out there (wind and crickets are placeless).
+- Standing-still list: ears adjust 1–10 s (sound only, new); stars 10–15 s (night, outdoors); first small thing 15 s; 45 s; payphone 2 min; light across the forecourt 4 min. Nothing moves while looked at; each once a visit; moving or using stops everything; turning never counts.
+- "Who isn't here" = Adam, squatting; out, not hiding (proposal he hasn't checked). No figure, no photo, no voice: this is why the radio's voice (R2) is generated and wordless, and why the payphone has nobody on it.
+- No-3D / screen reader: the named places as a list; each says what is lit and what can be heard. The shadow has no version there.
 - Jobs 1–14 world, 15–19 parked. Never rewrite `elements.md` wholesale; visual fills its slots.
 
-## Open with the owner (one at a time; orchestrator holds the queue)
+## Open with the owner (one at a time; the orchestrator holds the queue in `BACKLOG.md`)
 
-1. ~~Is there a moon?~~ Answered: yes, epic, exaggerated. Left for him when convenient: its shape, A/B/C in `lights.md` (we build B unless he says); and whether it may hang over the station in the arrival picture (we've kept it real: behind you).
-2. ~~Swipe and track direction~~ settled: the picture follows the fingers.
-3. The blank board on the sign: yes or no. A neon picture: want one?
-4. His things as squatter; "out, not hiding".
-5. Brand names (he supplies). Flash-sheet vibes confirmed? Time of day "does something" (the concept answers it).
+Ahead of sound in his queue: is the grain the hand; do the controls work in the station; the moon's shape (A/B/C in `lights.md`, we build B) and whether it may hang over the station; the blank board and a neon picture on the sign; his things as squatter and "out, not hiding"; brand names (he supplies). Flash-sheet vibes was never confirmed and has been overtaken by the grain reference (46). Time of day "does something": the concept answers it.
+
+Sound: the one question above, then the queue above.
 
 ## Open with the team
 
-- **Director:** confirm the exceptions list; rule on levelling; is fifteen seconds with no sign of stillness acceptable now.
-- **Visual:** implement `controls.md` in `sketches/place/` from the test page; check the dots when crossed at pinch speed and rocked; the dark as a walkable drawing; the name at night from the road; a focus mark; shadows from lamps (nearer lamp only, PROPOSED); whether the arrow's flash reads as light or lightning.
-- **Nobody yet:** footsteps at pinch speed; all sound.
+- **Director:** confirm the light exceptions list (in `05-left-on.md`); rule on levelling (I, like my predecessor, keep it out); is fifteen seconds with no *visible* sign of stillness acceptable now that sound answers from second one. New: the other thing as silence; the compressor running by itself; "sound as in the real world" as a rule with one exception.
+- **Visual:** the mark for a hum with sound off, and for a heard-first event, in the grain hand; the dark as a walkable drawing; the name at night from the road; a focus mark; whether the arrow's flash reads as light or lightning. The arrow's bulb order and which third are dead should be one pattern shared by the light and the clicks.
+- **Builder:** the sound test page from `sound.md`; later, sound as a module in the split prototype (one shared mains source, one noise source, a voice budget, zones). Each element's file should carry its own sound slots alongside its shape and light, so "Adam adds a thing" stays one entry.
 
 ## Next
 
-- His feel of the controls on his phone (the test page can go on the site as it is: it needs `sketches/ink-is-shadow/vendor/three.module.min.js` beside it).
-- Tune: pinch power, swipe amount, direction.
-- Re-run `coverage-05.md` properly once the lights and the sign are agreed.
-- Handoff "How it works" once the look is approved: from `05-left-on.md`, `00-shared.md`, `controls.md`, `lights.md`.
+- His reaction to `sound.md` and the one question.
+- The sound test page on his phone; tune reaches, levels, the settle step, ears-adjust by ear. Expect most reaches to be wrong first time.
+- Then the queued sound questions, one at a time.
+- Re-run `coverage-05.md` properly once lights, sign and sound are agreed (it carries a dated note only).
+- Handoff "How it works" once the look is approved: from `05-left-on.md`, `00-shared.md`, `controls.md`, `lights.md`, `sound.md`.
