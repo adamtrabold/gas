@@ -7,14 +7,14 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 
 - DONE (unchecked by him) — **Fine grain instead of dots**, day and night, on everything drawn so far, moon included. Owner 44–46: dark dots "too gritty", light dots "moire bad", "inconsistent distracting edges", moon dots "way too large… subtle and nice", grain like DKNG ("this is how ill be redrawing it"). In the prototype. Grain is fixed to the paper, not the world (designer's call; director ruling).
 - DONE — **Director's check of the grain look** (`concepts/look-judge-3.md`): direction right, edges and moiré fixed, not yet his grain — each grain is a squiggle about 3 × 10 pixels, counted at a glance; night ground is static. Fix first.
-- NOW/NEXT (after the split lands) — **Grain on the surfaces** (owner 49: "it should be per surface not on top… The objects are made of it"; "Night is gorgeous"; "Day has too much blinding highlights"; "maybe too coarse still"). In order: (1) grain belongs to each surface in the world, stable as you move and at every distance, no shimmer — keep night's look; (2) finer; (3) day: far less bare bright paper — surfaces in sun carry tone; (4) only then, if needed, a subtler overlay. Then the director's remaining items (nothing in smooth grey; the mesa separate from the station; arrival composition). Visual designer (opus), fresh, from CONTEXT.md + notes/visual.md + sketches/place/README.md.
+- NOW — **Grain on the surfaces** (owner 49: "it should be per surface not on top… The objects are made of it"; "Night is gorgeous"; "Day has too much blinding highlights"; "maybe too coarse still"). In order: (1) grain belongs to each surface in the world, stable as you move and at every distance, no shimmer — keep night's look; (2) finer; (3) day: far less bare bright paper — surfaces in sun carry tone; (4) only then, if needed, a subtler overlay. Then the director's remaining items (nothing in smooth grey; the mesa separate from the station; arrival composition). Visual designer (opus), fresh, from CONTEXT.md + notes/visual.md + sketches/place/README.md.
 - NEXT — **Grain holds still in motion**: measure shimmer while moving; fix anchoring/filtering if it crawls. Only his iPhone proves it.
 - LATER — **His own textures**: scanned papers per surface, his own grain; file-for-file replacement path. Needs him.
 
 ## The prototype's structure (so work can run in parallel)
 
-- NOW — **Split `sketches/place/index.html` (900 lines, one file) into modules**: core (renderer, grain look, lights, controls, routes) and one file per element with a small contract, so several people can build elements at once without colliding. Builder.
-- NOW — **Frame-rate budget**: count draw calls, shadow lights, shader cost; a cheap on-screen fps readout behind a hash so his phone can tell us. Builder, with the split.
+- DONE — **Prototype split into modules** (`sketches/place/core/`, `elements/`, `README.md`): 19 stills identical pixel for pixel to the one-file version; controls check passes; `#fps` readout added.
+- DONE (readout) / NEXT (his number) — **Frame-rate budget**: count draw calls, shadow lights, shader cost; a cheap on-screen fps readout behind a hash so his phone can tell us. Builder, with the split.
 
 ## Elements (each its own file once the split is done; all in the grain hand, real light)
 

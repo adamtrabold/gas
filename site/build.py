@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build the gas station project site from the repo.
 
-    python3 site/build.py        -> site/dist/  (index.html, try/, controls-test/, .nojekyll)
+    python3 site/build.py        -> site/dist/  (index.html, try/, controls-test/, sound-test/, .nojekyll)
 
 Adapted from the synths-to-go site generator: same approach, same look. The site is for the prototypes and for
 how the place works (owner.md 37). It has three parts and nothing else:
   try           the hosted prototypes, under the short hand-kept note in site/now.md
   elements      elements.md, then lights.md
-  how it works  concepts/05-left-on.md, concepts/controls.md, concepts/00-shared.md
+  how it works  concepts/05-left-on.md, concepts/controls.md, concepts/00-shared.md, sound.md, architecture.md
 It renders those markdown records to HTML, copies the prototypes (the station's page and its modules: core/, elements/) with their
 three.js import path fixed (behaviour untouched), and writes one index.html with the data embedded and the viewer (app.html) inline.
 Relative URLs only, so it works from a sub-path on GitHub Pages. No images are published.
@@ -109,7 +109,9 @@ def plain(s): return re.sub(r"[*`_]", "", s)
 PAGES = [("elements", "elements.md", "#elements", ""), ("lights", "lights.md", "#lights", ""),
          ("concept", "concepts/05-left-on.md", "#how", "the concept"),
          ("controls", "concepts/controls.md", "#how-controls", "moving and looking"),
-         ("place", "concepts/00-shared.md", "#how-place", "the shared place")]
+         ("place", "concepts/00-shared.md", "#how-place", "the shared place"),
+         ("sound", "sound.md", "#how-sound", "sound"),
+         ("built", "architecture.md", "#how-built", "how it's built")]
 PAGES = [p for p in PAGES if os.path.isfile(G(p[1]))]
 for key, rel, route, tab in PAGES: PATHMAP[os.path.normpath(rel)] = route
 docs = {}
@@ -170,6 +172,20 @@ if os.path.isfile(G(CT)) and protos:
     open(os.path.join(DIST, "controls-test", "index.html"), "w", encoding="utf-8").write(cpage.replace(OLD_IMPORT, "'../try/vendor/three.module.min.js'"))
     protos.append({"key": "controls", "title": "The new controls (test page)", "href": "controls-test/",
                    "line": "A test of the new gestures on stand-in shapes, not the station. Best on a phone.", "views": [], "hours": []})
+
+# the sound test page: one file, copied as it is. Recordings dropped in a sounds/ folder beside it (its README's slots) go with it
+ST = "sketches/sound-test"
+if os.path.isfile(G(ST, "index.html")) and protos:
+    spage = rd(ST + "/index.html")
+    assert not re.search(r"""(?:<script[^>]*\ssrc|<link[^>]*\shref|<img[^>]*\ssrc)=["'](?!#|https?:|data:)|\bfrom\s+['"]\.|\bimport\s*\(?['"]""", spage), "the sound test page now loads other files: copy them in site/build.py"
+    os.makedirs(os.path.join(DIST, "sound-test"))
+    open(os.path.join(DIST, "sound-test", "index.html"), "w", encoding="utf-8").write(spage)
+    if os.path.isdir(G(ST, "sounds")):
+        os.makedirs(os.path.join(DIST, "sound-test", "sounds"))
+        for f in sorted(os.listdir(G(ST, "sounds"))):
+            if f.lower().endswith((".m4a", ".mp3", ".wav")): shutil.copyfile(G(ST, "sounds", f), os.path.join(DIST, "sound-test", "sounds", f))
+    protos.append({"key": "sound", "title": "The sound test page", "href": "sound-test/",
+                   "line": "Generated stand-in sounds. Tap Sound on.", "views": [], "hours": []})
 
 # ------------------------------------------------------------------ elements you can turn round (owner.md 38)
 # The station prototype is getting a view of one element at a time, by plain hash (try/#view-pump). The hashes that

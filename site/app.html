@@ -122,7 +122,7 @@ function vElements(){
     <article class="doc-html" id="doc">${jumpList(hs)}${e ? e.html : ""}${l ? `<div id="lights">${l.html}</div>` : ""}</article>
   </main>${about()}`;
 }
-const HOW = ["concept","controls","place"].filter(k => D.docs[k]);
+const HOW = ["concept","controls","place","sound","built"].filter(k => D.docs[k]);
 function vHow(key){
   const d = D.docs[key]; if (!d) return null;
   return header("how") + `<main class="wrap">${point("The logic, architecture and systems of the place.")}
@@ -137,8 +137,7 @@ function route(){
   try { h = decodeURIComponent(h); } catch(e){}
   if (h === "elements" || h === "lights") html = vElements();
   else if (h === "how" || h === "concept") html = vHow(HOW[0]);
-  else if (h === "how-controls") html = vHow("controls");
-  else if (h === "how-place") html = vHow("place");
+  else if (HOW.some(k => D.docs[k].route === "#" + h)) html = vHow(HOW.find(k => D.docs[k].route === "#" + h));
   if (html === null) { if (h && h !== "try") { try { history.replaceState(null, "", "#try"); } catch(e){} } html = vTry(); }
   $app.innerHTML = html;
   document.querySelectorAll("[data-h]").forEach(a => a.onclick = ev => { ev.preventDefault();
