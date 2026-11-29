@@ -122,3 +122,16 @@ Read these before judging anything.
 3. The environment, two turns, whole picture first; real light on things goes in with it.
 4. Systems: `05-left-on.md` restated for no lamp and real lights; check against steer 5 and `lights.md`.
 5. The sign (photos are in); the interior later, with Art.
+
+## Look judge 3, 2026-11-29 (`concepts/look-judge-3.md`). Fourth director.
+
+- **What he said (owner.md 43 to 46):** dark dots "a little too gritty", light dots "moire bad", "find a middle ground"; "inconsistent distracting edges"; moon dots "way too large… subtle and nice"; grain like DKNG, "this is how ill be redrawing it". The look is now fine grain: flat hard shapes, tone in grain, no outlines, no dots.
+- **Verdict: fix first.** Edges and moiré are gone (real wins). Night is night. But beside his DKNG pictures at the same phone size our grain is the coarse Mezzo worm (about 3 × 10 device pixels) used everywhere, and night's open ground at half tone fills the lower half of the screen with static: "too gritty" again.
+- **The fix is in the file:** `?gpx=1` (one grain point per phone pixel) gives his grain; the pumps by day with it is the best frame so far. Tones drift lighter at 1 and must be re-set. Moon: `gpx=1&gsoft=.25`.
+- **Fix list:** one-pixel tone grain; today's grain kept as the coarse one on road and dirt; night ground away from half tone; no smooth grey shapes (boulders, sunlit poles); mesa behind the station paler by day and not a black block joined to it at night; arrival by day (wire across the sky, blank foreground). Then four stills: arrival day and night, pumps by day, moon.
+- **Ruled:** grain on the paper is accepted for the fine grain; anything large enough to count (wear, coarse grain) belongs to the world. The 258 m self-joining square is accepted (liminal; check nothing pops; far range must not repeat). No outlines stands.
+- **Question 1:** "Is this the grain you meant?" (wording in the judge file). Then: does it sit still like paper or crawl, and is it smooth; night dark enough; moon shape and height; controls in the station.
+- **Next to build:** station front; ground with depth and a foreground; moon in the night arrival frame; the split and fps readout; the sign.
+- **Private placing:** day 8 as it opens (8.5 to 9 at the pumps with one-pixel grain); night 6.5 as it opens, about 8 with the fixes.
+- **Calibration added:** judge grain beside his reference at the same size on screen, at true pixels. A still at reduced size hides exactly what he sees. And look for a parameter before asking for a redesign.
+- **Not seen by anyone:** motion, frame rate, his phone. Don't use the word "sheet" with him; this file's older sections still do.

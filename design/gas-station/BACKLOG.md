@@ -6,7 +6,8 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 ## The look (the hand)
 
 - DONE (unchecked by him) — **Fine grain instead of dots**, day and night, on everything drawn so far, moon included. Owner 44–46: dark dots "too gritty", light dots "moire bad", "inconsistent distracting edges", moon dots "way too large… subtle and nice", grain like DKNG ("this is how ill be redrawing it"). In the prototype. Grain is fixed to the paper, not the world (designer's call; director ruling).
-- NOW — **Director's check of the grain look** against his DKNG references and his three phone screenshots, before he's asked anything.
+- DONE — **Director's check of the grain look** (`concepts/look-judge-3.md`): direction right, edges and moiré fixed, not yet his grain — each grain is a squiggle about 3 × 10 pixels, counted at a glance; night ground is static. Fix first.
+- NEXT (after the split lands; same files) — **Grain fixes, in order**: (1) tone grain one phone pixel (`?gpx=1` already shows it), tones re-set so night stays dark; (2) today's larger grain kept only as the coarse one, on road and open dirt, and fixed to the world; (3) night's open ground well away from half tone, toward dark; (4) nothing in smooth grey — boulders and poles' sunlit sides need grain; (5) the mesa behind the station paler and separate, not a black block joined to it; (6) arrival by day: no thick wire across the sky, bottom third not blank, pole and wire shadows across the foreground. Then four stills for the director: arrival day, arrival night, pumps by day, the moon. Visual designer (fresh).
 - NEXT — **Grain holds still in motion**: measure shimmer while moving; fix anchoring/filtering if it crawls. Only his iPhone proves it.
 - LATER — **His own textures**: scanned papers per surface, his own grain; file-for-file replacement path. Needs him.
 
