@@ -404,6 +404,11 @@ With a screenshot from his iPhone of the moon in the station ("night, light dots
 
 (The last is a request for documentation: how the whole thing is put together, how an object gets from a model to the picture, and how objects behave. It belongs on the site under "how it works", which he said is for "the logic and architecture and systems".)
 
+## 48. Models, and a shader reference (verbatim)
+
+- "I just want to make sure we're working as smart as we can and using the appropriate model for all these tasks. You as fable are expensive" (Teammates now run on the lightest model that fits the task; see `notes/orchestrator.md`.)
+- "Here's Really good shader repo https://github.com/gokayfem/glsl-studies" (A reference for shader technique. To be surveyed for what bears on the grain, paper, light and night; its licence checked before any code is taken from it.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
