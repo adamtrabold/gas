@@ -4,7 +4,7 @@
 //   paper      which scan in paper/ is its paper. paperSize: metres across one repeat of it. paperGrey: [contrast, shift] of that paper's real grey under the ink.
 //   grain      GLSL, the grain look: its MATTER, fixed to the thing, never the light. It may add to `tm` (tone, -1 to 1), set `ln` (fine dark lines, 0 to 1)
 //              and `lt` (paint that lightens what is under it, 0 to 1), and change `pg` (its paper). It can read: gM and gP (the point on the surface, metres),
-//              vWp (the point in the world: x east, y up, -z north), nW (which way the surface faces), mo (the stock mottle), fwm (metres a pixel),
+//              vWp (the point in the world: x east, y up, -z north), w (vWp.xz), nW (which way the surface faces), mo (the stock mottle), fwm (metres a pixel),
 //              lotF (1 on the lot, fading to 0 by 105 m from the sign), pxs, cbTop, and the helpers dn2 (noise), dh2 (hash), ruled, crk (cracks).
 //   marks      GLSL, the earlier looks only (dots and lines, #…-dots and #team): sets `tx`. A new material can leave it out.
 export const MATERIALS = {

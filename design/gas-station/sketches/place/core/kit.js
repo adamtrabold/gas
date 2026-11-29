@@ -25,7 +25,6 @@ const rod = (r0, r1, h, x, n, u, m = Wp, parent = scene) => { const p = new T.Me
 const sheet = makeSheet(), SD = sheet.data, sheetR = (u, w) => SD[((((Math.floor(w * 1024) % 1024) + 1024) % 1024) * 1024 + ((Math.floor(u * 1024) % 1024) + 1024) % 1024) * 4] / 255;
 let ds = 41; const dr = () => (ds = (ds * 16807) % 2147483647) / 2147483647;
 const paintTex = c => { const t = new T.CanvasTexture(c); t.colorSpace = T.NoColorSpace; t.anisotropy = 8; return t; };
-  
 // a sagging wire from a to b, as n short straight pieces of an InstancedMesh, starting at its i0-th piece
 const wo = new T.Object3D(), wire = (im, a, b, sag, i0, n) => { for (let k = 0; k < n; k++) { const t0 = k / n, t1 = (k + 1) / n, p = t => new T.Vector3().lerpVectors(a, b, t).add(new T.Vector3(0, -sag * 4 * t * (1 - t), 0)), p0 = p(t0), p1 = p(t1); wo.position.copy(p0).add(p1).multiplyScalar(.5); wo.scale.set(p0.distanceTo(p1), 1, 1); wo.quaternion.setFromUnitVectors(new T.Vector3(1, 0, 0), p1.clone().sub(p0).normalize()); wo.updateMatrix(); im.setMatrixAt(i0 + k, wo.matrix); } };
 // ---- for elements
