@@ -76,7 +76,7 @@ export default {
   layer: 'lamp-post',         // the name it is shown and hidden by (?hide=lamp-post). Default: its name
   solid: k => [[x, n, r]],    // what can't be walked through: circles [x, n, radius], rectangles [x0, x1, n0, n1]. Asked only in views it is shown in
   view: { study, hide, orbit },   // how it appears alone in the object viewer, as #view-<name> (see below)
-  frame(k, you) { … },        // anything it needs every frame. you: { x, n, eye, heading, pitch, inside }
+  frame(k, you) { … },        // anything it needs every frame. you: { x, n, eye, heading, pitch, inside } (where you are and look)
   materials: { name: { … } }, // a kind of stuff that is this element's own (see "Materials")
   sky: `glsl`,                // only sky.js: the sky and far land for the last pass
 };
@@ -170,7 +170,7 @@ python3 frames-diff.py /tmp/before /tmp/after     # pixel for pixel
 
 Drawing here is repeatable: two runs of the same code give identical frames. Run this around any change that should not change a picture.
 
-Other scripts, all still working against the split page: `controls-check.js` (the controls, with real multi-touch), `walk5.js` and `walk4.js` (does the ink hold as you move), `look.js` with a `*-shots.js` list (stills). `window.stat()`, `window.cost()`, `window.state()`, `window.put()` are in `core/probes.js` and `core/controls.js`.
+Other scripts: `controls-check.js` (the controls, with real multi-touch), `walk5.js` and `walk4.js` (does the ink hold as you move), `look.js` with a `*-shots.js` list (stills). They load `index.html` over http and call `window.*` hooks, all of which are still there: `window.stat()`, `window.cost()`, `window.shot()` and the ink readers in `core/probes.js`; `window.state()`, `window.put()`, `window.under()` and `window.solid()` (what is solid in this view) in `core/controls.js`.
 
 ## Kept on purpose, and odd
 
@@ -178,5 +178,7 @@ The split moved code; it did not tidy behaviour. These are as they were:
 
 - The road's gravel shoulder is drawn in the desert's dirt (`desert.js`), and the sand by the island in the slab's concrete, at fixed places. Move the road or the island and the numbers in that GLSL move too.
 - The scrub in the slab's joints is made by `scrub.js` and shown with the slab.
+- Behind `#team` what is solid has old quirks, kept: the bench and the building stay solid in `#team-pump` where they are put away (`solidWhenHidden`), and in `#team-slab` the canopy's posts and the sign's pole are drawn but not solid. New elements don't need `solidWhenHidden`.
+- The canopy lamp is made in `canopy.js`, the lights inside in `front-room.js` and `aisle.js`. The sun, the moon and the sky's light are nobody's element: `core/lights.js`.
 - The far mesas of the earlier looks (by day), the scrub and the earlier fence draw from one random stream (`k.dr`), in that order. So the scrub stands in different places by day and by night.
 - Everything about dots, lines, the contour and `#team` is the earlier looks. It can go once the owner no longer wants to compare.

@@ -394,6 +394,16 @@ With a screenshot from his iPhone of the moon in the station ("night, light dots
 
 (A new, specific reference for how tone is made — and the way he says he will redraw the place himself. In the DKNG pictures tone is carried by very fine grain: shapes are flat and hard-edged, with smooth gradients, shadows and highlights built from grain far smaller than our dots, and no outlines. "Mezzo" is their product of editable mezzotint-style grain textures. Against this, our dots — the moon's above all — are far too large and coarse: "this should look subtle and nice". Read with his earlier words: "the stipple as a sort of halftone", "dark dots but… a little too gritty", light dots "moire bad", "inconsistent distracting edges", and "a black and white painting".)
 
+## 47. Working method, shaders, and documentation (verbatim)
+
+- "Limits back -- let's work smarter though Dan out agents and stuff as needed, break up work into backlog items, etc etc as needed" ("Dan out" = "fan out". A backlog now exists: `BACKLOG.md`; work runs as smaller parallel pieces.)
+- Asked where to test the sound page; it was put on the site at `/sound-test/`.
+- "What are the rules about music on a website?" (answered in chat: browsers allow no sound before a tap; the iPhone silent switch; a mute is needed; own music is free to use, others' needs licences for song and recording.)
+- "Am i using shaders at all on this site" (answered: yes — the station's whole look is shaders: the surfaces' light/wear output and the final printing pass that makes the grain.)
+- "Let's document how the site is architected and how objects are rendered and work"
+
+(The last is a request for documentation: how the whole thing is put together, how an object gets from a model to the picture, and how objects behave. It belongs on the site under "how it works", which he said is for "the logic and architecture and systems".)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

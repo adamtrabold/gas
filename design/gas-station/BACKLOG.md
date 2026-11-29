@@ -50,6 +50,10 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 - NEXT — **Put `sound.md` and the sound test page on the site** (how it works; try). After the prototype split lands (same `site/build.py`).
 - NEXT — **Canopy lamp**: `lights.md` says a bulb under a shade (silent), an older plan gave it a tube hum; sound list kept the bulb. Confirm.
 
+## Documentation
+
+- NEXT — **Architecture and rendering doc** (owner 47): how the site and the station are put together; how an object gets from a model to the picture (surfaces → light and wear → the printing pass → grain); how objects work (the element contract, what is solid, lights they own, the 3D viewer, time of day); the controls; how the site is built and published; how his own models, textures and sounds will slot in. Plain words, diagrams where they help, on the site under "how it works". Builder who did the split, then the director reads it cold.
+
 ## The site
 
 - DONE — Three nav items: try · elements · how it works. Elements embed 3D views.
