@@ -5,19 +5,20 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 
 ## The look (the hand)
 
-- NOW — **Fine grain instead of dots**, day and night, on the pumps, island, canopy and moon. Owner 44–46: dark dots "too gritty", light dots "moire bad", "inconsistent distracting edges", moon dots "way too large… subtle and nice", grain like DKNG ("this is how ill be redrawing it"). Visual designer. In the prototype; being wrapped up and checked.
-- NEXT — **Director's check of the grain look** against his DKNG references and his three phone screenshots, before he's asked anything.
+- DONE (unchecked by him) — **Fine grain instead of dots**, day and night, on everything drawn so far, moon included. Owner 44–46: dark dots "too gritty", light dots "moire bad", "inconsistent distracting edges", moon dots "way too large… subtle and nice", grain like DKNG ("this is how ill be redrawing it"). In the prototype. Grain is fixed to the paper, not the world (designer's call; director ruling).
+- NOW — **Director's check of the grain look** against his DKNG references and his three phone screenshots, before he's asked anything.
 - NEXT — **Grain holds still in motion**: measure shimmer while moving; fix anchoring/filtering if it crawls. Only his iPhone proves it.
 - LATER — **His own textures**: scanned papers per surface, his own grain; file-for-file replacement path. Needs him.
 
 ## The prototype's structure (so work can run in parallel)
 
-- NEXT — **Split `sketches/place/index.html` (900 lines, one file) into modules**: core (renderer, grain look, lights, controls, routes) and one file per element with a small contract, so several people can build elements at once without colliding. Builder. BLOCKED on the grain look landing first (same file).
-- NEXT — **Frame-rate budget**: count draw calls, shadow lights, shader cost; a cheap on-screen fps readout behind a hash so his phone can tell us. Builder, with the split.
+- NOW — **Split `sketches/place/index.html` (900 lines, one file) into modules**: core (renderer, grain look, lights, controls, routes) and one file per element with a small contract, so several people can build elements at once without colliding. Builder.
+- NOW — **Frame-rate budget**: count draw calls, shadow lights, shader cost; a cheap on-screen fps readout behind a hash so his phone can tell us. Builder, with the split.
 
 ## Elements (each its own file once the split is done; all in the grain hand, real light)
 
-- NOW — **Environment, whole picture**: road, far ground, horizon/mesas, sky by day, stars and sky at night, scrub. Started with the grain work; needs finishing and checking.
+- DONE (first turn, unchecked) — **Environment, whole picture**: road with lines, cracks and shoulder; fence; poles and wires; boulders; scrub (old hand); horizon brush, mesas, far range; day sky with clouds; night sky with stars and moon. Opens on `#place`, across the road. Weak: sunlit foreground nearly blank; clouds barely read; scrub has no shadows; poles and fence can be walked through.
+- NEXT — **World's edge**: now a 258 m square joined edge to edge; everything repeats along the road; check nothing pops. Systems designer + director to confirm.
 - NEXT — **Road details**: edge line, centre line, cracks, gravel shoulder, wire fence.
 - NEXT — **Utility poles and wires**, **lamp post**, **boulders**, **clouds**, **distant brush**.
 - NEXT — **Station front**: stucco over brick, stepped top, stripes, door with glass and the BACK IN 5 MINUTES card, shop windows with lettering, garage door, wall lamps, step. Abandoned, power on.
@@ -42,7 +43,7 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 
 ## Sound
 
-- NEXT — **Sound list** (like the element and lights lists): what the place sounds like idle, and what each act sounds like. Owner: "we need sound effects at least"; "yes but idk how to even begin there". Systems designer.
+- NOW — **Sound list** (like the element and lights lists): what the place sounds like idle, and what each act sounds like. Owner: "we need sound effects at least"; "yes but idk how to even begin there". Systems designer.
 - LATER — **Sound test page** with generated sounds he can swap for his own. Builder.
 
 ## The site
