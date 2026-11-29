@@ -356,7 +356,15 @@ Night is now simply dark, with no light of your own. So when you arrive at night
 
 **For the build:** poles repeat along the road, so they have to line up where the world wraps round.
 
-**Drawing needs (visual designer):** _empty_
+**Drawing needs (visual designer):** *(drawn, first turn; in grain, `owner.md` 46)*
+- **A flat dark shape with its own coarser grain.** The blacktop is the one material whose mottle is meant to show (his tarmac reference): a dark tone, coarser than the paper grain, let go with distance before it could sparkle.
+- **Lines are lighter road, not white paint:** an edge line each side and a dashed centre line, worn thin in patches. Under the moon they are the brightest things on the ground.
+- **Cracks and patches** only within about 100 m of the sign; further out the road is plain, so nothing shows where the world joins.
+- **Sand** comes in from both edges as a ragged paler margin. **Gravel shoulder:** a strip of coarser, slightly darker dirt each side.
+- **Fence:** thin black posts, three wires, on the station's side, a gap at the lot, posts leaning a little. Flat black; it throws shadows.
+- **Poles:** wood, lit and shaded like anything else, a crossarm, two sagging wires; on the side away from the station, every 43 m. One wire crosses to the building's west corner.
+- **Everything along the road repeats every 258 m,** which is the size of the world (see "for the build"). Poles are 6 to the 258, fence posts 60, centre dashes 21.
+- PROPOSED and not drawn: the fence sagging, a pole leaning hard, a wire down. Not drawn yet: poles and fence are not solid (you walk through them).
 
 ---
 
@@ -379,7 +387,16 @@ Night is now simply dark, with no light of your own. So when you arrive at night
 **Not known**
 - Whether clouds are there at night. They'd hide stars, and the stars are what standing still gives you. I'd keep the night clear.
 
-**Drawing needs (visual designer):** _empty_
+**Drawing needs (visual designer):** *(drawn, first turn; in grain, `owner.md` 46)*
+- **Distance is drawn as flat shapes with a tone each,** never as a texture thinning out. Nearest to farthest: brush as a broken dark line along the foot of everything; mesas (flat tops, a dark band of cliff under the rim, a paler skirt); a far range, palest. At night all three are dark shapes against a sky that pales toward the horizon.
+- **One long mesa stands behind the station as you arrive, and a butte to its right** (kept from the earlier drawing; placing PROPOSED).
+- **The sky has no surface, so it is a gradient of grain:** by day paper at the horizon, a light tone overhead; at night dark overhead and paler low down, never a flat black.
+- **Clouds by day:** a few flat paper shapes low in the sky, with a tone of grain on one side. Not moving. None at night (the list's lean).
+- **Stars:** small points of paper, a few larger, fewer near the moon. Not strokes with tails yet, and they don't wait for you to stand still: both are [concept] and not built.
+- **The moon** is in `lights.md`; drawn as a paper disc 13 degrees wide, its seas a light tone, the sky paling round it.
+- **Ground:** nearly bare paper in sun, with faint darker drifts; a mid tone under the moon. Plain beyond about 100 m from the sign.
+- **Scrub:** small black tufts near the lot (the earlier brush-drawn ones, kept for now); they are lost at about 45 m. **Boulders:** nine, faceted, each face one tone, at the edges of the lot; you can't walk through them. Placing PROPOSED.
+- Sky, far land and brush go with you, like the sun. Not drawn: sky going dark from the top at dusk; scrub casting shadows.
 
 ---
 
