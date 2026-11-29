@@ -1,0 +1,34 @@
+// THE REGISTRY: every element of the place, one line each. To add one: write elements/<name>.js (README.md has the contract and an example to copy),
+// import it here and add it to the list.
+//
+// THE ORDER IS THE ORDER THINGS ARE BUILT IN. Add new elements at the end. Do not reorder the ones that are here: a few of them draw from one shared
+// random stream, and where two flat things lie in the same plane far off, the later one wins.
+import desert from './desert.js';
+import road from './road.js';
+import building from './building.js';
+import canopy from './canopy.js';
+import slab from './slab.js';
+import pump from './pump.js';
+import oilRack from './oil-rack.js';
+import airPost from './air-post.js';
+import bench from './bench.js';
+import phoneBox from './phone-box.js';
+import lampMarks from './lamp-marks.js';
+import sign from './sign.js';
+import frontRoom from './front-room.js';
+import aisle from './aisle.js';
+import groundMarks from './ground-marks.js';
+import sky from './sky.js';
+import scrub from './scrub.js';
+import fenceOld from './fence-old.js';
+import boulders from './boulders.js';
+import poles from './poles.js';
+import fence from './fence.js';
+
+export const ELEMENTS = [
+  desert, road, building, canopy, slab, pump,                    // in the owner's views, in the grain hand (the building is still a blank shell)
+  oilRack, airPost, bench, phoneBox, lampMarks, sign,            // earlier hand, only behind #team
+  frontRoom, aisle, groundMarks,                                 // earlier hand, only behind #team
+  sky, scrub, fenceOld,                                          // the sky and far land; the scrub; the earlier fence (behind #team)
+  boulders, poles, fence,                                        // the environment's first turn
+];

@@ -8,8 +8,8 @@ how the place works (owner.md 37). It has three parts and nothing else:
   try           the hosted prototypes, under the short hand-kept note in site/now.md
   elements      elements.md, then lights.md
   how it works  concepts/05-left-on.md, concepts/controls.md, concepts/00-shared.md
-It renders those markdown records to HTML, copies the prototypes with their three.js import path fixed
-(behaviour untouched), and writes one index.html with the data embedded and the viewer (app.html) inline.
+It renders those markdown records to HTML, copies the prototypes (the station's page and its modules: core/, elements/) with their
+three.js import path fixed (behaviour untouched), and writes one index.html with the data embedded and the viewer (app.html) inline.
 Relative URLs only, so it works from a sub-path on GitHub Pages. No images are published.
 Needs: Python 3 and the markdown package.
 """
@@ -124,10 +124,23 @@ PROTO = "sketches/place"
 if os.path.isfile(G(PROTO, "index.html")):
     WALK = os.path.join(DIST, "try")
     os.makedirs(os.path.join(WALK, "vendor")); os.makedirs(os.path.join(WALK, "paper"))
-    page = rd(PROTO + "/index.html")
-    assert page.count(OLD_IMPORT) == 1, "the station prototype's three.js import has changed: fix OLD_IMPORT in site/build.py"
-    open(os.path.join(WALK, "index.html"), "w", encoding="utf-8").write(page.replace(OLD_IMPORT, "'./vendor/three.module.min.js'"))
-    shutil.copyfile(G(PROTO, "strokes.js"), os.path.join(WALK, "strokes.js"))
+    # the prototype is plain ES modules, no build step: index.html (markup and a boot line), strokes.js, core/*.js and elements/*.js.
+    # three.js is imported in one place, core/three.js, and that one line is pointed at the copy in try/vendor/.
+    PROTO_THREE = "'../../ink-is-shadow/vendor/three.module.min.js'"
+    mods = ["index.html", "strokes.js"] + [d + "/" + f for d in ("core", "elements") for f in sorted(os.listdir(G(PROTO, d))) if f.endswith(".js")]
+    srcs = {f: rd(PROTO + "/" + f) for f in mods}
+    assert srcs.get("core/three.js", "").count(PROTO_THREE) == 1 and sum(s.count("three.module.min.js") for s in srcs.values()) == 1, \
+        "the station prototype's three.js import has changed: it should be the one line in core/three.js (fix PROTO_THREE in site/build.py)"
+    srcs["core/three.js"] = srcs["core/three.js"].replace(PROTO_THREE, "'../vendor/three.module.min.js'")
+    for f, s in srcs.items():   # the build stops if the prototype starts loading a file that isn't copied
+        refs = re.findall(r"""(?:\bfrom|\bimport)\s*['"]([^'"]+)['"]""", s) if f.endswith(".js") else re.findall(r"""(?:src|href)=["'](?!#|https?:)([^"']+)["']""", s)
+        for r in refs:
+            want = os.path.normpath(os.path.join(os.path.dirname(f), r)).replace(os.sep, "/")
+            assert want in srcs or want == "vendor/three.module.min.js", f"the station prototype's {f} loads {r}, which site/build.py doesn't copy"
+    for f, s in srcs.items():
+        os.makedirs(os.path.dirname(os.path.join(WALK, f)), exist_ok=True)
+        open(os.path.join(WALK, f), "w", encoding="utf-8").write(s)
+    page = srcs["core/routes.js"]   # where the page routes its plain #names (the views and hours below are read from it)
     shutil.copyfile(G("sketches/ink-is-shadow/vendor/three.module.min.js"), os.path.join(WALK, "vendor", "three.module.min.js"))
     for f in sorted(os.listdir(G(PROTO, "paper"))):
         if f.endswith(".png"): shutil.copyfile(G(PROTO, "paper", f), os.path.join(WALK, "paper", f))
@@ -167,7 +180,7 @@ if os.path.isfile(G(CT)) and protos:
 ELEMENT_VIEWS = {}   # "view-name": "words from the element's heading", only for names that don't match by themselves
 NOTES = os.environ.get("GAS_LOOK_NOTES") or G("concepts/look-notes.md")   # the variable is for trying it before the notes exist
 found = list(dict.fromkeys(re.findall(r"#(view-[a-z0-9-]+)", open(NOTES, encoding="utf-8").read()))) if os.path.isfile(NOTES) else []
-proto_src = rd(PROTO + "/index.html") if protos else ""
+proto_src = "\n".join(srcs.values()) if protos else ""   # the whole prototype: index.html and every module
 embedded = []
 if "elements" in docs:
     def place(m):
