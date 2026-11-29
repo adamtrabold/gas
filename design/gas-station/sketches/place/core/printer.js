@@ -52,7 +52,7 @@ ${SKY}
       if(d>=.99999)tn=skyA.z>.5?(night>.5?.93:0.):skyT(dir);
       else if(lit){vec4 w=inv*vec4(v*2.-1.,d*2.-1.,1.);vec3 p=w.xyz/w.w;float dist=distance(p,eye);tn=1.-c.r;
         if(dist>80.){float inLot=step(abs(p.x),34.)*step(-3.3,-p.z)*step(-p.z,56.);tn=mix(tn,skyT(dir),max(smoothstep(80.,110.,dist)*inLot,p.y<.05?smoothstep(90.,125.,dist):0.));}}   // the lot and what stands on it are lost by 110 m (so the place can come round again unseen). the open ground goes plain at the same distance. the road and its poles are not lost: they repeat
-      if(tn>=0.)ink=sgOn<.5?grainInk(tn):printN(tn,d>=.99999?sgN(skyZ(dir)):c.b);}
+      if(tn>=0.)ink=sgOn<.5?grainInk(tn):printN(tn,d>=.99999?skyU(dir):c.b);}
     float g=f<-.5?0.:(fract(sin(dot(floor(v*res/pxs),vec2(12.9898,78.233)))*43758.5453)-.5)*.02;
     vec3 pap=paper*(1.+.34*(gr-.5)*grey*step(d,.99998)*step(.19,c.a)*step(c.a,.6));                // paper look: each thing's own paper in real grey under the ink. the open ground, the road and the sky stay plain                                               // paper look: each thing's own paper, in real grey, under the ink
     gl_FragColor=vec4(mix(pap+g,black+g*.5,ink),1.);
@@ -60,7 +60,7 @@ ${SKY}
 // the grain's pattern, a blue noise 128 points square, is made in core/look.js (BNZ): the screen grain (#…-screen) reads it here as it always did
 quad.material.uniforms.bn.value = SU.bnT.value;
 if (GR && MOONI) { const u = quad.material.uniforms, l = .62 * (MOONI / Math.PI * Math.max(MOON.y, 0) + .01); u.moonD.value.copy(MOON); u.moonR.value = num('moonsize', 13) / 2 * RAD; u.skyA.value.x = SU.nightB.value.x + (SU.nightT.value.x - SU.nightB.value.x) * Math.pow(1 - Math.min(1, l / SU.nightB.value.z), SU.nightB.value.w); }   // the far desert floor at night: the tone of open moonlit ground
-{ const u = quad.material.uniforms; u.skyA.value.w = GR && !SG ? 1 : 0; if (GR && !SG && !NIGHT) u.skyA.value.x = num('farday', .2); }   // the day with no blinding highlights (owner.md 49): the sky and the far desert floor carry a tone
+{ const u = quad.material.uniforms; u.skyA.value.w = GR && !SG ? 1 : 0; if (GR && !SG && !NIGHT) u.skyA.value.x = num('farday', .22); }   // the day with no blinding highlights (owner.md 49): the sky and the far desert floor carry a tone
 export const ps = new T.Scene(), pc = new T.Camera(); ps.add(quad); export let rt, DPX = 1;
 // the drawing is made at the screen's own density (up to 3, and no more than about 3.4 million points). marks are sized in screen points, so a denser screen gets finer edges, not finer marks.
 // only if the phone can't keep up does it drop, gently, and never under 2 (or the screen's own density if that is less): at that the edges are soft, not blocky. ?res= fixes it

@@ -23,11 +23,11 @@ export default {
     if(night>.5){float t=mix(.76,.95,smoothstep(0.,.75,el));
       float ca=dot(dir,moonD),an=acos(clamp(ca,-1.,1.));
       if(moonR>0.){if(an<moonR){vec3 mu=normalize(cross(moonD,vec3(0.,1.,0.))),mv=cross(mu,moonD);vec2 q=vec2(dot(dir,mu),dot(dir,mv))/sin(moonR);float rr=length(q),sea=vn(q*1.9+4.)*.6+vn(q*4.7+1.)*.4;
-          return .02+.22*smoothstep(.48,.6,sea)+.1*smoothstep(.56,.75,sea)*step(q.y,.5)+.16*pow(rr,5.);}                                                                // the moon: paper, its seas a tone of grain, a little darker at the limb
+          return (.02+.16*pow(rr,5.))*(1.-skyA.w)+.22*smoothstep(.48,.6,sea)+.1*smoothstep(.56,.75,sea)*step(q.y,.5);}   // (with the surface grain, skyA.w 1: the disc is clean paper to its edge, no darker limb, so its outline is a hard edge against the glow, as in his DKNG moon; the finer grain broke a darker limb into specks)                                                                // the moon: paper, its seas a tone of grain, a little darker at the limb
         t=mix(t,.4,.8*exp(-(an-moonR)/(moonR*.75)));}                                                                                                               // and round it the sky pales: a glow made of grain
       vec3 sp=dir*70.,ci=floor(sp);float hh=hsh(ci.xy+ci.z*17.3);if(hh>.972&&dir.y>.03){vec3 sc=normalize(ci+.5+(vec3(hsh(ci.yz+3.),hsh(ci.zx+5.),hsh(ci.xy+7.))-.5)*.6);float sz=(.45+.9*pow(fract(hh*77.),3.))*pxa*pxs;if(length(cross(dir,sc))<sz&&t>.6)return 0.;}   // stars: points of paper, a few bigger. fewer near the moon
       return t;}
-    float t=.035+.125*skyA.w+.3*pow(clamp(el/1.25,0.,1.),1.15);   // skyA.w 1 (the default since owner.md 49, "too much blinding highlights"): the day sky carries a tone down to the horizon, and the far range with it; the clouds stay the paper
+    float t=.035+.11*skyA.w+(.3+.12*skyA.w)*pow(clamp(el/(1.25-.4*skyA.w),0.,1.),1.15);   // skyA.w 1 (the default since owner.md 49, "too much blinding highlights"): the day sky is a gradient: open and light at the horizon, closing to a mid tone overhead (look-judge-4: a flat mid-grey sky read as static); the far range a step darker than the low sky; the clouds stay the paper
     if(dir.y>.035){vec2 u=dir.xz/dir.y*.5;float c=vn(u*.42+3.)*.55+vn(u*1.1+9.)*.3+vn(u*2.9)*.15,cl=skyA.y;if(c>cl){float c2=vn((u+vec2(.5,.35))*.42+3.)*.55+vn((u+vec2(.5,.35))*1.1+9.)*.3+vn(u*2.9)*.15;return c2>cl+.045?.2+.1*skyA.w:.0;}}   // clouds: flat paper shapes, few and low, a tone of grain on the side away from the sun
     return t;}`,
   build(k) {

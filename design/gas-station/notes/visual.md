@@ -7,7 +7,7 @@ He saw the grain station on his iPhone: "Day has too much blinding highlights. N
 **What changed (all the default now):**
 1. **The grain is on each surface, in the world.** A speck is laid on the surface's own map in metres (`gM`, the same map its rust and stains use), so it stays on that place of the thing as you turn, walk and track.
 2. **Finer.** A speck is meant to be about 1.25 phone pixels (was 2 pixels, read between points, which made the 3 × 10 pixel worms the director measured). The road and open dirt keep a coarser grain (× 1.4) because their stuff wants it.
-3. **Day without the blinding highlights.** Sunlit surfaces keep a floor of tone; only the very brightest faces go to bare paper; the sky carries a tone down to the horizon, and the far range and far desert floor with it. The clouds are now the brightest shapes in the sky, by choice.
+3. **Day without the blinding highlights, with its values kept apart** (second pass, below): each big surface has its own value, the sky is a gradient, the dirt has patches and pebbles of its own by day, and only the very brightest faces go to bare paper. The clouds are the brightest shapes in the sky, by choice.
 4. **The old screen-fixed grain is kept for comparison:** add `screen` to any route (`#place-day-screen`, `#place-night-screen`, or `?screen`). It is pixel for pixel what he saw (checked with `frames-diff.py` against frames taken before the change: identical). The foot links keep the word.
 5. **No overlay texture.** Not needed (see "Overlay", below).
 
@@ -23,9 +23,39 @@ Two passes, as before: the material hands on a tone; the printer prints it. What
 - **The directions' grain**, for the far ground, the sky and the far land, which have no surface (`skyZ`): the same octave stack laid on the directions round you (compass and height near the horizon, a flat map looking up). It turns with the world when you turn (stars and moon too) and, being at the horizon, hardly needs to travel when you walk. The material and the printer compute it identically, so the ground runs into the sky with no seam. The compass reading jumps behind you, to the south; a second reading takes over across that line, checked (`surf-seam-check` looks straight at it: nothing). Looking straight up, a flat map takes over above 50–65° of height.
 - **Edges and wear are unchanged:** no outlines; shadows, form, matter and paper as before.
 
+### Second pass, after the director's look-judge-4 (two blockers, both fixed)
+
+**1. The stripe in the night sky looking south: fixed.** Cause found: where the compass reading comes round (behind you, to the south) a second reading takes over across a band; on one side of that band the "second reading" was the same numbers as the first, and joining a reading with a copy of itself prints lighter. Two changes: the second reading is laid elsewhere on the noise (unrelated to the first), and every crossing of two grains (the compass band, the flat map overhead, surface to directions) is now joined in even-spread space with an exact formula (the sum of two even spreads has a trapezium shape; `sgMix` puts it back), so a tone prints the same ink through any crossing. Proof (`surf-profile.py`, column ink across `surf-seam-check`, 30-px bands): rows 200–600 **97.9–98.4 %** (spread 0.5), rows 600–1000 **91.8–92.9** (1.1), rows 1000–1300 **86.0–88.1** (2.1, sd 0.6; the old screen grain in the same place spreads 3.0). Before the fix: 77.6–88.0. Overhead at night (`surf-overhead-night`, row profile, 100-px bands): 98.6–99.1. Overhead by day (`surf-overhead-day`, where the sky is a mid tone, so a crossing would show): rows 0–1600 **59.8–60.0**; below that it falls to 54 because that is where the sky's gradient starts. Night ink unchanged by this: arrival wall 62.2 %, ground 66.9, sky 86.5, canopy 89.0 (before this pass 62.4 / 67.1 / 86.6 / 89.2; the old screen grain 62.0 / 66.3 / 88.7 / 90.9).
+
+**Moon edge: it had changed this turn, and is fixed.** With the finer grain the disc's slightly darker limb printed as loose specks, so the outline broke up (worse than the screen grain's). The disc is now clean paper to its edge, with no darker limb (skyA.w on; `-screen` keeps the old). Its outline is a hard edge against the glow. Where a sea reaches the limb the edge is still softer, as before (the seas are placeholders).
+
+**2. Day as one grey static field: fixed by values, not by bare paper.** The tone floor that put everything at 20–28 % ink is gone (`dfloor` .02). The day curve is steeper (`dex` 1.1, its own gamma `dgam` 2.6): lit faces go light and sparse, and shade stays deep. The sky is a gradient: open near the horizon, closing overhead. The open ground by day has a value of its own, a step darker than the lit walls and slab (`DIRTDAY` .45 in `elements/desert.js`). It also has its own matter at a size you can see: patches of darker ground about a metre across, and pebbles a few centimetres across, each a clump of grain fixed to its place on the dirt. The matter is day only, so night stays as he saw it. Far desert floor `farday` .22.
+
+Measured ink per surface in the arrival frame (`surf-daytones.py` on `surf-arrive-day`; boxes placed by eye on that stand):
+
+| Surface | Planned | Measured | Before this pass | Screen grain (what he saw) |
+|---|---|---|---|---|
+| Sky overhead (top of frame) | 35 | 36.3 | 22.7 | 7.2 |
+| Sky, middle | 22 | 24.6 | 16.5 | 3.0 |
+| Sky, low over the station | 10 | 11.0 | 10.5 | 2.3 |
+| Sunlit wall | 5–10 | 9.1 (15.9 where a post and pump stand in the box) | 21.1 | 7.9 |
+| Slab in sun | 12 | 16.9 (its joints, cracks and stains are most of it) | 21.6 | 15.7 |
+| Open ground, near / middle | 25 | 24.0 / 23.1, in patches | 24.2 / 24.6, even | 2.4 |
+| Far ground beyond the lot | 18 | 21.3 | 23.3 | 3.0 |
+| Wall in canopy shade | 50 | 44.7 (59 in the pumps frame) | 66.7 | 48.4 |
+| Road | 65 | 61.8 | 80.9 | 65.6 |
+
+The steps between neighbours: sky low 11 against the far ground 21 and the range behind the building. Lit wall 9 against the ground 23 and the shade 45. Slab 17 against the ground 23 and the road 62. The building now stands out light against a darker ground and band of far land (`surf-arrive-day`). The weakest step is the lit wall against the low sky (9 against 11). There the building is separated by the far land between them, not by the sky. In the pumps frame (`surf-pumps-day`): wall in shade 59 %, under the canopy 75 %, slab in sun 12 %.
+
+Day dials now: `dfloor` .02, `dex` 1.1, `dgam` 2.6, `dhi0`/`dhi1` 1.5/2 (only the very brightest go to bare paper), `farday` .22. Sky in `elements/sky.js` (the day line, behind `skyA.w`). Dirt in `elements/desert.js` (`DIRTDAY`, and the patches and pebbles).
+
+New scripts: `surf-profile.py` (an ink profile across or down a still, to prove a crossing keeps its tone) and `surf-daytones.py` (ink per surface in the arrival frame).
+
+Still unproven: all of the "Only his iPhone" list below. Also, whether the patches on the dirt read as ground or as a stain pattern in motion. And the day sky looked straight up is one flat 60 % field.
+
 ### Dials (query)
 
-`gpx` (pixels a speck, 1.25 at 3×, 1.1 at 2×, 1 at 1×), `gco` (the coarse stuffs' factor, 1.4), `gvmin` (.55), `gan0`/`gan1` (3/9), `gd0`/`gd1` (45/75 m), `gsoft` (.05), `gcomp` (.62, the old curve kept through `ect`). Day: `dfloor` (.14, tone floor in sun), `dex` (1.3, the light's reach), `dhi0`/`dhi1` (1.25/1.45, where the brightest go to paper), `farday` (.2, far desert floor by day). The sky's day tone is in `elements/sky.js`, behind `skyA.w`. A material may set its own `grainK`. With `screen` all of these are ignored and the old dials (`gpx` 2, old day) apply.
+`gpx` (pixels a speck, 1.25 at 3×, 1.1 at 2×, 1 at 1×), `gco` (the coarse stuffs' factor, 1.4), `gvmin` (.55), `gan0`/`gan1` (3/9), `gd0`/`gd1` (45/75 m), `gsoft` (.05), `gcomp` (.62, the old curve kept through `ect`). Day (after look-judge-4): `dfloor` (.02), `dex` (1.1), `dgam` (2.6), `dhi0`/`dhi1` (1.5/2), `farday` (.22). The sky's day tone is in `elements/sky.js`, behind `skyA.w`. A material may set its own `grainK`. With `screen` all of these are ignored and the old dials (`gpx` 2, old day) apply.
 
 ### Measured (emulated iPhone 14, true density, software renderer)
 
@@ -46,7 +76,7 @@ Read plainly: on a wall the grain now rides with the thing (.92–.95, against .
 
 **Night kept:** ink shares above, and `surf-pair-night-before` / `-after` from the same stand.
 
-**Day:** share of the arrival frame in 8 × 8-pixel blocks that are bare paper: **65 % → 5 %**. Ink in the frame 7 % → 27 %. `surf-pair-day-before` / `-after`.
+**Day:** see the per-surface table in "Second pass". (First pass: bare paper 65 % → 5 % of the frame, but every surface came out at 20–28 % ink, which the director rightly rejected.) `surf-pair-day-before` / `-after`.
 
 **Cost:** draw calls and triangles unchanged (171 by day, 219 at night at the arrival; `#fps`/`window.cost()`); the change is all per pixel: the material does 3 noise reads + 1 table read per pixel (6 + 1 where it goes over to the directions' grain, a band of the frame), the printer 1 table read for surfaces (the screen grain's 1 noise read is gone there) and 3–6 for the sky. Time a frame, software renderer (`window.bench`, only ratios mean anything): place by day 3.92 s against 3.88 s with `screen` (+1 %); place at night 4.21 s against 4.21 s; together at night 7.43 s against 7.78 s. So no measurable cost here, where geometry and shadows dominate; on a phone GPU at 3.5 million pixels the extra 4–7 texture reads a pixel are what to watch. If it is slow: `gd0`/`gd1` and `gan0`/`gan1` narrow the band that pays for two grains; `msaa=2` first, as before.
 
@@ -69,11 +99,11 @@ Whether the grain reads as made of the thing as he turns, pinches and tracks; wh
 
 ### Evidence stills (`concepts/stills/`, all at true density)
 
-`surf-arrive-day`, `surf-arrive-night`, `surf-pumps-day`, `surf-canopy-night`, `surf-moon`, `surf-ground-along`, `surf-seam-check` (looking south, at the compass seam), and the pairs from one stand (the arrival): `surf-pair-day-before`/`-after`, `surf-pair-night-before`/`-after` (before = `#…-screen`).
+`surf-arrive-day`, `surf-arrive-night`, `surf-pumps-day`, `surf-canopy-night`, `surf-moon`, `surf-ground-along`, `surf-seam-check` (looking south, at the compass seam), `surf-overhead-night`, `surf-overhead-day` (looking up, at the crossing to the flat map), and the pairs from one stand (the arrival): `surf-pair-day-before`/`-after`, `surf-pair-night-before`/`-after` (before = `#…-screen`).
 
 ### Files touched
 
-`core/look.js` (surface grain, day curve), `core/printer.js` (prints against the surface's grain; sky grain), `elements/sky.js` (day sky tone, behind `skyA.w`), `core/routes.js` (one line: the foot links keep `screen`; builder's file, the smallest change that keeps the comparison usable), new scripts `surf-shots.js`, `surf-hold.js`.
+`core/look.js` (surface grain, day curve), `core/printer.js` (prints against the surface's grain; sky grain), `elements/sky.js` (day sky gradient, the moon's clean disc, both behind `skyA.w`), `elements/desert.js` (the dirt's day value, patches and pebbles), `core/routes.js` (one line: the foot links keep `screen`; builder's file, the smallest change that keeps the comparison usable), new scripts `surf-shots.js`, `surf-hold.js`, `surf-profile.py`, `surf-daytones.py`.
 
 ---
 

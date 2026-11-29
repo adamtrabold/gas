@@ -9,7 +9,9 @@ Visual designer. Short on purpose. The owner judges the prototype itself, `sketc
 | "Grain is right but it should be per surface not on top… The objects are made of it" | The grain is laid on each surface's own map in metres and stays on the thing as you turn, walk and track. Its size is held on the screen by blending octaves of one blue noise smoothly with distance, so nothing jumps. The sky, far land and far ground take the same grain laid on the directions round you | `surf-arrive-night`, `surf-canopy-night`, `surf-moon`, `surf-ground-along` |
 | "Night is gorgeous" | Same light, same tones: the surface grain prints through the curve the old grain really printed. Ink at the arrival: wall 62.0 → 62.4 %, ground 66.3 → 67.1 %, sky 88.7 → 86.6 % | `surf-pair-night-before` / `-after` |
 | "This is maybe too coarse still also" | A speck is about 1.25 phone pixels (was 2, read as 3 × 10 pixel worms). Road and open dirt keep a coarser grain (× 1.4) | `surf-canopy-night` beside `inspo/26` |
-| "Day has too much blinding highlights" | Sunlit things keep a floor of tone; only the very brightest faces go to bare paper; the sky has a tone to the horizon; the clouds are the brightest shapes. Bare paper in the arrival frame 65 % → 5 % (8 × 8-pixel blocks) | `surf-pair-day-before` / `-after`, `surf-pumps-day` |
+| "Day has too much blinding highlights" | Each big surface has its own value, and only the very brightest faces are bare paper. Sky is a gradient (11 % ink low, 36 % overhead). Lit wall 9 %, slab in sun 17 %, open ground 23–24 % with patches and pebbles of its own, far ground 21 %, shade on the wall 45 %, road 62 %. The clouds are the brightest shapes | `surf-pair-day-before` / `-after`, `surf-arrive-day`, `surf-pumps-day` |
+| (director, look-judge-4) a stripe in the night sky looking south | Fixed: every crossing between two grains now keeps its tone exactly. Column profile across `surf-seam-check` is flat within 0.5–2 points (before: 10). Looking up, night and day: flat | `surf-seam-check`, `surf-overhead-night`, `surf-overhead-day` |
+| (director) the moon's outline breaking into grain | It had changed this turn; fixed: the disc is clean paper to its edge | `surf-moon` |
 | "Maybe… a more subtle overlay texture if necessary" | Not added: everything already carries grain, and a screen-fixed texture is the "paper on top" he rejected | `notes/visual.md`, "Overlay" |
 
 **To compare with what he saw:** add `screen` to any route: `#place-day-screen`, `#place-night-screen`. It is pixel for pixel the old screen-fixed grain and old day (checked).
@@ -17,7 +19,7 @@ Visual designer. Short on purpose. The owner judges the prototype itself, `sketc
 ## Each default
 
 - **Grain:** on the surface, about 1.25 pixels a speck at 3× (1.1 at 2×, 1 at 1×); road and dirt × 1.4; goes over to the directions' grain on ground seen edge on (from about 5 to 15 m from your feet) and past 45 to 75 m.
-- **Day:** sunlit tone floor .14; bare paper only for the brightest faces; sky .16 at the horizon to about .46 overhead; far range .26; far desert floor .2.
+- **Day:** a steep curve (`dex` 1.1, `dgam` 2.6, floor .02); bare paper only for the brightest faces; sky a gradient; dirt a step darker by day, with patches and pebbles (day only); far desert floor .22.
 - **Night:** unchanged (moon and canopy lamp; tones as before).
 - Moon, arrival, world's edge: unchanged.
 
@@ -40,7 +42,9 @@ On the ground the grain is about one pixel tall, and re-sampling it at a new fra
 
 - Moonlit ground near you is still the busiest part of the night frame.
 - Far ground looked along sits on the directions' grain, so it slides slightly as you walk.
-- The sunlit slab is the palest big thing by day (pale stuff in full sun); now a light grain, not paper.
+- Lit wall against the low sky is the weakest step by day (9 against 11 %): the band of far land between them separates the building.
+- The day sky straight overhead is one flat 60 % field.
+- The dirt's patches and pebbles are day only (night kept as he saw it); a thing's matter changing with the hour is a cheat to put right later.
 - Unchanged from before: the building's blank box, hidden sign, scrub tufts, clouds' shapes, moon's seas, walk-through poles.
 
 ## Only his iPhone can say
@@ -52,7 +56,7 @@ On the ground the grain is about one pixel tall, and re-sampling it at a new fra
 
 ## Stills kept as evidence (true density)
 
-`surf-arrive-day`, `surf-arrive-night`, `surf-pumps-day`, `surf-canopy-night`, `surf-moon`, `surf-ground-along`, `surf-seam-check`; pairs from the arrival stand: `surf-pair-day-before`/`-after`, `surf-pair-night-before`/`-after` (before = `#…-screen`). Earlier `env-*` and `night-*` stills show the screen grain.
+`surf-arrive-day`, `surf-arrive-night`, `surf-pumps-day`, `surf-canopy-night`, `surf-moon`, `surf-ground-along`, `surf-seam-check`, `surf-overhead-night`, `surf-overhead-day`; pairs from the arrival stand: `surf-pair-day-before`/`-after`, `surf-pair-night-before`/`-after` (before = `#…-screen`). Earlier `env-*` and `night-*` stills show the screen grain.
 
 ## The one question for him
 

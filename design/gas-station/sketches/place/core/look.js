@@ -41,7 +41,7 @@ SU.structOn.value = TEAM || TOG ? 1 : 0;   // (the earlier looks: is there a can
 // point, so walking closer brings in a finer octave as a coarser one goes, smoothly, with no step anywhere. The octaves are added as numbers spread
 // round zero and put back to an even spread by one table (bnZt), so a tone of 40 % prints 40 % ink at every distance. Where a surface is seen so edge
 // on that its grain would be finer than a pixel (the ground far off) and on the sky and far land, which have no surface, the grain is laid on the
-// directions round you instead (skyZ), the same in this pass and the printer, so the ground runs into the horizon with no seam.
+// directions round you instead (skyU), the same in this pass and the printer, so the ground runs into the horizon with no seam.
 // SG: the grain as it was, fixed to the screen (#…-screen), kept so the owner can compare.
 export const SG = HASH.includes('screen') || Q.has('screen') ? 1 : 0;
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
@@ -62,20 +62,23 @@ export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M
   return { tex: t, lut: lt, sig, ect: et }; })();
 Object.assign(SU, { bnT: { value: BNZ.tex }, bnZt: { value: BNZ.lut }, ect: { value: BNZ.ect }, pxa: { value: .001 }, sgOn: { value: GR && !SG ? 1 : 0 },
   sgP: { value: new T.Vector4(1.25, num('gvmin', .55), num('gan0', 3), num('gan1', 9)) },   // x: how many pixels a speck is meant to be (set with the density, ?gpx); y: the fewest pixels a speck may be across the way a surface is foreshortened; z, w: how edge on (1/cos) a surface is when its grain starts and finishes going over to the directions' grain
-  sgD: { value: new T.Vector4(num('dfloor', .14), num('dex', 1.3), num('dhi0', 1.25), num('dhi1', 1.45)) },   // the day: tone floor in the sun, the light's reach, where the brightest go to paper
-  sgQ: { value: new T.Vector4(num('gd0', 45), num('gd1', 75), 0, BNZ.sig) } });   // x, y: metres from you over which the grain goes over to the directions' grain (all of it by 75 m, before the printer's own far blend at 80 m); w: the spread of the noise read between its points
+  sgD: { value: new T.Vector4(num('dfloor', .02), num('dex', 1.1), num('dhi0', 1.5), num('dhi1', 2)) },   // the day (look-judge-4): a small floor of tone in the sun, the light's reach, where the very brightest go to paper
+  sgQ: { value: new T.Vector4(num('gd0', 45), num('gd1', 75), num('dgam', 2.6), BNZ.sig) } });   // z: the day's curve (look-judge-4: a steep curve, so lit faces go light and sparse and shade stays deep, instead of one mid-grey)   // x, y: metres from you over which the grain goes over to the directions' grain (all of it by 75 m, before the printer's own far blend at 80 m); w: the spread of the noise read between its points
 // the GLSL of the surface grain, shared by the material (here) and the printer (core/printer.js)
 export const SGL = `
   float bnZ1(vec2 q,float j,float B){float S=B*exp2(j),a=j*2.3999632;vec2 u=q/(S*128.);return texture2D(bnT,fract(vec2(u.x*cos(a)-u.y*sin(a),u.x*sin(a)+u.y*cos(a))+vec2(.618034,.381966)*j)).r-.5;}   // each octave turned by the golden angle from the last, so the noise's own grid never lines up from one octave to the next (lined up, it made a lattice)
   // the grain's value at q, as a number spread round 0. q: a place in some map, F: how big a speck should be there, in the map's units; B: the map's base step (octaves are B times a power of 2)
   float sgZ(vec2 q,float F,float B){float u=log2(F/B),o=floor(u-.5),z=0.,ww=0.;for(int i=0;i<3;i++){float j=o+float(i),x=j-u,w=abs(x)<1.5?cos(1.0471976*x):0.;w*=w;z+=w*bnZ1(q,j,B);ww+=w*w;}return z/(sgQ.w*sqrt(max(ww,1e-6)));}
-  float sgMix(float a,float b,float w){return w<=0.?a:w>=1.?b:((1.-w)*a+w*b)/sqrt((1.-w)*(1.-w)+w*w);}   // two grains joined: still the same spread, so the tone holds
   float sgN(float z){return texture2D(bnZt,vec2(clamp(z*.125+.5,0.,1.)*.998047+.000977,.5)).r;}         // back to an even spread, 0 to 1: the threshold a tone is printed against
-  // the directions round you: by compass and height near the horizon (so many octaves to the turn that it closes on itself), looked straight up or down a flat map
-  float skyZ(vec3 d){float el=asin(clamp(d.y,-1.,1.)),az=atan(d.x,-d.z),wz=smoothstep(.87,1.13,abs(el)),z=0.,zz=0.;
-    if(wz<1.){float F=max(sgP.x*pxa,sgP.y*pxa/max(cos(el),.05)),ws=smoothstep(2.74,2.94,abs(az));z=ws<1.?sgZ(vec2(az,el),F,1.):0.;if(ws>0.)z=sgMix(z,sgZ(vec2(az<0.?az+6.2831853:az,el),F,1.),ws);}   // (the compass reading jumps where it comes round, behind you to the south: there a second reading that doesn't jump takes over)
-    if(wz>0.){float ay=max(abs(d.y),.3);zz=sgZ(d.xz/ay+(d.y<0.?vec2(37.,11.):vec2(0.)),max(sgP.x*pxa/ay,sgP.y*pxa/(ay*ay)),1.);}
-    return sgMix(z,zz,wz);}
+  float sgU(vec2 q,float F,float B){return sgN(sgZ(q,F,B));}
+  // two grains joined where one map hands over to another: each is an even 0-1 spread; their weighted sum is put back to an even spread exactly (the sum of two even spreads
+  // has a known shape, a trapezium), so the same tone prints the same ink all through the crossing. (Mixing them any other way narrows the spread and the crossing prints lighter: it made a stripe)
+  float sgMix(float x,float y,float w){if(w<=.002)return x;if(w>=.998)return y;float a=1.-w,lo=min(a,w),hi=max(a,w),s=a*x+w*y;if(s<lo)return s*s/(2.*a*w);if(s>hi){float r=1.-s;return 1.-r*r/(2.*a*w);}return (s-.5*lo)/hi;}
+  // the directions round you: by compass and height near the horizon, looked straight up or down a flat map. returns the threshold, 0 to 1
+  float skyU(vec3 d){float el=asin(clamp(d.y,-1.,1.)),az=atan(d.x,-d.z),wz=smoothstep(.87,1.13,abs(el)),u=0.,uz=0.;
+    if(wz<.998){float F=max(sgP.x*pxa,sgP.y*pxa/max(cos(el),.05)),ws=smoothstep(2.74,2.94,abs(az));u=ws<.998?sgU(vec2(az,el),F,1.):0.;if(ws>.002)u=sgMix(u,sgU(vec2(az<0.?az+6.2831853:az,el+17.31),F,1.),ws);}   // (the compass reading jumps where it comes round, behind you to the south: there a second reading that doesn't jump takes over. It is laid elsewhere on the noise (+17.31), so the two are unrelated: joining a reading with a copy of itself prints lighter, and made a stripe)
+    if(wz>.002){float ay=max(abs(d.y),.3);uz=sgU(d.xz/ay+(d.y<0.?vec2(37.,11.):vec2(0.)),max(sgP.x*pxa/ay,sgP.y*pxa/(ay*ay)),1.);}
+    return sgMix(u,uz,wz);}
 `;
 const SHADOW = T.ShaderChunk.shadowmap_pars_fragment.replace('float getShadow(', 'float getShadow0(') + `
 #ifdef USE_SHADOWMAP
@@ -222,7 +225,7 @@ export function inkMat(kind, { amb = 1, tone = 1, along = null, drift = false, v
           float pg=texture2D(grain,gM/gsz).r*.65+texture2D(grain,gM/(gsz*.31)+.37).r*.35,fwm=max(max(fwidth(gM.x),fwidth(gM.y)),1e-6),L=lO,t,ys=youOn>.5?youSh(vWp):1.;
           if(nightU>.5){float m3=moonK*mt*dK*clamp(dot(nW,sunD),0.,1.);L=max(L-m3*(1.-ys),0.);if(nl>0&&youD(vWp,normalize(lampP[0].xyz-vWp))<0.)L=min(L,m3*ys);t=mix(nightB.x,nightT.x,nDark(L));}
           else{L=mix(min(L,.17*mt),L,ys);t=pow(1.-clamp((L-.012)/grT.x,0.,1.),grT.y);
-            if(sgOn>.5)t=mix(sgD.x,1.,pow(1.-clamp((L-.012)/sgD.y,0.,1.),grT.y))*(1.-smoothstep(sgD.z,sgD.w,L));}   // the day, after owner.md 49 ("too much blinding highlights"): sunlit stuff keeps a floor of tone (sgD.x) and the light is spread over a longer reach (sgD.y), so only light past sgD.z to sgD.w, the few brightest faces, is bare paper
+            if(sgOn>.5)t=mix(sgD.x,1.,pow(1.-clamp((L-.012)/sgD.y,0.,1.),sgQ.z))*(1.-smoothstep(sgD.z,sgD.w,L));}   // the day, after owner.md 49 ("too much blinding highlights"): sunlit stuff keeps a floor of tone (sgD.x) and the light is spread over a longer reach (sgD.y), so only light past sgD.z to sgD.w, the few brightest faces, is bare paper
           float tm=0.,ln=0.,lt=0.,f31=clamp(.5/(31.*fwm)-1.,0.,1.),f9=clamp(.5/(9.*fwm)-1.,0.,1.),mo=(dn2(gM*31.)-.5)*f31*.6+(dn2(gM*9.)-.5)*f9*.4,lotF=1.-smoothstep(85.,105.,max(abs(vWp.x),abs(vWp.z)));vec2 w=vWp.xz;   // mottle: a material's own coarser grain, let go before it is finer than the screen can hold (so it never sparkles)
           if(bareK<.5){
           ${GRAIN}
@@ -231,8 +234,8 @@ export function inkMat(kind, { amb = 1, tone = 1, along = null, drift = false, v
           }
           t=clamp(t+tm*grT.z*(.45+.55*t)+(.5-pg)*grT.w*smoothstep(0.,.2,t)*(1.-t*t),0.,1.);t=mix(t,t*.3,lt);t=max(t,ln*(.6+.35*t));
           float gn=t;   // b: in the screen grain (#…-screen) the tone again; in the surface grain, this point's grain: the threshold the printer prints its tone against
-          if(sgOn>.5){vec3 V=vWp-cameraPosition;float ds=length(V);vec3 vd=V/ds;float cs=max(abs(dot(nW,vd)),.02),m=ds*pxa,far=smoothstep(sgQ.x,sgQ.y,ds),wd=max(smoothstep(sgP.z,sgP.w,1./cs),far),z=0.;   // m: metres a pixel covers here, square on; 1/cs: how foreshortened
-            if(wd<1.)z=sgZ(gM,max(sgP.x*mix(gKm,1.,far)*m,sgP.y*m/cs),1.);if(wd>0.)z=sgMix(z,skyZ(vd),wd);gn=sgN(z);}
+          if(sgOn>.5){vec3 V=vWp-cameraPosition;float ds=length(V);vec3 vd=V/ds;float cs=max(abs(dot(nW,vd)),.02),m=ds*pxa,far=smoothstep(sgQ.x,sgQ.y,ds),wd=max(smoothstep(sgP.z,sgP.w,1./cs),far);   // m: metres a pixel covers here, square on; 1/cs: how foreshortened
+            float u=wd<.998?sgU(gM,max(sgP.x*mix(gKm,1.,far)*m,sgP.y*m/cs),1.):0.;gn=wd>.002?sgMix(u,skyU(vd),wd):u;}
           gl_FragColor=vec4(1.-t,clamp(.5+(pg-.5)*pkk.x+pkk.y,0.,1.),gn,drift>.5||dot(along,along)>0.?.18:slabOn>.5||flatK>.5?.2:isT<.5?.225:.25);return;}
         if(pick>.5&&isT<.5&&nightU<.5)tone*=dayK;
         if(pick>.5){if(isT>.5){tO=tf;if(nightU<.5){float sh=isT>1.5?0.:structSh(vWp)*veil;if(youOn>.5)sh=max(sh,(1.-youSh(vWp))*veilYou);tone=sh*.6;}}}   // the picks. a thing keeps its own shading (tO, in dots) at every hour. by day the light only lays a veil of lines over it where a roof or you stand in the sun's way; at night the dark is added
