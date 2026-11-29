@@ -1,126 +1,97 @@
-# Look notes — shade, night and light in dots
+# Look notes — grain, and the place in its desert
 
 Visual designer. Short on purpose. The owner judges the prototype itself, `sketches/place/index.html`, on his iPhone. The long version is `notes/visual.md`.
 
-## This turn: the director's four (`look-judge-2.md`)
+## What changed this turn
 
 | | What was done | See |
 |---|---|---|
-| **A. Night is darker than day, both ways** | The canopy lamp is a weak bulb throwing a pool downward: full for about 3 m, gone by 7 m, about 2 m past the canopy's edge, a metre up the wall. Real shadows in it, his included. Beyond it only the moon: open ground a little over half dark, the moon's shade the darkest thing there is. The canopy's underside is black. In dark dots the dark is now a hand's packed stipple, not a ruled screen | `night-fix-1` (dark dots), `night-fix-2` (light dots): the opening stand |
-| **Rows of half-made dots on the ground** | Dark dots: gone. The ruled screen broke into rows at night's tones, so night's dark is laid as jittered dots, and their order was changed so the tone stays even along the ground. Light dots: with the light right its dots are small and apart, and the rows are faint; left as it was | `night-fix-4` (dark), `night-fix-4b` (light) |
-| **B. The moon is epic** | 30 % of the screen's width (was a sixth), ringed by two rows of dots, 24 degrees up in the south-east so it sits in one frame with the ground it lights. **The night of these views is a fixed hour: the hour the rising moon stands 24 degrees high (about 9 pm in `together`, 7 pm in `pump` and `slab`).** It is a choice for this test, not a rule: "always epic" does not mean always low (the director). The moonlit ground reads near you and the far ground ends in black, in both nights | `night-fix-3`: the opening stand, turned round |
-| **C. No hairline** | It was the far edge of the ground. At night the far ground now ends in black | `night-fix-5` (pump), `night-fix-6` (slab, light dots) |
-| **D. The controls** | Ported from the approved test page. Drag-to-look and hold-to-walk are gone. The foot words say `swipe to look · pinch to move · tap to go` | Below |
+| **The look is grain** (`owner.md` 46) | Flat, hard-edged shapes. Every tone (shade, the turn of a form, night, sky, distance) is fine two-value grain, printed in one place. No dots, no screens, no outlines. One day, one night | `env-pumps-day`, `env-canopy-night` |
+| **Night's middle ground** (44) | The same grain, darker: the lamp's pool is paper, walls facing the moon are light, open ground a mid tone, the moon's shade near black. No pattern to beat and no clumps to read as grit | `night-after-ground` against `night-before-ground` |
+| **Edges** (45) | No drawn outline anywhere. An edge is two tones meeting | `night-after-window` against `night-before-window` |
+| **The moon** (46) | A paper disc the same size as before, its seas a light tone, the sky paling round it. No fat dots, no dotted rings | `night-after-moon` against `night-before-moon`, `env-moon` |
+| **Real light on things** (the director) | A pump's light side follows the sun and the moon; it takes shadows like a wall. Rust, stains, wear and paper stay fixed | `env-canopy-night` |
+| **The environment, first turn** | Road with its lines, shoulder, fence, poles and wires, boulders, scrub, mesas, a far range, brush on the horizon, sky, clouds, stars | `env-arrive-day`, `env-arrive-night`, `env-road-east`, `env-road-west-night`, `env-ground-along` |
+| **His phone drew at 2.97 on a 3× screen** | Fixed: only the screen's own density or a clean step down | Below |
+| **The world's edge** | The world is 258 m square and joins edge to edge, so the road survives the join | `notes/visual.md` |
 
-Day is untouched.
+Not in the new hand yet: the station front (next turn) and the sign (after). The building is a blank box and the sign is hidden.
 
-## The two nights, as they now differ
+## Each default
 
-- **Night, dark dots:** paper in the lamp's pool; everywhere else ink packed on by hand, closer where it is darker. Things keep their own dots under a veil of the same.
-- **Night, light dots:** black; a ruled screen of paper dots, big in the pool, small under the moon, a thin scatter where no light reaches. Things are paper dots on black.
+- **Grain:** a blue-noise pattern, fixed to the paper. One point of it is 2 pixels on a 3× phone, 1.5 on 2×, 1 on 1×.
+- **Day:** sun and sky. White in sun is paper; shade on white is 40 to 45 %.
+- **Night:** moon and the canopy lamp. Open dirt 65 to 70 %, the moon's shade about 90 %, sky 76 % at the horizon to 95 % overhead.
+- **Moon:** 13 degrees wide, 24 degrees up, at this test's fixed hour.
+- **Arrival:** 21 m south of the sign, facing the station; 3:24 in the afternoon in spring by day.
+- **Lost with distance:** the lot by 110 m from you; open ground plain by 125 m.
 
-Before, they were the same screen, one inverted. Now they are two kinds of drawing. That is my call and the director should see it before he is asked.
+## Routes
 
-## Hashes
-
-Unchanged: `#together` (default), `#pump`, `#slab`; add `-day`, `-night`, `-night-reversed`; `stipple-` for the looser day screen; `#view-pump`, `#view-slab`, `#view-canopy`; `#team-…` for the old hands. New: add `-debug` for the controls readout (e.g. `#together-night-debug`).
-
-## The controls: what was checked, and how
-
-Real multi-touch TouchEvents sent through the browser's debugging channel (CDP `Input.dispatchTouchEvent`) to the station itself, emulated iPhone 14, on a very small canvas so frames are quick (the control code is the same). From the opening stand unless said.
-
-| What | Result |
-|---|---|
-| One finger right 200 px, slowly | You turn left 43.2 degrees (the test page: 43.7). Left: 43.2 the other way. You do not move |
-| One finger down 100 px | You look up 8.1 degrees. Up: down 8.1 |
-| A finger held 1.5 s | Nothing |
-| Pinch out on the west pump, 80 to 260 px | 9.2 m to 2.1 m from it, facing unchanged |
-| Again, hard | Stops 1.12 m from its centre (0.9 m short of its face). Does not go through |
-| Pinch in, 200 to 80 px | Backs away 7.5 m |
-| A lopsided pinch (thumb still) | Stays a pinch |
-| Two fingers right 150 px, slowly | You slide 3.8 m to the left, facing unchanged. Left: 3.8 m right |
-| Two fingers down together | Nothing |
-| Two fingers toward a pump from 1.6 m | Stops 0.81 m from its centre |
-| Tap on the ground; on the east pump; on the sky | Taken there; taken to 1.12 m from its centre; nothing |
-| The door, beat 1: a hard pinch on it from 7 m | Stops at 14.9 m north (the door is at 16), outside |
-| The door, beat 2: a new pinch out; or a tap on it; or the forward key held | Inside, 1.5 m in |
-| Back; Escape | Outside, 1.5 m from the door, facing out |
-| A pinch whose second finger's start never arrives | Still a pinch |
-| A swipe starting 8 px from the left edge | Not ours: nothing |
-| Left arrow; W; D; the wheel | Turns left; walks; steps right; moves you in |
-| Walking at a canopy post | Stops 0.6 m from it |
-| The world's edge at 130 m | Put down on the far side |
-| The speed curve, one finger 200 px (timed events made inside the page) | Slow 42.9, fast with the finger stopping 61, flicked 88 degrees |
-
-**What only his iPhone can confirm**
-- That it works at all in iOS Safari. Everything above is desktop Chromium pretending to be a phone.
-- That the directions are still the ones he approved. The sums say so; his thumb decides.
-- The eased curve and carry-on (×1.8, 0.10 s). Here only the one-finger curve could be shown: this machine's frames are too slow to time a two-finger flick. The pinch's and the track's curve are the test page's code unchanged.
-- Whether a pinch feels right against the real pumps and the wall, and whether stopping 0.9 m short of a pump is where he wants to be.
-- The 12 px moment that tells a pinch from a track, in a real hand.
-- Tilt. No sensor here.
-- That the foot links and the word `tilt` still take a tap, now that the page refuses its own zoom.
-- Frame rate while moving, which decides whether any of it feels like the test page did.
+- `#place` (default), `#together`, `#pump`, `#slab`; add `-day` or `-night`.
+- `#view-pump`, `#view-slab`, `#view-canopy`; add `-night`.
+- The dots he saw, for comparison only: `#together-dots-day`, `#together-dots-night` (dark dots), `#together-dots-night-light` (light dots).
+- Older hands: `#team-…`, `#team-lines-…`, `stipple-…-dots`. Add `-debug` for the controls readout.
 
 ## Measured
 
-Emulated iPhone 14, canvas 1170 × 1992 at 3 dots per point. Software renderer, no GPU.
+Emulated iPhone 14, software renderer.
 
-**Day: do the shade dots keep their place as you walk?** (`walk4.js`, rerun this turn. Change 0 = nothing, 1 = all swapped; flipped = points gone from paper to ink or back.)
+**Repeating pattern in the night ground** (strongest repeat against the typical one; a lattice gives thousands):
 
-| | Halftone (the link) | Stipple | Sheet 2's lines |
-|---|---|---|---|
-| Slab at 1.6 m, one frame forward (7 cm) | 0.035, 0.5 % | 0.026, 0 % | 0.028, 2.0 % |
-| Slab at 1.6 m, half a metre forward | 0.178, 10.4 % | 0.134, 5.7 % | 0.208, 20.7 % |
-| Slab at 3.2 m, half a metre forward | 0.153, 8.3 % | 0.110, 4.1 % | 0.146, 12.8 % |
-| Wall at 3.2 m, one frame forward | 0.015, 0 % | 0.019, 0 % | 0.008, 0 % |
-| Wall at 3.2 m, half a metre forward | 0.117, 0.1 % | 0.091, 3.2 % | 0.041, 0 % |
+| Grain at 3 | Grain at 2 | Light dots at 3 | Light dots stretched from 2.97 | Dark dots at 3 |
+|---|---|---|---|---|
+| 126 | 60 | 3,945 | 8,653 | 1,006 |
 
-Frame to frame the dots hold as well as the lines did. Over half a metre close up on the ground one point in ten flips: half of what the lines did, and still the weak spot.
+**Moving** (ink at 3,600 fixed points of moonlit slab, 1.6 m away):
 
-**Night: does the ground hold as you walk?** (`walk5.js`, new: a patch of moonlit open slab, read the same way.)
-
-| | Night, dark dots | Night, light dots |
+| | Grain | Dark dots |
 |---|---|---|
-| Slab at 1.6 m, one frame forward (7 cm) | 0.042, 0.5 % | 0.017, 0 % |
-| Slab at 1.6 m, half a metre forward | 0.203, 16.6 % | 0.104, 0.5 % |
-| Slab at 3.2 m, half a metre forward | 0.172, 11.9 % | 0.085, 0 % |
-| Ink in the patch | 68 % | 85 % |
+| Standing still, drawn twice | nothing changes | nothing changes |
+| 7 cm forward | 28 % of points flip | 0.5 % |
+| Half a metre | 27 % | 17 % |
+| Tone of the patch across the three | 55.5 to 56.1 % | 67.8 to 71.9 % |
 
-Frame to frame both hold. **Over half a metre the dark stipple re-dots: one point in six flips close up.** That is worse than day's shade (one in ten) and far worse than light dots (almost none). It is the price of the packed stipple that got rid of the rows, and it is the thing to watch on his phone: if dark dots swims as he pinches in, light dots is the steadier night.
+The grain is on the paper, so point for point it does not travel with the ground; the tone does, and nothing moves when you stop. Whether that reads as calm on a phone is not known.
 
-**Seconds a frame in this machine's software renderer, nothing else running** (only the ratios mean anything): day 13.3 · day in Sheet 2's lines 10.5 · night, dark dots 13.9 · night, light dots 15.0. Night was about twice a day frame; it is now about a tenth more. The lamp is one shadow map, not six, and lights that are off no longer cost anything.
-
-**Frame rate: not measured.** There is no GPU here.
+**Cost:** the place is 167 draw calls by day and 215 at night (shadow maps included), 78,000 to 100,000 triangles, one or two lights throwing shadows. A grain frame takes about 70 % of the time of a dots frame here. **Frame rate on a phone: not measured.**
 
 ## Not good yet, or not real
 
-- **Under the lamp, dots are cut by the shadow's edge**, his included: the lamp's shadows are worked out per pixel and are soft; the moon's and sun's are per dot. Next after the environment's first turn.
-- **Night sky is flat black**, moon aside: the top third of the opening frame. Sky, stars and clouds come with the environment. Tell him so in half a sentence.
-- **Far ground at night ends in black** (the director's fix, after his look: a pale band at the horizon read as a glow or a fault). The moonlit ground goes dark from about 5 m out and is black by about 30 m, so there is no horizon line at night until the environment gives one. A lit patch seen from more than about 30 m away would be lost too; nothing in these views is that far off.
-- **The moon's hour is fixed** in these views (above). When the clock is real it follows `lights.md`'s path.
-- **A pump's own shading is still drawn once.** The director has ruled that real light wins; it goes in with the environment. The code is three lines from it (`notes/visual.md`).
-- **Plates and number windows at night** are still switched by view, not by light.
-- **Bands on the ground by day** (halftone): as before.
-- Lettering is set type. LLANO is a stand-in. Twins by day from the road.
-- Nothing has been on a phone.
+- The sunlit ground in front of you at arrival is nearly blank.
+- Clouds barely read.
+- Scrub is the old black brush tufts, without shadows.
+- Moonlit ground at half tone is the busiest the grain gets.
+- No edge between two faces of the same tone (the building's corner in shade).
+- The moon's seas are placeholder blobs. Stars don't turn or wait for you.
+- Poles and fence can be walked through.
+- Coarse on a 1× desktop screen.
+- Not checked: that nothing pops at the world's edge.
+
+## Only his iPhone can say
+
+- Whether the grain reads as tone, "subtle and nice", or as texture.
+- Whether a grain that stays still while the picture moves is calm or distracting.
+- That every trace of beating is gone, and that it now draws at 3.
+- Frame rate with the whole place in view.
 
 ## Stills kept as evidence
 
-Walked frames at true density, 8 shades, nothing composed.
-- Night, this turn: `night-fix-1` opening stand, dark dots · `-2` the same, light dots · `-3` the moon (re-taken after the far-ground fix, as were `-5` and `-6`) · `-4` the ground looked along, dark dots · `-4b` the same, light dots · `-5` the pump alone at night · `-6` the slab, light dots.
-- Day and the viewer, from last turn and still true: `dots-together-day`, `dots-shade-edge`, `dots-pump-in-shade`, `dots-your-shadow`, `dots-wall-stipple`, `dots-view-pump`, `dots-view-canopy`, `dots-view-slab`.
-- Deleted as superseded: the five `dots-*` night stills. The director's own `lj2-*` are his "before".
+Walked frames at true density, nothing composed, saved in 8 shades.
+- His three phone views, before and after: `night-before-window` / `night-after-window`, `night-before-ground` / `night-after-ground`, `night-before-moon` / `night-after-moon`. Before is "night, light dots" as he saw it; the stands are matched by eye to `owner-phone-night-1` to `-3`.
+- The place: `env-arrive-day`, `env-arrive-night`, `env-moon`, `env-road-east`, `env-road-west-night`, `env-ground-along`, `env-canopy-night`, `env-pumps-day`.
+- Deleted as superseded: `night-fix-*` and `dots-*`. The director's `lj2-*` and the owner's `owner-phone-*` are kept.
 
 ## The one question for him
 
-> Night is now just darker, in dots, with a moon behind you. There are two ways to draw it. Open the link, tap "night, dark dots", then "night, light dots". Which one is night?
+> The whole place is redone in fine grain, after the DKNG pictures you sent, and it now opens across the road with the desert round it. Open the link, look, then tap "night". Is this the grain you meant? (The building's front and the sign aren't redrawn yet.)
 
-## Queue (one at a time, after that; the director's order)
+## Queue (one at a time)
 
-1. On your phone, moving around: do the dots hold still, and is it still smooth?
-2. Shade by day as an even printed screen, as now, or as looser hand-made dots? (Needs a foot link for the looser one first.)
-3. The moon: always full, or tonight's real shape?
-4. In the elements page: can you turn a thing with a swipe and still scroll past it?
+1. Move around: does the grain stay calm, and is it smooth?
+2. Is the grain the right size, or should it be finer or coarser?
+3. The night: dark enough, or too dark to find your way?
+4. The moon: always full, or tonight's real shape? And does it stay low?
+5. In the elements page: can you turn a thing with a swipe and still scroll past it?
 
-Told, not asked: the working canopy lamp is the middle one; the sky comes next.
+Told, not asked: the working canopy lamp is the middle one; poles are across the road and the fence is on the station's side.
