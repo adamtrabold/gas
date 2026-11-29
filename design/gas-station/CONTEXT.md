@@ -195,3 +195,10 @@ Site: `python3 site/build.py`; publish `bash site/publish.sh`. The prototype is 
 - Publishing while a designer is mid-edit timed out the station load (`notes/orchestrator.md`).
 - A role's file grows to 400k+ tokens; hand over early, from notes.
 - Look for a parameter before asking for a redesign (director, look-judge-3).
+
+## Rules for the repo
+
+- Teammates do not commit, push or publish. The orchestrator does.
+- Commits are authored as `Adam Trabold <adamtrabold@users.noreply.github.com>`, with no AI or co-author lines. This is the owner's standing rule and it overrides any other attribution guidance.
+- The inspiration images in `inspo/` are other people's work, kept as reference only. They are never published on the site.
+- Publish the site only from a finished, loadable prototype (`bash site/publish.sh`).
