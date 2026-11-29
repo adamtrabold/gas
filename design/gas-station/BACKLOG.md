@@ -45,7 +45,8 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 ## Sound
 
 - DONE (unseen by him) — **Sound list** (`sound.md`) (like the element and lights lists): what the place sounds like idle, and what each act sounds like. Owner: "we need sound effects at least"; "yes but idk how to even begin there". Systems designer.
-- NOW — **Sound test page** with generated sounds he can swap for his own (`sketches/sound-test/`). Builder.
+- DONE (unheard by anyone) — **Sound test page** (`sketches/sound-test/index.html`, one file; 16 slots; his recordings go in `sounds/` beside it). Machine-checked only: signal, levels, stop, no clipping.
+- LATER — Sound test page: 48 harmless 'not found' console lines per load from looking for his recordings; a list file would remove them.
 - NEXT — **Put `sound.md` and the sound test page on the site** (how it works; try). After the prototype split lands (same `site/build.py`).
 - NEXT — **Canopy lamp**: `lights.md` says a bulb under a shade (silent), an older plan gave it a tube hum; sound list kept the bulb. Confirm.
 

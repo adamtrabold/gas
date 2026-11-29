@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound test</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; padding: 0 16px 64px;
+    background: #f4f4f2; color: #1a1a1a;
+    font: 17px/1.45 -apple-system, system-ui, "Helvetica Neue", Arial, sans-serif;
+    overflow-wrap: break-word;
+  }
+  main { max-width: 600px; margin: 0 auto; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 20px 0 8px; }
+  h2 { font-size: 20px; line-height: 1.25; margin: 36px 0 8px; }
+  h3 { font-size: 18px; line-height: 1.3; margin: 0 0 2px; }
+  p { margin: 0 0 10px; }
+  ol { margin: 0 0 10px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  .small { font-size: 15px; color: #555; }
+  .bar {
+    position: sticky; top: 0; z-index: 2;
+    margin: 0 -16px; padding: 10px 16px;
+    background: #f4f4f2; border-bottom: 1px solid #c9c9c5;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .bar p { margin: 0; }
+  button, select {
+    font: inherit; color: inherit;
+    min-height: 48px; padding: 10px 16px;
+    background: #fff; border: 1px solid #777; border-radius: 6px;
+    touch-action: manipulation;
+  }
+  button { cursor: pointer; }
+  button:active { background: #e4e4e0; }
+  button[aria-pressed="true"] { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  button:disabled { color: #999; border-color: #bbb; }
+  #power { min-width: 132px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
+  .field { margin: 14px 0; }
+  .field label { display: block; }
+  input[type=range] { width: 100%; height: 44px; margin: 0; }
+  .sound { border-top: 1px solid #c9c9c5; padding: 16px 0 6px; }
+  .state { font-size: 15px; color: #555; min-height: 22px; margin: 0 0 6px; }
+  code { font: 14px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  .notes label { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Sound test</h1>
+<p>These are generated stand-ins, not the final sounds. They are made by code, and nobody has listened to them yet.</p>
+<p>If you hear nothing, check the switch on the side of your phone.</p>
+
+<div class="bar">
+  <button id="power" type="button">Sound on</button>
+  <p id="powerState" role="status">Sound is off.</p>
+</div>
+<p id="debug" class="small" hidden></p>
+
+<h2>Things to try</h2>
+<ol>
+  <li>Tap Sound on. The wind comes up.</li>
+  <li>Tap Night. Drag Turn all the way round. The sign's buzz goes across.</li>
+  <li>Drag Distance down to the sign. It grows. Let go: the step.</li>
+  <li>Tap Go in through the door. Outdoors goes dull.</li>
+  <li>Pull the cord, then ring the bell.</li>
+  <li>Leave the page alone for 30 seconds. The phone rings. Touch anything: it stops.</li>
+</ol>
+
+<h2>The hour</h2>
+<div class="row">
+  <button type="button" id="day" aria-pressed="true">Day</button>
+  <button type="button" id="night" aria-pressed="false">Night</button>
+</div>
+<p class="small">Day: wind. Night: crickets, the sign's buzz, the arrow's clicks. The cooler runs at any hour.</p>
+
+<h2>Where you are</h2>
+<div class="row">
+  <button type="button" data-place="out" aria-pressed="true">Outside</button>
+  <button type="button" data-place="room" aria-pressed="false">In the front room</button>
+  <button type="button" data-place="aisle" aria-pressed="false">In the long room</button>
+</div>
+<div class="row">
+  <button type="button" id="door">Go in through the door</button>
+</div>
+<div class="field">
+  <label for="turn">Turn: <span id="turnText">facing the sign</span></label>
+  <input type="range" id="turn" min="-180" max="180" step="1" value="0">
+</div>
+<div class="field">
+  <label for="dist">Distance from the sign: <span id="distText">21 m</span></label>
+  <input type="range" id="dist" min="0" max="70" step="1" value="21">
+</div>
+<p class="small">You arrive 21 m from the sign. Turn and Distance change the sign's buzz and the arrow's clicks only.</p>
+
+<h2>The hums</h2>
+<div class="row">
+  <button type="button" data-hum="real" aria-pressed="true">As it really is</button>
+  <button type="button" data-hum="key" aria-pressed="false">In a key</button>
+  <button type="button" data-hum="each" aria-pressed="false">A note per light</button>
+</div>
+<p class="small" id="humText">Every hum is the same mains power: 60 cycles, a note between B flat and B.</p>
+<div class="notes" id="keyNotes" hidden>
+  <label>Note <select id="noteAll"></select></label>
+</div>
+<div class="notes" id="eachNotes" hidden>
+  <label>The sign <select id="noteSign"></select></label>
+  <label>The tube <select id="noteTube"></select></label>
+  <label>The cooler <select id="noteCooler"></select></label>
+</div>
+
+<h2>The sounds</h2>
+<p class="small">Each one can be heard alone. The name in small type is its file name.</p>
+
+<div class="sound">
+  <h3>Wind</h3>
+  <p>A steady low breath, with gusts. Everywhere, by day.</p>
+  <p class="state" id="st-wind-open">Off.</p>
+  <div class="row"><button type="button" data-steady="wind-open">Start</button></div>
+  <p class="small"><code>wind-open</code></p>
+</div>
+
+<div class="sound">
+  <h3>Crickets</h3>
+  <p>Many chirps, not in step. All round, at night.</p>
+  <p class="state" id="st-crickets">Off.</p>
+  <div class="row"><button type="button" data-steady="crickets">Start</button></div>
+  <p class="small"><code>crickets</code></p>
+</div>
+
+<div class="sound">
+  <h3>The sign's buzz</h3>
+  <p>The neon of your name. Now and then one letter cuts out and catches again. Faint from where you arrive: bring Distance down.</p>
+  <p class="state" id="st-neon-buzz">Off.</p>
+  <div class="row">
+    <button type="button" data-steady="neon-buzz">Start</button>
+    <button type="button" data-shot="neon-stutter">One letter stutters</button>
+  </div>
+  <p class="small"><code>neon-buzz</code> <code>neon-stutter</code></p>
+</div>
+
+<div class="sound">
+  <h3>The arrow's clicks</h3>
+  <p>Clicks in a row as the bulbs light, then one heavier clack. A third of the bulbs are dead, so some clicks are missing.</p>
+  <p class="state" id="st-arrow-relay">Off.</p>
+  <div class="row"><button type="button" data-steady="arrow-relay">Start</button></div>
+  <p class="small"><code>arrow-relay</code></p>
+</div>
+
+<div class="sound">
+  <h3>Your step when you stop</h3>
+  <p>One scuff and one step. It also plays when you let go of Distance.</p>
+  <p class="state" id="st-settle">&nbsp;</p>
+  <div class="row">
+    <button type="button" data-shot="settle-gravel">Step on gravel</button>
+    <button type="button" data-shot="settle-concrete">Step on concrete</button>
+  </div>
+  <p class="small"><code>settle-gravel</code> <code>settle-concrete</code></p>
+</div>
+
+<div class="sound">
+  <h3>The door</h3>
+  <p>The latch, the hinge, and the small bell over it.</p>
+  <p class="state" id="st-door">&nbsp;</p>
+  <div class="row">
+    <button type="button" data-shot="door-latch">Latch</button>
+    <button type="button" data-shot="door-hinge">Hinge</button>
+    <button type="button" data-shot="door-bell">Bell</button>
+  </div>
+  <p class="small"><code>door-latch</code> <code>door-hinge</code> <code>door-bell</code></p>
+</div>
+
+<div class="sound">
+  <h3>The cord and the tube</h3>
+  <p>Two clicks of the chain. The tube stutters, then holds and hums. It is in the front room.</p>
+  <p class="state" id="st-tube-counter">Off.</p>
+  <div class="row"><button type="button" id="cord">Pull the cord</button></div>
+  <p class="small"><code>cord-pull</code> <code>tube-start</code> <code>tube-counter</code></p>
+</div>
+
+<div class="sound">
+  <h3>The cooler</h3>
+  <p>A low shudder that runs, stops with a knock, and starts again. Here it runs 15 seconds and rests 10. It is in the front room.</p>
+  <p class="state" id="st-compressor">Off.</p>
+  <div class="row"><button type="button" data-steady="compressor">Start</button></div>
+  <p class="small"><code>compressor</code></p>
+</div>
+
+<div class="sound">
+  <h3>The counter bell</h3>
+  <p>DING. Everything else drops to half and comes back slowly.</p>
+  <p class="state" id="st-counter-bell">&nbsp;</p>
+  <div class="row"><button type="button" data-shot="counter-bell">Ring the bell</button></div>
+  <p class="small"><code>counter-bell</code></p>
+</div>
+
+<div class="sound">
+  <h3>The phone</h3>
+  <p>The payphone at the far end of the long room. It rings when you have done nothing for 30 seconds, and stops when you touch anything.</p>
+  <p class="state" id="st-phone-ring">&nbsp;</p>
+  <div class="row"><button type="button" id="ringNow">Ring now</button></div>
+  <p class="small"><code>phone-ring</code></p>
+</div>
+
+</main>
+<script>
+(function () {
+'use strict';
+
+// ---------------------------------------------------------------- state
+
+var SLOTS = ['wind-open', 'crickets', 'neon-buzz', 'neon-stutter', 'arrow-relay',
+  'settle-gravel', 'settle-concrete', 'door-latch', 'door-hinge', 'door-bell',
+  'cord-pull', 'tube-start', 'tube-counter', 'compressor', 'counter-bell', 'phone-ring'];
+var EXTS = ['m4a', 'mp3', 'wav'];
+var NOTES = ['A', 'B flat', 'B', 'C', 'C sharp', 'D', 'E flat', 'E', 'F', 'F sharp', 'G', 'A flat'];
+
+var ctx = null, noiseBuf = null;
+var bus = {};            // out, room, phone, self
+var signGroup = null;    // the sign's own filter, level and left-right
+var master = null, muteGain = null, analyser = null, preAnalyser = null;
+var files = {};          // slot -> AudioBuffer, when a recording was found
+var voices = {};         // slot -> running steady sound
+var humOscs = [];        // every running mains oscillator
+var soundOn = false, started = false;
+var hour = 'day', place = 'out';
+var hum = { mode: 'real', all: 0, sign: 0, tube: 7, cooler: 4 };
+var turn = 0, dist = 21;
+var lastTouch = 0, ringing = null, ringSpent = false;
+var debug = false;
+var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function $(id) { return document.getElementById(id); }
+function state(slot, text) { var el = $('st-' + slot); if (el) el.textContent = text; }
+function rnd(a, b) { return a + Math.random() * (b - a); }
+
+// ---------------------------------------------------------------- building blocks
+
+function gainNode(v) { var g = ctx.createGain(); g.gain.value = v; return g; }
+function filter(type, f, q, gainDb) {
+  var b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f;
+  if (q != null) b.Q.value = q; if (gainDb != null) b.gain.value = gainDb; return b;
+}
+function chain() {
+  for (var i = 0; i < arguments.length - 1; i++) arguments[i].connect(arguments[i + 1]);
+  return arguments[arguments.length - 1];
+}
+function panner(v) {
+  if (!ctx.createStereoPanner) return gainNode(1);
+  var p = ctx.createStereoPanner(); p.pan.value = v; return p;
+}
+
+// Noise: one stretch of hiss, shared.
+function makeNoise() {
+  var b = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate), d = b.getChannelData(0);
+  for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return b;
+}
+function noiseLoop() {
+  var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; s.start(0, Math.random() * 3); return s;
+}
+
+// A struck thing: a short burst of hiss into a ringing filter.
+function burst(t, dest, o) {
+  var s = ctx.createBufferSource(); s.buffer = noiseBuf;
+  var f = filter(o.type || 'bandpass', o.f, o.q || 1), g = gainNode(0);
+  var a = o.attack || 0.002;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(o.gain, t + a);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + a + o.dur);
+  chain(s, f, g, dest);
+  s.start(t, Math.random() * 3, a + o.dur + 0.05);
+}
+
+// A tone that is struck and dies away, or slides.
+function tone(t, dest, o) {
+  var osc = ctx.createOscillator(), g = gainNode(0), a = o.attack || 0.003;
+  osc.type = o.type || 'sine';
+  osc.frequency.setValueAtTime(o.f, t);
+  if (o.f2) osc.frequency.exponentialRampToValueAtTime(o.f2, t + o.dur);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(o.gain, t + a);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + a + o.dur);
+  chain(osc, g, dest);
+  osc.start(t); osc.stop(t + a + o.dur + 0.05);
+}
+
+// The mains: one hum and its overtones. Each lamp is that hum with its own colour.
+function humFreq(key) {
+  if (hum.mode === 'real') return 60;
+  var n = hum.mode === 'key' ? hum.all : hum[key];
+  return 55 * Math.pow(2, n / 12);
+}
+function humOsc(key, amps, sharp, ratio) {
+  var n = amps.length, re = new Float32Array(n + 1), im = new Float32Array(n + 1);
+  for (var i = 0; i < n; i++) {
+    var ph = sharp ? 0 : Math.random() * 6.283;
+    re[i + 1] = amps[i] * Math.sin(ph); im[i + 1] = amps[i] * Math.cos(ph);
+  }
+  var o = ctx.createOscillator();
+  o.setPeriodicWave(ctx.createPeriodicWave(re, im));
+  o.frequency.value = humFreq(key) * (ratio || 1);
+  o.start();
+  var rec = { key: key, osc: o, ratio: ratio || 1 };
+  humOscs.push(rec);
+  return rec;
+}
+function dropHum(rec) {
+  var i = humOscs.indexOf(rec); if (i >= 0) humOscs.splice(i, 1);
+  try { rec.osc.stop(); } catch (e) {}
+}
+function retuneHums() {
+  if (!ctx) return;
+  humOscs.forEach(function (r) {
+    r.osc.frequency.setTargetAtTime(humFreq(r.key) * r.ratio, ctx.currentTime, 0.08);
+  });
+}
+
+// One echo, made here: hiss dying away.
+function makeEcho(seconds, lowpass) {
+  var n = Math.floor(ctx.sampleRate * seconds), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+  var k = Math.exp(-6.283 * lowpass / ctx.sampleRate), y = 0;
+  for (var i = 0; i < n; i++) {
+    var x = (Math.random() * 2 - 1) * Math.exp(-6.9 * i / n);
+    y = y * k + x * (1 - k); d[i] = y;
+  }
+  var c = ctx.createConvolver(); c.buffer = b; return c;
+}
+
+// ---------------------------------------------------------------- the wiring
+
+function makeBus(sum, echoRoom, echoLong) {
+  var b = { 'in': gainNode(1), loud: gainNode(1), duck: gainNode(1),
+    lp: filter('lowpass', 20000, 0.5), level: gainNode(1), sendRoom: gainNode(0), sendLong: gainNode(0) };
+  b['in'].connect(b.duck); b.duck.connect(b.lp); b.loud.connect(b.lp);
+  chain(b.lp, b.level, sum);
+  chain(b.level, b.sendRoom, echoRoom);
+  chain(b.level, b.sendLong, echoLong);
+  return b;
+}
+
+function build() {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  ctx = new AC();
+  noiseBuf = makeNoise();
+
+  var sum = gainNode(0.9);
+  var limiter = ctx.createDynamicsCompressor();
+  limiter.threshold.value = -8; limiter.knee.value = 0; limiter.ratio.value = 20;
+  limiter.attack.value = 0.002; limiter.release.value = 0.2;
+  // The limiter adds its own make-up gain; trim takes it back off.
+  var trim = gainNode(0.59);
+  muteGain = gainNode(0);
+  analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
+  preAnalyser = ctx.createAnalyser(); preAnalyser.fftSize = 2048;
+  sum.connect(preAnalyser);
+  chain(sum, limiter, trim, muteGain, ctx.destination);
+  muteGain.connect(analyser);
+  master = sum;
+
+  var echoRoom = makeEcho(0.35, 5000), echoLong = makeEcho(1.5, 2200);
+  var echoRoomOut = gainNode(0.7), echoLongOut = gainNode(0.7);
+  chain(echoRoom, echoRoomOut, sum); chain(echoLong, echoLongOut, sum);
+
+  ['out', 'room', 'phone', 'self'].forEach(function (k) { bus[k] = makeBus(sum, echoRoom, echoLong); });
+
+  // The sign: duller and quieter behind you, and across you as you turn.
+  signGroup = { 'in': gainNode(1), lp: filter('lowpass', 16000, 0.5), level: gainNode(1), pan: panner(0),
+    neon: gainNode(0), arrow: gainNode(0) };
+  chain(signGroup['in'], signGroup.lp, signGroup.level, signGroup.pan, bus.out['in']);
+  signGroup.neon.connect(signGroup['in']); signGroup.arrow.connect(signGroup['in']);
+
+  applyPlace(0); applySign(0);
+}
+
+function setParam(p, v, tc) {
+  var t = ctx.currentTime;
+  if (!tc) { p.setValueAtTime(v, t); return; }
+  p.setTargetAtTime(v, t, tc);
+}
+
+// A rule per place. Through a wall: quieter and duller.
+var PLACES = {
+  out:   { out: [1, 20000, 0, 0],      room: [0.3, 700, 0, 0],     phone: [0.22, 600, 0, 0],    self: [1, 20000, 0, 0] },
+  room:  { out: [0.35, 900, 0, 0],     room: [1, 20000, 0.22, 0],  phone: [0.35, 2500, 0, 0.5], self: [1, 20000, 0.22, 0] },
+  aisle: { out: [0.12, 600, 0, 0],     room: [0.3, 2500, 0, 0.35], phone: [1, 20000, 0, 0.3],   self: [1, 20000, 0, 0.35] }
+};
+function applyPlace(tc) {
+  var p = PLACES[place];
+  Object.keys(p).forEach(function (k) {
+    setParam(bus[k].level.gain, p[k][0], tc); setParam(bus[k].lp.frequency, p[k][1], tc);
+    setParam(bus[k].sendRoom.gain, p[k][2], tc); setParam(bus[k].sendLong.gain, p[k][3], tc);
+  });
+}
+
+// Near is loud: full at the thing, about a third at half its reach, gone at its reach.
+function reachGain(d, reach) {
+  if (hour === 'night') reach *= 1.25;
+  return d >= reach ? 0 : Math.pow(1 - d / reach, 1.6);
+}
+function applySign(tc) {
+  var a = turn * Math.PI / 180, behind = (1 - Math.cos(a)) / 2;
+  setParam(signGroup.lp.frequency, 16000 * Math.pow(1500 / 16000, behind), tc);
+  setParam(signGroup.level.gain, 1 - 0.4 * behind, tc);
+  // Facing it, the sign is ahead. Turn right and it moves to your left.
+  if (signGroup.pan.pan) setParam(signGroup.pan.pan, -Math.sin(a) * 0.9, tc);
+  setParam(signGroup.neon.gain, reachGain(dist, 25), tc);
+  setParam(signGroup.arrow.gain, reachGain(dist, 60), tc);
+}
+
+// ---------------------------------------------------------------- steady sounds
+
+// Each returns { stop(), tick(now)? }. `out` is that sound's own level.
+var GEN = {};
+
+GEN['wind-open'] = function (out) {
+  var n = noiseLoop(), body = filter('bandpass', 480, 0.5), top = filter('lowpass', 1500, 0.5);
+  var thin = filter('bandpass', 1900, 1.2), thinG = gainNode(0.12), g = gainNode(0.45);
+  chain(n, body, top, g, out); chain(n, thin, thinG, g);
+  var next = 0;
+  return {
+    tick: function (now) {
+      if (now < next) return;
+      var dur = rnd(1.5, 5), lvl = rnd(0.3, 1);
+      g.gain.setTargetAtTime(lvl, now, dur / 3);
+      body.frequency.setTargetAtTime(340 + lvl * 420, now, dur / 3);
+      next = now + dur;
+    },
+    stop: function () { n.stop(); }
+  };
+};
+
+GEN['crickets'] = function (out) {
+  var vs = [];
+  for (var i = 0; i < 12; i++) {
+    var o = ctx.createOscillator(), g = gainNode(0), p = panner(rnd(-0.9, 0.9));
+    o.frequency.value = rnd(4000, 5000); chain(o, g, p, out); o.start();
+    vs.push({ o: o, g: g, amp: rnd(0.03, 0.1), period: rnd(0.42, 0.75), pulses: 3 + (i % 2), next: ctx.currentTime + rnd(0, 0.8) });
+  }
+  return {
+    tick: function (now) {
+      vs.forEach(function (v) {
+        while (v.next < now + 0.3) {
+          for (var k = 0; k < v.pulses; k++) {
+            var t = v.next + k * 0.019;
+            v.g.gain.setValueAtTime(0, t);
+            v.g.gain.linearRampToValueAtTime(v.amp, t + 0.004);
+            v.g.gain.linearRampToValueAtTime(0, t + 0.014);
+          }
+          v.next += v.period * rnd(0.92, 1.08);
+        }
+      });
+    },
+    stop: function () { vs.forEach(function (v) { v.o.stop(); }); }
+  };
+};
+
+var neonNow = null;
+GEN['neon-buzz'] = function (out) {
+  var amps = [], amps2 = [];
+  for (var n = 1; n <= 48; n++) {
+    amps.push((n % 2 === 0 ? 1 : 0.35) / Math.pow(n, 0.5));
+    amps2.push((n % 2 === 1 ? 1 : 0.2) / Math.pow(n, 0.7));
+  }
+  var gate = gainNode(1);
+  var h = humOsc('sign', amps, true);
+  chain(h.osc, filter('highpass', 180, 0.5), filter('peaking', 2800, 0.8, 6), gainNode(0.07), gate);
+  // The edge on it: hiss that comes and goes twice per cycle of the mains.
+  var rasp = noiseLoop(), raspG = gainNode(0), mod = humOsc('sign', [1], true, 2), modG = gainNode(0.03);
+  chain(rasp, filter('bandpass', 3600, 0.8), raspG, gate);
+  chain(mod.osc, modG, raspG.gain);
+  // One letter's own small part of the buzz.
+  var letter = humOsc('sign', amps2, true, 1.003), letterG = gainNode(0.5);
+  chain(letter.osc, filter('bandpass', 1500, 3), letterG, gainNode(0.08), gate);
+  gate.connect(out);
+  var next = ctx.currentTime + rnd(14, 26);
+  var me = {
+    stutter: function (t) {
+      // Cuts out with a snap, crackles, catches again. No longer than a blink.
+      var edges = [0, 0.07, 0.12, 0.17, 0.23, 0.3], on = false;
+      edges.forEach(function (e, i) {
+        var at = t + e, v = on ? 1 : (i === 0 ? 0.35 : 0.55);
+        gate.gain.setValueAtTime(on ? 0.5 : 1, at); gate.gain.linearRampToValueAtTime(v, at + 0.004);
+        letterG.gain.setValueAtTime(on ? 0 : 0.5, at); letterG.gain.linearRampToValueAtTime(on ? 0.5 : 0, at + 0.004);
+        burst(at, out, { f: 5200, q: 1.2, dur: 0.012, gain: 0.25 });
+        on = !on;
+      });
+    },
+    tick: function (now) {
+      if (now < next) return;
+      next = now + rnd(14, 26);
+      if (reduceMotion) return;
+      if (files['neon-stutter']) playFile('neon-stutter', signGroup.neon, now); else me.stutter(now + 0.05);
+      state('neon-buzz', 'On. A letter stuttered just now.');
+      setTimeout(function () { if (voices['neon-buzz']) state('neon-buzz', 'On.'); }, 2500);
+    },
+    stop: function () { dropHum(h); dropHum(mod); dropHum(letter); rasp.stop(); if (neonNow === me) neonNow = null; }
+  };
+  neonNow = me;
+  return me;
+};
+
+// The arrow: twelve bulbs in order, four of them dead. The dead bulbs are rests.
+var DEAD = [false, false, true, false, false, true, true, false, false, false, true, false];
+GEN['arrow-relay'] = function (out) {
+  var step = 0, next = ctx.currentTime + 0.1;
+  return {
+    tick: function (now) {
+      while (next < now + 0.3) {
+        if (step < 12) {
+          if (!DEAD[step]) burst(next, out, { f: 3200, q: 2.5, dur: 0.012, gain: 0.5 });
+          next += 0.085; step++;
+        } else {
+          next += 0.1;
+          burst(next, out, { f: 1100, q: 1.5, dur: 0.05, gain: 0.7 });
+          burst(next, out, { f: 320, q: 1, dur: 0.07, gain: 0.5 });
+          next += 0.9; step = 0;
+        }
+      }
+    },
+    stop: function () {}
+  };
+};
+
+GEN['tube-counter'] = function (out, opts) {
+  var amps = [];
+  for (var n = 1; n <= 30; n++) amps.push((n % 2 === 0 ? 1 : 0.5) / n);
+  var h = humOsc('tube', amps, false);
+  var flutter = gainNode(1), lfo = ctx.createOscillator(), lfoG = gainNode(0.07), gate = gainNode(1);
+  lfo.frequency.value = 7.3; lfo.start(); chain(lfo, lfoG, flutter.gain);
+  chain(h.osc, filter('highpass', 150, 0.5), filter('lowpass', 3200, 0.5), flutter, gate, gainNode(0.16), out);
+  if (opts && opts.startAt != null) {
+    // It stutters three or four times, each with a small plink, then holds.
+    var t = opts.startAt;
+    gate.gain.setValueAtTime(0, ctx.currentTime);
+    if (opts.fileLength) {
+      gate.gain.setValueAtTime(0, t + opts.fileLength); gate.gain.linearRampToValueAtTime(1, t + opts.fileLength + 0.2);
+    } else {
+      [0, 0.19, 0.43, 0.62].forEach(function (e) {
+        gate.gain.setValueAtTime(0, t + e); gate.gain.linearRampToValueAtTime(0.8, t + e + 0.008);
+        gate.gain.setValueAtTime(0.8, t + e + 0.06); gate.gain.linearRampToValueAtTime(0, t + e + 0.075);
+        tone(t + e, out, { f: 3800 + e * 400, dur: 0.07, gain: 0.05 });
+      });
+      gate.gain.setValueAtTime(0, t + 0.86); gate.gain.linearRampToValueAtTime(1, t + 1.0);
+      tone(t + 0.86, out, { f: 4100, dur: 0.09, gain: 0.05 });
+    }
+  }
+  return { stop: function () { dropHum(h); lfo.stop(); } };
+};
+
+GEN['compressor'] = function (out) {
+  var amps = [];
+  for (var n = 1; n <= 20; n++) amps.push(1 / Math.pow(n, 0.8));
+  var h = humOsc('cooler', amps, false);
+  var run = gainNode(0), shud = gainNode(1), lfo = ctx.createOscillator(), lfoG = gainNode(0.2);
+  lfo.frequency.value = 14; lfo.start(); chain(lfo, lfoG, shud.gain);
+  chain(h.osc, filter('lowpass', 900, 0.5), shud, gainNode(0.2), run);
+  // The rattle on top.
+  var rat = noiseLoop(), ratG = gainNode(0.5), lfo2 = ctx.createOscillator(), lfo2G = gainNode(0.5);
+  lfo2.frequency.value = 29; lfo2.start(); chain(lfo2, lfo2G, ratG.gain);
+  chain(rat, filter('bandpass', 2200, 3), ratG, gainNode(0.1), run);
+  run.connect(out);
+  var running = false, next = ctx.currentTime;
+  return {
+    tick: function (now) {
+      if (now < next) return;
+      running = !running;
+      if (running) {
+        tone(now + 0.03, out, { f: 150, f2: 90, dur: 0.12, gain: 0.25, type: 'triangle' });
+        burst(now + 0.03, out, { f: 420, q: 1, dur: 0.08, gain: 0.5 });
+        run.gain.setTargetAtTime(1, now + 0.05, 0.15);
+        next = now + 15; state('compressor', 'On. Running.');
+      } else {
+        run.gain.setTargetAtTime(0, now, 0.06);
+        burst(now + 0.14, out, { f: 260, q: 4, dur: 0.09, gain: 1.2 });
+        burst(now + 0.14, out, { f: 700, q: 3, dur: 0.05, gain: 0.5 });
+        next = now + 10; state('compressor', 'On. Resting. It starts again in 10 seconds.');
+      }
+    },
+    stop: function () { dropHum(h); lfo.stop(); lfo2.stop(); rat.stop(); }
+  };
+};
+
+var STEADY = {
+  'wind-open':    { dest: function () { return bus.out['in']; },   level: 0.5 },
+  'crickets':     { dest: function () { return bus.out['in']; },   level: 1.2 },
+  'neon-buzz':    { dest: function () { return signGroup.neon; },  level: 2 },
+  'arrow-relay':  { dest: function () { return signGroup.arrow; }, level: 1 },
+  'tube-counter': { dest: function () { return bus.room['in']; },  level: 1.5 },
+  'compressor':   { dest: function () { return bus.room['in']; },  level: 1 }
+};
+
+function startSteady(slot, fade, opts) {
+  if (!ctx || voices[slot]) return;
+  var def = STEADY[slot], g = gainNode(0), t = ctx.currentTime, gen;
+  g.connect(def.dest());
+  if (files[slot]) {
+    var s = ctx.createBufferSource(); s.buffer = files[slot]; s.loop = true;
+    s.connect(g); s.start(opts && opts.startAt != null ? opts.startAt + (opts.fileLength || 0) : t);
+    gen = { stop: function () { try { s.stop(); } catch (e) {} } };
+  } else {
+    gen = GEN[slot](g, opts);
+  }
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(def.level, t + (fade || 1.2));
+  voices[slot] = { g: g, gen: gen };
+  if (slot !== 'compressor' || files[slot]) state(slot, 'On.');
+  if (gen.tick) gen.tick(t);
+  markButtons();
+}
+function stopSteady(slot) {
+  var v = voices[slot]; if (!v) return;
+  delete voices[slot];
+  var t = ctx.currentTime;
+  v.g.gain.cancelScheduledValues(t);
+  v.g.gain.setValueAtTime(v.g.gain.value, t);
+  v.g.gain.linearRampToValueAtTime(0, t + 0.4);
+  setTimeout(function () { v.gen.stop(); v.g.disconnect(); }, 600);
+  state(slot, 'Off.');
+  markButtons();
+}
+
+// ---------------------------------------------------------------- one-off sounds
+
+function playFile(slot, dest, t) {
+  var s = ctx.createBufferSource(); s.buffer = files[slot]; s.connect(dest); s.start(t); return s;
+}
+
+var SHOT = {};
+SHOT['settle-gravel'] = function (t, d) {
+  burst(t, d, { f: 2600, q: 0.7, dur: 0.13, gain: 0.3, attack: 0.04 });
+  for (var i = 0; i < 6; i++) burst(t + 0.2 + rnd(0, 0.07), d, { f: rnd(1500, 4200), q: 1.5, dur: 0.03, gain: 0.45 });
+  burst(t + 0.2, d, { f: 500, q: 0.8, dur: 0.06, gain: 0.5 });
+};
+SHOT['settle-concrete'] = function (t, d) {
+  burst(t, d, { f: 3800, q: 0.8, dur: 0.1, gain: 0.2, attack: 0.03 });
+  burst(t + 0.17, d, { f: 520, q: 1.2, dur: 0.05, gain: 0.9 });
+  burst(t + 0.17, d, { f: 2100, q: 2, dur: 0.015, gain: 0.35 });
+};
+SHOT['door-latch'] = function (t, d) {
+  burst(t, d, { f: 3000, q: 2, dur: 0.012, gain: 0.8 });
+  burst(t + 0.015, d, { f: 420, q: 1.2, dur: 0.06, gain: 0.9 });
+  tone(t + 0.015, d, { f: 170, f2: 95, dur: 0.07, gain: 0.25 });
+};
+SHOT['door-hinge'] = function (t, d) {
+  var o = ctx.createOscillator(), f = filter('bandpass', 600, 8), g = gainNode(0);
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(500, t); f.frequency.setValueAtTime(1000, t);
+  [[0, 520], [0.25, 760], [0.45, 690], [0.65, 610]].forEach(function (p) {
+    o.frequency.linearRampToValueAtTime(p[1] * rnd(0.98, 1.02), t + p[0] + 0.001);
+    f.frequency.linearRampToValueAtTime(p[1] * 2, t + p[0] + 0.001);
+  });
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.4, t + 0.08);
+  g.gain.setValueAtTime(0.4, t + 0.5); g.gain.linearRampToValueAtTime(0, t + 0.7);
+  chain(o, f, g, d); o.start(t); o.stop(t + 0.75);
+};
+SHOT['door-bell'] = function (t, d) {
+  // A small bell on a spring: struck, then twice more, softer, as it bounces.
+  [[0, 1], [0.19, 0.5], [0.34, 0.3]].forEach(function (h) {
+    tone(t + h[0], d, { f: 2100, dur: 1.1, gain: 0.12 * h[1] });
+    tone(t + h[0], d, { f: 3170, dur: 0.7, gain: 0.06 * h[1] });
+    tone(t + h[0], d, { f: 4410, dur: 0.3, gain: 0.03 * h[1] });
+    burst(t + h[0], d, { f: 5000, q: 2, dur: 0.008, gain: 0.2 * h[1] });
+  });
+};
+SHOT['cord-pull'] = function (t, d) {
+  burst(t, d, { f: 4000, q: 4, dur: 0.012, gain: 1 });
+  burst(t + 0.075, d, { f: 3400, q: 4, dur: 0.016, gain: 1.2 });
+};
+SHOT['counter-bell'] = function (t, d) {
+  burst(t, d, { f: 4500, q: 1.5, dur: 0.01, gain: 0.3 });
+  [[1, 0.3, 3.0], [1.002, 0.15, 2.6], [2.76, 0.13, 1.6], [5.4, 0.06, 0.8], [8.93, 0.025, 0.4]].forEach(function (p) {
+    tone(t, d, { f: 2090 * p[0], dur: p[2], gain: p[1], attack: 0.002 });
+  });
+};
+
+var SHOT_BUS = { 'settle-gravel': 'self', 'settle-concrete': 'self', 'door-latch': 'self', 'door-hinge': 'self',
+  'door-bell': 'self', 'cord-pull': 'room', 'counter-bell': 'room' };
+
+function shot(slot, when) {
+  if (!ctx) return;
+  var t = when || ctx.currentTime + 0.02;
+  if (slot === 'neon-stutter') {
+    if (files[slot]) playFile(slot, signGroup.neon, t);
+    else if (neonNow) neonNow.stutter(t);
+    else { startSteady('neon-buzz', 0.6); neonNow.stutter(ctx.currentTime + 1.2); }
+    return;
+  }
+  var b = bus[SHOT_BUS[slot]], dest = slot === 'counter-bell' ? b.loud : b['in'];
+  if (files[slot]) playFile(slot, dest, t); else SHOT[slot](t, dest);
+  if (slot === 'counter-bell') {
+    // Everything else drops to half and comes back slowly.
+    ['out', 'room', 'phone', 'self'].forEach(function (k) {
+      var p = bus[k].duck.gain;
+      p.cancelScheduledValues(t); p.setTargetAtTime(0.5, t, 0.03); p.setTargetAtTime(1, t + 1.5, 1.5);
+    });
+    state('counter-bell', 'DING.');
+    setTimeout(function () { state('counter-bell', ' '); }, 3000);
+  }
+}
+
+// The cord: two clicks, the tube stutters, then holds and hums.
+function pullCord() {
+  if (!ctx) return;
+  var t = ctx.currentTime + 0.02;
+  shot('cord-pull', t);
+  if (voices['tube-counter']) { stopSteady('tube-counter'); $('cord').textContent = 'Pull the cord'; return; }
+  var opts = { startAt: t + 0.25 };
+  if (files['tube-start']) { playFile('tube-start', bus.room['in'], opts.startAt); opts.fileLength = Math.min(files['tube-start'].duration, 3); }
+  startSteady('tube-counter', 0.02, opts);
+  state('tube-counter', 'On.');
+  $('cord').textContent = 'Pull the cord again';
+}
+
+// The phone: a real bell, ringing in pairs.
+function startRing() {
+  if (!ctx || ringing) return;
+  var g = gainNode(2), stopped = false, next = ctx.currentTime + 0.05, rings = 0, src = null;
+  g.connect(bus.phone['in']);
+  if (files['phone-ring']) {
+    src = ctx.createBufferSource(); src.buffer = files['phone-ring']; src.loop = true; src.connect(g); src.start();
+  }
+  function half(t) {
+    // A clapper between two gongs, 25 strikes a second for 0.4 s.
+    for (var i = 0; i < 10; i++) {
+      var at = t + i * 0.04, hi = i % 2;
+      tone(at, g, { f: hi ? 1640 : 1260, dur: 0.22, gain: 0.07, attack: 0.001 });
+      tone(at, g, { f: hi ? 4130 : 3350, dur: 0.1, gain: 0.03, attack: 0.001 });
+      burst(at, g, { f: 2600, q: 2, dur: 0.008, gain: 0.12 });
+    }
+  }
+  ringing = {
+    tick: function (now) {
+      if (src || stopped) return;
+      while (next < now + 0.3) {
+        if (rings >= 6) { stopRing(); ringSpent = true; return; }
+        half(next); half(next + 0.6); next += 3; rings++;
+      }
+    },
+    stop: function () {
+      stopped = true;
+      var t = ctx.currentTime;
+      g.gain.setValueAtTime(2, t); g.gain.linearRampToValueAtTime(0, t + 0.04);
+      setTimeout(function () { if (src) src.stop(); g.disconnect(); }, 200);
+    }
+  };
+  ringing.tick(ctx.currentTime);
+  state('phone-ring', 'The phone is ringing, at the far end of the long room.');
+}
+function stopRing() {
+  if (!ringing) return;
+  ringing.stop(); ringing = null;
+  state('phone-ring', ' ');
+}
+
+// ---------------------------------------------------------------- your recordings
+
+function decode(buf) {
+  return new Promise(function (ok, no) {
+    var p = ctx.decodeAudioData(buf, ok, no);
+    if (p && p.then) p.then(ok, no);
+  });
+}
+function findFile(slot) {
+  var tries = EXTS.map(function (ext) {
+    return fetch('sounds/' + slot + '.' + ext).then(function (r) {
+      if (!r.ok) return null;
+      return r.arrayBuffer().then(decode).then(function (b) { return { ext: ext, buffer: b }; });
+    }).catch(function () { return null; });
+  });
+  return Promise.all(tries).then(function (found) {
+    var hit = found.filter(Boolean)[0];
+    if (!hit) return;
+    files[slot] = hit.buffer;
+    document.querySelectorAll('code').forEach(function (c) {
+      if (c.textContent === slot) c.textContent = slot + '.' + hit.ext + ' (your recording)';
+    });
+  });
+}
+function findFiles() {
+  if (location.protocol === 'file:') return Promise.resolve();
+  var all = Promise.all(SLOTS.map(findFile));
+  var giveUp = new Promise(function (ok) { setTimeout(ok, 2500); });
+  return Promise.race([all, giveUp]);
+}
+
+// ---------------------------------------------------------------- the page
+
+function markButtons() {
+  document.querySelectorAll('[data-steady]').forEach(function (b) {
+    b.textContent = voices[b.dataset.steady] ? 'Stop' : 'Start';
+  });
+  if (!voices['tube-counter']) $('cord').textContent = 'Pull the cord';
+}
+function press(sel, attr, value) {
+  document.querySelectorAll(sel).forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+  });
+}
+
+function setHour(h, fade) {
+  hour = h;
+  $('day').setAttribute('aria-pressed', String(h === 'day'));
+  $('night').setAttribute('aria-pressed', String(h === 'night'));
+  if (!started) return;
+  // By day you hear weather; at night, electricity.
+  if (h === 'day') {
+    ['crickets', 'neon-buzz', 'arrow-relay'].forEach(stopSteady);
+    startSteady('wind-open', fade || 2);
+  } else {
+    stopSteady('wind-open');
+    ['neon-buzz', 'arrow-relay', 'crickets'].forEach(function (s) { startSteady(s, fade || 2); });
+  }
+  applySign(0.2);
+}
+
+function setPlace(p) {
+  place = p;
+  press('[data-place]', 'data-place', p);
+  $('door').textContent = p === 'out' ? 'Go in through the door' : 'Go out through the door';
+  if (ctx) applyPlace(0.25);
+}
+
+function turnWords(a) {
+  var x = Math.abs(a);
+  if (x <= 10) return 'facing the sign';
+  if (x >= 170) return 'the sign is behind you';
+  var side = a > 0 ? 'left' : 'right';
+  return x < 60 ? 'the sign is ahead, to your ' + side : x <= 120 ? 'the sign is on your ' + side : 'the sign is behind, to your ' + side;
+}
+
+function setHum(mode) {
+  hum.mode = mode;
+  press('[data-hum]', 'data-hum', mode);
+  $('keyNotes').hidden = mode !== 'key'; $('eachNotes').hidden = mode !== 'each';
+  $('humText').textContent = mode === 'real' ? 'Every hum is the same mains power: 60 cycles, a note between B flat and B.'
+    : mode === 'key' ? 'Every hum shares one note. You choose it.'
+    : 'Each light has its own note. Switch them on and they make a chord.';
+  retuneHums();
+}
+
+function turnOn() {
+  if (!ctx) build();
+  ctx.resume();
+  soundOn = true;
+  var t = ctx.currentTime;
+  muteGain.gain.cancelScheduledValues(t);
+  muteGain.gain.setValueAtTime(muteGain.gain.value, t);
+  muteGain.gain.linearRampToValueAtTime(1, t + 0.3);
+  $('power').textContent = 'Mute'; $('powerState').textContent = 'Sound is on.';
+  lastTouch = performance.now();
+  if (!started) {
+    started = true;
+    // The place fades up over three seconds, as if it was always going.
+    findFiles().then(function () {
+      startSteady('compressor', 3);
+      setHour(hour, 3);
+    });
+  }
+}
+function turnOff() {
+  soundOn = false;
+  var t = ctx.currentTime;
+  muteGain.gain.cancelScheduledValues(t);
+  muteGain.gain.setValueAtTime(muteGain.gain.value, t);
+  muteGain.gain.linearRampToValueAtTime(0, t + 0.3);
+  $('power').textContent = 'Sound on'; $('powerState').textContent = 'Sound is off.';
+}
+function need() { if (!soundOn) turnOn(); }
+
+$('power').addEventListener('click', function () { if (soundOn) turnOff(); else turnOn(); });
+$('day').addEventListener('click', function () { setHour('day'); });
+$('night').addEventListener('click', function () { setHour('night'); });
+
+document.querySelectorAll('[data-place]').forEach(function (b) {
+  b.addEventListener('click', function () { setPlace(b.dataset.place); });
+});
+$('door').addEventListener('click', function () {
+  need();
+  var t = ctx.currentTime + 0.02;
+  shot('door-latch', t); shot('door-hinge', t + 0.12); shot('door-bell', t + 0.3);
+  state('door', place === 'out' ? 'You went in.' : 'You went out.');
+  setTimeout(function () { setPlace(place === 'out' ? 'room' : 'out'); }, 300);
+});
+
+$('turn').addEventListener('input', function () {
+  turn = +this.value; $('turnText').textContent = turnWords(turn);
+  if (ctx) applySign(0.03);
+});
+$('dist').addEventListener('input', function () {
+  dist = +this.value; $('distText').textContent = dist + ' m';
+  if (ctx) applySign(0.03);
+});
+$('dist').addEventListener('change', function () {
+  if (!soundOn) return;
+  var slot = place === 'out' ? 'settle-gravel' : 'settle-concrete';
+  shot(slot);
+  state('settle', place === 'out' ? 'You stopped, on gravel.' : 'You stopped, on concrete.');
+});
+
+document.querySelectorAll('[data-hum]').forEach(function (b) {
+  b.addEventListener('click', function () { setHum(b.dataset.hum); });
+});
+[['noteAll', 'all'], ['noteSign', 'sign'], ['noteTube', 'tube'], ['noteCooler', 'cooler']].forEach(function (p) {
+  var sel = $(p[0]);
+  NOTES.forEach(function (n, i) { var o = document.createElement('option'); o.value = i; o.textContent = n; sel.appendChild(o); });
+  sel.value = hum[p[1]];
+  sel.addEventListener('change', function () { hum[p[1]] = +sel.value; retuneHums(); });
+});
+
+document.querySelectorAll('[data-steady]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    need();
+    var s = b.dataset.steady;
+    if (voices[s]) stopSteady(s); else startSteady(s, 1.2);
+  });
+});
+document.querySelectorAll('[data-shot]').forEach(function (b) {
+  b.addEventListener('click', function () { need(); shot(b.dataset.shot); });
+});
+$('cord').addEventListener('click', function () { need(); pullCord(); });
+$('ringNow').addEventListener('click', function () { need(); ringSpent = false; startRing(); });
+
+// Any touch is a move: the phone stops, and the wait starts again.
+function touched() { lastTouch = performance.now(); ringSpent = false; stopRing(); }
+document.addEventListener('pointerdown', touched, true);
+document.addEventListener('keydown', touched, true);
+document.addEventListener('input', touched, true);
+
+// One clock for everything that happens by itself.
+setInterval(function () {
+  if (!ctx || !soundOn || ctx.state !== 'running') return;
+  var now = ctx.currentTime;
+  Object.keys(voices).forEach(function (k) { var v = voices[k]; if (v.gen.tick) v.gen.tick(now); });
+  if (ringing) ringing.tick(now);
+  else if (started && !ringSpent) {
+    var left = 30 - (performance.now() - lastTouch) / 1000;
+    if (left <= 0) startRing();
+    else state('phone-ring', 'It will ring in ' + Math.ceil(left) + ' seconds if you leave the page alone.');
+  }
+  if (debug) {
+    $('debug').textContent = 'Steady sounds on: ' + Object.keys(voices).length + ' of 6. Peak: ' +
+      peakDb(analyser).toFixed(1) + ' dB. Recordings found: ' + Object.keys(files).length + '.';
+  }
+}, 100);
+
+function peakDb(an) {
+  var d = new Float32Array(an.fftSize), m = 0; an.getFloatTimeDomainData(d);
+  for (var i = 0; i < d.length; i++) { var a = Math.abs(d[i]); if (a > m) m = a; }
+  return m > 0 ? 20 * Math.log10(m) : -120;
+}
+
+// Hidden tab, locked phone: it stops, and comes back quietly.
+document.addEventListener('visibilitychange', function () {
+  if (!ctx) return;
+  if (document.hidden) {
+    muteGain.gain.setTargetAtTime(0, ctx.currentTime, 0.1);
+    setTimeout(function () { if (document.hidden) ctx.suspend(); }, 500);
+  } else if (soundOn) {
+    ctx.resume(); lastTouch = performance.now();
+    muteGain.gain.setTargetAtTime(1, ctx.currentTime, 0.4);
+  }
+});
+
+function readHash() {
+  var h = location.hash.replace('#', '').split(',');
+  if (h.indexOf('night') >= 0) setHour('night');
+  if (h.indexOf('day') >= 0) setHour('day');
+  debug = h.indexOf('debug') >= 0; $('debug').hidden = !debug;
+}
+window.addEventListener('hashchange', readHash);
+readHash();
+
+// For checking the page by machine. Nothing on the page uses it.
+window.soundTest = {
+  ctx: function () { return ctx; }, voices: voices, files: files,
+  peak: function () { return peakDb(analyser); }, prePeak: function () { return peakDb(preAnalyser); }
+};
+})();
+</script>
+</body>
+</html>
