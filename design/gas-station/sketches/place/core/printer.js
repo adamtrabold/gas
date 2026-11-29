@@ -6,7 +6,7 @@ import * as T from './three.js';
 import { Q, num, VIEWER, NN, GR, LOOK, PICK, DOTS } from './routes.js';
 import { RAD } from './plan.js';
 import { R, cam, FOV } from './stage.js';
-import { SU } from './look.js';
+import { SU, SG, SGL } from './look.js';
 import { NIGHT, MOONI, MOON } from './lights.js';
 import { ELEMENTS } from '../elements/index.js';
 
@@ -14,13 +14,16 @@ import { ELEMENTS } from '../elements/index.js';
 const SKYS = ELEMENTS.filter(e => e.sky); if (SKYS.length > 1) throw new Error('more than one element declares a sky: ' + SKYS.map(e => e.name).join(', '));
 const SKY = SKYS.length ? SKYS[0].sky : 'float skyT(vec3 dir){return dir.y<0.?skyA.x:0.;}';
 export const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
-  uniforms: { t: { value: null }, td: { value: null }, res: { value: new T.Vector2() }, inv: { value: new T.Matrix4() }, eye: { value: new T.Vector3() }, night: { value: NIGHT ? 1 : 0 }, f: { value: 0 }, lost: { value: num('lost', NN || GR ? 1e5 : 105) }, grOn: { value: GR }, gpx: { value: 2 }, gsoft: { value: num('gsoft', .05) }, gcomp: { value: num('gcomp', .62) }, bn: { value: null }, moonD: { value: new T.Vector3(0, 1, 0) }, moonR: { value: 0 }, skyA: { value: new T.Vector4(.07, num('cloud', .6), VIEWER ? 1 : 0, 0) }, /* skyA.z: the object viewer shows a thing alone, with no sky or far land behind it */ pxa: { value: .001 }, pxs: SU.pxs, lineOn: { value: num('line', GR ? 0 : 1) }, lw: { value: new T.Vector2(...[[1.25, 1], [1.7, .35], [.8, .5], [1.25, 1]][LOOK]) }, grey: { value: num('grey', LOOK === 3 || PICK ? 1 : 0) }, dbg: { value: num('dbg', 0) }, halo: { value: DOTS && !NN && !GR ? num('halo', 2.1) : num('halo', 0) }, farG: { value: NN && MOONI && !GR ? 1 : 0 } },
+  uniforms: { t: { value: null }, td: { value: null }, res: { value: new T.Vector2() }, inv: { value: new T.Matrix4() }, eye: { value: new T.Vector3() }, night: { value: NIGHT ? 1 : 0 }, f: { value: 0 }, lost: { value: num('lost', NN || GR ? 1e5 : 105) }, grOn: { value: GR }, gpx: { value: 2 }, gsoft: { value: num('gsoft', .05) }, gcomp: { value: num('gcomp', .62) }, bn: { value: null }, moonD: { value: new T.Vector3(0, 1, 0) }, moonR: { value: 0 }, skyA: { value: new T.Vector4(.07, num('cloud', .6), VIEWER ? 1 : 0, 0) }, /* skyA.z: the object viewer shows a thing alone, with no sky or far land behind it */ pxa: SU.pxa, pxs: SU.pxs, bnT: SU.bnT, bnZt: SU.bnZt, sgP: SU.sgP, sgQ: SU.sgQ, sgOn: SU.sgOn, lineOn: { value: num('line', GR ? 0 : 1) }, lw: { value: new T.Vector2(...[[1.25, 1], [1.7, .35], [.8, .5], [1.25, 1]][LOOK]) }, grey: { value: num('grey', LOOK === 3 || PICK ? 1 : 0) }, dbg: { value: num('dbg', 0) }, halo: { value: DOTS && !NN && !GR ? num('halo', 2.1) : num('halo', 0) }, farG: { value: NN && MOONI && !GR ? 1 : 0 } },
   vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader: `
-  precision highp float;varying vec2 v;uniform sampler2D t,td;uniform vec2 res;uniform mat4 inv;uniform vec3 eye;uniform float night,f,lost,pxa,pxs,lineOn,grey,dbg,halo,farG,grOn,gpx,gsoft,gcomp,moonR;uniform vec2 lw;uniform sampler2D bn;uniform vec3 moonD;uniform vec4 skyA;
+  precision highp float;varying vec2 v;uniform sampler2D t,td;uniform vec2 res;uniform mat4 inv;uniform vec3 eye;uniform float night,f,lost,pxa,pxs,lineOn,grey,dbg,halo,farG,grOn,gpx,gsoft,gcomp,moonR;uniform vec2 lw;uniform sampler2D bn,bnT,bnZt;uniform vec3 moonD;uniform vec4 skyA,sgP,sgQ;uniform float sgOn;
   // ---- THE PRINTER (owner.md 46): every tone becomes fine grain here, and nowhere else. The grain is the PAPER's: it is fixed to the screen, about half a point across, with no rows and no pattern
   // (a blue noise: every grain keeps its distance from the next), so there is nothing to beat against the phone's pixels and nothing to shimmer: when you stand still not one grain moves, and when you move the tones slide under it.
   float grainInk(float t){if(t<=.012)return 0.;if(t>=.988)return 1.;float n=.03+.94*texture2D(bn,gl_FragCoord.xy/(gpx*128.)).r;t=mix(.5+(t-.5)*gcomp,t,pow(abs(2.*t-1.),3.));return smoothstep(n-gsoft,n+gsoft,t);}   // (gcomp: the pattern is read between its points, which crowds its values toward the middle; the tone is squeezed the same way first, so a 40% tone prints 40% ink)
+${SGL}
+  // the surface grain (the default): the material has handed on each point's grain (c.b); the sky and far land get the directions' grain. a tone over its threshold is ink
+  float printN(float t,float n){if(t<=.012)return 0.;if(t>=.988)return 1.;return smoothstep(n-gsoft,n+gsoft,t);}
 ${SKY}
 
   float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -49,23 +52,21 @@ ${SKY}
       if(d>=.99999)tn=skyA.z>.5?(night>.5?.93:0.):skyT(dir);
       else if(lit){vec4 w=inv*vec4(v*2.-1.,d*2.-1.,1.);vec3 p=w.xyz/w.w;float dist=distance(p,eye);tn=1.-c.r;
         if(dist>80.){float inLot=step(abs(p.x),34.)*step(-3.3,-p.z)*step(-p.z,56.);tn=mix(tn,skyT(dir),max(smoothstep(80.,110.,dist)*inLot,p.y<.05?smoothstep(90.,125.,dist):0.));}}   // the lot and what stands on it are lost by 110 m (so the place can come round again unseen). the open ground goes plain at the same distance. the road and its poles are not lost: they repeat
-      if(tn>=0.)ink=grainInk(tn);}
+      if(tn>=0.)ink=sgOn<.5?grainInk(tn):printN(tn,d>=.99999?sgN(skyZ(dir)):c.b);}
     float g=f<-.5?0.:(fract(sin(dot(floor(v*res/pxs),vec2(12.9898,78.233)))*43758.5453)-.5)*.02;
     vec3 pap=paper*(1.+.34*(gr-.5)*grey*step(d,.99998)*step(.19,c.a)*step(c.a,.6));                // paper look: each thing's own paper in real grey under the ink. the open ground, the road and the sky stay plain                                               // paper look: each thing's own paper, in real grey, under the ink
     gl_FragColor=vec4(mix(pap+g,black+g*.5,ink),1.);
     if(dbg>.5)gl_FragColor=dbg<1.5?vec4(vec3(c.r),1.):dbg<2.5?vec4(vec3(c.g),1.):dbg<3.5?vec4(vec3(c.b),1.):vec4(vec3(fract(zl(d))),1.);}` }));
-// the grain's pattern: a blue noise, 128 points square, made here once (white noise with its slow part taken out, ranked, three times over). every level of grey is an even scatter
-{ const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
-  for (let it = 0; it < 4; it++) { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += a[y * N + ((x + i + N) % N)] * k[i + KR]; tmp[y * N + x] = q / ks; } for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += tmp[((y + i + N) % N) * N + x] * k[i + KR]; bl[y * N + x] = q / ks; }
-    for (let i = 0; i < M; i++) { bl[i] = a[i] - bl[i]; idx[i] = i; } idx.sort((p, q) => bl[p] - bl[q]); for (let i = 0; i < M; i++) a[idx[i]] = (i + .5) / M; }
-  const d = new Uint8Array(M * 4); for (let i = 0; i < M; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = Math.round(a[i] * 255); d[i * 4 + 3] = 255; } const t = new T.DataTexture(d, N, N, T.RGBAFormat); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = num('gnear', 0) ? T.NearestFilter : T.LinearFilter; t.minFilter = T.LinearFilter; t.colorSpace = T.NoColorSpace; t.needsUpdate = true; quad.material.uniforms.bn.value = t; }
+// the grain's pattern, a blue noise 128 points square, is made in core/look.js (BN): the screen grain (#…-screen) reads it here as it always did
+quad.material.uniforms.bn.value = SU.bnT.value;
 if (GR && MOONI) { const u = quad.material.uniforms, l = .62 * (MOONI / Math.PI * Math.max(MOON.y, 0) + .01); u.moonD.value.copy(MOON); u.moonR.value = num('moonsize', 13) / 2 * RAD; u.skyA.value.x = SU.nightB.value.x + (SU.nightT.value.x - SU.nightB.value.x) * Math.pow(1 - Math.min(1, l / SU.nightB.value.z), SU.nightB.value.w); }   // the far desert floor at night: the tone of open moonlit ground
+{ const u = quad.material.uniforms; u.skyA.value.w = GR && !SG ? 1 : 0; if (GR && !SG && !NIGHT) u.skyA.value.x = num('farday', .2); }   // the day with no blinding highlights (owner.md 49): the sky and the far desert floor carry a tone
 export const ps = new T.Scene(), pc = new T.Camera(); ps.add(quad); export let rt, DPX = 1;
 // the drawing is made at the screen's own density (up to 3, and no more than about 3.4 million points). marks are sized in screen points, so a denser screen gets finer edges, not finer marks.
 // only if the phone can't keep up does it drop, gently, and never under 2 (or the screen's own density if that is less): at that the edges are soft, not blocky. ?res= fixes it
 // The drawing is never stretched by a few percent onto the phone's pixels: that alone makes any fine pattern beat (his iPhone asked for 2.97 where the screen is 3). The steps are the screen's density, two thirds of it, half of it.
 const STEPS = () => { const m = Math.min(num('dpr', 3), devicePixelRatio || 1); return m >= 3 ? [m, m * 2 / 3] : m >= 2 ? [m, m * .75] : [m]; }, FLOOR = () => STEPS().length - 1; let RES = num('res', 1), STEP = 0;
 export const stepDown = () => { if (STEP >= FLOOR() || Q.has('res')) return false; STEP++; size(); return true; };   // one clean step down in density, if there is one left. the frame loop asks for it when frames run long
-export function size() { const w = innerWidth, h = innerHeight, st = STEPS(); let d = st[Math.min(STEP, st.length - 1)]; while (d * d * w * h > num('maxpx', 5.2e6) && d > 1.01) d = d > 2.01 ? 2 : d > 1.51 ? 1.5 : 1; d *= RES; DPX = d; quad.material.uniforms.gpx.value = num('gpx', d >= 2.5 ? 2 : d >= 1.4 ? 1.5 : 1); R.setPixelRatio(d); R.setSize(w, h); cam.aspect = w / h; cam.fov = FOV(); cam.updateProjectionMatrix(); rt?.dispose();
-  const W = R.domElement.width, H = R.domElement.height; rt = new T.WebGLRenderTarget(W, H, { samples: num('msaa', 4), minFilter: T.NearestFilter, magFilter: T.NearestFilter }); rt.depthTexture = new T.DepthTexture(W, H); const u = quad.material.uniforms; u.res.value.set(W, H); u.pxa.value = 2 * Math.tan(FOV() / 2 * RAD) / H; SU.pxs.value = d; }
+export function size() { const w = innerWidth, h = innerHeight, st = STEPS(); let d = st[Math.min(STEP, st.length - 1)]; while (d * d * w * h > num('maxpx', 5.2e6) && d > 1.01) d = d > 2.01 ? 2 : d > 1.51 ? 1.5 : 1; d *= RES; DPX = d; quad.material.uniforms.gpx.value = SG ? num('gpx', d >= 2.5 ? 2 : d >= 1.4 ? 1.5 : 1) : 2; R.setPixelRatio(d); R.setSize(w, h); cam.aspect = w / h; cam.fov = FOV(); cam.updateProjectionMatrix(); rt?.dispose();
+  const W = R.domElement.width, H = R.domElement.height; rt = new T.WebGLRenderTarget(W, H, { samples: num('msaa', 4), minFilter: T.NearestFilter, magFilter: T.NearestFilter }); rt.depthTexture = new T.DepthTexture(W, H); const u = quad.material.uniforms; u.res.value.set(W, H); SU.pxa.value = 2 * Math.tan(FOV() / 2 * RAD) / H; SU.sgP.value.x = num('gpx', d >= 2.5 ? 1.25 : d >= 1.4 ? 1.1 : 1); SU.pxs.value = d; }
 addEventListener('resize', size); size();

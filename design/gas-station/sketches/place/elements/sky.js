@@ -6,7 +6,7 @@ export default {
   name: 'sky',
   layer: 'sky',                          // 'sky' is never hidden, in any view
   // GLSL for the last pass (core/printer.js): `float skyT(vec3 dir)` gives the tone (0 paper, 1 black) of the sky or far land in the direction `dir`.
-  // It may read the printer's uniforms: night (0 or 1), skyA (x: the far desert floor's tone, y: how much cloud, z: 1 in the object viewer),
+  // It may read the printer's uniforms: night (0 or 1), skyA (x: the far desert floor's tone, y: how much cloud, z: 1 in the object viewer, w: 1 for the day with no blinding highlights, 0 as it was behind #…-screen),
   // moonD and moonR (where the moon is and its radius, radians), pxa (radians a pixel) and pxs (pixels a point).
   sky: `
   float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -18,7 +18,7 @@ export default {
     float br=step(.5,vn(vec2(az*230.,3.)))*(.0012+.0045*vn(vec2(az*520.,9.)))*step(.35,vn(cz*5.+2.));if(h<br)return night>.5?.97:.72;                       // brush in the distance: a broken dark line of it along the foot of everything
     float r1=vn(cz*2.1+3.)*.6+vn(cz*5.3+7.)*.4,m1=smoothstep(.52,.55,r1)*.03+smoothstep(.63,.66,r1)*.022+bump(az,.3,.44,.03)*.105+bump(az,-.23,.12,.014)*.085,h1=m1>0.?m1+(vn(vec2(az*90.,1.))-.5)*.004:0.;   // mesas: flat tops, steep sides. one long one stands behind the station as you arrive, and a butte to the right of it
     if(h<h1){float k=h/h1;return night>.5?.955:k>.7?.5:.2+.1*vn(vec2(az*40.,h*300.));}                                                                               // by day: a dark band of cliff under the rim, a paler skirt of scree
-    float r2=vn(cz*3.7+11.)*.55+vn(cz*9.1+5.)*.3+vn(cz*23.+1.)*.15,h2=.012+.085*r2*r2;if(h<h2)return night>.5?.9:.13;                                           // a far range, pale with distance
+    float r2=vn(cz*3.7+11.)*.55+vn(cz*9.1+5.)*.3+vn(cz*23.+1.)*.15,h2=.012+.085*r2*r2;if(h<h2)return night>.5?.9:.13+.13*skyA.w;                                           // a far range, pale with distance
     float el=atan(h);
     if(night>.5){float t=mix(.76,.95,smoothstep(0.,.75,el));
       float ca=dot(dir,moonD),an=acos(clamp(ca,-1.,1.));
@@ -27,8 +27,8 @@ export default {
         t=mix(t,.4,.8*exp(-(an-moonR)/(moonR*.75)));}                                                                                                               // and round it the sky pales: a glow made of grain
       vec3 sp=dir*70.,ci=floor(sp);float hh=hsh(ci.xy+ci.z*17.3);if(hh>.972&&dir.y>.03){vec3 sc=normalize(ci+.5+(vec3(hsh(ci.yz+3.),hsh(ci.zx+5.),hsh(ci.xy+7.))-.5)*.6);float sz=(.45+.9*pow(fract(hh*77.),3.))*pxa*pxs;if(length(cross(dir,sc))<sz&&t>.6)return 0.;}   // stars: points of paper, a few bigger. fewer near the moon
       return t;}
-    float t=.035+.3*pow(clamp(el/1.25,0.,1.),1.15);
-    if(dir.y>.035){vec2 u=dir.xz/dir.y*.5;float c=vn(u*.42+3.)*.55+vn(u*1.1+9.)*.3+vn(u*2.9)*.15,cl=skyA.y;if(c>cl){float c2=vn((u+vec2(.5,.35))*.42+3.)*.55+vn((u+vec2(.5,.35))*1.1+9.)*.3+vn(u*2.9)*.15;return c2>cl+.045?.2:.0;}}   // clouds: flat paper shapes, few and low, a tone of grain on the side away from the sun
+    float t=.035+.125*skyA.w+.3*pow(clamp(el/1.25,0.,1.),1.15);   // skyA.w 1 (the default since owner.md 49, "too much blinding highlights"): the day sky carries a tone down to the horizon, and the far range with it; the clouds stay the paper
+    if(dir.y>.035){vec2 u=dir.xz/dir.y*.5;float c=vn(u*.42+3.)*.55+vn(u*1.1+9.)*.3+vn(u*2.9)*.15,cl=skyA.y;if(c>cl){float c2=vn((u+vec2(.5,.35))*.42+3.)*.55+vn((u+vec2(.5,.35))*1.1+9.)*.3+vn(u*2.9)*.15;return c2>cl+.045?.2+.1*skyA.w:.0;}}   // clouds: flat paper shapes, few and low, a tone of grain on the side away from the sun
     return t;}`,
   build(k) {
     const { T, num, TEAM, GR, DUSK, LAT, RAD, NIGHT, MOON, MOONI, scene, parts, layer, paintTex, sheetR, dr } = k;
