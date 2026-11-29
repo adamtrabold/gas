@@ -12,7 +12,7 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
     try { await p.goto(`http://localhost:${srv.address().port}/place/index.html?still${q && q !== '-' ? '&' + q : ''}#${hash}`, { timeout: 120000 }); await p.waitForFunction(() => document.title === 'done', null, { timeout: 600000 });
       await p.screenshot({ path: path.join(out, name + '.png') });
       const st = await p.evaluate(() => { const c = document.querySelector('canvas'), g = document.createElement('canvas'); g.width = c.width; g.height = c.height; const x = g.getContext('2d'); x.drawImage(c, 0, 0); const a = x.getImageData(0, 0, c.width, c.height).data; let w = 0, k = 0, n = a.length / 4; for (let i = 0; i < a.length; i += 4) { if (a[i] > 200) w++; else if (a[i] < 60) k++; } return { paper: w / n, ink: k / n, cost: window.cost(), stat: window.stat() }; });
-      console.log(name.padEnd(28), ((Date.now() - t0) / 1000).toFixed(0).padStart(4) + ' s', 'paper ' + (100 * st.paper).toFixed(1) + '%', 'ink ' + (100 * st.ink).toFixed(1) + '%', 'calls ' + st.cost.calls, 'drawn at ' + st.stat.drawnAt, errs.length ? 'ERRORS: ' + errs.join(' | ') : 'ok');
+      console.log(name.padEnd(28), ((Date.now() - t0) / 1000).toFixed(0).padStart(4) + ' s', 'paper ' + (100 * st.paper).toFixed(1) + '%', 'ink ' + (100 * st.ink).toFixed(1) + '%', 'calls ' + st.cost.calls, 'drawn at ' + st.stat.drawnAt, st.stat.moonHead != null ? 'moon ' + st.stat.moonHead + '/' + st.stat.moonEl : '', errs.length ? 'ERRORS: ' + errs.join(' | ') : 'ok');
     } catch (e) { errs.push(String(e).slice(0, 300)); console.log(name, 'FAILED', errs.join(' | ')); }
     if (errs.length) bad++; await ctx.close(); }
   await b.close(); srv.close(); process.exit(bad ? 1 : 0);

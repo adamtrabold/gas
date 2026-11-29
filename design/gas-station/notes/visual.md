@@ -1,6 +1,83 @@
 # Notes — product designer (visual)
 
-Last updated: after "grain, and the environment's first turn" (seventh visual designer). Committed by the orchestrator as it stood mid-turn; the wrap-up after that (an experiment removed, the viewer's plain background, these notes) is in the working tree. The owner has seen none of it.
+## Latest turn: the grain on the surfaces (eighth visual designer, after owner.md 49)
+
+He saw the grain station on his iPhone: "Day has too much blinding highlights. Night is gorgeous. Grain is right but it should be per surface not on top. I'm not interacting with something on paper. The objects are made of it… This is maybe too coarse still also." This turn answers that. It overrules the call below ("Anchoring: the grain is fixed to the paper"), which is now history. Nothing is committed by me; nothing is published.
+
+**What changed (all the default now):**
+1. **The grain is on each surface, in the world.** A speck is laid on the surface's own map in metres (`gM`, the same map its rust and stains use), so it stays on that place of the thing as you turn, walk and track.
+2. **Finer.** A speck is meant to be about 1.25 phone pixels (was 2 pixels, read between points, which made the 3 × 10 pixel worms the director measured). The road and open dirt keep a coarser grain (× 1.4) because their stuff wants it.
+3. **Day without the blinding highlights.** Sunlit surfaces keep a floor of tone; only the very brightest faces go to bare paper; the sky carries a tone down to the horizon, and the far range and far desert floor with it. The clouds are now the brightest shapes in the sky, by choice.
+4. **The old screen-fixed grain is kept for comparison:** add `screen` to any route (`#place-day-screen`, `#place-night-screen`, or `?screen`). It is pixel for pixel what he saw (checked with `frames-diff.py` against frames taken before the change: identical). The foot links keep the word.
+5. **No overlay texture.** Not needed (see "Overlay", below).
+
+### How surface grain works (the hard part)
+
+Two passes, as before: the material hands on a tone; the printer prints it. What is new is that the material also hands on **this point's grain**: a threshold, 0 to 1, in the blue channel of the picture (`gn` in `core/look.js`). The printer prints `ink = tone > threshold` (softened by `gsoft`). So the printer is still the one place tone becomes ink, but the pattern it compares against now belongs to the surface.
+
+- **The pattern:** the same blue noise as before (128 points square, made once at load; `BNZ` in `core/look.js`).
+- **Held to a size on the screen, at every distance, with no step:** the grain at a point is three octaves of that noise added together, each twice the size of the last, each weighted by how near its size is to the size a speck should be there (a smooth window, cos² over one and a half octaves either side). Walk in and a finer octave grows in as a coarser one fades: the specks you were looking at stay put and new ones come between them. There is no distance at which anything jumps. The size a speck should be is worked out from the distance and the angle (`m = distance × radians-a-pixel`; foreshortening `1/cos`), not from screen derivatives, so **turning in place changes nothing about the grain at all**, and there is no 2 × 2-pixel noise in the choice.
+- **Tone held exactly:** octaves are added as numbers spread round zero, normalised, and put back to an even 0–1 spread by a table built at load by doing the same sum in JS on many samples (`bnZt`). So a tone prints the same share of ink at every distance and mid-way between octaves. Then one more table (`ect`) bends the tone by the curve the screen grain actually printed (its `gcomp` squeeze), so **night prints the same amount of ink as before**: measured on the arrival frame, wall 62.0 → 62.4 % ink, open ground 66.3 → 67.1 %, sky 88.7 → 86.6 %, canopy 90.9 → 89.2 %.
+- **No lattice:** each octave is turned by the golden angle from the last. Unturned, the octaves' grids lined up and a criss-cross lattice showed in the moon's glow (found in a still, fixed, checked).
+- **Steep angles** (the ground looked along): a speck is never allowed under `gvmin` (.55) pixels across the foreshortened way, so it stretches a little along the ground rather than sparkling. Past `gan0`–`gan1` (1/cos 3 to 9: open ground from about 5 m to 15 m from your feet) and past `gd0`–`gd1` (45 to 75 m) the grain goes over smoothly to:
+- **The directions' grain**, for the far ground, the sky and the far land, which have no surface (`skyZ`): the same octave stack laid on the directions round you (compass and height near the horizon, a flat map looking up). It turns with the world when you turn (stars and moon too) and, being at the horizon, hardly needs to travel when you walk. The material and the printer compute it identically, so the ground runs into the sky with no seam. The compass reading jumps behind you, to the south; a second reading takes over across that line, checked (`surf-seam-check` looks straight at it: nothing). Looking straight up, a flat map takes over above 50–65° of height.
+- **Edges and wear are unchanged:** no outlines; shadows, form, matter and paper as before.
+
+### Dials (query)
+
+`gpx` (pixels a speck, 1.25 at 3×, 1.1 at 2×, 1 at 1×), `gco` (the coarse stuffs' factor, 1.4), `gvmin` (.55), `gan0`/`gan1` (3/9), `gd0`/`gd1` (45/75 m), `gsoft` (.05), `gcomp` (.62, the old curve kept through `ect`). Day: `dfloor` (.14, tone floor in sun), `dex` (1.3, the light's reach), `dhi0`/`dhi1` (1.25/1.45, where the brightest go to paper), `farday` (.2, far desert floor by day). The sky's day tone is in `elements/sky.js`, behind `skyA.w`. A material may set its own `grainK`. With `screen` all of these are ignored and the old dials (`gpx` 2, old day) apply.
+
+### Measured (emulated iPhone 14, true density, software renderer)
+
+**Does a world point keep its grain?** `surf-hold.js`: 4,000 fixed points per band of open ground (from the arrival, looking down 12°) and on the station's front wall from 5 m; ink at each point read over a 3 × 3 pixel patch exactly where the point lands, before and after a move. "Alike" is the correlation of the two readings over all points: 1 = every point kept its grain, 0 = new grain at every point.
+
+| | still | 3 cm forward | 3 cm sideways | turn 0.3° | 0.5 m forward | walking, frame to frame |
+|---|---|---|---|---|---|---|
+| Surface grain, wall 5 m, night | 1.00 | .92 | .92 | .95 | .86 | .92 |
+| Surface grain, ground 3–5 m, night | 1.00 | .63 | .93 | .57 | .58 | .66 |
+| Surface grain, ground 9–16 m, night | 1.00 | .83 | .64 | .89 | .61 | .82 |
+| Screen grain, wall 5 m, night | 1.00 | .65 | .55 | .55 | .50 | .64 |
+| Screen grain, ground 3–5 m, night | 1.00 | −.04 | .07 | .12 | .07 | −.04 |
+| Screen grain, ground 5–9 m, night | 1.00 | .50 | .11 | .20 | .12 | .47 |
+
+Read plainly: on a wall the grain now rides with the thing (.92–.95, against .50–.65 for the screen grain, whose score there comes only from the wall's own coarser matter, which was always on the wall). On the ground it holds less well in this measure (.57–.93), and the turn shows why: a turn changes nothing in the grain's sums, so the loss there is all from re-sampling a speck that is about one pixel tall on foreshortened ground at a new fraction of a pixel. That is the floor of any grain this fine; it is not crawl, but whether the eye reads it as a living tooth or as fizz on the ground is for his phone. (The screen grain's far-ground "forward" scores look good only because far ground barely moves on the screen, and its day ground was blank paper, so its day rows mean nothing; they are in `surf-hold.js`'s output, not here.)
+
+**Shimmer while moving:** the "walking" column is a 1.8 m/s walk, 3 cm a frame: mean change of ink at a point frame to frame 5–10 % (surface) against 17–24 % (screen) on the ground near you; 5.3 % on the wall.
+
+**Night kept:** ink shares above, and `surf-pair-night-before` / `-after` from the same stand.
+
+**Day:** share of the arrival frame in 8 × 8-pixel blocks that are bare paper: **65 % → 5 %**. Ink in the frame 7 % → 27 %. `surf-pair-day-before` / `-after`.
+
+**Cost:** draw calls and triangles unchanged (171 by day, 219 at night at the arrival; `#fps`/`window.cost()`); the change is all per pixel: the material does 3 noise reads + 1 table read per pixel (6 + 1 where it goes over to the directions' grain, a band of the frame), the printer 1 table read for surfaces (the screen grain's 1 noise read is gone there) and 3–6 for the sky. Time a frame, software renderer (`window.bench`, only ratios mean anything): place by day 3.92 s against 3.88 s with `screen` (+1 %); place at night 4.21 s against 4.21 s; together at night 7.43 s against 7.78 s. So no measurable cost here, where geometry and shadows dominate; on a phone GPU at 3.5 million pixels the extra 4–7 texture reads a pixel are what to watch. If it is slow: `gd0`/`gd1` and `gan0`/`gan1` narrow the band that pays for two grains; `msaa=2` first, as before.
+
+### Overlay (his "more subtle overlay texture if necessary")
+
+Not added. With grain on every surface and on the sky, there is nowhere a still screen texture would add tone that isn't already carried; and anything fixed to the screen brings back exactly the "paper on top" he rejected. If his phone shows the surfaces read as too clean in motion, the switch to try first is a faint paper tint in real grey already in the printer (`grey`), not a grain.
+
+### What isn't good
+
+- **Ground near you, at night:** the busiest part of the frame (moonlit dirt near 67 % ink, coarse grain). It is quieter than the screen grain but still the loudest thing there. The director's fix 3 (take night's open ground well away from half tone) is not done: it is a tone change, and "Night is gorgeous" said leave it.
+- **The far ground looked along** slides a little as you walk (it is on the directions there, past about 15 m). Measured nothing about it.
+- **The breathing between octaves** (finer specks coming in as you near a thing) is smooth in the sums; whether the eye catches the in-between as a soft texture change is not known.
+- **Sunlit slab by day** is still the palest large thing (a pale stuff in full sun). It now carries a light grain; if he still finds it bright, `dfloor` up.
+- Round things with a seam in their map (posts) show the grain's seam the same way their rust does.
+- The building is still the blank box; the sign still hidden. Not touched.
+
+### Only his iPhone can show
+
+Whether the grain reads as made of the thing as he turns, pinches and tracks; whether the ground near him fizzes; whether 1.25 pixels reads as tone like DKNG or still as grain; frame rate (per-pixel work went up); heat.
+
+### Evidence stills (`concepts/stills/`, all at true density)
+
+`surf-arrive-day`, `surf-arrive-night`, `surf-pumps-day`, `surf-canopy-night`, `surf-moon`, `surf-ground-along`, `surf-seam-check` (looking south, at the compass seam), and the pairs from one stand (the arrival): `surf-pair-day-before`/`-after`, `surf-pair-night-before`/`-after` (before = `#…-screen`).
+
+### Files touched
+
+`core/look.js` (surface grain, day curve), `core/printer.js` (prints against the surface's grain; sky grain), `elements/sky.js` (day sky tone, behind `skyA.w`), `core/routes.js` (one line: the foot links keep `screen`; builder's file, the smallest change that keeps the comparison usable), new scripts `surf-shots.js`, `surf-hold.js`.
+
+---
+
+Earlier, after "grain, and the environment's first turn" (seventh visual designer). Committed by the orchestrator as it stood mid-turn; the wrap-up after that (an experiment removed, the viewer's plain background, these notes) is in the working tree. The owner has seen none of it.
 
 Read first: `owner.md` 44 to 46 (they changed the look), `inspo/26`–`30` and `inspo/dkng-mezzo/` (his grain reference), `concepts/look-judge-2.md` (real light wins), `lights.md`, `concepts/controls.md`. `concepts/look-notes.md` is the short version of this file.
 

@@ -1,8 +1,75 @@
-# Look notes — grain, and the place in its desert
+# Look notes — grain on the surfaces
 
-Visual designer. Short on purpose. The owner judges the prototype itself, `sketches/place/index.html`, on his iPhone. The long version is `notes/visual.md`.
+Visual designer. Short on purpose. The owner judges the prototype itself, `sketches/place/index.html`, on his iPhone. The long version is `notes/visual.md` ("Latest turn").
 
-## What changed this turn
+## What changed this turn (after owner.md 49)
+
+| His words | What was done | See |
+|---|---|---|
+| "Grain is right but it should be per surface not on top… The objects are made of it" | The grain is laid on each surface's own map in metres and stays on the thing as you turn, walk and track. Its size is held on the screen by blending octaves of one blue noise smoothly with distance, so nothing jumps. The sky, far land and far ground take the same grain laid on the directions round you | `surf-arrive-night`, `surf-canopy-night`, `surf-moon`, `surf-ground-along` |
+| "Night is gorgeous" | Same light, same tones: the surface grain prints through the curve the old grain really printed. Ink at the arrival: wall 62.0 → 62.4 %, ground 66.3 → 67.1 %, sky 88.7 → 86.6 % | `surf-pair-night-before` / `-after` |
+| "This is maybe too coarse still also" | A speck is about 1.25 phone pixels (was 2, read as 3 × 10 pixel worms). Road and open dirt keep a coarser grain (× 1.4) | `surf-canopy-night` beside `inspo/26` |
+| "Day has too much blinding highlights" | Sunlit things keep a floor of tone; only the very brightest faces go to bare paper; the sky has a tone to the horizon; the clouds are the brightest shapes. Bare paper in the arrival frame 65 % → 5 % (8 × 8-pixel blocks) | `surf-pair-day-before` / `-after`, `surf-pumps-day` |
+| "Maybe… a more subtle overlay texture if necessary" | Not added: everything already carries grain, and a screen-fixed texture is the "paper on top" he rejected | `notes/visual.md`, "Overlay" |
+
+**To compare with what he saw:** add `screen` to any route: `#place-day-screen`, `#place-night-screen`. It is pixel for pixel the old screen-fixed grain and old day (checked).
+
+## Each default
+
+- **Grain:** on the surface, about 1.25 pixels a speck at 3× (1.1 at 2×, 1 at 1×); road and dirt × 1.4; goes over to the directions' grain on ground seen edge on (from about 5 to 15 m from your feet) and past 45 to 75 m.
+- **Day:** sunlit tone floor .14; bare paper only for the brightest faces; sky .16 at the horizon to about .46 overhead; far range .26; far desert floor .2.
+- **Night:** unchanged (moon and canopy lamp; tones as before).
+- Moon, arrival, world's edge: unchanged.
+
+## Measured (emulated iPhone 14, true density)
+
+**Does a point of the world keep its grain?** (`surf-hold.js`; correlation of the ink at 4,000 fixed points before and after a move: 1 = same grain, 0 = new)
+
+| | 3 cm forward | 3 cm sideways | turn 0.3° | walking, frame to frame |
+|---|---|---|---|---|
+| Surface grain, front wall 5 m | .92 | .92 | .95 | .92 |
+| Screen grain, front wall 5 m | .65 | .55 | .55 | .64 |
+| Surface grain, ground 3–5 m | .63 | .93 | .57 | .66 |
+| Screen grain, ground 3–5 m | −.04 | .07 | .12 | −.04 |
+
+On the ground the grain is about one pixel tall, and re-sampling it at a new fraction of a pixel is the floor of what any grain this fine can score (a turn changes nothing in the grain's sums yet scores .57). Change of ink at a point while walking, frame to frame: 5–10 % on the ground and 5 % on the wall, against 17–24 % for the screen grain.
+
+**Cost:** draw calls and triangles unchanged (171 day, 219 night). Per pixel: 3 noise reads + 1 table read in the material, more in a band where it goes over to the directions' grain; the printer about the same as before. Frame time here (software renderer, so only ratios mean anything): place by day 3.92 s against 3.88 s with `screen` (+1 %); at night 4.21 against 4.21 s; together at night 7.43 against 7.78 s. On a phone's GPU the extra texture reads are the cost to watch; not measured on a phone.
+
+## Not good yet, or not real
+
+- Moonlit ground near you is still the busiest part of the night frame.
+- Far ground looked along sits on the directions' grain, so it slides slightly as you walk.
+- The sunlit slab is the palest big thing by day (pale stuff in full sun); now a light grain, not paper.
+- Unchanged from before: the building's blank box, hidden sign, scrub tufts, clouds' shapes, moon's seas, walk-through poles.
+
+## Only his iPhone can say
+
+- Whether the objects now read as made of grain as he turns, pinches and tracks.
+- Whether the ground near him fizzes in motion.
+- Whether 1.25 pixels reads as tone like DKNG.
+- Frame rate: the work per pixel went up.
+
+## Stills kept as evidence (true density)
+
+`surf-arrive-day`, `surf-arrive-night`, `surf-pumps-day`, `surf-canopy-night`, `surf-moon`, `surf-ground-along`, `surf-seam-check`; pairs from the arrival stand: `surf-pair-day-before`/`-after`, `surf-pair-night-before`/`-after` (before = `#…-screen`). Earlier `env-*` and `night-*` stills show the screen grain.
+
+## The one question for him
+
+> The grain is now on the things themselves, finer, and the day is less bright. Walk around a bit: do the things feel made of it now?
+
+## Routes
+
+- `#place` (default), `#together`, `#pump`, `#slab`; add `-day` or `-night`. Add `-screen` for the old screen-fixed grain.
+- `#view-pump`, `#view-slab`, `#view-canopy`; add `-night`.
+- The dots he saw, for comparison only: `#together-dots-day`, `#together-dots-night` (dark dots), `#together-dots-night-light` (light dots).
+- Older hands: `#team-…`, `#team-lines-…`, `stipple-…-dots`. Add `-debug` for the controls readout, `-fps` for the frame-rate readout.
+
+---
+
+# Before this turn: grain, and the place in its desert (kept for history)
+
+## What changed that turn
 
 | | What was done | See |
 |---|---|---|
