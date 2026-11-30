@@ -3,6 +3,14 @@
 Kept by the orchestrator. One line per item: what, why, who, state. Newest decisions from the owner are in `owner.md`; this is the work that follows from them.
 States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what) · LATER · DONE.
 
+## Now (owner §50)
+
+- Interior: blueprint options (floor plans) for him to choose between. Nothing rendered before he picks. — systems designer
+- The distance: what's out there beyond the lot (far land, mesas, mountains, sky, clouds, what's on the horizon), as options. — visual designer
+- The neon sign: drawn options from `elements.md` element 5, his three photos and the article. — visual designer
+- Then: director's check, on the site as pictures with text, one question at a time.
+- Director's leftovers on the grain (look-judge-4.md "Second look"): wall vs low sky by day, dirt patches reading as stains, flat sky overhead, dirt texture day-only, bare lit slab at night.
+
 ## The look (the hand)
 
 - DONE (unchecked by him) — **Fine grain instead of dots**, day and night, on everything drawn so far, moon included. Owner 44–46: dark dots "too gritty", light dots "moire bad", "inconsistent distracting edges", moon dots "way too large… subtle and nice", grain like DKNG ("this is how ill be redrawing it"). In the prototype. Grain is fixed to the paper, not the world (designer's call; director ruling).

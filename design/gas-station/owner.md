@@ -416,6 +416,13 @@ Asked: looking at the station by day and at night, is this the right direction f
 
 (Settled: grain is the hand — "Grain is right"; "Night is gorgeous". To change: the grain must belong to each surface, in the world — "The objects are made of it" — not sit on the screen like paper over the picture; this overrules the designer's call, accepted by the director, to fix the fine grain to the paper. A subtler screen overlay texture is allowed only as a secondary layer if needed: "objects first". Day has too many blinding highlights — too much bare bright paper. The grain is "maybe" still too coarse. "Let's just start with texture": texture is the place to begin.)
 
+## 50. Surface grain seen; what's next (verbatim)
+
+Asked: do the things feel made of the grain now? —
+"This is looking so much better/good. I want to think about the environment more now - specifically the distance. As well as the interior of the station and the neon sign. For the interior I want to see some blueprint options before we render anythkng"
+
+(The surface grain is accepted as much better. Next, three things: the environment, specifically the distance; the interior of the station; the neon sign. For the interior: blueprint options first — floor plans to choose between — and nothing rendered until he has picked.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
