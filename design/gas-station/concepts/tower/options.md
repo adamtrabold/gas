@@ -12,6 +12,6 @@ Most of the time nothing happens. Every forty seconds or so, at random, the tip 
 
 ![A bolt and its waves, held still](tower-night-bolt.png)
 
-![Up close](tower-view-day.png)
+![Up close at night, with a bolt](tower-view-night-bolt.png)
 
 Is this the tower, and are the bolts and waves subtle enough?

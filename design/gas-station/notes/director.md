@@ -207,3 +207,10 @@ Read these before judging anything.
 - **Cuts:** (1) the "tower out back throws a bolt" from "Static in the bulbs" (an invented sci-fi gimmick, funny); (2) drop "A flasher that has lost its order" (five parts, five timers: doing too much, like the buildings).
 - **Best:** "turns in the wind", the arrow pointing at the door only when the air is still.
 - **Correction:** cut 1 is withdrawn. The radio tower with cartoon bolts is the owner's (§53), so the bulbs flashing with its bolts stay. Only the flasher is dropped. Lesson: check owner.md for the newest section before calling something invented.
+
+## Radio tower, 2026-11-30 (`concepts/tower/judge.md`)
+
+- **Verdict: yes, with `tower-view-day` replaced** (62 % bare paper, the old blinding day, a grainless hut), then send without another look.
+- In the place it is right. It rises over the roof by day; at night only the caged beacon blinks. The bolt is a flat paper zigzag and the waves are grain arcs. Night is kept: the bolt lights the lot for a moment (75.5 % to 64.2 % ink), and the sky is unchanged.
+- **Next:** bigger or more rings so it reads as his Frankenstein tower by day, not a utility mast. Leave the 40 s frequency dial for his phone (maybe 60–90 s).
+- **Calibration:** check every still in a set for the day curve. Close-up and viewer stills can slip back to the old look.
