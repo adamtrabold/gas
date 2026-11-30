@@ -20,7 +20,7 @@ export default {
     const P = [], U = [], I = [], quad = (ax) => { const b = P.length / 3, q = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]; q.forEach(([s, t]) => { const p = ax === 0 ? [0, s, t] : ax === 1 ? [s, 0, t] : [s, t, 0]; P.push(...p); U.push(s + .5, t + .5); }); I.push(b, b + 1, b + 2, b, b + 2, b + 3); };
     [0, 1, 2].forEach(quad); const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); geo.setIndex(I);
     tw = new T.Mesh(geo, new T.MeshBasicMaterial({ color: 0, map, alphaTest: .5, side: T.DoubleSide })); tw.castShadow = true; tw.frustumCulled = false; tw.visible = false;
-    tw.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: smap, alphaTest: .5, side: T.DoubleSide });
+    if(0)tw.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: smap, alphaTest: .5, side: T.DoubleSide });
     scene.add(tw); next = 30 + 90 * rnd();
   },
   frame(k, you) {

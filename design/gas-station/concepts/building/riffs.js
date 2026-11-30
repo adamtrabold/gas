@@ -156,7 +156,6 @@ riffs.push({
       g.glass(-5.8, .5, -1.0, 2.6, 3); g.glass(-5.8, 2.6, -1.0, 3.25, 3);
       g.glass(-.6, .02, .6, 2.25, 1); g.glass(-.6, 2.25, .6, 3.25, 1);
       g.glass(1.0, .5, 6.8, 2.6, 3); g.glass(1.0, 2.6, 6.8, 3.25, 3);
-      g.text(3.9, 2.93, 'HIS NAME', { fs: 17, bold: true });
       // the wing: a raked triangle standing on the roof, leaning out past the corner
       g.poly([[2.4, 4.05], [7.0, 4.05], [8.2, 8.7]], { layer: 'mid', sw: 3 });
       g.line([[3.8, 4.05], [7.95, 7.75]], { sw: 1.5, layer: 'mid' });

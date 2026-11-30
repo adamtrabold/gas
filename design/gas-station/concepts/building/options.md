@@ -4,11 +4,13 @@ You said: "I do know I want more glass and definitely at least one bay. I also a
 
 These are riffs for you to steal from. Each one shows the front, the floor plan, and a cut through the ceiling with the real lights. All four keep today's footprint. Anything not from you or your pictures is PROPOSED.
 
+In all four, a real bay door replaces the painted one, so the pumps and canopy shift over, and some roofs rise to about 6 m. This changes the view you know when you arrive.
+
 ## 1. Roof that runs on out
 
 ![Roof that runs on out](riff-1.png)
 
-The flat roof just keeps going out over the pumps on stepped columns, with a glass office and a name on the glass, like the Richfield. The black tile and the porthole door come from the bar miniature. The leaning wing wall and the ceiling, a grid with a tube in every square, are PROPOSED.
+The flat roof just keeps going out over the pumps on stepped columns, with a glass office, like the Richfield. The black tile and the porthole door come from the bar miniature. The leaning wing wall and the ceiling, a grid with a tube in every square, are PROPOSED.
 
 ## 2. One long blade
 
