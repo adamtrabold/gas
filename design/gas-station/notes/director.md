@@ -268,3 +268,9 @@ Read these before judging anything.
 - **Calibration:** the saucer keeps coming back in a new place (rim, oval, now the base plank). Check each seed for a dome on a disc before anything else. A base is the shadow side of the domes, not a separate layer.
 - **Not blocking:** three equal banks in one row on every seed; vary size, height and overlap later. Cloud shade on ranges off behind the word.
 - **Placing:** arrival day 8 (9 once fixed), night 9, looking up 8.5.
+
+## Clouds, fifth look, 2026-11-30 ("Clouds, fifth look" in `concepts/distance/judge.md`)
+
+- **Verdict: reject this version; flat stays default; I look again.** The four fixes were made literally (no base past domes, no stripes, no flecks, night 84.5 % unchanged), but the banks became the ☁ icon: round puffs on a flat bottom, round end knobs, an offset drop-shadow line, mostly one tier. Worse dimension than the round before, and a cartoon read.
+- **Fixes:** restore two-to-three-tier height (last round's s5/s9 stacks); lopsided, tapering ends, no symmetric or repeated profile; dark tone inside the outline, never an offset strip; never one lone bank at a slot handover.
+- **Calibration:** a fix aimed at one defect can delete the asked-for quality. Re-check the owner's sentence ("dimension") on every re-shoot, not only my fix list. Three tells for clip-art clouds: flat bottom with round end knobs, symmetry, an offset dark line under.

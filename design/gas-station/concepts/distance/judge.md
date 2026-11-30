@@ -144,3 +144,24 @@ Stills only, each at true size (1170 × 1992), with crops of the cloud band: `cl
 **Re-shoot after the fixes:** the same five seeds, arrival by day and night, plus `up-day-s3` and `-s9`. If the bases sit inside the domes and no edge is straight, it goes to him as the candidate.
 
 **Placing (private):** arrival by day 8 now (9 once the planks go), at night 9, looking up 8.5.
+
+### Clouds, fifth look: after the four fixes (2026-11-30)
+
+Re-shot stills, at true size with crops: `clouds2-arrive-day-s1/3/5/9/13`, `-arrive-night-s1/3/5/9/13`, `-up-day-s3/s9`, `-up-night-s3/s9`, `-compare-day`, and the new `clouds2-later-day-s3` and `-s13`.
+
+**Verdict: reject this version. Keep the flat clouds as default. Nothing goes to him, and I look again.**
+
+**What the designer claims is true.** No base runs past its domes. The bases no longer stack into stripes over the ranges. The floating flecks are gone. Night was not darkened: I measured sky top 98.7 % and the whole frame 84.5 % on all five seeds, against 84.8 for the approved night. Night banks are quiet, soft mounds.
+
+**But the fixes cost the thing he asked for.** The banks are now the cloud icon (☁): a row of round puffs on a ruler-flat bottom, a small round knob lifted at each end, and a thin dark line offset under the whole shape like a drop shadow. `clouds2-up-day-s3` and `clouds2-later-day-s3` show it plainest: one symmetric clip-art cloud alone in the sky, the first thing he would see in that minute. `-arrive-day-s13`, `-s9` and `-later-day-s13` are rows of three small weather-app clouds. The piled volume of last round's best banks (s1 middle, s5 left and middle, s9 right: tall stacks of domes) is gone. The banks are lower and smaller, and most are one tier of puffs. That is less dimension than the previous round, and the cartoon read is the "funny" he ruled out ("liminal not funny"). He would see this as a cartoon before he could judge depth.
+
+**What to change (keep this round's gains):**
+1. **Bring back the height.** At least one bank per frame stacked two or three tiers, the tallest dome well above the rest, as last round's s5 and s9 did, and as on the RKO card. Fewer, bigger banks, not three small ones.
+2. **No icon silhouette.** Don't lift the end domes into round knobs level with the base. Let each end step down through smaller, lower domes into the base, so the outline is lopsided and tapers. No two banks in a frame with the same profile, and no bank symmetric about its middle.
+3. **No drop-shadow line.** The dark tone must sit inside the cloud's outline, as the shaded lower part of the domes, never as a separate dark strip offset below the white. That strip is the old dark rim in another form.
+4. **Keep:** bases inside the domes, no stacking, no flecks, night as measured, range shade on.
+5. **Slot handover:** never leave one lone bank in the arrival frame (`-later-day-s3`). Bring the next bank in before the last one leaves.
+
+Re-shoot the same set, plus `later-day-s3` and `-s13`. If it passes, the stills for his page will be day arrival, one night arrival, and one later-day still. I'll choose them then.
+
+**Placing (private):** arrival by day 7 (down from 8: cartoon read), night 8.5, looking up by day 6.5.
