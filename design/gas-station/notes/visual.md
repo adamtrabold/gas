@@ -1,5 +1,15 @@
 # Notes — product designer (visual)
 
+## Near and far (after owner.md 66), behind `depth1`, `depth2`, `depth3`
+
+- **State:** three candidates, each behind its own word. Without one, every shader is the same text (proved pixel-identical against a tree without my files). Files: `core/look.js` (`DEPTH`, `dszF`), `core/printer.js` (`AIRG`), `elements/distance.js` (`SKYG`; cloud gating untouched). The foot links do not carry the words: the orchestrator would add them in `core/routes.js`. Nothing committed.
+- **depth1, his idea:** grain size follows distance (x2 near, x0.85 far, sky too). It restores the texture-gradient cue, but at true size the near ground is clumpy, close to the old "too coarse". The far end can't get finer than about 1 px. It does not swim more when moving (flips 6.9 % against 8.3 % per 7 cm step).
+- **depth2, my pick:** the air. A pale night band at the horizon (a lit backdrop), ranges stepped darker toward you, and surfaces pulled toward the air's tone with distance (night from 15 m, day only past 65 m so the tower keeps its day drawing). The tower now reads at night as a pale lattice. Night is slightly darker overall (arrival 83.7 → 84.8 %; top 98.4 → 99.0, middle 87.4 → 91.2, near ground 73.6 unchanged).
+- **depth3:** depth2 plus the size change at x1.4.
+- **Page for him:** `concepts/depth/options.md`. Detail, sources, dials, ink and motion tables: `concepts/depth/research.md`. Stills: `concepts/depth/depth-*.png`.
+- **Short of it:** low clouds lose contrast in the band. Lit things at 30–40 m are a little greyer. Near ground against the lot is still close from the arrival. Frame rate on his phone is not measured.
+- **Next:** his answer. If it's 2, consider a small near/middle step (the lot against the near ground) next.
+
 ## Clouds, fourth try: built, not thresholded (behind `#…-clouds`; judge.md third look)
 
 - **State:** the default is still the flat clouds, pixel-identical (place-day and place-night checked). The new clouds are behind the word `clouds` only. Only `elements/distance.js` was touched. Nothing is committed.
