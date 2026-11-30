@@ -195,3 +195,15 @@ Read these before judging anything.
 - **Behind a word until fixed:** (1) the boulders, which by day are smooth, near-bare-paper blobs and at night faceted low-poly blocks, so give them surface grain and day tone like the slab; (2) the tumbleweed's shadow, which floats away from the ball and reads as a hole. Once both are re-shot they join without another look.
 - Don't show him the clouds-overhead or tumbleweed stills until then; adjust the two lines in `options.md`.
 - **Private placing:** day 9, night 9, middle ground 6.5.
+
+## Building riffs round two, 2026-11-30 ("Round two" in `concepts/building/judge.md`)
+
+- **Verdict: yes.** Three quiet riffs, each the standing box with one gesture: the right amount, and still enough to react to. One wording fix: "Same height" is not true of riff 3 (5.2 m corner).
+- **Lesson:** "doing too much" meant one gesture per building, not none.
+
+## Sign riffs round three, 2026-11-30 ("Round three" in `concepts/sign/judge.md`)
+
+- **Verdict: no, not yet; two cuts, then send without another look.** Chance is the idea in four strong riffs (never whole, wind, failed lamps, real moon). Each is an object worth having even if nothing moved. Script "Adam" with block TRABOLD reads well.
+- **Cuts:** (1) the "tower out back throws a bolt" from "Static in the bulbs" (an invented sci-fi gimmick, funny); (2) drop "A flasher that has lost its order" (five parts, five timers: doing too much, like the buildings).
+- **Best:** "turns in the wind", the arrow pointing at the door only when the air is still.
+- **Correction:** cut 1 is withdrawn. The radio tower with cartoon bolts is the owner's (§53), so the bulbs flashing with its bolts stay. Only the flasher is dropped. Lesson: check owner.md for the newest section before calling something invented.

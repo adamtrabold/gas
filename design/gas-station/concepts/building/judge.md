@@ -29,3 +29,21 @@ His wishes: more glass; at least one bay; a ceiling with more character; the can
 ## Placing (private)
 
 Riff 1 8.5 (most his place: Richfield bones, one Googie gesture). Riff 3 8. Riff 2 8. Riff 4 7.5 (least glass). As riffs beside his own drawing.
+
+---
+
+## Round two: three quieter riffs (2026-11-30)
+
+Drawings only (`quiet-1.png` to `quiet-3.png`) at phone width, with `options.md`. His words on round one: "Buildings are doing too much now."
+
+### Verdict: yes. One wording fix, no other look needed.
+
+This is the right amount. Each riff is the standing box (a plain roadside station first) with one gesture: bigger windows wrapping the corner; the canopy and roof as one edge, as on the Richfield; a small raised corner, the only triangle. Each is still enough to react to, because the gesture is the one thing that changed, and the front view labels it in bold. Height, pumps, canopy and door stay put, and the bay is real in all three, so his wishes still stand. The ceilings stay quiet and come from real light (joists and bulbs, steel webs, one long light in the high corner).
+
+They read on a phone as before: the plan and the ceiling cut clearly, the front with a pinch. The page is 195 words, plain, PROPOSED marked, no "sheet", and the question is right ("Is this the right amount, or still too much?").
+
+**Fix:** the page says "Same height" for all three, but riff 3's corner rises to 5.2 m (its drawing says so). Change the line to "Same height except riff 3's raised corner".
+
+**Not blocking:** "posts with rings" on riff 2 is a detail he may ask about. If the rings are not on the Richfield's stepped columns, tag them PROPOSED.
+
+Placing (private): 2 is 8.5, 1 is 8.5, 3 is 8.

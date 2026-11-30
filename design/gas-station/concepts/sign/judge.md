@@ -62,3 +62,34 @@ Two things keep them safe or off his rule.
 ### Placing (private)
 
 Radio mast 8.5, decades 8.5, moon 8, marquee 7.5, globe 7.5, rocket 6 (drop). As riffs to set beside his own drawing, not as scores to defend.
+
+---
+
+## Round three: six riffs with chance in them (2026-11-30)
+
+Drawings only (`riff3-1.png` to `riff3-6.png`, each a lit drawing and a strip of four states) at phone width. His words: "let's keep pushing the creativity and bring some of the randomness principles even but also trying Adam Trabold".
+
+### Verdict: no, not yet. One cut (the flasher), then send without another look. (Cut 1 withdrawn: the tower is his, §53.)
+
+This is more creative than round two, not just more complicated, in four of the six. In those, chance *is* the sign's idea, and each ties to something the place already has:
+- **never whole the same way twice:** a nightly draw of dark letters;
+- **turns in the wind:** the brush's wind turns the arrow, which only points at the door when the air is still. The most liminal of the six;
+- **painted letters under lamps:** failed lamps one night, back the next;
+- **the real moon:** the neon moon lit as much as tonight's moon, his "always epic" moon made true.
+
+Each is an object he could love with nothing moving: a leaning mast of mismatched boxes, a pinched panel with a board on chains, huge painted letters under gooseneck lamps, a moon over the name.
+
+"Adam Trabold" in two voices reads well: script "Adam" against block or display TRABOLD (1, 3, 5, 6). That is the lettering lesson from round two, learned. The state strips are small at phone width, but the captions under them carry the idea ("one night ADAM nearly dark", "still: points at the door"). The page is 301 words, plain, every riff PROPOSED, and the question lets him mix. Good.
+
+**Cuts:**
+1. ~~Static in the bulbs: take out the bolt~~ **Withdrawn.** The tower and its "cartoon lightning bolts… randomly" are his (owner.md §53, being built as its own element). Bulbs that flash when his tower throws a bolt tie the sign to his own idea: keep it as drawn.
+2. **Drop "A flasher that has lost its order".** Five pieces (starburst, disc, tiles, arrow, a box) on five timers, mostly dark in its own picture, with the "Adam" disc barely visible. This is the building fault again: doing too much. Its one good thought, pieces lit out of order, already lives in riffs 1 and 5. Five riffs is plenty.
+
+### Not blocking
+
+- Riffs 1 and 5 are the same idea (parts of the name fail by chance) in two forms. Fine: one in boxes, one in paint.
+- The shooting-star arrow carries over from round two. Fine; it is now the random part.
+
+### Placing (private)
+
+The wind 9, the moon 8.5, the painted letters 8.5, never whole 8, static 8 (it ties to his tower), the flasher 6.5 (drop).

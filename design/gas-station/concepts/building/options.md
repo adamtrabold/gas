@@ -2,7 +2,7 @@
 
 You said: "Buildings are doing too much now." Before that, you asked for "more glass and definitely at least one bay … something more vibey ceiling wise. Canopy needs to be connected, and maybe an angled googie triangle thing on the right side? Idk."
 
-Pulled back: each one is now the box that stands, with one change. Same height, pumps and canopy where they are, and the painted garage door becomes a real bay. Anything not from you is PROPOSED.
+Pulled back: each one is now the box that stands, with one change. Same height (only the raised corner in the third goes up, to 5.2 m), pumps and canopy where they are, and the painted garage door becomes a real bay. Anything not from you is PROPOSED.
 
 ## 1. Bigger windows
 
