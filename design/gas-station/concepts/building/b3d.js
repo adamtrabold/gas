@@ -1,8 +1,7 @@
-// Round four: the A. Three takes on one idea (owner.md §64): a solid raked triangle that carries past the right end and
-// cuts into the building. Each picture: front view, view from the right end, and a three-quarter view from the arrival side.
-// The views are computed in 3D (three.js in headless Chromium, used here only as a drawing tool) so that what is behind the
-// A is really hidden: fills come from a rendered image; every edge is then tested against a depth/ID pass and drawn as SVG,
-// solid where seen, dashed white where it passes behind the black A. Run: node a3d.js && node render.js
+// Round five (owner.md §68, §69): take one moved back. The canopy stays; the raked triangle no longer rises off it but cuts
+// into the building's roof behind it, passes the right end, and its right edge comes back onto the building's back right corner:
+// b-1 lands on the top of that corner, b-2 runs on down it. Same machine as a3d.js (round four): fills from a three.js render,
+// edges tested against a depth/ID pass, solid where seen, dashed white behind the black. Run: node b3d.js && node render.js
 const fs = require('fs'), http = require('http'), path = require('path');
 const { chromium } = require('playwright');
 const { picture, setScale } = require('./riffs.js');
@@ -57,14 +56,14 @@ const beam = (p, q, w = .4, id = 2) => ({ t: 'beam', p, q, w, fill: 'k', id });
 const TAKES = [];
 // b-1: the foot on the back corner of the roof (his words read literally: on the building, off the ground)
 TAKES.push({ file: 'b-1.svg', title: 'Take one, moved back', sub: ['It cuts into the roof behind the canopy, passes the', 'right end, and lands on the back corner of the roof.'],
-  build(sc) { sc.S.push(plate([[0.6, 16.5, ZB + .2], [9.8, 20.4, 7.6], [B.x1 + .15, B.n1 + .15, ZT]], .35)); },
+  build(sc) { sc.S.push(plate([[0.6, 16.6, ZB + .5], [9.8, 20.4, 7.6], [B.x1 + .15, B.n1 + .15, ZT]], .35)); },
   base: {},
   stands: 'a steel frame clad in metal and rendered like the walls, its base let into the roof and its foot fixed to the back corner of the roof, over the corner of the walls.',
   canopy: 'untouched, with both posts back. The point stands behind it, clear of it.',
   front: [[10.0, 8.05, 'point at 7.6 m', 'end'], [13.3, 3.2, 'foot on the back', 'end'], [13.3, 2.55, 'corner of the roof', 'end']] });
 // b-2: the same, but the right edge comes all the way down the back corner to its foot
 TAKES.push({ file: 'b-2.svg', title: 'Take one, down the back corner', sub: ['The same, but its right edge carries on down the', 'back corner of the building to the corner’s foot.'],
-  build(sc) { sc.S.push(plate([[0.6, 16.5, ZB + .2], [9.8, 20.4, 7.6], [B.x1 + .15, B.n1 + .15, 0]], .35)); },
+  build(sc) { sc.S.push(plate([[0.6, 16.6, ZB + .5], [9.8, 20.4, 7.6], [B.x1 + .15, B.n1 + .15, 0]], .35)); },
   base: {},
   stands: 'a steel frame clad in metal and rendered like the walls, let into the roof and running down the back corner, fixed to it all the way.',
   canopy: 'untouched, with both posts back. The point stands behind it, clear of it.',
