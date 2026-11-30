@@ -204,29 +204,32 @@ const stacked = (cx, top, pitch, w, h) => NAME.split('').map((ch, i) => ({ ch, c
 const row = (cx, top, w, h, gap, skew) => { const tot = 7 * w + 6 * gap; return NAME.split('').map((ch, i) => ({ ch, cx: cx - tot / 2 + w / 2 + i * (w + gap), top, w, h, skew })); };
 function riffPage(title, sub, body, notes) { return page({ title, sub, night: true, body, notes }); }
 
-// 1. THE RADIO MAST: the sign is a lattice broadcast tower; rings of neon go out from the top.
+// 1. THE SWEPT WING: one long Googie wing on a tapered post, its low end sweeping into the arrow; the name steps down it in display capitals.
 function riff1() {
-  let s = wash(0, 4.2);
-  const w = u => 1.25 - 1.0 * u / 11.6;   // half-width of the mast
-  s += line([-1.25, .3], [-.25, 11.6], MOONLIT, 3) + line([1.25, .3], [.25, 11.6], MOONLIT, 3);
-  for (let u = .3, k = 0; u < 11.4; u += .8, k++) { const u2 = u + .8; s += line([-w(u), u], [w(u2), u2], '#444', 1.6) + line([w(u), u], [-w(u2), u2], '#444', 1.6) + line([-w(u), u], [w(u), u], '#444', 1.4); }
-  s += line([-.3, 7.5], [-4.6, 0], '#3c3c3c', 1.2) + line([.3, 7.5], [4.6, 0], '#3c3c3c', 1.2) + line([-.2, 10.5], [-4.6, 0], '#3c3c3c', 1) + line([.2, 10.5], [4.6, 0], '#3c3c3c', 1);
-  s += rect(-1.6, 0, 1.6, .3, `fill="${MOONLIT}"`);
-  // boxes bolted to the face of the mast
-  stacked(0, 10.1, 1.0, .58, .72).forEach(L => { s += rect(-.42, L.top - .86, .42, L.top + .14, `fill="${DARKP}"`); });
-  s += litName(stacked(0, 10.0, 1.0, .5, .64), DARKP, 'B', 'R', 0, SLAB);
-  // the rings: three arcs each side of the top
-  [.9, 1.5, 2.1].forEach((r, i) => { s += neon(arcPts(0, 11.2, r * .85, -35, 35, 12), { w: 2, op: .45 - i * .08 }) + neon(arcPts(0, 11.2, r * .85, 145, 215, 12), { w: 2, op: .45 - i * .08 }); });
-  s += `<circle cx="${px(0)}" cy="${py(11.7)}" r="22" fill="#fff" opacity=".5" filter="url(#blur)"/><circle cx="${px(0)}" cy="${py(11.7)}" r="7" fill="#fff"/>`;
-  // a bulb arrow bolted to the mast's leg, down to the lot
-  const ar = [[.95, 2.8], [2.6, 2.8], [2.6, 1.55]];
-  s += `<path d="${pathOf(ar)}" fill="none" stroke="#3a3a3a" stroke-width="${.42 * S}" stroke-linejoin="miter"/>`;
-  const tri = headTri([2.6, 1.55], [0, -1], .55, .8); s += poly(tri, `fill="#3a3a3a"`);
-  s += bulbs([...sample(ar, .3, .1, .1), ...sample(ar, .3, -.1, .25)], true, .33) + bulbs(sample([...headTri([2.6, 1.45], [0, -1], .36, .55), headTri([2.6, 1.45], [0, -1], .36, .55)[0]], .26), true, 0);
+  let s = wash(.6, 4.4);
+  // tapered post and a raked strut, on a small concrete block
+  s += poly([[-.32, .4], [.32, .4], [.15, 6.6], [-.15, 6.6]], `fill="${MOONLIT}"`);
+  s += poly([[1.4, .4], [1.65, .4], [.45, 5.6], [.25, 5.6]], `fill="#444"`);
+  s += rect(-.9, 0, 2.2, .4, `fill="${MOONLIT}"`);
+  // the wing: a thick swept band, sharp at the high end, turning down into the arrow at the low end
+  const c = [[-3.7, 9.9], [-2.9, 9.0], [-.8, 7.3], [1.3, 5.6], [2.4, 4.4], [2.8, 3.3]];
+  s += `<path d="${curveOf(c)}" fill="none" stroke="${DARKP}" stroke-width="${1.45 * S}" stroke-linecap="butt"/>`;
+  s += poly([[-3.7, 9.9], [-4.2, 10.6], [-2.95, 10.45]], `fill="${DARKP}"`);
+  const d = norm([.35, -1]), E = [2.85, 3.15];
+  s += poly(headTri(E, d, 1.0, 1.25), `fill="${DARKP}"`);
+  // its edge in a single tube, faint
+  const curvePts = []; for (let i = 0; i < c.length - 1; i++) for (let t = 0; t < 1; t += .1) { const a = c[Math.max(0, i - 1)], p1 = c[i], q = c[i + 1], e = c[Math.min(c.length - 1, i + 2)]; const t2 = t * t, t3 = t2 * t; curvePts.push([0, 1].map(k => .5 * ((2 * p1[k]) + (-a[k] + q[k]) * t + (2 * a[k] - 5 * p1[k] + 4 * q[k] - e[k]) * t2 + (-a[k] + 3 * p1[k] - 3 * q[k] + e[k]) * t3))); }
+  // the name: upright display capitals, each a step lower, following the wing down
+  const A0 = [-3.0, 9.5], A1 = [1.15, 6.2];
+  const L = NAME.split('').map((ch, i) => ({ ch, cx: A0[0] + (A1[0] - A0[0]) * i / 6, top: A0[1] + (A1[1] - A0[1]) * i / 6, w: .5, h: .82 }));
+  s += litName(L, DARKP, 'O', 'R', 0, SLAB);
+  // bulbs along the wing's lower edge, running down into the arrow; the head always lit
+  s += bulbs(sample(curvePts, .3, -.5, .2), true, .3) + bulbs(sample([...headTri([E[0] + d[0] * .15, E[1] + d[1] * .15], d, .68, .85)], .26), true, 0);
   s += person(-2.6, true);
-  const notes = num(1.0, 10.55, 1) + num(1.5, 10.55, 2) + num(2.0, 10.55, 3) + tag(440, 330, 'the rings go|out one, two,|three, then dark') + tag(30, 330, 'red beacon on|top, slow blink') +
-    `<line x1="${px(-.6)}" y1="${py(6.6)}" x2="170" y2="560" stroke="#fff" stroke-width="1.4"/>` + tag(165, 566, 'stutters', 'end') + riffFoot();
-  return riffPage('A radio mast', 'Lit at night', s, notes);
+  const notes = num(-3.6, 11.2, 1) + num(-1.6, 6.0, 2) + num(3.7, 2.4, 3) +
+    tag(40, 150, 'the name lights a letter at a time down the wing,|then the bulbs run down into the arrow, then all flash') +
+    `<line x1="${px(.1)}" y1="${py(6.95)}" x2="470" y2="560" stroke="#fff" stroke-width="1.4"/>` + tag(476, 566, 'the O|stutters') + riffFoot();
+  return riffPage('A swept wing', 'Lit at night', s, notes);
 }
 
 // 2. THE ROCKET UP THE MAST: a boomerang panel with the name across, a neon rocket climbing the mast above it in three steps to a burst of lamps.

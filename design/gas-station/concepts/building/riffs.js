@@ -12,15 +12,16 @@ function picture(r) {
   const out = [];
   let y = 0;
   // ---- head
-  out.push(`<text x="${M}" y="66" font-size="42" font-weight="700" class="t">${esc(r.title)}</text>`);
+  out.push(`<text x="${M}" y="66" font-size="39" font-weight="700" class="t">${esc(r.title)}</text>`);
   r.sub.forEach((l, i) => out.push(`<text x="${M}" y="${106 + i * 31}" font-size="24" class="t">${esc(l)}</text>`));
   y = 106 + r.sub.length * 31 - 8;
   out.push(`<line x1="${M}" y1="${y}" x2="${VW - M}" y2="${y}" stroke="#000" stroke-width="2"/>`);
   y += 20;
   for (const pn of r.panels) {
     out.push(`<text x="${M}" y="${y + 26}" font-size="24" font-weight="700" class="t" letter-spacing="1">${esc(pn.head)}</text>`);
-    if (pn.note) out.push(`<text x="${M}" y="${y + 56}" font-size="20" font-style="italic" class="t">${esc(pn.note)}</text>`);
-    const top = y + (pn.note ? 70 : 44);
+    const nl = pn.note ? [].concat(pn.note) : [];
+    nl.forEach((l, i) => out.push(`<text x="${M}" y="${y + 56 + i * 27}" font-size="20" font-style="italic" class="t">${esc(l)}</text>`));
+    const top = y + 44 + nl.length * 27;
     const h0 = pn.h0 ?? X0, v1 = pn.v1;
     const P = (h, v) => [f1(M + (h - h0) * S), f1(top + (v1 - v) * S)];
     const g = kit(P, pn.kind);
@@ -155,7 +156,7 @@ riffs.push({
       g.glass(-5.8, .5, -1.0, 2.6, 3); g.glass(-5.8, 2.6, -1.0, 3.25, 3);
       g.glass(-.6, .02, .6, 2.25, 1); g.glass(-.6, 2.25, .6, 3.25, 1);
       g.glass(1.0, .5, 6.8, 2.6, 3); g.glass(1.0, 2.6, 6.8, 3.25, 3);
-      g.text(3.9, 2.93, 'H I S   N A M E', { fs: 17, bold: true });
+      g.text(3.9, 2.93, 'HIS NAME', { fs: 17, bold: true });
       // the wing: a raked triangle standing on the roof, leaning out past the corner
       g.poly([[2.4, 4.05], [7.0, 4.05], [8.2, 8.7]], { layer: 'mid', sw: 3 });
       g.line([[3.8, 4.05], [7.95, 7.75]], { sw: 1.5, layer: 'mid' });
@@ -164,10 +165,10 @@ riffs.push({
       // the stepped columns, in front
       [-4.3, 4.3].forEach(x => { g.rect(x - .25, 0, x + .25, .35, { layer: 'top' }); g.rect(x - .14, .35, x + .14, 2.35, { layer: 'top' }); g.rect(x - .24, 2.35, x + .24, 2.55, { layer: 'top' }); g.rect(x - .2, 2.55, x + .2, 2.75, { layer: 'top' }); g.rect(x - .34, 2.75, x + .34, 2.95, { layer: 'top' }); g.rect(x - .28, 2.95, x + .28, 3.3, { layer: 'top' }); });
       g.pumpE(1.8); g.pumpE(3.4);
-      g.text(-10, 5.0, 'one bay', { fs: 22, bold: true }); g.lead(-10, 4.6, -10, 2.4);
+      g.text(-11.0, 5.0, 'one bay', { fs: 22, bold: true }); g.lead(-10.6, 4.6, -10, 2.4);
       g.text(-7.15, 6.3, 'porthole door', { fs: 20 }); g.lead(-7.15, 5.95, -7.15, 1.7);
-      g.text(-2.6, 6.9, 'roof edge and canopy edge: one band', { fs: 21 }); g.lead(-2.6, 6.55, -2.6, 4.05);
-      g.text(-2.2, 5.6, 'stepped columns', { fs: 20 }); g.lead(-3.3, 5.25, -4.2, 3.0);
+      g.text(-4.0, 7.7, 'roof edge and canopy edge: one band', { fs: 21 }); g.lead(-2.6, 7.35, -2.6, 4.05);
+      g.text(-.6, 5.3, 'stepped columns', { fs: 20 }); g.lead(-2.0, 4.95, -4.15, 3.0);
       g.text(5.0, 9.0, 'wing wall', { fs: 22, bold: true, anchor: 'end' }); g.lead(5.0, 8.65, 6.6, 6.4);
       g.text(-10.3, -.35, 'black tile base', { fs: 19 });
       g.dimv(9.2, 0, 3.8, '3.8 m', -1);
@@ -181,22 +182,22 @@ riffs.push({
       g.light(-11.6, 20); g.light(-8.4, 20);
       // the office: tubes in a grid
       for (let x = -5.75; x < 6.8; x += 1.5) for (let n = 16.75; n < 23.5; n += 1.5) if (!(x > .5 && n > 21.5)) g.tube(x, n, 1.0);
-      g.rect(-4.6, 19.25, -1.4, 19.8, { layer: 'top' }); g.text(-3.0, 18.6, 'counter', { fs: 19 });
+      g.rect(-4.6, 17.25, -1.4, 17.8, { layer: 'top' }); g.text(-3.0, 19.0, 'counter', { fs: 19 });
       g.part(.5, 22, 4.6, 22); g.part(2.55, 22, 2.55, 24); g.part(4.6, 22, 4.6, 24); g.door('h', .8, 1.6, 24, -1); g.door('h', 2.85, 3.65, 24, -1, true);
       g.text(2.55, 23.0, 'rest rooms', { fs: 18, bold: true });
-      EOTM(g, -6.5, 19.0); g.text(-6.1, 20.5, 'Art, Employee\nof the Month', { fs: 18, anchor: 'start' });
-      g.text(-1.6, 21.2, 'OFFICE', { fs: 28, bold: true }); g.text(-9.8, 24.75, 'BAY', { fs: 24, bold: true });
+      EOTM(g, -6.5, 20.5); g.text(-6.1, 20.5, 'Art, Employee\nof the Month', { fs: 17, anchor: 'start' });
+      g.text(3.2, 20.5, 'OFFICE', { fs: 28, bold: true }); g.text(-9.8, 24.75, 'BAY', { fs: 24, bold: true });
       // canopy
       g.over([[-5, 9], [5, 9], [5, 16], [-5, 16]]); g.col(-4.3, 9.7); g.col(4.3, 9.7);
       [10.6, 12.6, 14.6].forEach(n => [-3, 0, 3].forEach(x => g.tube(x, n, 1.0)));
       g.rect(1.0, 11.0, 4.2, 12.0, { layer: 'top' }); g.pump(1.8, 11.5); g.pump(3.4, 11.5);
-      g.text(-2.4, 8.35, 'canopy: the roof, carried on', { fs: 20 });
+      g.text(9.4, 8.35, 'canopy: the roof, carried on', { fs: 20, anchor: 'end' });
       g.line([[7, 16], [8.2, 16]], { sw: 2, dash: '6 5' }); g.text(8.1, 14.9, 'wing\nleans out', { fs: 18, anchor: 'end' });
       g.arrow([[-1.6, 7.7], [-1.6, 9.6], [0, 11], [0, 16.9]], null);
-      g.text(-6.0, 10.2, 'way in', { fs: 21, italic: true }); g.lead(-6.0, 9.9, -1.7, 9.0);
+      g.text(-2.0, 8.0, 'way in', { fs: 21, italic: true, anchor: 'end' });
       g.dimw(-13, 7, 25.25, '20 m (66 ft), as now');
     } },
-    { head: 'CEILING: SECTION THROUGH THE OFFICE', note: 'Cut front to back, looking toward the bay. Road on the left.', kind: 's', h0: 7.2, v0: -.6, v1: 6.2, draw(g) {
+    { head: 'CEILING: SECTION THROUGH THE OFFICE', note: ['Cut front to back, looking toward the bay. Road on the left.', 'One tube left on: one soft shadow. All on: faint shadows every way.'], kind: 's', h0: 7.2, v0: -.6, v1: 6.2, draw(g) {
       g.ground(7.2, 25);
       g.solid(8.9, 3.3, 24.1, 4.05, {}); // slab, cut
       g.solid(23.78, 0, 24, 3.8); g.solid(15.9, 0, 16.1, .5);
@@ -206,9 +207,8 @@ riffs.push({
       for (let n = 10.0; n < 15.9; n += 1.5) { g.solid(n - .07, 3.0, n + .07, 3.3); g.tubeEnd(n + .75, 3.15); }
       // stepped column beyond
       const x = 9.7; g.rect(x - .25, 0, x + .25, .35); g.rect(x - .14, .35, x + .14, 2.35); g.rect(x - .24, 2.35, x + .24, 2.55); g.rect(x - .34, 2.75, x + .34, 2.95); g.rect(x - .28, 2.95, x + .28, 3.3);
-      g.text(20.0, 5.2, 'a grid of beams, a tube in every square', { fs: 21 }); g.lead(20.0, 4.85, 19.75, 3.15);
-      g.text(12.4, 5.2, 'the grid carries on out', { fs: 21 }); g.lead(12.4, 4.85, 12.4, 3.2);
-      g.text(19.9, 1.9, 'one tube left on: one soft shadow.\nall on: faint shadows every way.', { fs: 19, italic: true });
+      g.text(24.8, 5.7, 'a grid of beams, a tube in every square', { fs: 21, anchor: 'end' }); g.lead(19.75, 5.35, 19.75, 3.15);
+      g.text(11.5, 4.75, 'the grid carries on out', { fs: 21 }); g.lead(11.5, 4.4, 11.5, 3.3);
       g.dimv(24.6, 0, 2.95, '2.95 m', -1);
       g.text(12.4, -.35, 'canopy', { fs: 19 }); g.text(19.9, -.35, 'office', { fs: 19 });
     } },
@@ -217,12 +217,12 @@ riffs.push({
 
 // ===================================================================== 2. one long blade (DKNG poster)
 const z2 = x => 2.9 + (x + 13) * .155;          // the roof rises west to east
-const zc2 = (x, n) => z2(-4) + (x + 4) * .155 + (16 - n) * .17;  // the canopy also lifts toward the road
+const zc2 = (x, n) => z2(-4) + (x + 4) * .155 + (16 - n) * .3;  // the canopy also lifts toward the road
 riffs.push({
   file: 'riff-2.svg', title: '2. One long blade', sub: ['One roof rises from the bay end and runs out past', 'the right corner over the pumps, as in the poster.'],
   notes: ['From him: more glass, a bay, the canopy joined, a triangle', 'on the right, a ceiling worth looking up at. The rest is PROPOSED.', 'Same footprint; the roof is new and the walls rise to 6 m at the', 'right end. The canopy and the pumps move to the right.'],
   panels: [
-    { head: 'FRONT, FROM THE ROAD', kind: 'e', v0: -.6, v1: 8.6, draw(g) {
+    { head: 'FRONT, FROM THE ROAD', kind: 'e', v0: -.6, v1: 9.3, draw(g) {
       g.ground();
       g.poly([[-13, 0], [7, 0], [7, z2(7)], [-13, z2(-13)]]);
       g.gdoorE(-11.8, -8.6, 2.6);
@@ -241,11 +241,10 @@ riffs.push({
       g.line([[8.2, 0], [8.0, zc2(8.0, 10.2)]], { sw: 5, layer: 'mid' });
       g.pumpE(4.4); g.pumpE(6.4);
       g.text(-10.2, 4.8, 'one bay, low end', { fs: 21, bold: true }); g.lead(-10.2, 4.45, -10.2, 2.0);
-      g.text(-6.2, 7.6, 'one roof line, rising', { fs: 22 }); g.lead(-4.0, 7.25, -2.0, 5.15);
-      g.text(1.6, 8.25, 'tall glass under the high end', { fs: 20 }); g.lead(1.6, 7.9, 3.0, 3.9);
+      g.text(-8.6, 6.4, 'one roof line, rising', { fs: 22 }); g.lead(-6.0, 6.05, -5.0, 4.15);
+      g.text(1.0, 8.0, 'tall glass under the high end', { fs: 20 }); g.lead(1.6, 7.65, 3.0, 3.9);
       g.text(9.4, -.35, 'one column', { fs: 19, anchor: 'end' });
-      g.text(9.5, 8.35, 'the point', { fs: 22, bold: true, anchor: 'end' });
-      g.dimv(-13.8 + .0, 0, z2(-13), '', 1); g.text(-14.3, 1.45, '2.9', { fs: 19, anchor: 'start' });
+      g.text(9.5, 9.0, 'the point', { fs: 22, bold: true, anchor: 'end' });
     } },
     { head: 'FLOOR PLAN', kind: 'p', v0: 7.6, v1: 25.4, draw(g) {
       shell(g);
@@ -264,7 +263,7 @@ riffs.push({
       g.over([[-4, 16], [9.4, 16], [9.4, 9]]); g.col(8.0, 10.2, .3);
       g.light(5.6, 12.0);
       g.rect(3.6, 12.6, 7.2, 13.6, { layer: 'top' }); g.pump(4.4, 13.1); g.pump(6.4, 13.1);
-      g.text(-2.0, 13.4, 'canopy, a\nlong triangle,\nlifting to\nthe point', { fs: 20, anchor: 'middle' });
+      g.text(-7.0, 12.6, 'canopy: a long\ntriangle, lifting\nto the point', { fs: 20 }); g.lead(-4.3, 12.6, 2.0, 14.3);
       g.arrow([[0, 7.8], [0, 16.9]], null); g.text(.4, 8.4, 'way in', { fs: 21, italic: true, anchor: 'start' });
       g.dimw(-13, 7, 25.25, '20 m (66 ft), as now');
     } },
@@ -282,7 +281,7 @@ riffs.push({
       g.text(-2.8, 6.6, 'tongue-and-groove boards run up the slope', { fs: 21 }); g.lead(-2.8, 6.25, -1.0, z2(-1) - .1);
       g.text(-.1, 1.5, 'stems get longer toward the glass:\nevery bulb hangs at one height', { fs: 20, italic: true });
       g.text(-9.9, -.35, 'bay', { fs: 19 }); g.text(-.1, -.35, 'office', { fs: 19 });
-      g.dimv(-13.8, 0, z2(-13), '2.9 m', 1); g.dimv(8.0, 0, z2(7), '6.0 m', 1);
+      g.dimv(-13.8, 0, z2(-13), '', 1); g.text(-13.6, z2(-13) + .7, '2.9 m', { fs: 19, anchor: 'start' }); g.dimv(8.0, 0, z2(7), '6.0 m', 1);
     } },
   ],
 });
@@ -298,7 +297,6 @@ riffs.push({
       g.ground();
       g.rect(-13, 0, -3, 3.9); g.rect(-13.15, 3.55, -3, 3.95, { sw: 2.5 });
       g.gdoorE(-12.4, -9.2, 3.0); g.gdoorE(-7.6, -4.4, 3.0);
-      g.glass(-8.8, 3.1, -8.0, 3.4, 1);
       // office: glass right up to the folds
       const top = x => zf3(x) - .3;
       g.poly([[-3, 0], [7, 0], [7.85, top(7.85)], [2.0, top(2.0)], [-.5, top(-.5)], [-3, top(-3)]], { sw: 2 });
@@ -310,15 +308,15 @@ riffs.push({
       // V columns at the valleys
       [-3, 2.0].forEach(x => { g.line([[x, 0], [x, 2.2], [x - .7, zf3(x - .7) - .3]], { sw: 5, layer: 'mid' }); g.line([[x, 2.2], [x + .7, zf3(x + .7) - .3]], { sw: 5, layer: 'mid' }); });
       g.pumpE(4.0); g.pumpE(5.6);
-      g.text(-8.0, 5.0, 'two bays', { fs: 22, bold: true }); g.lead(-8.0, 4.6, -8.0, 3.0);
-      g.text(-.5, 6.6, 'folds: the roof, and the canopy', { fs: 21 }); g.lead(-.5, 6.25, -.5, 5.1);
-      g.text(-4.6, 6.0 - 0.2, 'V columns', { fs: 20 }); g.lead(-4.6, 5.45, -3.2, 2.6);
+      g.text(-9.5, 5.0, 'two bays', { fs: 22, bold: true }); g.lead(-9.5, 4.6, -8.0, 3.0);
+      g.text(-1.8, 7.3, 'folds: the roof, and the canopy', { fs: 21 }); g.lead(-.5, 6.95, -.5, 5.1);
+      g.text(-5.2, 5.9, 'V columns', { fs: 20 }); g.lead(-5.2, 5.55, -3.3, 2.6);
       g.text(9.6, 7.6, 'glass prow', { fs: 22, bold: true, anchor: 'end' }); g.lead(8.4, 7.25, 7.6, 5.0);
       g.text(-1.2, -.35, 'glass from the floor to the folds', { fs: 19 });
     } },
     { head: 'FLOOR PLAN', kind: 'p', v0: 7.6, v1: 25.4, draw(g) {
       shell(g, { noEast: true });
-      g.win('v', 16.1, 23.9, 7); g.line([[7.9, 16], [7.9, 24]], { sw: 2, dash: '6 5' }); g.text(7.9, 24.75, 'top of the glass', { fs: 17, anchor: 'end', italic: true });
+      g.win('v', 16.1, 23.9, 7); g.line([[7.9, 16], [7.9, 24]], { sw: 2, dash: '6 5' }); g.text(9.5, 15.2, 'glass leans out to here', { fs: 17, anchor: 'end', italic: true }); g.lead(8.6, 15.55, 7.9, 17.0);
       g.odoor(-12.4, -9.2, 16); g.odoor(-7.6, -4.4, 16);
       g.wall(-3, 16, -3, 24, .2); g.door('v', 21.8, 22.7, -3, 1);
       g.win('h', -2.85, -.65, 16); g.door('h', -.6, .6, 16, 1); g.win('h', .65, 6.9, 16);
@@ -328,15 +326,15 @@ riffs.push({
       g.text(-8.0, 24.75, 'TWO BAYS', { fs: 22, bold: true });
       // fold lines (roof over) and bulbs
       [-.5, 2.0].forEach(x => g.line([[x, 9.4], [x, 24]], { sw: 1.5, dash: '3 6' }));
-      [-.5, 2.0, 5.0].forEach(x => { g.light(x, 18.2); g.light(x, 21.6); });
+      [-.5, 2.0, 5.0].forEach(x => { g.light(x, 17.6); g.light(x, 20.6); });
       g.rect(-2.3, 19.3, .0, 19.85, { layer: 'top' }); g.text(-1.15, 18.8 - .2, '', {});
       EOTM(g, -3, 18.7); g.text(-2.6, 17.6, 'Art', { fs: 18, anchor: 'start' });
       g.part(2.6, 22.2, 4.6, 22.2); g.part(3.6, 22.2, 3.6, 24); g.part(2.6, 22.2, 2.6, 24); g.door('h', 2.75, 3.45, 24, -1); g.door('h', 3.75, 4.45, 24, -1, true);
       g.text(3.6, 21.6, 'rest rooms', { fs: 16, bold: true });
-      g.text(3.3, 20.0, 'OFFICE', { fs: 28, bold: true });
+      g.text(3.5, 19.1, 'OFFICE', { fs: 28, bold: true });
       // canopy
       g.over([[-3, 9.4], [7.9, 9.4], [7.9, 16], [-3, 16]]); g.col(-3, 10.1); g.col(2.0, 10.1);
-      g.light(-.5, 12.6); g.light(5.0, 12.6);
+      g.light(-.5, 12.6); g.light(5.0, 13.6);
       g.rect(3.2, 11.4, 6.4, 12.4, { layer: 'top' }); g.pump(4.0, 11.9); g.pump(5.6, 11.9);
       g.text(-7.4, 12.0, 'the folds run on\nout as the canopy', { fs: 20 });
       g.text(-6.3, 8.45, 'way in', { fs: 21, italic: true }); g.arrow([[-4.8, 8.45], [.0, 8.45], [0, 16.9]], null);
@@ -349,12 +347,12 @@ riffs.push({
       g.poly([[7, 0], [7.1, 0], [7.95, zf3(7.9) - .2], [7.82, zf3(7.82) - .2]], { fill: '#fff', sw: 2, layer: 'mid' });
       g.pendant(-10.6, 3.55, 2.5); g.pendant(-6.2, 3.55, 2.5);
       g.pendant(-.5, 4.85, 2.7, 'bulb'); g.pendant(2.0, 3.65, 2.7, 'bulb'); g.pendant(5.0, zf3(5) - .25, 2.7, 'bulb');
-      g.text(-.4, 6.6, 'each face of the folds takes a different tone:', { fs: 20 });
-      g.text(-.4, 6.0, 'from below you see which way every bulb shines', { fs: 20 });
+      g.text(-4.6, 6.6, 'each face of the folds takes a different tone:', { fs: 20 });
+      g.text(-4.6, 6.0, 'from below you see which way every bulb shines', { fs: 20 });
       g.text(3.7, 1.6, 'bare bulbs\non long cords', { fs: 20, italic: true });
       g.text(8.2, 2.4, 'glass\nleans\nout', { fs: 18, anchor: 'start' });
       g.text(-8.4, -.35, 'bays', { fs: 19 }); g.text(2.0, -.35, 'office', { fs: 19 });
-      g.dimv(-13.8, 0, 3.9, '3.9 m', 1);
+      g.dimv(-13.8, 0, 3.9, '', 1); g.text(-13.6, 4.4, '3.9 m', { fs: 19, anchor: 'start' });
     } },
   ],
 });
@@ -363,7 +361,7 @@ riffs.push({
 const arc4 = x => { const c = -7, hw = 6, rise = 2.0; return 3.8 + rise * (1 - ((x - c) / hw) ** 2); };
 const zc4 = n => 3.8 + (16 - n) / 7.8 * 3.0;
 riffs.push({
-  file: 'riff-4.svg', title: '4. Barrel garage, pointed canopy', sub: ['A curved roof on bowstring trusses over the bays; a', 'low glass office; a triangle canopy lifting to a point.'],
+  file: 'riff-4.svg', title: '4. Curved roof, pointed canopy', sub: ['A curved roof on bowstring trusses over the bays; a', 'low glass office; a triangle canopy lifting to a point.'],
   keyExtra: [[`<path d="M2,-2 Q22,-26 42,-2 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M2,-2 L12,-14 L22,-2 L32,-14 L42,-2" fill="none" stroke="#000" stroke-width="1.2"/>`, 'bowstring truss']],
   notes: ['From him: more glass, a bay, the canopy joined, a triangle', 'on the right, a ceiling worth looking up at. The rest is PROPOSED.', 'Same footprint; the bays’ roof rises to about 5.8 m.', 'The canopy and the pumps move to the right.'],
   panels: [
@@ -384,11 +382,11 @@ riffs.push({
       g.poly([[-1, 3.4], [7, 3.4], ap], { layer: 'mid', sw: 2 });
       for (let i = 1; i < 6; i++) { const t = i / 6; g.line([[-1 + 8 * t, 3.4], [-1 + 10.3 * t, 3.4 + (ap[1] - 3.4) * t]], { sw: 1, layer: 'mid' }); }
       g.poly([[-1, 3.4], ap, [ap[0], ap[1] + .3], [-1, 3.65]], { layer: 'mid', sw: 3 });
-      g.line([[5.4, 0], [7.8, zc4(10.0) - .1]], { sw: 5, layer: 'mid' });
+      g.line([[4.0, 0], [7.8, zc4(10.0) - .1]], { sw: 5, layer: 'mid' });
       g.pumpE(5.4 + .0); g.pumpE(6.8);
       g.text(-7, 7.0, 'curved roof, fan window', { fs: 21 }); g.lead(-7, 6.65, -7, 5.0);
       g.text(-7, -.35, 'two bays', { fs: 19, bold: true });
-      g.text(1.8, 6.8, 'low glass office', { fs: 20 }); g.lead(1.8, 6.45, 1.0, 2.5);
+      g.text(.5, 6.6, 'low glass office', { fs: 20 }); g.lead(.5, 6.25, 1.0, 2.5);
       g.text(9.5, 7.3, 'pointed canopy', { fs: 22, bold: true, anchor: 'end' }); g.lead(8.0, 6.95, 8.6, 5.9);
       g.text(9.5, -.35, 'one leaning column', { fs: 19, anchor: 'end' });
     } },
@@ -400,7 +398,7 @@ riffs.push({
       [18.6, 21.2].forEach(n => g.line([[-13, n], [-1, n]], { sw: 1.5, dash: '3 6' }));
       g.text(-7, 19.9, 'trusses span\nside to side', { fs: 18, italic: true });
       g.lift(-10.4, 17.2, 22.2); g.text(-10.4, 22.9, 'lift', { fs: 19, bold: true });
-      [-10.4, -7, -3.6].forEach(x => { g.light(x, 17.3); g.light(x, 22.6); });
+      [-8.6, -5.4, -2.4].forEach(x => { g.light(x, 17.3); g.light(x, 22.6); });
       g.text(-7, 24.75, 'TWO BAYS', { fs: 22, bold: true });
       g.rect(.0, 19.4, 2.6, 19.95, { layer: 'top' });
       EOTM(g, -1, 18.2); g.text(-.6, 17.1, 'Art', { fs: 18, anchor: 'start' });
@@ -408,9 +406,9 @@ riffs.push({
       g.part(.0, 22.2, 4.0, 22.2); g.part(2.0, 22.2, 2.0, 24); g.part(4.0, 22.2, 4.0, 24); g.door('h', .3, 1.1, 24, -1); g.door('h', 2.3, 3.1, 24, -1, true);
       g.text(2.0, 23.15, 'rest rooms', { fs: 17, bold: true }); g.text(4.6, 20.2, 'OFFICE', { fs: 26, bold: true });
       // the pointed canopy
-      g.over([[-1, 16], [7, 16], [9.3, 8.2]]); g.col(7.8, 10.0, .3); g.col(5.4, 10.0, .3); g.line([[5.4, 10], [7.8, 10]], { sw: 2 });
-      g.text(3.8, 8.9, 'leaning column', { fs: 18 });
-      g.light(6.8, 12.0);
+      g.over([[-1, 16], [7, 16], [9.3, 8.2]]); g.col(7.8, 10.0, .3); g.col(4.0, 10.0, .3); g.line([[4.0, 10], [7.8, 10]], { sw: 2 });
+      g.text(5.9, 9.35, 'leaning column', { fs: 18 });
+      g.light(6.6, 11.3);
       g.rect(4.6, 12.4, 7.4, 13.2, { layer: 'top' }); g.pump(5.4, 12.8); g.pump(6.8, 12.8);
       g.text(-4.4, 12.4, 'canopy: a triangle\nfrom the office front,\nlifting to its point', { fs: 20 });
       g.arrow([[2.5, 7.6], [2.5, 16.9]], null); g.text(2.1, 8.0 + .1, 'way in', { fs: 21, italic: true, anchor: 'end' });
@@ -424,13 +422,13 @@ riffs.push({
       for (let i = 0; i < 12; i++) { const a = -13 + i, b = a + 1; g.line([[a, i % 2 ? arc4(a) : 3.8], [b, i % 2 ? 3.8 : arc4(b)]], { sw: 1.5 }); g.line([[a, 3.8], [a, arc4(a)]], { sw: 1 }); }
       g.solid(-13.11, 0, -12.89, 3.8); g.solid(-1.1, 0, -.9, 3.8);
       g.solid(-1, 3.4, 7.1, 3.75); g.glass(6.92, 0, 7.08, 3.4, 1, { layer: 'mid' }); g.line([[-.9, 3.0], [6.9, 3.0]], { sw: 1.5 });
-      [-10.4, -7, -3.6].forEach(x => g.pendant(x, 3.8, 2.9, 'reflector'));
+      [-10.4, -8.6, -5.4, -2.4].slice(1).forEach(x => g.pendant(x, 3.8, 2.9, 'reflector'));
       g.pendant(3.4, 3.0, 2.6);
-      g.text(-7, 6.4, 'bowstring trusses: a curved top, a straight tie', { fs: 20 });
+      g.text(3.4, 6.0, 'bowstring trusses:\na curved top, a straight tie', { fs: 20 });
       g.text(-7, 1.8, 'reflectors on chains:\nhard light, sharp shadows', { fs: 20, italic: true });
-      g.text(3.0, 4.6, 'office: low and flat', { fs: 19 });
+      g.text(3.0, 4.3, 'office: low and flat', { fs: 19 });
       g.text(-7, -.35, 'bays', { fs: 19 }); g.text(3.0, -.35, 'office', { fs: 19 });
-      g.dimv(-13.8, 0, arc4(-7), '', 1); g.text(-13.6, 4.4, '5.8 m at the top', { fs: 19, anchor: 'start' });
+      g.dimv(-13.8, 0, arc4(-7), '', 1); g.text(-13.6, 6.3, '5.8 m', { fs: 19, anchor: 'start' });
     } },
   ],
 });

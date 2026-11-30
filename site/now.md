@@ -3,11 +3,10 @@
 
 ## Latest
 
-- Common station floor plans of the era, drawn as blueprints, next to the building as it stands: see "options", then "interior plans".
-- Three ways the neon sign could stand, drawn by day and lit at night: "options", then "the sign".
-- Three directions for the distance, by day and at night: "options", then "the distance". Each can be walked in the station: add `-dista`, `-distb` or `-distc` to the address, for example `#place-day-distb`.
-- The station has the grain on the things themselves. To compare with the old grain, add `-screen` to the address, for example `#place-night-screen`.
+- Five new sign riffs, lit at night: see "options", then "the sign". The first three are kept aside.
+- In progress: mountains all round as the station's distance, with moving clouds, wind in the brush and a tumbleweed; the radio tower out back; four building riffs (more glass, a bay, the canopy joined on, a ceiling worth looking up at).
+- Interior plans of the era are still under "options".
 
 ## One thing to answer
 
-What would you like to do with the inside? Start from one of these plans, mix them, or tell me what goes where.
+On the sign riffs: which is closest, or what would you take from each?

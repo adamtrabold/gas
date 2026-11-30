@@ -4,8 +4,8 @@ Your words: "I want it to be more unique and cool and creative… I'll draw some
 
 Quick drawings at night, each with your name and a bulb arrow. Numbers show the order things light; the dashed letter stutters. PROPOSED means we made it up.
 
-**A radio mast.** A steel broadcast tower on wires with your name in boxes up its face, in capitals with square feet; neon rings go out from the top one after another. PROPOSED, from the counter radio and Art Bell.
-![A radio mast](riff-1.png)
+**A swept wing.** One long wing on a tapered post. Your name steps down it in square-footed capitals, and its low end sweeps into the arrow. PROPOSED, after the angled panels in the gas station poster and the motel signs.
+![A swept wing](riff-1.png)
 
 **Added to over the decades.** Mismatched pieces up a leaning mast, oldest at the bottom: a box with its word gone, your name in fat capitals on tiles, a bolted-on arrow, a blank plastic box, a turning starburst; in a weedy curb island. PROPOSED, after the liquor-store and pink motel models.
 ![Added to over the decades](riff-2.png)
