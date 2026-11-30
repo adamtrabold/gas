@@ -1,0 +1,89 @@
+// STREETLIGHTS (owner.md 59): "Also need streetlights appropriately placed with appropriate lighting effects". With "Lighting should work as in the real world" (§30) and night "should just be darker" (§26).
+// SHOWN ONLY BEHIND THE WORD `lights` (#place-night-lights, #place-day-lights, #view-streetlights-night) until he says yes. Without the word this file builds nothing, declares no stuff and no light, and every route is as it was.
+//
+// What really lit a station like this (concepts/streetlights/research.md has the sources; PROPOSED = ours):
+// - The highway itself was never lit. A two-lane rural road had no street lighting then (and 99% of rural two-lane road still had none in 1970). So there is no row of lamps down the road: the light is the station's own.
+// - Three lamps, each with a reason, all PROPOSED in their placing:
+//   A. THE LAMP POST he said yes to ("lamp post yes", §16; lights.md): a steel post with an enamel dome (RLM-type) on a gooseneck at the east end of the slab, a weak incandescent bulb. Lights the east forecourt. No shadow map.
+//   B. THE DRIVE LIGHT at the road: a wooden pole at the west front corner of the lot with a radial-wave reflector on a pipe arm, a 300 W incandescent bulb. It is there so a driver on an unlit road can see where to turn in.
+//      The strongest light on the lot, and the one shadow caster: the pumps and canopy posts throw long shadows from it toward the wall. Its shadow map is worked out once and then only every ?shup= frames (the place hardly moves).
+//   C. THE YARD LIGHT on the utility pole across the road (poles.js, x -21.5): the pole the service wire to the station leaves from. A mercury-vapour "dusk to dawn" lamp, the kind utilities rented on their own poles from the
+//      1950s, added late in the station's life. It lights the road and the shoulder you arrive on. No shadow map. IT IS FAILING (his randomness, used once): it drops out, stays dark while it cools, then strikes again and
+//      warms up slowly from a dim glow, as a mercury lamp really does (real restrike takes 3 to 5 minutes; here compressed to about a minute: PROPOSED). The timing is random per visit; a still holds it fully on (?yard= 0..1 fixes it).
+// - By day the lamps are off (no light in the scene at all) and the fixtures are things in the sun, throwing shadows like anything else.
+// - Lights stay in the scene all night, whatever they do: the failing lamp only changes intensity, never `visible`, so nothing ever rebuilds a shader.
+// - Each lamp's glow (core/glow.js, the "noir glow" of electric light, owner.md 60–61) is asked for from the table LAMPS below: where, how big, how strong. ?glow=0 shows them without.
+// Dials: ?lpi= ?dri= ?yli= (candela of A, B, C), ?shup= (frames between B's shadow updates, 0 never after the first), ?yard= (hold C's level 0..1), ?lightsoff= (a comma list of a,b,c to leave out, for measuring).
+const ON = k => k.HASH.includes('lights') || k.HASH.includes('streetlights');
+// THE LAMPS, in one place: the bulb (x, n, u), the light (candela, reach in metres, cone half-angle in degrees, penumbra, where it is aimed), the glow (radius m, strength 0..1), and whether it casts a shadow map.
+const LAMPS = {
+  a: { name: 'lamp post', bulb: [9.02, 9.8, 4.02], cd: 34, reach: 13, cone: 64, pen: .75, aim: [8.6, 9.6, 0], glow: [1.1, .6], shadow: false },
+  b: { name: 'drive light', bulb: [-15.28, -1.47, 6.74], cd: 170, reach: 30, cone: 72, pen: .55, aim: [-9.5, 5.5, 0], glow: [1.7, .75], shadow: true },
+  c: { name: 'yard light', bulb: [-21.4, -12.22, 6.78], cd: 120, reach: 30, cone: 76, pen: .6, aim: [-19.5, -6, 0], glow: [1.9, .8], shadow: false },
+};
+const POST = [9.6, 9.8], DPOLE = [-16.4, -2.8], UPOLE = [-21.5, -13.6];
+export default {
+  name: 'streetlights',
+  shownIn: ['place'],
+  solid: k => k.PLACE && ON(k) ? [[POST[0], POST[1], .3], [DPOLE[0], DPOLE[1], .35]] : [],
+  view: { study: 'place', hide: ['shell', 'canopy', 'slab', 'pumps', 'road', 'env', 'tower'], orbit: [-15.4, 6.2, 1.6, 4.2, 1.6, 14, .9, .12] },
+  build(k) {
+    if (!ON(k)) return;
+    const { T, scene, v, num, Q, inkMat, rod, lamp, glow, rng, LIT, NIGHT, STILL, VIEWER, RAD } = k;
+    const off = (Q.get('lightsoff') || '').split(',');
+    const steel = inkMat('steel', { tone: .55, round: [.2, 1], rust: 1, fine: .6 }), wood = inkMat('wood', { tone: .5, vert: true }), dark = inkMat('steel', { tone: .32, fine: .6, round: [1.4, .3] });
+    const add = (geo, m, at, rot) => { const o = new T.Mesh(geo, m); o.position.copy(v(...at)); if (rot) o.rotation.set(...rot); o.castShadow = true; o.receiveShadow = true; scene.add(o); return o; };
+    const tube = (pts, r, m) => add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => v(...p))), 24, r, 10, false), m, [0, 0, 0]);
+    // a reflector: a lathe of [radius, height] points, open. outside its own enamel; inside white enamel, lit by its bulb at night (a stuff that glows: emissive)
+    const shade = (prof, at, waves = 0) => { const g = new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 64);
+      if (waves) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z), a = Math.atan2(z, x), f = 1 + waves * Math.sin(16 * a) * Math.min(1, Math.max(0, (r - .08) / .2)); p.setX(i, x * f); p.setZ(i, z * f); } g.computeVertexNormals(); }
+      const out = inkMat('steel', { tone: .34, fine: .5, round: [1.6, .3], rust: 0 }), inn = inkMat('plaster', { tone: .9, fine: .5 }); out.side = T.FrontSide; inn.side = T.BackSide;
+      const o = add(g, out, at), i = add(g, inn, at); i.castShadow = false; return inn; };
+    const bulbM = () => inkMat('glass', { tone: .85, fine: .5, round: [.3, .2] });
+    const parts = {};
+    // ---- A. THE LAMP POST: a tapered steel post on a collar, a gooseneck out to the west, an RLM-type dome, a bare bulb
+    rod(.12, .14, .32, POST[0], POST[1], 0, steel); rod(.045, .07, 4.15, POST[0], POST[1], 0, steel);
+    tube([[POST[0], POST[1], 4.1], [POST[0], POST[1], 4.32], [POST[0] - .2, POST[1], 4.42], [POST[0] - .5, POST[1], 4.35], [9.02, 9.8, 4.2]], .028, steel);
+    parts.a = { inner: shade([[.03, .1], [.1, .085], [.17, .04], [.22, -.02], [.225, -.04]], [9.02, 9.8, 4.12]), bulb: add(new T.SphereGeometry(.055, 18, 12), bulbM(), [9.02, 9.8, 4.03]) };
+    // ---- B. THE DRIVE LIGHT: a wooden pole (8 m, a little lean), a pipe arm with a brace reaching toward the lot, a radial-wave reflector, a big bulb
+    { const [x, n] = DPOLE, ux = .64, un = .77, H = 7.9; const p = rod(.1, .15, H, x, n, 0, wood); p.rotation.set(.012, 0, -.01);
+      const at = (d, u) => [x + ux * d, n + un * d, u];
+      tube([at(0, 6.9), at(.8, 6.98), at(1.42, 7.0), at(1.6, 6.96)], .026, steel); tube([at(0, 6.3), at(.75, 6.9)], .018, steel);
+      rod(.03, .03, .16, ...at(1.6, 6.82), steel);
+      parts.b = { inner: shade([[.05, .1], [.12, .085], [.22, .04], [.3, -.01], [.31, -.03]], at(1.6, 6.8), .045), bulb: add(new T.SphereGeometry(.075, 18, 12), bulbM(), LAMPS.b.bulb) }; }
+    // ---- C. THE YARD LIGHT on the utility pole across the road: a bracket, a ballast box, a domed open-bottom housing with a photocell on top, a long mercury bulb
+    { const [x, n] = UPOLE, x0 = x + .1, u = 6.9;
+      tube([[x0, n + .12, u], [x0, n + .7, u + .1], [x0, n + 1.2, u + .16]], .024, steel); tube([[x0, n + .12, u - .5], [x0, n + .6, u + .06]], .016, steel);
+      add(new T.BoxGeometry(.13, .12, .28), dark, [x0, n + .55, u + .1 - .06]);
+      rod(.022, .022, .07, x0, n + 1.38, u + .1, dark);
+      parts.c = { inner: shade([[.04, .13], [.15, .1], [.22, .03], [.235, -.02]], [x0, n + 1.38, u - .02]), bulb: add(new T.SphereGeometry(.05, 16, 12).scale(1, 1.9, 1), bulbM(), LAMPS.c.bulb) }; }
+    // ---- THE LIGHTS: night only. By day nothing is in the scene.
+    if (!NIGHT) return;
+    const st = this.st = { L: {}, t0: performance.now() / 1000, STILL, VIEWER, LIT, frames: 0, shup: num('shup', 20) };
+    for (const [id, d] of Object.entries(LAMPS)) {
+      if (off.includes(id)) continue;
+      const cd = num({ a: 'lpi', b: 'dri', c: 'yli' }[id], d.cd);
+      const L = new T.SpotLight(0xffffff, cd, d.reach, d.cone * RAD, d.pen, 2); L.position.copy(v(...d.bulb)); L.target.position.copy(v(...d.aim)); scene.add(L, L.target);
+      if (d.shadow) { L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = .3; L.shadow.camera.far = d.reach + 4; L.shadow.bias = -.0015; L.shadow.normalBias = .03; L.shadow.radius = 3; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; }
+      lamp(L, d.reach * .5);
+      const P = parts[id]; P.inner.emissive.setScalar(.55); P.bulb.material = LIT;
+      st.L[id] = { L, cd, P, g: glow(d.bulb, d.glow[0], d.glow[1]), gs: d.glow[1], dim: id === 'c' ? bulbM() : null };
+    }
+    // the failing mercury lamp (C): a random life per visit (the visit's own seed, so a still repeats)
+    if (st.L.c) { const W = globalThis.GAS_WIND || { seed: 1 }; st.r = rng(7100 + (W.seed % 1000)); st.hold = Q.has('yard') ? Math.max(0, Math.min(1, num('yard', 1))) : (STILL || VIEWER ? 1 : null);
+      st.c = { phase: 'on', until: st.t0 + 25 + 60 * st.r() }; st.L.c.dim.emissive.setScalar(0); }
+  },
+  frame(k) {
+    const st = this.st; if (!st) return;
+    if (st.L.b && st.shup > 0 && !st.STILL && ++st.frames % st.shup === 0) st.L.b.L.shadow.needsUpdate = true;   // the tumbleweed and the wind in the scrub, caught now and then
+    const c = st.L.c; if (!c) return;
+    let lv = 1;
+    if (st.hold != null) lv = st.hold;
+    else { const now = performance.now() / 1000, s = st.c, r = st.r;
+      if (now > s.until) { s.from = s.until; if (s.phase === 'on') { s.phase = 'drop'; s.until = s.from + .7 + .5 * r(); } else if (s.phase === 'drop') { s.phase = 'cool'; s.until = s.from + 18 + 16 * r(); } else if (s.phase === 'cool') { s.phase = 'warm'; s.until = s.from + 40 + 20 * r(); } else { s.phase = 'on'; s.until = s.from + 70 + 110 * r(); } }
+      const f = Math.min(1, (now - s.from) / (s.until - s.from));
+      lv = s.phase === 'on' ? 1 : s.phase === 'drop' ? ((now * 23) % 1 < .45 ? .9 * (1 - f) : .1) : s.phase === 'cool' ? 0 : .04 + .96 * f * f * (3 - 2 * f); }   // warm: a dim glow first, then up
+    c.L.intensity = c.cd * lv; c.g.set(c.gs * lv); c.P.inner.emissive.setScalar(.55 * lv);
+    if (lv >= .98) c.P.bulb.material = st.LIT; else { c.P.bulb.material = c.dim; c.dim.emissive.setScalar(lv * 1.6); }
+  },
+};

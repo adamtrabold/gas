@@ -55,7 +55,7 @@ export default {
     mem(v(HUT[0] - 1.1, HUT[1] + 1.0, 1.7), corner(1, 1.4), .06);   // the feed, from the hut to the nearest leg
     M.forEach((L, q) => { const o = new T.Object3D(), im = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), q ? Wru : Wst, L.length), d = new T.Vector3(), X = new T.Vector3(1, 0, 0);
       L.forEach(([a, b, w], i) => { d.subVectors(b, a); o.position.copy(a).add(b).multiplyScalar(.5); o.quaternion.setFromUnitVectors(X, d.clone().normalize()); o.scale.set(d.length(), w, w); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); add(im); });
-    box(2.9, 2.9, .12, TX, TN, HG - .02, Wst);   // the gallery's deck
+    box(2.9, 2.9, .06, TX, TN, HG - .02, Wst);   // the gallery's deck
     { const g = add(new T.Mesh(ribbed(14, .2, .3, .09), Wpor)); g.position.copy(v(TX, TN, HG + .1)); }   // the insulator stack the spire stands on
     // the rings that are part of the tower: the gallery rail, and the ring at the top. no shadow from them (a flash just above threw a perfect ring of shadow on the ground); one instanced torus
     { const im = new T.InstancedMesh(new T.TorusGeometry(1, .05, 6, 64), Wst, 2), o = new T.Object3D(); [[HG + 1.05, 1.9, 1], [HS + .3, 1.25, 1.4]].forEach(([u, r, t], i) => { o.position.copy(v(TX, TN, u)); o.rotation.set(Math.PI / 2, 0, 0); o.scale.set(r, r, t); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); add(im, false); }
@@ -72,7 +72,7 @@ export default {
     for (let i = 0; i < nor.length; i += 3) nor[i + 1] = 1;
     const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.BufferAttribute(pos, 3)); rg.setAttribute('normal', new T.BufferAttribute(nor, 3)); rg.setAttribute('uv', new T.BufferAttribute(new Float32Array(NR * VR * 2), 2)); rg.setIndex(idx);
     // the rings give their own light (a dark stuff that glows), so they read the same in any light: pale grain on the night, darker than the day sky. they fade by thinning and breaking, so the grain stays grain
-    const waveM = inkMat('plaster', { tone: 0, bare: 1, amb: 0 }); waveM.emissive.setScalar(NIGHT ? num('wavenight', .5) : num('waveday', .1));
+    const waveM = inkMat('plaster', { tone: 0, bare: 1, amb: 0 }); waveM.emissive.setScalar(NIGHT ? num('wavenight', .4) : num('waveday', .1));
     const rip = new T.Mesh(rg, waveM); rip.castShadow = false; rip.frustumCulled = false; rip.visible = false; scene.add(rip);
     // ---- THE SPARKS: arcs between ring levels, arcs crawling round a ring, little forks thrown off a rim, the spark running down the spire through the stack, and the big bolt. All thin ribbons of bare paper (paint),
     // rebuilt each frame while one is out, laid square to you. One mesh, one draw call. Their shapes change 18 times a second and come from a stream seeded by the moment, so a still repeats
@@ -126,11 +126,11 @@ export default {
   // thickens and thins along its length, breaks into pieces as it goes, warps a little up and down like water, and thins away; its level drifts away from the centre. returns, per ring, where it is (or null)
   ripples(st, t) { const P = st.pos, D = 2.2, out = [];
     LEV.forEach((j, li) => { for (let q = 0; q < PER; q++) { const n = li * PER + q, s = Math.abs(j) * .28 + q * .55, p = (t - s) / D, on = p > 0 && p < 1, e = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 2.4), rad = .9 + 8.4 * e,
-        w = on ? .7 * Math.pow(1 - p, 1.2) * (1 - Math.abs(j) * .13) : 0, u = UC + j * LGAP * (1 + .8 * e), base = n * (RSEG + 1) * 6, ph = n * 1.7 + 3.1, brk = .12 + .5 * p;
+        w = on ? .7 * Math.pow(1 - p, 1.2) * (1 - Math.abs(j) * .13) : 0, u = UC + j * LGAP * (1 + .8 * e), base = n * (RSEG + 1) * 6, ph = n * 1.7 + 3.1, brk = .05 + .4 * p * p;
         out.push(on ? { rad, u, lev: j } : null);
         for (let sg = 0; sg <= RSEG; sg++) { const a = sg / RSEG * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), o = base + sg * 6;
-          const wob = 1 + .07 * Math.sin(3 * a + ph + 5 * t) + .04 * Math.sin(7 * a - ph * 2 - 7 * t), thick = .5 + .5 * Math.sin(5 * a + ph * 3 + 4 * t) * Math.sin(2 * a - ph + 2.5 * t), gap = .5 + .5 * Math.sin(4 * a + ph * 5 - 3 * t + Math.sin(9 * a + ph) * .8);
-          const R0 = rad * wob, W = gap < brk ? 0 : w * (.25 + 1.2 * thick), du = .35 * e * Math.sin(2 * a + ph - 3 * t) + .12 * Math.sin(6 * a + ph * 4 + 6 * t);
+          const wob = 1 + .035 * Math.sin(3 * a + ph + 5 * t) + .02 * Math.sin(7 * a - ph * 2 - 7 * t), thick = .5 + .5 * Math.sin(3 * a + ph * 3 + 4 * t) * Math.sin(2 * a - ph + 2.5 * t), gap = .5 + .5 * Math.sin(4 * a + ph * 5 - 3 * t + Math.sin(9 * a + ph) * .8);
+          const R0 = rad * wob, W = gap < brk ? 0 : w * (.25 + 1.2 * thick), du = .18 * e * Math.sin(2 * a + ph - 3 * t) + .05 * Math.sin(5 * a + ph * 4 + 6 * t);
           P[o] = TX + c * R0; P[o + 1] = u + du; P[o + 2] = -TN + sn * R0; P[o + 3] = TX + c * (R0 + W); P[o + 4] = u + du; P[o + 5] = -TN + sn * (R0 + W); } } });
     st.rg.attributes.position.needsUpdate = true; st.rip.visible = out.some(Boolean); return out; },
 };

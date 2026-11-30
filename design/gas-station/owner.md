@@ -505,6 +505,12 @@ Asked whether the quiet building riffs were the right amount —
 
 (The clouds read flat. They should have volume.)
 
+## 63. Sign riffs, round four (verbatim)
+
+"Signs are becoming nonsensical go fr first principles"
+
+(Round four is rejected: the signs have stopped making sense. Start again from first principles. Four rounds have now missed.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

@@ -28,6 +28,7 @@ import distance from './distance.js';
 import tumbleweed from './tumbleweed.js';
 import radioTower from './radio-tower.js';
 import middle from './middle.js';
+import streetlights from './streetlights.js';
 
 export const ELEMENTS = [
   desert, road, building, canopy, slab, pump,                    // in the owner's views, in the grain hand (the building is still a blank shell)
@@ -39,4 +40,5 @@ export const ELEMENTS = [
   tumbleweed,                                                    // now and then, blown by the wind (owner.md 53). ?tumble=0 switches it off
   radioTower,                                                    // the pirate radio tower out back (owner.md 53), only behind #…-tower until he says yes
   middle,                                                        // the middle ground: boulder piles and brush between the lot and the ranges (first pass). ?middle=0 leaves it out
+  streetlights,                                                  // the lot's lamps: lamp post, drive light, yard light (owner.md 59), only behind #…-lights until he says yes
 ];
