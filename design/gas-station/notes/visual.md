@@ -1,5 +1,13 @@
 # Notes — product designer (visual)
 
+## Fixes after the director's "The default" (judge.md)
+
+- **Boulders** (`boulders.js`, `middle.js`): now lumpy round bodies with smoothed facets, tone .42 with stains, no self-shadow. By day they are grained, never bare paper; at night a dark rounded shape.
+- **Tumbleweed shadow:** the hidden caster is now a shell of small knots as big as the ball, and the ball sits a little into the dirt. The shadow touches under it and is broken, not a hole.
+- **Bug:** two `//` comments swallowed the statements after them on the same long line (the known trap). Fixed.
+- **State:** both are back ON by default (`?middle=0`, `?tumble=0` switch them off). Page lines and stills are restored and re-shot.
+- **Brush clumps:** still read as low mounds. Left; real brush shapes are next.
+
 ## Latest turn: mountains all round made the default, with clouds, wind, a tumbleweed and a middle ground (after owner.md 52, 53)
 
 He picked "mountains all around with randomized clouds moving throughout the day and night", then asked for wind in the brush and "maybe an occasional tumbleweed". All of it is built and is now the default on every grain route. The old far land is kept behind `-olddist`. `concepts/distance/research.md` has the full detail: dials, cost, files and what isn't good. The page for him is `concepts/distance/options.md`. Nothing is committed or published by me.
