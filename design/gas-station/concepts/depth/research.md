@@ -1,5 +1,56 @@
 # Near and far — research, routes, numbers (after owner.md 66)
 
+## Round 2: the horizon and grain density (owner.md 73)
+
+His words: "The horizon behind the mountains might be too light? We can play with grain density more I think throughout". The round-1 page for him is kept as `round-1.md`.
+
+**What I found about the band.** Its lightness was only half the problem. It rose 17° above the horizon (`airh` .3), so it lightened the sky behind the clouds and the lower tower too. Making it only darker does not work: the night tones sit at the dark end of the print curve (tone .7 to 1), where a band at .73 and ranges at .9 both print as near-solid ink, and the ridge vanished (tried, at true size). A band that is only made thin, measured from the horizon, is hidden by the mountains themselves (ridges stand 5–9° up). What works is a band measured up from the far ridge: bright where it touches the mountains, gone a few degrees above.
+
+**Levels** (`elements/distance.js`, `HZ`: band tone at the ridge, its height in radians, far / middle / near range tone, measured from ridge or horizon):
+- as now: .6, .3, .87 / .945 / .99, from the horizon
+- `hz1` "thin": .62, .11, the same ranges, from the far ridge
+- `hz2` "thin & dim": .68, .09, .935 / .975 / .996, from the far ridge (the ranges go darker with the band, or the ridge is lost)
+
+**Density, how the reference hands step it.**
+- In mezzotint (and DKNG's Mezzo) density is tone. The grain is one size and planes get their own flat density. Separation comes from a density step where two planes meet, not from a gradient across them.
+- Stipple engravers keep the dot one size inside a plane and change its density, with a clear change at each plane's edge.
+- Size was tried in round 1 and went clumpy, so density is the means here.
+
+On our ground, density (tone) should step between the near ground and the lot, keyed on something real. In moonlight, desert ground seen at a grazing angle looks paler than ground you look down onto (the earlier dot look already paled far ground for this reason, `gFar`). So:
+
+**`dn` "+ dense ground"** (`core/look.js`, `DEPTH.dens`):
+- On upward-facing surfaces at night: `t += dnk * (smoothstep(dna0, dna1, |n·v|) − .5)`, with dnk .22, dna0 .04, dna1 .35, protected at paper and black.
+- Keyed on nothing an element declares, only the surface normal (n.y > .7) and the eye. Walls, posts, the tower, the angled roof and anything standing are untouched. By day `dnd` = 0.
+- From the arrival, ink at your feet goes 73 → 80 % and on the lot 62 → 54 %: a step of 26 points between the two planes, against 11 before.
+- A second candidate (density stepped by distance band for every surface) was not built: near walls would darken as you walk up to them, and it would act like the rejected lamp that follows you (§28).
+
+**The bar.** One temporary row: `horizon: as now · thin · thin & dim · + dense ground` (words '', `hz1`, `hz2`, `hz2-dn`) in `index.html` `#opts` and `core/routes.js`. Every other link carries the current choice, as with the clouds. 52 characters at 11 px Courier, so it fits 390 px.
+
+**Ink, arrival at night** (top / middle / near ground / whole). The building changed under a parallel rebuild, so "as now" is re-measured.
+| | top | middle | near | whole |
+|---|---|---|---|---|
+| as now | 99.0 | 91.3 | 73.6 | 85.1 |
+| thin | 99.0 | 90.5 | 73.6 | 84.9 |
+| thin & dim | 99.0 | 92.1 | 73.6 | 85.3 |
+| + dense ground | 99.0 | 92.1 | 80.2 | 86.8 |
+
+From the lot (whole frame): 77.3 / 77.2 / 77.4 / 78.8. Night is never lighter. "+ dense ground" is 1.7 points darker overall. Day: all four are pixel-identical to as now (checked on the arrival).
+
+**Moving** (fixed night ground points from the arrival, flips per step):
+| | near, 7 cm | near, 50 cm | 20 m, 7 cm | 20 m, 50 cm |
+|---|---|---|---|---|
+| as now | 8.3 % | 10.1 % | 3.3 % | 7.3 % |
+| thin & dim | 8.3 | 10.1 | 3.3 | 7.3 |
+| + dense ground | 2.8 | 3.6 | 3.9 | 7.9 |
+
+The denser ground flips far less near you. Its tone moves away from the middle, where the grain is most open, so fewer specks sit near the threshold. At 20 m it is about the same.
+
+**Cost:** the band adds one atan a sky pixel. The density adds a normalize, a dot and a smoothstep for each ground pixel. No draws or passes. Phone frame rate is still unmeasured.
+
+**Short of it:** "thin" is as bright at the ridge as now, only narrower, so he may still call it light. In "thin & dim" the far range and the band are close at true size. The denser ground makes the slab under the lamps lighter as well (it is flat). The lot is still lighter than the building's lit wall from some stands.
+
+## Round 1
+
 **Decision (owner.md 71): "2 on grain beautiful".** The paler air (option 2) is the station's default. `#…-depth0` gives the look before it, for comparison. Grain size by distance (options 1 and 3) was not picked, and its code has been removed. The routes table below is history: `depth1`, `depth2` and `depth3` no longer exist. The new default was checked pixel-identical to the old `depth2`, and `depth0` to the old default (day, night, arrival, lot).
 
 His words: "Tower looks great but I need more visual separation from foreground and background, especially at night. Maybe grain size should be coarse or finer as you go front or back"

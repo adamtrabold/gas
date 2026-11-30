@@ -1,5 +1,14 @@
 # Notes — product designer (visual)
 
+## The horizon and grain density (after owner.md 73), a temporary row on the bar
+
+- **State:** a new bar row, `horizon: as now · thin · thin & dim · + dense ground` (words '', `hz1`, `hz2`, `hz2-dn`), in `index.html` `#opts` and `core/routes.js`. "As now" stays the default. Files: `elements/distance.js` (`HZ`, the band levels; the band can measure from the far ridge, `gR`), `core/look.js` (`DEPTH.dens`, the density on flat ground by view angle at night). Nothing committed by me.
+- **Found:** the band was too tall more than too light. A darker band alone loses the ridge (the dark end of the print curve), and a thin band measured from the horizon hides behind the mountains, so the band now hugs the ridge.
+- **Density:** keyed on the surface normal and the eye only, nothing an element declares. At night, ground you look down onto is denser and ground lying flat toward the lot is sparser. From the road: feet 73 → 80 %, lot 62 → 54 %. It flips less as you walk. Day is pixel-identical.
+- **Ink:** night is never lighter. "+ dense ground" is +1.7 points overall. Tables are in `concepts/depth/research.md`; the page for him is `options.md`, round 1 kept as `round-1.md`.
+- **Trap hit again:** a `//` comment in the middle of a long line in `routes.js` swallowed the rest of the line and broke the page for one run (it was in the orchestrator's WIP commit 98cb547). Fixed with a block comment. Check the published copy.
+- **My pick:** thin & dim with the denser ground. **Next:** his answer; then make the choice the default and remove the row.
+
 ## Building, round five: take one moved back (concepts/building/options.md)
 
 - **His words:** §68 "instead of the canopy have it scooted back looking like it's cutting through the building"; §69 "back further visually cutting the building. The foot should connect to the back corner of the building instead of the ground." Canopy stays (both posts back).

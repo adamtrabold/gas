@@ -1,28 +1,30 @@
-# Near and far, at night
+# The horizon, and grain density
 
-You asked for more separation between near and far, most of all at night, and wondered whether the grain could get coarser or finer with distance. All three are built so you can walk them. The station as it is now is first.
+You said: "The horizon behind the mountains might be too light? We can play with grain density more I think throughout"
 
-**As it is now.** The near ground, the lot, the ranges and the sky all have one grain at much the same grey. The tower is lost against the sky.
+There is a new row on the bar at the bottom, **horizon: as now · thin · thin & dim · + dense ground**. Tap through them at night. "As now" stays the default until you pick.
 
-![Now, arriving at night](depth-now-arrive-night.png)
+**As now.** The pale band climbs high above the mountains and lightens a lot of sky.
 
-**1. Grain size by distance (your idea).** The grain is coarse close to you and fine far away. The near ground pulls forward, but up close it is the clumpy grain you called too coarse before. The far things barely change, because the far grain can't get much finer than it already is.
+![As now, at night](depth2-live-arrive-night.png)
 
-![Grain size by distance, at night](depth-depth1-arrive-night.png)
+**thin.** PROPOSED. The band is as bright right at the ridge, but it hugs the mountains and fades within a few degrees, so the sky above it is dark again. I think the band's height was the real problem, not only its lightness.
 
-**2. Paler air far off.** PROPOSED. There is a pale band of sky low down, behind the mountains. The mountains get darker toward you and stand against that band as silhouettes. Far things fade a little paler and flatter, so the tower's lattice now shows against the dark sky. Near things keep their full black and white. From the road, the ground in front of you and the lot are still close in tone.
+![Thin band, at night](depth2-thin-arrive-night.png)
 
-![Paler air far off, at night](depth-depth2-arrive-night.png)
-![Paler air far off, from the lot](depth-depth2-lot-night.png)
+**thin & dim.** PROPOSED. The same thin band, a step darker, with the mountains darkened along with it so their edge still shows.
 
-**3. Both, with the size change gentler.** PROPOSED. The paler air, plus near grain that is only a little coarser.
+![Thin and dim band, at night](depth2-thindim-arrive-night.png)
 
-![Both together, at night](depth-depth3-arrive-night.png)
+**+ dense ground.** PROPOSED. The thin, dim band, plus more grain in the ground at your feet and less as it lies flatter toward the lot and the far desert, the way moonlit ground looks. Seen from the road, the ground near you is now a darker plane than the lot. Walls, the tower and the station are untouched.
 
-By day, the paler air leaves the station and tower as they are:
+![Thin and dim band with denser ground, at night](depth2-dense-arrive-night.png)
+![The same, from the lot](depth2-dense-lot-night.png)
 
-![Paler air far off, by day](depth-depth2-arrive-day.png)
+By day all four look exactly as now:
 
-**My pick: 2, the paler air, with the grain left as it is.**
+![Day, the same for all four](depth2-live-arrive-day.png)
 
-Which of these gives you the separation you want, or what would you mix from them?
+**My pick: the thin, dim band, with the denser ground.**
+
+Only your phone shows how it feels as you walk. Which band do you like, and do you want the denser ground with it?
