@@ -5,13 +5,22 @@ Your words: "there's gotta be a googie arrow sign"; "it should be neon and histo
 Each is drawn by day, tubes off, and lit at night. The dashed letter at night is the one that stutters. A person and the station's pump stand beside each for size. The stone base under each is PROPOSED.
 
 **Name in boxes down a pole.** Your name in seven dark boxes down a tall pole, with a bulb arrow bolted on beside it that hooks down toward the lot. The boxes come from your tall MOTEL sign at dusk, the arrow from the article you sent.
-`sign-a-day.png` · `sign-a-night.png`
+
+![Name in boxes down a pole, by day](sign-a-day.png)
+
+![Name in boxes down a pole, lit at night](sign-a-night.png)
 
 **Slanted panel on legs.** A wide slanted panel on two posts and a leaning strut, your name across it, a bulb arrow passing through it, and a blank lit board underneath (PROPOSED). The shape comes from your Desert Hills Motel sign, the arrow from the article.
-`sign-b-day.png` · `sign-b-night.png`
+
+![Slanted panel on legs, by day](sign-b-day.png)
+
+![Slanted panel on legs, lit at night](sign-b-night.png)
 
 **One big arrow.** The whole sign is one huge arrow ringed with bulbs, your name down its length. The bulbs come from your Palms Motor Hotel sign, the arrow's shape from the article.
-`sign-c-day.png` · `sign-c-night.png`
+
+![One big arrow, by day](sign-c-day.png)
+
+![One big arrow, lit at night](sign-c-night.png)
 
 **Our pick:** name in boxes down a pole. It's the truest to the article and the easiest to read at night.
 

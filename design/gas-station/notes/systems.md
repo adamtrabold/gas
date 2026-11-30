@@ -58,7 +58,15 @@ The systems files, in the order to read them:
 
 My pick was B, with the aisle kept behind the store room door. It is the most "making it into something", and every light you pull adds to one room you can see whole.
 
-**The one question for him:** "Which of these would you like to start from: the cottage, the cottage with a bay, the box with two bays, or the station with a house behind?"
+**After the director's check (`concepts/interior/judge.md`).** The plans stood; the page and the question changed:
+- `options.md` cut to about 300 words.
+- Sources, the blocked-sites caveat and the ideas cut from the page (the Art Bell placements, the aisle behind the store room, lift and pit, the house behind) moved to `concepts/interior/research.md`.
+- The thoughts on his page are now three PROPOSED lines.
+- `plan-ours` shows only what stands; the aisle note is gone.
+- `plan-c` labels cleared.
+- American spelling ("tires") throughout.
+
+**The one question for him (open, because he wants to repurpose it himself):** "What would you like to do with the inside? Start from one of these, mix them, or tell me what goes where."
 
 **Not changed:** `elements.md` 13 and 14, `05-left-on.md` and `lights.md` stay as they were until he picks. When he does, the front room and aisle entries and the Employee of the Month's place get rewritten from his pick.
 - Note for whoever draws it: in `front-room.js` the clock is on the inside of the front wall, while `elements.md` puts the clock, chart and Employee of the Month together behind the counter. Reconcile this when the interior is drawn.
