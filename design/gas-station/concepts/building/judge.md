@@ -148,3 +148,18 @@ Stills: `built-arrival-day`, `-night`, `-road-day`, `-end-day`, `-end-night`, `-
 4. Round ringed posts: fine (passed in round three).
 
 Re-shoot `built-arrival-day`, `-night` and `-end-night`.
+
+### Built, second look (2026-11-30)
+
+`built-arrival-day`, `-arrival-night`, `-road-day`, `-end-day`, at true size.
+
+**Verdict: not yet. It does not replace the default. One change, then I look once more.**
+
+- **It reads from the arrival now, but as something else.** By day (`built-arrival-day`) it is a grey slope rising to the right behind the canopy, which reads as a lean-to or a ramp. At night (`built-arrival-night`) it is a large pale moonlit ramp, the brightest thing above the station after the lamps. It lightens the approved night.
+- **The pale finish turned his black point into a grey tent.** In `built-end-day` it is a mid-grey teepee on the roof. From the road it merges with the shaded walls. The black was the drawing's identity (b-2, a-1). My last fix asked for "rendered like the walls" (the drawing's note), and that was wrong: it takes away what he chose.
+
+**Change:** a dark material, dark painted metal. The shaded face near black, the sun or moon face mid-dark, never as pale as the walls. Then it is b-2 from every side, and at night it is a dark wedge with a faint moonlit face against a darker sky.
+
+**Height and the eastward move:** acceptable. At 9.2 m it is still one gesture, and the arrival needs it.
+
+Re-shoot the arrival by day and night and `end-day`. The page stills come after that.
