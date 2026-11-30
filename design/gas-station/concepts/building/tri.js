@@ -89,7 +89,7 @@ function ceiling(g) {
   bj(9.2, 15.9); bj(16.1, 23.7);
   g.rect(9.7 - PR, 0, 9.7 + PR, ZB - .4, { sw: 2 });
   g.pendant(13.6, ZB - .4, 2.6); g.pendant(18.6, ZB - .4, 2.6); g.pendant(21.6, ZB - .4, 2.6);
-  g.text(8.0, 4.95, 'the same open steel joists inside and out', { fs: 20, anchor: 'start' });
+  g.text(8.0, 5.25, 'the same open steel joists inside and out', { fs: 20, anchor: 'start' });
   g.text(12.3, -.45, 'canopy', { fs: 18 }); g.text(19.9, -.45, 'office', { fs: 18 });
 }
 // ---- side view from the right (road on the left)
@@ -136,7 +136,7 @@ TRI.push({ file: 'tri-1.svg', title: '1. Raked blade', sub: ['A solid roof plane
 // 2. a fin rising out of the roof, end-on to the road, its edge raked forward (Bob's sign fin rising from the roof)
 TRI.push({ file: 'tri-2.svg', title: '2. Roof fin', sub: ['A solid fin rises out of the roof at the right end,', 'its front edge raked out over the canopy.'],
   front(g) { g.rect(6.75, ZT, 7.05, 7.8, { layer: 'top', sw: 2.5 }); g.text(5.9, 7.4, 'the fin, seen end on', { fs: 20, anchor: 'end' }); g.lead(5.95, 7.4, 6.75, 7.2); },
-  three(g, P, face) { face([[6.9, 23.0, ZT], [6.9, 11.0, ZT], [6.9, 13.0, 7.8], [6.9, 20.5, 7.8]], { fill: '#fff', sw: 2.5 }); face([[6.9, 11.0, ZT], [6.9, 13.0, 7.8], [7.2, 13.0, 7.8], [7.2, 11.0, ZT]], { fill: '#000', sw: 1 }); } });
+  three(g, P, face) { face([[6.9, 23.0, ZT], [6.9, 11.0, ZT], [6.9, 12.2, 7.8]], { fill: '#fff', sw: 2.5 }); face([[6.9, 11.0, ZT], [6.9, 12.2, 7.8], [7.2, 12.2, 7.8], [7.2, 11.0, ZT]], { fill: '#000', sw: 1 }); } });
 // 3. an angled dark panel, wider at the top, on a slanted post, standing off the right end (the Desert Hills sign)
 TRI.push({ file: 'tri-3.svg', title: '3. Angled panel', sub: ['A blank dark panel, wider at the top, leans off the', 'right end on one slanted post.'],
   front(g) { g.line([[7.6, 0], [8.5, 4.6]], { sw: 6, layer: 'top' }); g.line([[B.x1 + .15, 3.9], [7.9, 4.0]], { sw: 3, layer: 'top' });
