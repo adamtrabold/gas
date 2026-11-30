@@ -10,7 +10,7 @@ You asked for more separation between near and far, most of all at night, and wo
 
 ![Grain size by distance, at night](depth-depth1-arrive-night.png)
 
-**2. Paler air far off.** PROPOSED. There is a pale band of sky low down, behind the mountains. The mountains get darker toward you and stand against that band as silhouettes. Far things fade a little paler and flatter, so the tower's lattice now shows against the dark sky. Near things keep their full black and white. By day almost nothing changes.
+**2. Paler air far off.** PROPOSED. There is a pale band of sky low down, behind the mountains. The mountains get darker toward you and stand against that band as silhouettes. Far things fade a little paler and flatter, so the tower's lattice now shows against the dark sky. Near things keep their full black and white. From the road, the ground in front of you and the lot are still close in tone.
 
 ![Paler air far off, at night](depth-depth2-arrive-night.png)
 ![Paler air far off, from the lot](depth-depth2-lot-night.png)
@@ -25,4 +25,6 @@ By day, the paler air leaves the station and tower as they are:
 
 **My pick: 2, the paler air, with the grain left as it is.**
 
-Only your phone can show how each one feels as you walk. Does the paler air give you the separation you want, or do you want the coarser near grain added as well?
+Each is on the site to walk: add `-depth1`, `-depth2` or `-depth3` to the address, for example `#place-night-depth2`.
+
+Which of these gives you the separation you want, or what would you mix from them?
