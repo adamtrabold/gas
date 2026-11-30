@@ -35,7 +35,7 @@ const GLSL = `
   // THE FAR LAYER (banks low over the ranges): the cloud field read on two planes, the base and one above it with a higher threshold (the billowed top), lit softly toward the light
   float clayer(vec3 dir,float h,vec2 off,float cl){vec3 L=LT();vec2 ld=normalize(L.xz+vec2(1e-4))*.16*h/.5;
     for(int k=0;k<2;k++){float fk=float(k),hk=h*(1.+.2*fk),ck=cl+.07*fk;vec2 p=dir.xz/dir.y*hk/.5+off;float c=cfield(p);
-      if(c>ck){float lit=smoothstep(-.035,.03,c-cfield(p+ld)),deep=smoothstep(ck+.03,ck+.1,c);
+      if(c>ck){float g=c-cfield(p+ld),lit=g>.02?1.:g>-.015?.5:0.,deep=step(ck+.07,c);   // three flat steps, not airbrushed (judge.md)
         if(night<.5){float w=skyA.w;return k==0?mix(.44+.04*w,.2,lit)+.08*deep:mix(.18+.04*w,0.,lit);}
         return nightT(dir,fk,lit);}}
     return -1.;}
@@ -50,14 +50,14 @@ const GLSL = `
     return best;}
   float nearT(vec3 dir,float h){vec3 L=LT();vec2 ld=normalize(L.xz+vec2(1e-4));
     for(int k=0;k<2;k++){float fk=float(1-k),hk=h*(1.+.4*fk);vec2 p=(dir.xz/dir.y*hk/.5+CS+CW*tm)*.62+vec2(37.,11.);vec2 q;float e=heap(p,1.-.25*fk,q);if(e<-.6)continue;
-      float b=rdg(p*7.3+fk*3.)*.55+vn(p*15.+9.)*.45;e+=.3*(b-.55);                                       // billows: the edge in and out, several bumps round every heap
-      if(e>.0){float f=dot(normalize(q+vec2(1e-4)),ld)*.7+(b-.55)*1.2+.25*(e>.35?1.:0.);float lit=f>.35?1.:f>-.2?.5:0.;   // three steps: lit, half, shade
+      float b=rdg(p*7.3+fk*3.)*.55+vn(p*15.+9.)*.45;e+=.4*(b-.55);                                       // billows: the edge in and out, several bumps round every heap
+      if(e>.0){float f=dot(normalize(q+vec2(1e-4)),ld)*.9+(b-.55)*.5+.2*(e>.35?1.:0.);float lit=f>.35?1.:f>-.2?.5:0.;   // three steps: lit, half, shade
         if(night<.5){float w=skyA.w;return fk<.5?(lit>.75?.1:lit>.25?.27:.4+.04*w):(lit>.75?0.:lit>.25?.12:.26+.04*w);}
         return nightT(dir,fk,lit);}}
     return -1.;}
   float cloudT(vec3 dir){if(dir.y<=.035)return -1.;float cl=CL+.045*night+.07*smoothstep(.2,.05,dir.y);   // fewer low down and a little fewer at night
     float t=nearT(dir,.3);if(t>=0.)return t;                                                                  // the near layer, in front
-    return clayer(dir,.5,vec2(0.),cl+.035);}
+    return clayer(dir,.5,vec2(0.),cl+.035+.5*smoothstep(.25,.6,dir.y));}   // the banks stay low in the sky; overhead is the near layer's
   // is the ground R cloud-heights away in direction dir in a cloud's shade? (the cloud between it and the light)
   float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 0.;vec2 p=normalize(dir.xz)*R+L.xz/L.y;return smoothstep(CL-.01,CL+.03,cfield(p*.5));}
   // the sky above the land: by day elements/sky.js's gradient; at night its dark sky, moon and stars (unchanged); the clouds over both

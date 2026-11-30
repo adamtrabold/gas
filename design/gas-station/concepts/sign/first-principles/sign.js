@@ -3,42 +3,12 @@
 // Feet in, pixels out. x right from the pole's centre, u up from grade.
 // Run: NODE_PATH=/opt/node-tools/node_modules node sign.js  (writes SVGs), then shoot.js (PNGs).
 const fs = require('fs');
+const LETTERING = require('./lettering.js');
 const OUT = __dirname + '/';
 const W = 600;
 
-// ---------- the lettering, drawn as tube centrelines (script units: baseline y 0, x-height 10, up is negative) ----------
-// Each entry is one neon unit: one bent tube, one pair of electrodes.
-const SCRIPT = {
-  // the T: a waved crossbar, then a stem that hooks left at the foot
-  T1: 'M-3,-19.5 C0,-23.5 6,-21.5 12,-21.2 C19,-20.8 25,-24.2 31,-21.6',
-  T2: 'M13.5,-21 C13,-14 12.2,-7 11.4,-2.2 C10.8,1.2 7.4,1.6 5.6,-0.6',
-  // r a b : one tube
-  rab: 'M16.5,0 C18,-4.5 19.2,-8.4 20.6,-10.2 C21.6,-11 23.4,-9.4 24.6,-9.8 ' +
-       'C24.2,-6.4 23.8,-3 24.4,-0.6 C25.4,-2.6 27,-7.6 31.2,-9.6 ' +
-       'C28.4,-10.8 26.2,-7.6 26.1,-4 C26,-0.4 29.4,0.2 31,-3.8 ' +
-       'C31.4,-6.4 31.6,-8.6 31.8,-10 C31.4,-6.6 31,-3 31.6,-0.8 C32.4,0.6 34,0 35,-2.2 ' +
-       'C36.6,-6.4 38.2,-15.6 39,-20.4 C39.6,-23.6 36.6,-24 36.3,-20.4 ' +
-       'C35.9,-15 35.6,-7 35.8,-0.4 C36.4,-5.4 38.6,-10 41.4,-9.6 ' +
-       'C43.8,-9.2 43.2,-2.6 40.2,-0.4 C38.8,0.6 37,0 36.6,-1.2',
-  // o l d : one tube
-  old: 'M40.4,-0.6 C42.4,-2 43.4,-6.4 45.2,-8.8 ' +
-       'C46.6,-10.6 49.6,-10.4 49.8,-6.4 C50,-2.4 47.6,0.4 45.6,0 C43.8,-0.4 44,-5 46,-8.4 C47.2,-10.2 49.4,-10 51.2,-9.2 ' +
-       'C52.8,-12.6 54.4,-17.6 55,-20.6 C55.6,-23.8 52.6,-24 52.4,-20.6 ' +
-       'C52,-15.4 51.6,-7.2 52,-2 C52.4,0.6 54.6,0.4 56,-1.4 ' +
-       'C57.2,-4.6 59,-9.4 62,-9.6 C59,-10.6 56.8,-7.2 56.8,-3.6 C56.8,-0.4 59.8,0.4 61.6,-3.6 ' +
-       'C62.4,-9 63.4,-16.4 64.4,-22.4 C63.4,-15.6 62.6,-7.4 62.8,-1.8',
-  // the swash: out of the d's foot, a long falling stroke to the cabinet's right edge
-  tail: 'M62.8,-1.8 C63,0.8 64.6,1.6 67.2,1.4 C70.6,1.1 74,0.6 77.6,0.6',
-};
+// The lettering lives in lettering.js.
 const SCRIPT_SLANT = -12; // degrees, skewX
-
-// small block capitals, tube centrelines, cap height 10 (y down)
-const CAPS = {
-  A: 'M0,10 L3,0 L6,10 M1.25,6.2 H4.75',
-  D: 'M0.4,0 V10 H2.6 Q6.2,10 6.2,5 Q6.2,0 2.6,0 Z',
-  M: 'M0,10 V0 L3.6,6.4 L7.2,0 V10',
-};
-const CAPS_W = { A: 6, D: 6.2, M: 7.2 };
 
 // ---------- geometry of the sign (feet) ----------
 const G = {
@@ -48,9 +18,9 @@ const G = {
   cab: { tl: [-10.2, 19.6], tr: [9.2, 19.6], br: [7.6, 11.6], bl: [-8.6, 11.6], depth: 1.5 },
   box: { x0: -4, x1: 4, u0: 21.4, u1: 24.6, depth: 1.1 },
   // script placement: script unit -> feet, origin of the baseline
-  k: 0.235, ox: -7.6, base: 13.15,
+  k: 0.205, ox: -8.4, base: 13.0,
   // the arrow's centreline, starting where the swash meets the cabinet's edge
-  arrow: [[8.05, 13.0], [11.6, 12.9], [13.4, 12.0], [15.0, 9.6], [15.8, 8.0]],
+  arrow: [[7.9, 12.65], [11.6, 12.6], [13.4, 12.0], [15.0, 9.6], [15.8, 8.0]],
   arrowW: 1.15,
   brace: [[14.3, 10.6], [0.5, 8.6]],
 };
@@ -63,11 +33,12 @@ function scriptToFt(x, y) { // y negative up
 
 // ---------- page ----------
 function make(o) {
+  const W = o.W || 600;
   const night = o.night, S = o.S, X0 = o.X0, GY = o.GY, H = o.H;
   const px = x => +(X0 + x * S).toFixed(2), py = u => +(GY - u * S).toFixed(2);
   const P = (x, u) => `${px(x)},${py(u)}`;
   const C = night ? {
-    sky0: '#000', sky1: '#141414', ground: '#070707', face: '#050505', edge: '#121212', paint: '#262626', paintSh: '#0c0c0c',
+    sky0: '#000', sky1: '#141414', ground: '#070707', face: '#050505', edge: '#121212', paint: '#2e2e2e', paintSh: '#0c0c0c',
     pole: '#0e0e0e', poleHi: '#1a1a1a', steel: '#101010', curb: '#121212', ink: '#000', soil: '#050505', dim: '#555',
   } : {
     sky0: '#f4f2ee', sky1: '#ebe8e2', ground: '#d6d2ca', face: '#1d1d1d', edge: '#3a3a3a', paint: '#ece8df', paintSh: '#8c8880',
@@ -182,46 +153,12 @@ function make(o) {
   // access door on the cabinet's underside edge, where the transformers sit
   if (!night) s += `<rect x="${px(-5.6)}" y="${py(cab.bl[1]) - 1}" width="${3.2 * S}" height="${Math.max(2, 0.12 * S)}" fill="#6d6a65"/>`;
 
-  // ---------- the lettering ----------
-  const sx = G.k, slant = SCRIPT_SLANT;
-  const scriptTr = `translate(${px(G.ox)},${py(G.base)}) scale(${(sx * S).toFixed(3)}) skewX(${slant})`;
-  const capsH = 4.7; // script units
-  const capsX = 18.9, capsY = -12.4; // where ADAM's baseline starts, in script units (before slant)
-  const capsTr = (dx) => `${scriptTr} translate(${capsX + dx},${capsY - capsH}) scale(${capsH / 10}) skewX(${-slant})`;
-  // NB: caps are upright; undo the slant inside their own transform and re-slant slightly for life
-  const capsLetters = [];
-  let cxp = 0; for (const ch of 'ADAM') { capsLetters.push({ ch, dx: cxp }); cxp += (CAPS_W[ch] + 2.4) * capsH / 10; }
-
-  const unitsMain = o.adam ? ['T1', 'T2', 'rab', 'old', 'tail'] : ['T1', 'T2', 'rab', 'old', 'tail'];
-  // painted letters: shade first (down-right), then the face, then the tube
-  const strokeW = 2.35, capStrokeW = 2.2;
-  const paintScript = (col, dx, dy) => unitsMain.map(k => `<path d="${SCRIPT[k]}" transform="translate(${dx},${dy})" fill="none" stroke="${col}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
-  const paintCaps = (col, dx, dy, w) => capsLetters.map(L => `<g transform="${capsTr(L.dx)}"><path d="${CAPS[L.ch]}" transform="translate(${dx},${dy})" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="square" stroke-linejoin="miter"/></g>`).join('');
-  s += `<g clip-path="url(#cabClip)">`;
-  s += `<g transform="${scriptTr}">${paintScript(C.paintSh, 0.55, 0.55)}${paintScript(C.paint, 0, 0)}</g>`;
-  if (o.adam) s += paintCaps(C.paintSh, 1.0, 1.0, 2.9) + paintCaps(C.paint, 0, 0, 2.9);
-  s += `</g>`;
-  // tube: by day, glass over the paint with stand-offs; by night, light
-  const tubeW = 0.42; // script units (about 1.2 in at this scale: a 12 mm tube reads as a thin bright line)
-  const allUnits = unitsMain.map(k => ({ d: SCRIPT[k], tr: scriptTr, key: k }));
-  const capsUnits = o.adam ? capsLetters.map(L => ({ d: CAPS[L.ch], tr: capsTr(L.dx), key: 'adam', scale: 10 / capsH })) : [];
-  const drawTube = (u, w, col, extra = '') => `<path d="${u.d}" transform="" fill="none" stroke="${col}" stroke-width="${w * (u.scale || 1)}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
-  if (!night) {
-    for (const u of [...allUnits, ...capsUnits]) {
-      s += `<g transform="${u.tr}">${drawTube(u, tubeW * 1.9, tubeDay.rim)}${drawTube(u, tubeW, tubeDay.glass)}</g>`;
-    }
-  } else {
-    const stut = o.stutter; // 'adam' dim at this instant, or null
-    for (const u of [...allUnits, ...capsUnits]) {
-      const k = (stut && u.key === stut) ? 0.18 : 1;
-      if (k < .5) { s += `<g transform="${u.tr}">${drawTube(u, tubeW * 1.2, '#3a3a3a')}</g>`; continue; }
-      s += `<g opacity="${k}">` +
-        `<g filter="url(#g3)" opacity=".5"><g transform="${u.tr}">${drawTube(u, strokeW * 1.6, '#fff')}</g></g>` +
-        `<g filter="url(#g2)" opacity=".75"><g transform="${u.tr}">${drawTube(u, strokeW * .8, '#fff')}</g></g>` +
-        `<g filter="url(#g1)"><g transform="${u.tr}">${drawTube(u, tubeW * 2.4, '#fff')}</g></g>` +
-        `<g transform="${u.tr}">${drawTube(u, tubeW * 1.2, '#fff')}</g></g>`;
-    }
-  }
+  // ---------- the lettering (lettering.js: painted brush script, one tube on its centre) ----------
+  const scriptTr = `translate(${px(G.ox)},${py(G.base)}) scale(${(G.k * S).toFixed(3)}) skewX(${SCRIPT_SLANT})`;
+  const LT = LETTERING.render({ adam: o.adam, night, stutter: o.stutter, tr: scriptTr,
+    colors: { paint: C.paint, shade: C.paintSh, glass: tubeDay.glass, rim: tubeDay.rim } });
+  s += `<g clip-path="url(#cabClip)">${LT.paint}</g>`;
+  s += LT.tube;
 
   // ---------- the top box: lit plastic, its brand face gone ----------
   const bx = G.box;
@@ -297,6 +234,7 @@ function dimV(x, u0, u1, label, px, py, side = 1, lu = null) {
 }
 
 function page(o) {
+  const W = o.W || 600;
   const H = o.H;
   const r = make(o);
   const { s, defs, px, py } = r;
@@ -312,6 +250,11 @@ function page(o) {
   const notes = (o.notes || []).map((t, i) => `<text x="20" y="${H - 20 - (o.notes.length - 1 - i) * 22}" class="s ${o.night ? 'w' : ''}">${t}</text>`).join('');
   const style = `<style>.t{font:700 26px Helvetica,Arial,sans-serif;fill:#161616}.s{font:400 16px Helvetica,Arial,sans-serif;fill:#3b3a37}.n{font:400 11px Helvetica,Arial,sans-serif;fill:#55524d}.d{font:400 11px Helvetica,Arial,sans-serif;fill:#55524d}.w{fill:#d8d8d8}</style>`;
   const grain = `<rect x="0" y="0" width="${W}" height="${H}" filter="url(#grain)" opacity="${o.night ? .16 : .55}"/>`;
+  if (o.crop) {
+    const [x0, u0, x1, u1] = o.crop; const vx = px(x0), vy = py(u1), vw = (x1 - x0) * o.S, vh = (u1 - u0) * o.S;
+    const ow = 600, oh = Math.round(600 * vh / vw);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}" width="${ow}" height="${oh}">${style}${defs}${s}${grain}</svg>`;
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${style}${defs}${s}${extra}${grain}${title}${notes}</svg>`;
 }
 
@@ -321,6 +264,8 @@ const sets = [
   ['sign-day', { ...common, night: false, adam: true, title: 'Adam Trabold, by day', sub: 'Front, and side at right. Tubes off.', notes: ['A person (5\'-9") and the pump for size.'] }],
   ['sign-night', { ...nightCommon, night: true, adam: true, stutter: null, chase: 1, title: 'Adam Trabold, at night', sub: 'The bulbs run down the arrow toward the drive.', notes: [] }],
   ['sign-night-stutter', { ...nightCommon, night: true, adam: true, stutter: 'adam', chase: 2, title: 'The same, a moment later', sub: 'ADAM stutters; Trabold holds.', notes: [] }],
+  ['lettering-day', { ...nightCommon, S: 60, X0: 700, GY: 1400, H: 1600, night: false, adam: true, cut: false, person: -30, pump: null, crop: [-10.8, 10.6, 12.2, 20.4], W: 1500, title: '', sub: '' }],
+  ['lettering-night', { ...nightCommon, S: 60, X0: 700, GY: 1400, H: 1600, night: true, adam: true, chase: 1, person: -30, pump: null, crop: [-10.8, 10.6, 12.2, 20.4], W: 1500, title: '', sub: '' }],
   ['variant-day', { ...common, night: false, adam: false, title: 'Trabold alone, by day', sub: 'The same sign without ADAM.', notes: [] }],
   ['variant-night', { ...nightCommon, night: true, adam: false, chase: 1, title: 'Trabold alone, at night', sub: '', notes: [] }],
 ];

@@ -56,8 +56,8 @@ After owner.md §63: "Signs are becoming nonsensical go fr first principles". A 
 
 **The name is a signature, and the signature's closing swash is the arrow.**
 
-- **Trabold** in a connected brush script, about 5 ft 6 in to the top of the T, x-height about 2 ft 4 in, slanted 12 degrees. Painted cream on a black porcelain face with a shade line, single-stroke tube on its centreline. Tube units: T crossbar, T stem, "rab", "old", the swash: five tubes, each a real length for one transformer circuit.
-- **ADAM** in small block capitals, 13 in, tucked under the T's arm the way "THE" sits over "Palms". Second reading, not first.
+- **Trabold** in a painted brush script, about 4 ft 6 in to the top of the T, x-height about 2 ft, slanted 12 degrees. Painted cream on a black porcelain face with a drop shade: heavy downstrokes, hairline upstrokes (about 3.5 to 1), as in Desert Hills, The Palms and the bar storefront. One tube rides the centre of the painted letter. Tube units: T crossbar; T stem; r; a-into-b; o-into-l; d with the swash. Where a tube doubles back (r and b stems, a's right side, d's climb) the return is painted out; the l-to-d join is paint only, so d starts its own tube; electrodes sit at every unit end. The swash, the heaviest stroke, carries two tubes side by side.
+- **ADAM** in small block capitals, about 10 in, slanted with the script, in clear space under the T's arm the way "THE" sits over "Palms". Second reading, not first.
 - **The swash** runs out of the d's foot along the bottom of the cabinet, through its right edge, and becomes a steel-channel arrow with bulbs, bending down to point at the driveway. The tube follows the swash onto the arrow; then the bulbs take over and chase toward the head.
 - **The cabinet** is a splayed trapezoid (19 ft 5 in across the top, 8 ft tall), 18 in deep, faces both sides, transformers inside behind a door on the underside, a painted border line.
 - **The top box** (8 ft x 3 ft 2 in) is the station's lit brand box. The brand's face was taken out when the station closed, as oil brands do with their signs at a dead site [11]; the lamps behind are still on. It answers his "plastic box and Trabold below" and says "sells nothing" without a word.
@@ -73,7 +73,7 @@ After owner.md §63: "Signs are becoming nonsensical go fr first principles". A 
 - A 1955 shop could build it: yes. Nothing in it is outside standard practice; the script tube is the hardest part, and script tube was routine (Desert Hills, Palms).
 - It reads as one sign, not a collection. At night the name reads first, then the arrow, then the box.
 - It is quieter than the Palms. That is deliberate: one name, one idea, liminal. If he wants more presence, the next lever is scale (a taller pole) or a stronger cabinet silhouette, not more parts.
-- The script is mine and good enough to judge the idea; he will redraw it. Its weakest letters are the r and the join from a to b.
+- The script is mine, redrawn after the director's check (brush contrast, clear r, smooth a-b exit, even b-o-l-d, ADAM clear of the T). He will redraw it.
 - Not sure: whether he will read the blank box as his "plastic box" or as an empty thing; whether "Googie" for him needs a more radical silhouette (a boomerang or an angled pylon) than a splayed cabinet.
 
 ## Sources
@@ -95,5 +95,5 @@ Read as search summaries from here; several sites (nps.gov, catalogit) could not
 
 ## Files
 
-- `sign.js` writes the SVGs; `shoot.js` renders PNGs at iPhone 14 width (`NODE_PATH=/opt/node-tools/node_modules node sign.js && node shoot.js`).
-- `sign-day.png` (front, side, dimensions, person, pump), `sign-night.png`, `sign-night-stutter.png` (ADAM's tube down), `variant-day.png`, `variant-night.png` (Trabold alone).
+- `lettering.js` draws the script (painted brush strokes from centrelines, width from stroke direction; tube units with lit, painted-out and paint-only pieces). `sign.js` writes the SVGs; `shoot.js` renders PNGs at iPhone 14 width (`NODE_PATH=/opt/node-tools/node_modules node sign.js && node shoot.js`).
+- `sign-day.png` (front, side, dimensions, person, pump), `sign-night.png`, `sign-night-stutter.png` (ADAM's tube down), `variant-day.png`, `variant-night.png` (Trabold alone); `lettering-day.png`, `lettering-night.png` (the cabinet alone, large).
