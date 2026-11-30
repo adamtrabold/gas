@@ -5,7 +5,7 @@
 // So a glow is grain thinning toward bare paper as you near the source: on the mast, the wall, the sky behind it alike.
 // The sky has no surface: the printer works its tone out from the direction alone and would never see the glow. So each glow is two draws: its light (MAX into the tones' red, the paper left), and a mark drawn
 // a hair short of the far end, so it lands only where the sky shows behind the glow: it sets alpha to 0 there (MIN). No surface writes alpha under .18 and the cleared sky has 1, so nothing else, not even a
-// pixel half sky and half something, can carry the mark. core/printer.js reads it (one line) and lets the glow's light lighten the sky there. Where no glow is drawn every route is as it was.
+// pixel half sky and half something, can carry the mark. core/printer.js reads it (one line, compiled in only once a glow exists) and lets the glow's light lighten the sky there. Where no glow is drawn every route is as it was.
 // It lights nothing: a glow is how the light looks, not what it does. What a light does is a real light (a three.js light, told to the look with k.lamp). Night only: by day nothing is built.
 // Dial: ?glow= (strength, 1 by default; 0 builds none). Owned with the core (see ../README.md).
 import * as T from './three.js';
@@ -26,6 +26,6 @@ export function glow(at, size = 1, strength = 1) {
   const p = Array.isArray(at) ? v(...at) : at, u = { at: { value: p }, size: { value: size }, str: { value: strength * K }, push: { value: Math.min(size * .3, 1) } };
   const m = new T.Mesh(GEO, new T.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, ...MAXB, blendEquationAlpha: T.MaxEquation }));   // its light: red up, alpha untouched
   const s = new T.Mesh(GEO, new T.ShaderMaterial({ uniforms: u, vertexShader: VSK, fragmentShader: FSK, ...MAXB, blendEquationAlpha: T.MinEquation }));   // its mark on the sky: colour untouched, alpha to 0
-  const g = new T.Group(), all = [m, s]; all.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = 10 + i; o.castShadow = o.receiveShadow = false; o.visible = strength > 0; g.add(o); }); if (ON) scene.add(g);   // (the group is what the views show and put away with the element that asked; the glow itself goes out when its strength is 0)
+  const g = new T.Group(), all = [m, s]; all.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = 10 + i; o.castShadow = o.receiveShadow = false; o.visible = strength > 0; g.add(o); }); if (ON) { scene.add(g); globalThis.GAS_GLOW = true; }   // (the group is what the views show and put away with the element that asked; the glow itself goes out when its strength is 0)
   return { mesh: m, at: p, set(t) { u.str.value = t * K; all.forEach(o => { o.visible = t > 0; }); } };
 }

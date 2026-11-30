@@ -49,7 +49,11 @@ ${SKY}
       float far=lost+(n3(p*.06)-.5)*30.;if(dist>far&&dist<330.)ink=night;if(farG>.5&&dist>240.)ink=1.;                               // far things are lost
     }
     if(grOn>.5){vec4 wf=inv*vec4(v*2.-1.,1.,1.);vec3 dir=normalize(wf.xyz/wf.w-eye);float tn=-1.;
-      if(d>=.99999)tn=skyA.z>.5?(night>.5?.93:0.):skyT(dir);if(d>=.99999&&c.a<.09)tn=min(tn,1.-c.r);   /* a glow in the sky (core/glow.js): it marks alpha 0, which no surface (.18 and up), the cleared sky (1) or any mix of them has; its light is in red */
+      if(d>=.99999)tn=skyA.z>.5?(night>.5?.93:0.):skyT(dir);
+#ifdef GLOW
+      if(d>=.99999&&c.a<.09)tn=min(tn,1.-c.r);   // a glow in the sky (core/glow.js): it marks alpha 0, which no surface (.18 and up), the cleared sky (1) or any mix of them has; its light is in red. Compiled in only once a glow exists, so routes with none run the very same shader as before
+#endif
+      
       else if(lit){vec4 w=inv*vec4(v*2.-1.,d*2.-1.,1.);vec3 p=w.xyz/w.w;float dist=distance(p,eye);tn=1.-c.r;
         if(dist>80.){float inLot=step(abs(p.x),34.)*step(-3.3,-p.z)*step(-p.z,56.);tn=mix(tn,skyT(dir),max(smoothstep(80.,110.,dist)*inLot,p.y<.05?smoothstep(90.,125.,dist):0.));}}   // the lot and what stands on it are lost by 110 m (so the place can come round again unseen). the open ground goes plain at the same distance. the road and its poles are not lost: they repeat
       if(tn>=0.)ink=sgOn<.5?grainInk(tn):printN(tn,d>=.99999?skyU(dir):c.b);}
@@ -59,7 +63,7 @@ ${SKY}
     if(dbg>.5)gl_FragColor=dbg<1.5?vec4(vec3(c.r),1.):dbg<2.5?vec4(vec3(c.g),1.):dbg<3.5?vec4(vec3(c.b),1.):vec4(vec3(fract(zl(d))),1.);}` }));
 // the grain's pattern, a blue noise 128 points square, is made in core/look.js (BNZ): the screen grain (#…-screen) reads it here as it always did
 quad.material.uniforms.bn.value = SU.bnT.value;
-quad.onBeforeRender = () => { quad.material.uniforms.tm.value = STILL ? num('ctime', 0) : performance.now() / 1000; };   // the clouds drift (elements/distance.js); a still holds one moment
+quad.onBeforeRender = () => { quad.material.uniforms.tm.value = STILL ? num('ctime', 0) : performance.now() / 1000; if (globalThis.GAS_GLOW && !('GLOW' in quad.material.defines)) { quad.material.defines.GLOW = ''; quad.material.needsUpdate = true; } };   // (GAS_GLOW: core/glow.js says a glow exists)   // the clouds drift (elements/distance.js); a still holds one moment
 if (GR && MOONI) { const u = quad.material.uniforms, l = .62 * (MOONI / Math.PI * Math.max(MOON.y, 0) + .01); u.moonD.value.copy(MOON); u.moonR.value = num('moonsize', 13) / 2 * RAD; u.skyA.value.x = SU.nightB.value.x + (SU.nightT.value.x - SU.nightB.value.x) * Math.pow(1 - Math.min(1, l / SU.nightB.value.z), SU.nightB.value.w); }   // the far desert floor at night: the tone of open moonlit ground
 { const u = quad.material.uniforms; u.skyA.value.w = GR && !SG ? 1 : 0; if (GR && !SG && !NIGHT) u.skyA.value.x = num('farday', .22); }   // the day with no blinding highlights (owner.md 49): the sky and the far desert floor carry a tone
 export const ps = new T.Scene(), pc = new T.Camera(); ps.add(quad); export let rt, DPX = 1;
