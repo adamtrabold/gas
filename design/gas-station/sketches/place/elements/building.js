@@ -63,11 +63,12 @@ export default {
     const MAT = { wall: Wm, edge: inkMat('roofedge', { tone: .9 }), roof: Wm, frame: inkMat('steel', { tone: .5, rust: .6, fine: .6 }), glass: inkMat('glass', { tone: .55, fine: .6 }), door: inkMat('steel', { tone: .9, rust: .35, stain: .5, fine: .7 }) };
     for (const [key, gs] of Object.entries(G)) { const m = new T.Mesh(merge(T, gs), MAT[key]); m.castShadow = key !== 'glass'; m.receiveShadow = true; scene.add(m); }
     backPlug = new T.Mesh(at(new T.BoxGeometry(AX1 - AX0, H, WT), (AX0 + AX1) / 2, n1 - WT / 2, H / 2), Wm); backPlug.castShadow = backPlug.receiveShadow = true; scene.add(backPlug);   // seen from outside, the back wall is whole
-    // ---- THE ANGLED SHAPE: a solid plate through three points, 0.2 m thick. A steel frame clad and rendered like the walls (b-2's own note): the face toward the sun or the moon is light, the other in shade
+    // ---- THE ANGLED SHAPE: a solid plate through three points, 0.2 m thick. Dark painted sheet metal on a steel frame (judge.md, second look): b-2's black. Its shaded face near black, a face the sun or moon reaches mid-dark
     { const P = [BLADE.L, BLADE.T, BLADE.F].map(p => v(...p)), nv = new T.Vector3().crossVectors(P[1].clone().sub(P[0]), P[2].clone().sub(P[0])).normalize(), u = P[1].clone().sub(P[0]).normalize(), w = new T.Vector3().crossVectors(nv, u);
       const sh = new T.Shape(P.map(p => { const d = p.clone().sub(P[0]); return new T.Vector2(d.dot(u), d.dot(w)); })), g = new T.ExtrudeGeometry(sh, { depth: BLADE.th, bevelEnabled: false });
       g.translate(0, 0, -BLADE.th / 2); g.applyMatrix4(new T.Matrix4().makeBasis(u, w, nv).setPosition(P[0]));
-      const m = new T.Mesh(g, inkMat('plaster', { tone: k.num('bladetone', 1.5), stain: 1 })); m.castShadow = m.receiveShadow = true; scene.add(m); }
+      // its two faces dark paint; round its edges a pale metal cap (flashing, PROPOSED), 0.2 m: the edge the moon catches at night
+      const m = new T.Mesh(g, [inkMat('steel', { tone: k.num('bladetone', .4), rust: .4, fine: .7 }), inkMat('steel', { tone: k.num('captone', 1), rust: .3, fine: .7 })]); m.castShadow = m.receiveShadow = true; scene.add(m); }
     const inner = new T.Group(); scene.add(inner); parts.inner = inner; if (!TEAM) inner.visible = false;   // (the old front room is built onto this, behind #team only; the inside is not designed)
     SU.bRect.value.set(x0, x1, -n1, -n0); SU.cbTop.value.setY(top);                                                        // the roof, for the earlier looks' worked-out shade
   },
