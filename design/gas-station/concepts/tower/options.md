@@ -1,17 +1,17 @@
-# The radio tower
+# The radio tower, again
 
-You said: "a radio tower out back for a pirate radio station… cartoon lightning bolts and waves subtly coming out of it randomly."
+You said: "more old school… flat ripples… multiple levels moving outward from a center level", then "more fluid and dynamic… lightning y bolts… noir glow", then "a tower more inspired by rko".
 
-A small guyed steel mast of the 1930s–50s, out back behind the station, so it stands over the roof as you arrive. It is painted in bands, as real masts were. A beacon on top blinks all night, because the power never went off. A ring at the top, with two smaller rings under it (PROPOSED, from your Frankenstein still), and a cage round the beacon (PROPOSED, from the caged lamp).
+The tower now stands on four splayed legs, after the RKO tower but on its own footings, old and patched. It has three empty hoops down the top (PROPOSED: no letters) and a starburst of zigzag rods, real metal, so you can tell it's yours by day.
 
-![By day, as you arrive](tower-arrive-day.png)
+![By day](tower-arrive-day.png)
 
-![At night, quiet: the beacon over the roof](tower-arrive-night.png)
+![At night, quiet: the lamp blinks and glows](tower-arrive-night.png)
 
-Most of the time nothing happens. Every forty seconds or so, at random, the tip sends out waves. About one time in three it throws a bolt instead. At night the bolt lights the lot for a moment.
+About every minute or so, at random, it goes. The rods light up and spark. Flat rings open out level by level, up and down from the middle hoop, wobbling and breaking up until they're huge and faint across the sky. Lightning runs through them while they're young. Sometimes it's a full burst of bolts. Everything electric glows.
 
-![A bolt and its waves, held still](tower-night-bolt.png)
+![One emission, at night](tower-strip-arrival.png)
 
-![Up close at night, with a bolt](tower-view-night-bolt.png)
+![A bolt](tower-night-bolt.png)
 
-Is this the tower, and are the bolts and waves subtle enough?
+Is this the tower now, and are the ripples right?

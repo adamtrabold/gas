@@ -1,70 +1,85 @@
 # Radio tower — team detail and sources
 
-Owner's words (owner.md 53): "And I think I want a radio tower out back for a pirate radio station. It should have cartoon lightning bolts and waves subtly coming out of it randomly think metropolis or Frankenstein". Pictures: inspo 35–37.
+His words: owner.md 53 (the tower, bolts and waves, "subtly… randomly", Metropolis or Frankenstein), 58 (older; flat ripples in levels from a centre level), 60 (fluid, lightning in them, "noir glow"), 61 ("The glow is related to the electricity in general"), 65 ("a tower more inspired by rko"). Pictures: inspo 35–37 (Frankenstein), 38–40 (the RKO title card and the studio-roof tower).
 
-## Routes (not public until he says yes)
+## Routes and dials (not public until he says yes)
 
-- `#place-day-tower`, `#place-night-tower`: the arrival with the tower. The word joins any route; the foot links keep it (one additive bit in `core/routes.js`).
-- `#view-radio-tower`, `#view-radio-tower-night`: the object viewer. **Not** written into `concepts/look-notes.md` yet, so the site does not embed it. Add it there once he approves.
-- Dials: `?every=40`: the mean seconds between happenings (one dial for how often; never sooner than 12 s apart, never in the first 15 s). `?tfire=1`: hold a bolt and its waves (stills and viewer). `?tfire=2`: hold the waves only. `?boltl=1500`: the flash's peak. `?boltlight=0`: no flash light. `?wavenight=.3` / `?waveday=.1`: the waves' tone.
-- Without `tower` in the address the element builds nothing, declares no stuff and no light. Checked: `place-day`, `place-night` and `view-pump` are pixel-identical with the element registered and with it commented out (PIL difference: no bounding box).
+- `#place-day-tower`, `#place-night-tower`. The viewer is `#view-radio-tower` (`-night`). It is **not** in `look-notes.md` yet, so the site does not embed it.
+- `?every=75`: the mean seconds between happenings; never under 20 s apart, none in the first 15 s.
+- `?tfire=1`: hold a bolt. `?tfire=2&tt=1.0`: hold the ripples at `tt` seconds in.
+- `?boltl=1500`: the flash's peak. `?boltlight=0`: no light. `?wavenight=.34` / `?waveday=.1`: the rings' tone.
+- `?glow=1`: the strength of every glow; 0 for none.
+- **Pixel-identical without the word.** Checked on a frozen copy of the prototype (so others' edits could not leak in): `place-day`, `place-night` and `view-pump-night` with my changes against the same tree with the tower unregistered and the printer's glow line removed. PIL difference: none.
+  - An earlier version of the printer line changed 7 edge pixels even when its test was false. That is compiler float noise. So the line is now compiled in only once a glow exists (`#ifdef GLOW`).
 
-## What was built, and where each part comes from
+## Which tower, and why
 
-| Part | Source |
+**Chosen: one self-supporting four-legged lattice tower, after RKO** (owner.md 65 settles 58). Legs are splayed wide at the foot with a steep taper and X-braced panels, up to a deck at 18 m. On top of that sits a ribbed insulator stack, then a slim braced upper tower to 29.5 m.
+- **Why one tower, not two with a wire between** (how the earliest stations really strung their antennas): the ring picture centres on one top, and so does every reference he sent. A pair would split the picture and double the cost.
+- **Paint bands dropped:** they read as modern.
+- **Hoops:** three, stacked down the upper tower and facing the road, as on the studio's tower, where each frames a letter. **Ours are empty (PROPOSED).** Call letters would be invented, and his name belongs only on the sign. Question for him: do the hoops want something in them?
+- **Starburst:** sixteen zigzag rods of real metal round the hub, always there. This is what marks it as his tower by day; the director found the first tower's rings too small to do that.
+- **Lamp:** the caged lamp of inspo 37 became the hub: a glass globe that blinks all night.
+- **Feet and insulator stack:** each leg stands on a ribbed porcelain insulator on a concrete footing (insulated feet were real on early self-supporting radiators; the ribbed stack is inspo 37's). The stack under the upper tower is the same idea.
+- **Old and patched:** about a third of the members are rusted and a few braces are gone (from `k.rng`, so stills repeat). The tuning hut is real; the power wire from the back wall is PROPOSED.
+- **What we took and what we didn't:** the manner of the RKO tower, not its mark. No globe, none of their letters, not the title-card composition.
+
+## The emission: how his asks are one thing
+
+| His words / picture | What it does |
 |---|---|
-| Guyed triangular steel lattice, 27 m (about 90 ft), 0.9 m face | Real small AM/shortwave masts of the period (mast radiator; RCA planning guide). Height and face: PROPOSED |
-| Mast tapers to one point on a ribbed porcelain base insulator on a concrete pier | Real: guyed AM masts stand on a base insulator (Radio World). The ribbed stack is also in inspo 37 |
-| Painted in seven bands, dark at top and foot | Real: aviation orange and white obstruction marking. In black and white the orange is the dark band. **Recheck** the period rule before a close-up (no search result found for the 1940s standard) |
-| Guys at three heights to three concrete anchors; egg insulators near the mast | Real practice: guys broken by porcelain strain insulators (Radio World notes the porcelain is put in compression). "Egg" shape for the 1940s: not confirmed by search, recheck |
-| Top hat: a ring and six spokes | Real: capacitive top loading of short masts (Wikimedia category "antenna masts with capacitive top hats"; mast radiator) |
-| Two smaller rings hung under the hat | PROPOSED, after the column of stacked rings in inspo 35 (Strickfaden's apparatus) |
-| Beacon on top, blinking about 20 a minute | The red beacon from the brief; the blink rate is our reading of obstruction beacons, recheck. On all night: "abandoned can still have power" (owner.md 16) |
-| Wire cage round the beacon | PROPOSED, after the caged lamp in inspo 37 |
-| Tuning hut at the foot, tin roof, a door; a feed to the mast | Real: the antenna tuning hut or helix house holds the matching coils (Wikipedia, Antenna tuning hut) |
-| A power wire from the station's back wall to the hut | PROPOSED: his pirate station runs on the power that never went off |
-| Placement: 2 m east, 36 m north (12 m behind the back wall) | PROPOSED: "out back"; chosen so it stands over the roof from the arrival |
+| RKO card (38): bolts radiate from the tip | The rods are the conductors. While it is alive they light (paint), their tips throw short sparks, and at a bolt, zigzag bolts radiate from them outward |
+| 35: the spark down through the ring stack | A spark writhes from the hub down through the three hoops |
+| 58: flat ripples, levels spreading from a centre level, out and up and down | Real flat rings in the world, centred on the middle hoop. Each eases outward. Levels start in turn (centre, then ±1, then ±2) and drift apart vertically as they grow |
+| RKO card: rings huge and faint across the sky | They spread to about 30 m and thin away; by the end they pass over the forecourt, faint |
+| 60: fluid, dynamic, alive | Rings wobble, thicken and thin along their length, warp up and down like water, and break into more pieces as they age. Sparks change shape 18 times a second |
+| 60: lightning in the ripples | In young rings: arcs jump between levels, an arc crawls round a ring, little forks fly off a rim |
+| 61: glow on electricity | The shared glow (below) round the hub lamp, round the sparks, round a bolt. Behind `tower` only, for now: also round the canopy lamp and the lit pump globe |
+| 30: real light | A spot light at the hub flickers with the sparks and flashes at a bolt. It lights the tower, hut, roof and back lot. Its shadow is worked out once per happening |
 
-Left out on purpose: knife switches, dials, glass globes, chains (inspo 36–37). They belong inside the hut and would not read from anywhere you can stand. The ball gap across the base insulator (real) is a candidate for a tiny spark later.
+- **Timing:** alive for about 2.4 s, with rings out to about 3.6 s. A quarter of happenings are bolts. The default is every 75 s on average, within the director's 60–90.
+- **Question for him:** at their biggest the rings cross most of the sky. Is that the RKO feeling he wants, or should they stay nearer the tower?
 
-## The bolts and waves
+## The glow (shared, `core/glow.js`; contract in `sketches/place/README.md`)
 
-- **The look:** the cartoon convention of the period's best-known radio icon, the RKO Radio Pictures opening (1929): a mast on a globe sending out zigzag bolts and wave arcs, the bolts and waves drawn as cel animation over live action (avid.wiki; Leonard Maltin). Ours is not a copy of it: our arcs are bands of grain, our bolts flat paper zigzags, and nothing turns.
-- **Metropolis (1927):** the image he likely means is the transformation in Rotwang's laboratory, where rings of light rise and fall round the machine-woman (made with circular neon lights and mattes; Wikipedia, Far Out). That is where our rings come from. The film has no radio mast as such.
-- **Frankenstein (1931):** Kenneth Strickfaden built the laboratory's electrical apparatus from industrial parts (Wikipedia; Princeton Frankenstein 200). Inspo 35's hanging ring column is his kind of piece.
-- **Behaviour:** waves are three arcs a side, shown in turn outward, 0.45 s each, 0.3 s apart. A bolt is one or two forked zigzags of bare paper (paint, `LIT`). They show for 70 ms, go off for 60 ms, and come back for 170 ms, as restrikes flicker. Then the waves follow. Five bolt shapes are made at load from `k.rng`. Each happening faces you when it starts and stays as it is. Mix: about one in three is a bolt.
-- **Tone:** a wave is a dark stuff that glows (`inkMat` with tone 0 and an emissive). So its tone is its own: grey grain at night (.3), darker than the sky by day (.1), whatever the light.
-- **The flash (night only):** a spot light, intensity 0 between bolts, kept in the scene all night so a bolt never makes the phone rebuild its shaders (putting a light in or out does). At each bolt it moves to the bolt (3.5 m out from the tip), and its shadow map is worked out once (`shadow.autoUpdate = false`, `needsUpdate` at the bolt). It lights the mast, the hut, the back lot, the roof and the open ground either side of the station. It reaches the forecourt beyond the roof's short shadow, as a real flash 28 m up would. Told to the look with `k.lamp`. At the light's middle, the top hat threw a perfect ring of shadow on the ground, so the light was moved onto the bolt.
+- **Use:** `k.glow([x, n, u], radius, strength)` returns `{ set(s) }`. Night only.
+- **What it is:** a soft disc of light in the air at the source, square to you. It is blended by MAX into the tone picture, so it can only lighten. What is behind keeps its own grain, thinning toward bare paper near the source. It sits in the world: whatever stands in front of the source covers it.
+- **Over the sky:** a second draw puts a mark (alpha 0) only where sky shows behind the glow. One printer line, compiled in only once a glow exists, lets the glow lighten the sky there. No bloom pass, nothing on the screen.
+- **Night away from sources is unchanged:** ink share at the arrival, without and with the tower, quiet:
+  - sky top left 97.9 / 97.9 %
+  - sky right 92.4 / 92.4 %
+  - station wall 71.3 / 71.3 %
+  - foreground ground 73.4 / 73.4 %
+- **Already used by** `elements/streetlights.js` (another designer).
 
 ## Cost (emulated iPhone 14, `window.cost()`, shadow maps included)
 
 | Arrival | Without the word | With `tower` | Added |
 |---|---|---|---|
-| Day | 175 calls | 195 | +20 |
-| Night, quiet | 225 | 251 | +26 |
-| Night, bolt showing | 225 | 255 | +30, plus one shadow render from the flash light on the frame a bolt starts |
+| Day | 175 | 199 | +24 |
+| Night, quiet | 225 | 263 | +38 (8 of these are the four glows, two draws each) |
+| Night, ripples out | 225 | 267 | +42 |
+| Night, bolt | 225 | 266 | +41, plus one shadow render from the spot light as a happening starts |
 
-The lattice, the cage, the struts and the spokes are two instanced meshes (one per paint band). The rings, guys, eggs and anchors are one instanced mesh each. At night there is one more light in every lit pixel's sum: a spot light with a 4-tap shadow lookup, inside its cone. That is the per-pixel cost to watch on his phone. `?boltlight=0` removes it. Not measured on a phone.
+- **Per pixel at night:** one more spot light, with a 4-tap shadow lookup inside its cone. `?boltlight=0` removes it.
+- **Per frame while it goes:** the ring mesh (10 rings × 129 segments) and the spark mesh are rewritten in JS, about 2.6k plus up to 5.6k vertices. Nothing is rewritten while it is quiet.
+- Frame rate not measured on a phone.
 
-## Open / not good yet
+## Open
 
-- **At night, quiet, the mast nearly disappears.** It is one to three pixels wide against a dark sky, and the grain eats it. What you see is the blinking beacon over the roof, and the whole mast only in a flash. This is real, and quite liminal. If he wants it read at night, thicken the members or give the white bands a faint glow (that would not be real light).
-- The bolt shapes are drawn on a flat plane facing you. Walk round during the third of a second it is up and you would see that. Nobody can.
-- The egg insulators read as little white beads at night in the viewer.
-- Frame rate, and whether "every forty seconds or so" feels subtle or busy: only his phone shows.
-- Random timing was checked running (first happening at 21 s with `every=6`, no errors). The software renderer runs at seconds a frame, so the flicker timing was not watched in motion.
+- At night, when it is quiet, the lattice is barely there. You see the lamp and its glow over the roof; the whole tower shows only when it fires.
+- Whether the rings at full spread are too much for "subtly".
+- The strip of six stills shows the shape; only his phone shows the motion.
+- The hoops: empty, or with something in them?
+- Rechecks before a close-up: the period practice for insulated feet, and the blink rate.
 
 ## Sources
 
-- [Mast radiator (Wikipedia)](https://en.wikipedia.com/wiki/Mast_radiator)
+- [Mast radiator (Wikipedia)](https://en.wikipedia.com/wiki/Mast_radiator): self-supporting and guyed radiators, base insulators, top loading
 - [Antenna tuning hut (Wikipedia)](https://en.wikipedia.org/wiki/Antenna_tuning_hut)
-- [RCA, Planning AM/FM Radio Stations, Part 2: Transmitting Plant](https://worldradiohistory.com/ARCHIVE-RCA/RCA-Miscellaneous/RCA-Planning-AM-FM-Radio-Stations-Part-2-Transmitting-Plant.pdf)
-- [Radio World, on base insulators, arc gaps and guy insulators](https://www.radioworld.com/?p=55262)
-- [WGY tower base insulator (Engineering Radio)](https://www.engineeringradio.us/blog/2010/03/history-of-the-wgy-broadcasting-tower/wgy-tower-base-insulator/)
-- [Category: antenna masts with capacitive top hats (Wikimedia, mirror)](https://download.osmand.net/wiki/Category:Antenna_masts_with_capacitive_top_hats)
-- [RKO Radio Pictures (avid.wiki)](https://avid.wiki/RKO_Radio_Pictures)
+- [RCA, Planning AM/FM Radio Stations, Part 2](https://worldradiohistory.com/ARCHIVE-RCA/RCA-Miscellaneous/RCA-Planning-AM-FM-Radio-Stations-Part-2-Transmitting-Plant.pdf)
+- [Radio World, on base insulators and arc gaps](https://www.radioworld.com/?p=55262)
+- [RKO Radio Pictures (avid.wiki)](https://avid.wiki/RKO_Radio_Pictures): the tower-and-globe opening, cel-animated bolts and waves
 - [Leonard Maltin, on the RKO logo](https://leonardmaltin.com/what-did-the-rko-logo-have-that-leo-the-lion-lacked/)
-- [Metropolis (1927 film) (Wikipedia)](https://en.wikipedia.com/wiki/Metropolis_(1927_film))
-- [Anatomy of a scene: Maria's transformation in Metropolis (Far Out)](https://faroutmagazine.co.uk/anatomy-of-a-scene-maria-metropolis/)
-- [Kenneth Strickfaden (Wikipedia)](https://en.wikipedia.org/wiki/Kenneth_Strickfaden)
-- [Frankenstein in the laboratory (Princeton, Frankenstein 200)](https://frankenstein200.princeton.edu/whale-frankenstein-lab)
+- [Metropolis (1927 film) (Wikipedia)](https://en.wikipedia.com/wiki/Metropolis_(1927_film)) and [Far Out, Maria's transformation](https://faroutmagazine.co.uk/anatomy-of-a-scene-maria-metropolis/): the rings of light
+- [Kenneth Strickfaden (Wikipedia)](https://en.wikipedia.org/wiki/Kenneth_Strickfaden): the Frankenstein laboratory apparatus

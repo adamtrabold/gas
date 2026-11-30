@@ -587,17 +587,17 @@ You: "I want an employee of the month on the wall in a frame and it should be a 
 
 ## 17. Radio tower, out back — PROPOSED, behind #…-tower only
 
-You: "And I think I want a radio tower out back for a pirate radio station. It should have cartoon lightning bolts and waves subtly coming out of it randomly think metropolis or Frankenstein"
+You: "a radio tower out back for a pirate radio station… cartoon lightning bolts and waves subtly coming out of it randomly think metropolis or Frankenstein"; then "more old school… flat ripples… multiple levels"; "more fluid and dynamic… lightning y bolts… noir glow"; "The glow is related to the electricity in general"; "a tower more inspired by rko"
 
 **Parts**
-- A small guyed steel lattice mast, about 27 m, behind the station, standing over the roof as you arrive — [you]; height and place PROPOSED
-- Painted in bands, dark and white, as masts were for aircraft — real marking; PROPOSED here
-- A ribbed porcelain insulator under its foot, on a concrete pier — real; [inspo 37: the ribbed stack]
-- Guy wires at three heights to three anchors, with porcelain insulators near the mast — real
-- A ring and spokes at the top (a real "top hat"); two smaller rings under it — PROPOSED [inspo 35: the stacked rings]
-- A beacon on top, blinking all night — the red beacon of real masts; on because the power never went off [you: "abandoned can still have power"]; a cage round it PROPOSED [inspo 37: the caged lamp]
-- A tuning hut at the foot, and a wire to it from the station's back wall — the hut is real; the wire is PROPOSED (his pirate station runs on the station's power)
-- Now and then, at random, waves from the tip; more rarely a cartoon bolt, which lights the lot at night for a moment — [you: "subtly… randomly"]
+- A self-supporting four-legged lattice tower, legs splayed wide at the foot, a steep taper, X-braced panels, a slim upper tower; about 29.5 m, behind the station, over the roof as you arrive — [you: "rko"] [inspo 38–40]; height and place PROPOSED
+- Each foot on a ribbed porcelain insulator on a concrete footing; a ribbed stack under the upper tower — real; [inspo 37: the ribbed stack]
+- Three hoops stacked down the upper tower, facing the road, empty — [inspo 39, 40]; empty PROPOSED (no letters: your name is for the sign)
+- A starburst of zigzag rods at the top, real metal, always there — [inspo 39, 40]
+- A glass globe lamp at the hub, blinking all night, glowing — [inspo 37: the caged lamp] [you: "abandoned can still have power"]
+- Old and patched: rust, a few braces missing — PROPOSED (you, squatting)
+- A tuning hut at the foot, a feed to the nearest leg, a wire from the station's back wall — the hut is real; the wire PROPOSED
+- Now and then, at random: the rods light and spark, flat rings open out level by level from the middle hoop until they are huge and faint across the sky, with lightning running through them; sometimes a burst of bolts. Everything electric glows, and the light falls on the tower, the hut and the roof — [you]
 
 **Drawing needs (visual designer):** filled. See `concepts/tower/research.md`
 
@@ -610,7 +610,7 @@ You: "Also need streetlights appropriately placed with appropriate lighting effe
 **Parts**
 - No lamps along the road: a lone highway then had none — real (sources in `concepts/streetlights/research.md`)
 - **The lamp post** (element 9): a steel post on a collar, a gooseneck, an enamel dome, a bare bulb, at the east end of the slab — [you] [Route 66]; placing PROPOSED
-- **A drive light** where the lot meets the road on the west: an 8 m wooden pole, a pipe arm with a brace, a radial-wave reflector — real period fixture; placing PROPOSED
+- **A drive light** at the road in front of the pumps: an 8 m wooden pole, a pipe arm with a brace, a radial-wave reflector — real period fixture; placing PROPOSED
 - **A yard light** on the power pole across the road, the one the station's wire leaves from: a bracket, a ballast box, a domed housing with a photocell, a mercury bulb — real (utilities hung these on their own poles from the 1950s); PROPOSED here
 
 **Abandoned means**

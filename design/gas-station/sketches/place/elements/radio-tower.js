@@ -66,9 +66,9 @@ export default {
     { const im = new T.InstancedMesh(new T.TorusGeometry(HOOPR, .07, 8, 56), Wst, HOOPS.length), o = new T.Object3D(); HOOPS.forEach((u, i) => { o.position.copy(v(TX, TN - sp(u) - .05, u)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); add(im); }
     // THE STARBURST: zigzag rods radiating from the hub, real metal (inspo 39, 40). Their own instanced mesh, so they can light when it goes
     const rodTips = [], RR = rng(65), RODS = [];
-    for (let i = 0; i < 16; i++) { const az = i * 2.39996 + RR() * .3, el = -.55 + 1.9 * ((i + .5) / 16) + (RR() - .5) * .15, dir = new T.Vector3(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)), L = 2.4 + RR() * 1.1;
-      const side = new T.Vector3(0, 1, 0).cross(dir); if (side.lengthSq() < .01) side.set(1, 0, 0); side.normalize().multiplyScalar(.28); const h = v(TX, TN, HUB), P = t => h.clone().addScaledVector(dir, .35 + (L - .35) * t);
-      const pts = [P(0), P(.42).add(side), P(.58).sub(side), P(1)]; for (let j = 0; j < 3; j++) RODS.push([pts[j], pts[j + 1], .06 - .015 * j]); rodTips.push([pts[3], dir]); }
+    for (let i = 0; i < 16; i++) { const az = i * 2.39996 + RR() * .3, el = -.55 + 1.9 * ((i + .5) / 16) + (RR() - .5) * .15, dir = new T.Vector3(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)), L = 3.4 + RR() * 1.3;
+      const side = new T.Vector3(0, 1, 0).cross(dir); if (side.lengthSq() < .01) side.set(1, 0, 0); side.normalize().multiplyScalar(.38); const h = v(TX, TN, HUB), P = t => h.clone().addScaledVector(dir, .35 + (L - .35) * t);
+      const pts = [P(0), P(.42).add(side), P(.58).sub(side), P(1)]; for (let j = 0; j < 3; j++) RODS.push([pts[j], pts[j + 1], .1 - .02 * j]); rodTips.push([pts[3], dir]); }
     const rods = inst(RODS, Wst);
     // the lamp at the hub: a glass globe. at night it blinks (about 20 a minute); by day it is dark glass
     const globeOff = inkMat('glass', { tone: .35 }), globe = add(new T.Mesh(new T.SphereGeometry(.34, 16, 12), globeOff), false); globe.position.copy(v(TX, TN, HUB));
@@ -83,7 +83,7 @@ export default {
     for (let i = 0; i < nor.length; i += 3) nor[i + 1] = 1;
     const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.BufferAttribute(pos, 3)); rg.setAttribute('normal', new T.BufferAttribute(nor, 3)); rg.setAttribute('uv', new T.BufferAttribute(new Float32Array(NR * VR * 2), 2)); rg.setIndex(idx);
     // the rings give their own light (a dark stuff that glows), so they read the same in any light: pale grain on the night, darker than the day sky. they fade by thinning and breaking, so the grain stays grain
-    const waveM = inkMat('plaster', { tone: 0, bare: 1, amb: 0 }); waveM.emissive.setScalar(NIGHT ? num('wavenight', .4) : num('waveday', .1));
+    const waveM = inkMat('plaster', { tone: 0, bare: 1, amb: 0 }); waveM.emissive.setScalar(NIGHT ? num('wavenight', .34) : num('waveday', .1));
     const rip = new T.Mesh(rg, waveM); rip.castShadow = false; rip.frustumCulled = false; rip.visible = false; scene.add(rip);
     // ---- THE SPARKS: thin ribbons of bare paper (paint), laid square to you, rebuilt each frame while it goes. One mesh, one draw call. Their shapes change 18 times a second, from a stream seeded by the moment, so a still repeats
     const SMAX = 1400, spos = new Float32Array(SMAX * 4 * 3), sidx = []; for (let i = 0; i < SMAX; i++) { const a = i * 4; sidx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3, a, a + 2, a + 1, a + 2, a + 3, a + 1); }
@@ -136,7 +136,7 @@ export default {
   // across the sky by the end; it wobbles, thickens and thins along its length, breaks into pieces as it goes, warps up and down like water, and thins away; its level drifts away from the centre
   ripples(st, t) { const P = st.pos, D = 3.0, out = [];
     LEV.forEach((j, li) => { for (let q = 0; q < PER; q++) { const n = li * PER + q, s = Math.abs(j) * .28 + q * .55, p = (t - s) / D, on = p > 0 && p < 1, e = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 2.2), rad = 1 + 29 * e,
-        w = on ? .6 * Math.pow(1 - p, 1.1) * (1 - Math.abs(j) * .12) * (1 + 1.2 * e) : 0, u = UC + j * LGAP * (1 + 2.2 * e), base = n * (RSEG + 1) * 6, ph = n * 1.7 + 3.1, brk = .05 + .5 * p * p;
+        w = on ? .55 * Math.pow(1 - p, 1.7) * (1 - Math.abs(j) * .12) * (1 + .5 * e) : 0, u = UC + j * LGAP * (1 + 2.2 * e), base = n * (RSEG + 1) * 6, ph = n * 1.7 + 3.1, brk = .05 + .5 * p * p;
         out.push(on ? { rad, u, lev: j } : null);
         for (let sg = 0; sg <= RSEG; sg++) { const a = sg / RSEG * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), o = base + sg * 6;
           const wob = 1 + .035 * Math.sin(3 * a + ph + 5 * t) + .02 * Math.sin(7 * a - ph * 2 - 7 * t), thick = .5 + .5 * Math.sin(3 * a + ph * 3 + 4 * t) * Math.sin(2 * a - ph + 2.5 * t), gap = .5 + .5 * Math.sin(4 * a + ph * 5 - 3 * t + Math.sin(9 * a + ph) * .8);
