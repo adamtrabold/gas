@@ -557,6 +557,12 @@ Asked whether the canopy goes away or stays:
 
 (Choosing between options happens with buttons on the page, like the existing ones at the bottom, never by typing words into the address.)
 
+## 71. Near and far: the second one (verbatim)
+
+"2 on grain beautiful"
+
+(Of the three ways to separate near from far he chooses the second: paler air far off, grain left as it is.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
