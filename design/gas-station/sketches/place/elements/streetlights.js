@@ -18,7 +18,7 @@ const ON = k => k.HASH.includes('lights') || k.HASH.includes('streetlights');
 // THE LAMPS, in one place: the bulb (x, n, u), the light (candela, reach in metres, cone half-angle in degrees, penumbra, where it is aimed), the glow (radius m, strength 0..1), and whether it casts a shadow map.
 const LAMPS = {
   a: { name: 'lamp post', bulb: [9.02, 9.8, 4.02], cd: 16, reach: 13, cone: 64, pen: .75, aim: [8.6, 9.6, 0], glow: [1.1, .6], shadow: false },
-  b: { name: 'drive light', bulb: [-6.02, -1.23, 6.74], cd: 80, reach: 15, cone: 50, pen: .6, aim: [-6.8, 5, 0], glow: [1.8, .9], shadow: true },
+  b: { name: 'drive light', bulb: [-6.02, -1.23, 6.74], cd: 45, reach: 12, cone: 46, pen: .6, aim: [-6.6, 4, 0], glow: [1.8, .9], shadow: true },
   c: { name: 'yard light', bulb: [-21.4, -12.22, 6.78], cd: 80, reach: 30, cone: 76, pen: .6, aim: [-19.5, -6, 0], glow: [1.9, .8], shadow: false },
 };
 const POST = [9.6, 9.8], DPOLE = [-5.7, -2.8], UPOLE = [-21.5, -13.6];

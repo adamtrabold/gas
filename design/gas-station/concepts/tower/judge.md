@@ -26,3 +26,34 @@ Fifth director, 2026-11-30. Stills only (`tower-arrive-day`, `-arrive-night`, `-
 ## Placing (private)
 
 Arrival by day 8.5, at night 9, the bolt 9. The close-up by day 5 (replace).
+
+---
+
+## Rebuilt (2026-11-30)
+
+Stills and strips (`tower-arrive-day`, `-arrive-night`, `-night-ripples`, `-night-bolt`, `-view-day`, `-view-night-ripples`, `tower-strip-arrival`, `tower-strip-close`) at phone width, beside the RKO card (`inspo/38`) and `inspo/35–40`. His asks, §58, §60, §61, §65.
+
+### Verdict: yes, with two changes. A second look is needed, but only at the re-shot day close-up and one strip.
+
+**His asks, one by one:**
+- **Old school / RKO in manner (§58, §65): yes.** A four-legged tapering lattice on its own footings, a slim upper mast, a starburst of zigzag rods round a globe lamp, rusted and patched. It is the RKO tower's manner without the globe or the letters. By day from the arrival it reads as his tower, not a utility mast: the starburst and the hoops carry it. The empty hoops are a fair question to leave to him.
+- **Flat ripples in levels, out from a middle level, up and down (§58): yes.** The strips show flat rings opening from the middle hoop, with levels above and below spreading out. They are clearly horizontal, as he asked.
+- **Fluid, dynamic, lightning in them (§60): yes.** The rings wobble, break and thin, and lightning forks run through the young ones. Like the inspo's ripples, they are not ruled circles.
+- **Noir glow (§60–61): yes, at the source.** A soft grain halo round the lamp and round the spark at the middle hoop, which only lightens what's behind it. It reads as film glow, not a blur laid on top.
+- **Night intact when quiet: yes.** Arrival ink 84.3 %, as before. Only the lamp blinks; the lattice barely shows, which is right for "it should just be darker".
+- **"Subtly… randomly": no, at full spread.** In strip frames 4–5 the rings fill the whole sky above the station, a large, busy graphic in the frame he called gorgeous, for several seconds. Once every 75 s that is not subtle.
+
+**Changes:**
+1. **Cap the spread and fade sooner.** Rings should fade out by about 2–3 times the hoop spacing in the arrival frame (about the width of the station), not cross the whole sky. Keep the young, bright, lightning stage; shorten the huge faint stage. Re-shoot `tower-strip-arrival`.
+2. **Re-shoot `tower-view-day` in the world's day tone.** It is 61 % bare paper again: the same slip I flagged on the first tower and on the streetlights. Fix it at the source this time, in the element viewer's day curve, so no close-up comes out blinding again.
+
+**Does it need another look after fixes? Yes,** but only those two re-shoots. After the clouds, any change to how something moves across the sky gets a second look, as does any close-up from the viewer. Nothing else in this gate needs re-checking.
+
+### Not blocking
+
+- Cost (+24 to +42 draw calls, an extra spot light at night) is unmeasured on his phone. Say so.
+- In the bolt still, the burst is bright and white at the top. Fine for a rare event.
+
+### Placing (private)
+
+Arrival by day 9, quiet night 9, emission young 9, at full spread 7 (cap it). Day close-up 5 (re-shoot).

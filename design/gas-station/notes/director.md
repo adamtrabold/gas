@@ -251,3 +251,9 @@ Read these before judging anything.
 - **Seen in passing:** the day arrival's clouds are faceted polygons. Don't show him that.
 - **Calibration:** diff the with/without pair. A change he can't see in the first frame isn't an answer.
 - **Clouds, second look:** the "three flat steps" build is the torn-paper facets (final, not interim). Overhead is fixed, but the arrival sky is crowded with angular shards and night is busy. Pull back to the flat default clouds now. Fix: three to five lobed banks, tones nested inside each, no shards, night mostly dark. I look again. My "no second look" on clouds was wrong; a structural rebuild always gets a second look.
+
+## Tower rebuilt, 2026-11-30 ("Rebuilt" in `concepts/tower/judge.md`)
+
+- **Verdict: yes, with two changes and a second look at the re-shoots.** RKO in manner (four legs, starburst of rods, globe lamp, hoops) without copying the mark. Flat rings in levels, out and up and down, fluid with lightning. Glow as film glow. Night kept when quiet (84.3 %).
+- **Changes:** cap the rings' spread (they fill the whole sky at full spread: not "subtly"); re-shoot the day close-up (61 % bare paper again), fixing the viewer's day curve at the source.
+- **Rule from now on:** anything moving across the sky, and any viewer close-up, gets a second look after fixes.
