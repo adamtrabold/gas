@@ -585,6 +585,24 @@ You: "I want an employee of the month on the wall in a frame and it should be a 
 
 ---
 
+## 17. Radio tower, out back — PROPOSED, behind #…-tower only
+
+You: "And I think I want a radio tower out back for a pirate radio station. It should have cartoon lightning bolts and waves subtly coming out of it randomly think metropolis or Frankenstein"
+
+**Parts**
+- A small guyed steel lattice mast, about 27 m, behind the station, standing over the roof as you arrive — [you]; height and place PROPOSED
+- Painted in bands, dark and white, as masts were for aircraft — real marking; PROPOSED here
+- A ribbed porcelain insulator under its foot, on a concrete pier — real; [inspo 37: the ribbed stack]
+- Guy wires at three heights to three anchors, with porcelain insulators near the mast — real
+- A ring and spokes at the top (a real "top hat"); two smaller rings under it — PROPOSED [inspo 35: the stacked rings]
+- A beacon on top, blinking all night — the red beacon of real masts; on because the power never went off [you: "abandoned can still have power"]; a cage round it PROPOSED [inspo 37: the caged lamp]
+- A tuning hut at the foot, and a wire to it from the station's back wall — the hut is real; the wire is PROPOSED (his pirate station runs on the station's power)
+- Now and then, at random, waves from the tip; more rarely a cartoon bolt, which lights the lot at night for a moment — [you: "subtly… randomly"]
+
+**Drawing needs (visual designer):** filled. See `concepts/tower/research.md`
+
+---
+
 ## Questions only you can answer
 
 **1. What would you really have with you, living there?** We've guessed: a cup, a camp stove, a jacket, brushes and a bottle of ink, a notebook, a bedroll, an instrument case. Strike what's wrong and add what's missing. And say if "you're out, not hiding — the card on the door is yours" is the right idea.

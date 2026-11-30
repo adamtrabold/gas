@@ -31,6 +31,19 @@ He picked "mountains all around with randomized clouds moving throughout the day
 
 ---
 
+## Radio tower (after owner.md 53; a separate visual designer, own file)
+
+He asked for "a radio tower out back for a pirate radio station… cartoon lightning bolts and waves subtly coming out of it randomly think metropolis or Frankenstein". Built in `elements/radio-tower.js`, shown only behind the word `tower` (`#place-night-tower`, `#view-radio-tower`). Without the word it builds nothing, and public routes are pixel-identical (checked with the line registered and commented out). For him: `concepts/tower/options.md`. Detail, sources and cost: `concepts/tower/research.md`. Stills: `concepts/tower/tower-*.png`. Nothing committed.
+
+- **What:** a 27 m guyed triangular lattice mast (0.9 m face) at x 2, n 36, 12 m behind the back wall, so it stands over the roof from the arrival. It stands on a point on a ribbed porcelain base insulator on a pier. It has three guy levels with egg insulators, three anchors, and a top hat (ring and spokes, real) with two smaller rings under it (PROPOSED, inspo 35). The beacon is in a cage (cage PROPOSED, inspo 37) and blinks all night. There is a tuning hut, and a power wire from the back wall (PROPOSED).
+- **What made it read:** at first it was a thin grey hair by day. Moving it closer, widening the face and **painting it in seven aviation bands** (dark/white, real marking) made it a lattice you can read by day. At night, quiet, it nearly vanishes: only the beacon shows over the roof. That is left as is (real, liminal) and named as open.
+- **Bolts:** flat zigzags of bare paper (`LIT` paint), forked, five shapes made at load. They flicker 70 ms on, 60 off, 170 on. **Waves:** three arcs a side, in turn outward. Each is a band of grain whose tone is its own (an `inkMat` with tone 0 plus emissive: .3 at night, .1 by day). Each happening faces you when it starts. Timing: `?every=` (mean 40 s, min 12 s, none in the first 15 s); about one in three is a bolt. `?tfire=1|2` holds one for stills.
+- **The flash:** a night-only spot light, kept in the scene at intensity 0 so a bolt never triggers a shader rebuild. It moves onto the bolt when one fires (at the tip, the top hat threw a perfect ring shadow). Its shadow map is worked out only then. Peak `?boltl=1500`. 3000 nearly blew the forecourt to paper.
+- **Cost:** +20 calls by day, +26 at night, +30 while a bolt shows, plus one shadow render as a bolt starts. Also one more spot light (a 4-tap shadow) in every lit pixel at night. `?boltlight=0` drops it.
+- **Open:** whether it should read at night when quiet; frame rate on his phone; whether the rate feels subtle; the band rule and the egg insulators for the 1940s are to be rechecked (search found no period source). The viewer is not in `look-notes.md` until he approves.
+
+---
+
 ## Earlier: the distance, three studies (after owner.md 50)
 
 **Director's fixes, done (`concepts/distance/judge.md`).**
