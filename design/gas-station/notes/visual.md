@@ -1,5 +1,37 @@
 # Notes — product designer (visual)
 
+## Latest turn: the distance, three studies (after owner.md 50)
+
+He said: "I want to think about the environment more now - specifically the distance." That asks us to think, so this turn gives him three options to react to and settles nothing. Nothing is committed or published by me. Every public route is pixel-identical when no study word is in the hash. I checked `place-day` and `place-night` against `surf-arrive-*` and both are identical. The foot links are unchanged.
+
+**The three** (`concepts/distance/options.md` is written for him; stills are in `concepts/distance/`, `dist-{a,b,c}-{day,night,road}.png`):
+- **A, nothing out there** (`#…-dista`). The horizon is dead level. A thin far range floats on a white shimmer band by day (a real mirage) and sits on the line at night. Long flat clouds. Its far thing: one steady point of light on the horizon at night, left of the canopy, with nothing there by day.
+- **B, mountains all the way round** (`#…-distb`). Three ranges ring the place; each further one is a step paler, by day and at night. Faces are lit by the sun or moon. The ranges clear the station's roof, which also fixes the director's weakest step (lit wall against low sky). Its far thing: a row of seven dish antennas on the valley floor (three left of the canopy, four right of the building), all tilted the same way.
+- **C, one big mountain** (`#…-distc`). One mountain about 16° high behind the station; its flanks are lit by the real sun or moon and its rock is in dark patches. Elsewhere only a low pale range. Its far thing: one still lens cloud, three plates, over the top, and no other clouds.
+- **My pick: B.** It keeps everything he said yes to (mountains, brush, clouds). It gives the steps of tone his DKNG night window has, and it puts a value behind the white wall. Its far thing is quiet. A is the most liminal but drops his mountains to a sliver. C is the most like a picture, but its cloud reads as a saucer at night, and that risks "funny".
+- **The one question:** which feels most like the place: nothing out there, mountains all the way round, or one big mountain?
+
+**How it is built:**
+- **`elements/distance.js` (new).** It declares `skyOver` (a whole replacement `skyT`) only when `dista`/`distb`/`distc` is in the hash, which it reads from `location.hash` because elements import nothing. Otherwise it declares nothing and builds nothing.
+- **What it shares with `sky.js`.** The sky above the land (day gradient, night, moon, stars) is copied unchanged into its `upper()`. Only the cloud amount and shape differ.
+- **The sun by day** (C's and B's face lighting) is worked out in JS from the place view's fixed hour (15.4, declination 4, latitude 35), because the printer has no sun uniform. It is only right for `#place`. At night the faces use the real `moonD`.
+- **`core/printer.js`, one line.** `SKY` prefers an element's `skyOver` when set.
+- **`elements/index.js`.** `distance` is added at the end.
+- **`core/routes.js`, one additive bit in the foot-link prefix.** It keeps the `dist?` word, as `screen` is kept.
+- **Azimuth in the arrival frame.** The arrival frame's centre looks at az ≈ −0.08 (az = atan(east, north)), about 1,700 px a radian. The visible horizon is only x 0–150 (az −0.42 to −0.34) left of the canopy and x 975–1170 (az 0.15 to 0.26) right of the building. Anything lower than about h 0.057 (the roof) shows only in those slivers.
+
+**What isn't good / open:**
+- **B at night.** The three steps (.975/.915/.84 against a .76 low sky) only just read. The near range's light/shade split makes hard vertical cuts where its slope turns (`dist-b-road`).
+- **C.** The lit flank still shows faint vertical streaks from the crag detail. At night the lens reads as a saucer.
+- **A.** The shimmer band and the far sliver are subtle at true size. The night light is 1.4 points across with a faint glow. Only his phone will show whether it can be found.
+- **Middle ground (boulders and brush between about 45 m and the horizon) is not done in any study.** Real objects out there would need to repeat across the 258 m wrap (place each at its nearest copy to you every frame), or stay inside the lot box the printer fades (|x| < 34, n from −3.3 to 56).
+- **Everything in the far land goes with you.** That is good for the wrap, but it means you can never walk toward a mountain.
+- **Not checked:** other views (`together`, `pump`) with a study word. The sun there is wrong for C and B because of the fixed hour. Frame rate: B's dish loop and three profiles add perhaps 30 noise reads a pixel in the sky. Measure on his phone if he picks it.
+
+**Next, once he picks:** fold the chosen one into `elements/sky.js` behind the default, remove the other two, then do the middle ground for it.
+
+---
+
 ## Sign (after owner.md 50: three options, not built)
 
 He asked to think about the neon sign next. Three options to react to before anything is built, in `concepts/sign/`: `options.md` (what each is, where each part comes from, period facts with sources, my pick, the one question), day and night elevations `sign-a|b|c-day|night.svg` and `.png` (rendered at iPhone 14 width, looked at), `builder-note.md` (how the picked one becomes `elements/sign.js` with its neon as real light, and where it stands), and `draw.js` / `shoot.js` (regenerate: `node draw.js`, then `NODE_PATH=/opt/node-tools/node_modules node shoot.js`).
