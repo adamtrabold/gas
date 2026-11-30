@@ -46,13 +46,13 @@ SU.structOn.value = TEAM || TOG ? 1 : 0;   // (the earlier looks: is there a can
 export const SG = HASH.includes('screen') || Q.has('screen') ? 1 : 0;
 // NEAR AND FAR (owner.md 66: "I need more visual separation from foreground and background, especially at night. Maybe grain size should be coarse or finer
 // as you go front or back"). Two ways, each behind its own word until he picks; with neither word not one character of any shader changes.
-//  DEPTH.size (#…-depth1, and in -depth3): the grain's size follows distance, coarser near you and finer far off, the way real texture does (the speck is
+//  DEPTH.size (#…-depth1, and gentler in -depth3): the grain's size follows distance, coarser near you and finer far off, the way real texture does (the speck is
 //    held on the screen otherwise, which takes away that cue). Size a speck x (d / dsz0) ^ -dszk, kept between dszf (far) and dszn (near).
 //  DEPTH.air (#…-depth2, and in -depth3): the air between you and the far things. At night a paler band of sky low down, behind the ranges, with the ranges
 //    stepped darker toward you (silhouettes against a lit backdrop); and every surface is pulled toward the air's tone with distance, so far things go flatter
 //    and paler and near things keep their full dark and light. That part is in core/printer.js and elements/distance.js.
 export const DEPTH = { size: ['depth1', 'depth3'].some(w => HASH.includes(w)), air: ['depth2', 'depth3'].some(w => HASH.includes(w)) };
-const DSZ = [num('dsz0', 10), num('dszk', .45), num('dszn', 2), num('dszf', .85)].map(x => x.toFixed(4));
+const DSZ = [num('dsz0', 10), num('dszk', .45), num('dszn', HASH.includes('depth1') ? 2 : 1.4), num('dszf', .85)].map(x => x.toFixed(4));   // -depth3 (the size with the air) takes a gentler near size, x1.4
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
   for (let it = 0; it < 4; it++) { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += a[y * N + ((x + i + N) % N)] * k[i + KR]; tmp[y * N + x] = q / ks; } for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += tmp[((y + i + N) % N) * N + x] * k[i + KR]; bl[y * N + x] = q / ks; }
     for (let i = 0; i < M; i++) { bl[i] = a[i] - bl[i]; idx[i] = i; } idx.sort((p, q) => bl[p] - bl[q]); for (let i = 0; i < M; i++) a[idx[i]] = (i + .5) / M; }

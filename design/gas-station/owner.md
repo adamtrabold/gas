@@ -538,6 +538,12 @@ Pictures (inspo 38–40): the film company's title card in black and white — a
 
 (Things he asked for go straight onto the station, not behind a word in the address. A word in the address is fine for choosing between options, as with the clouds.)
 
+## 68. The building: take one, scooted back (verbatim)
+
+"Re building I like 1 the best but instead of the canopy have it scooted back looking like it's cutting through the building"
+
+(Of the three A-shape takes he likes the first best — the roof point carried down past the corner to the ground. He wants the angled shape moved back so it looks like it cuts through the building, "instead of the canopy". Not yet clear whether the canopy goes away or the shape simply stops lining up with it.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
