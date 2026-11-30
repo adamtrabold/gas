@@ -224,10 +224,10 @@ ${CLOUDS ? '' : `  float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 
     float hF=prof(cz,1.7,11.,.07,.09);if(h<hF)return N?.83:.4+.08*cshade(dir,10.);                                                                         // the far range, palest, flat in tone
     return upper(dir,el);}`;
 
-// THE AIR AT NIGHT (owner.md 66, behind #…-depth2 and -depth3 until he picks; core/look.js DEPTH): a paler band of sky low down, behind the ranges, like a lit
+// THE AIR AT NIGHT (owner.md 66, 71: the default; core/look.js DEPTH): a paler band of sky low down, behind the ranges, like a lit
 // backdrop behind a stage; the ranges stepped darker toward you, the near one almost black, so the land, the tower and the station stand against it as
-// silhouettes. Above the band (about 17 degrees up) the sky goes a little darker than before, so the far things the air has paled stand out against it. By day nothing here changes. With neither word the sky is the very same text as before
-const AIRW = ['depth2', 'depth3'].some(w => H.includes(w)), qn = (k, d) => (Q.has(k) ? +Q.get(k) : d).toFixed(4);
+// silhouettes. Above the band (about 17 degrees up) the sky goes a little darker than before, so the far things the air has paled stand out against it. By day nothing here changes. #…-depth0 (or ?depth0): the sky as it was before
+const AIRW = !(H.includes('depth0') || Q.has('depth0')), qn = (k, d) => (Q.has(k) ? +Q.get(k) : d).toFixed(4);
 const SKYG = !AIRW ? GLSL : GLSL
   .replace('float t=mix(.76,.95,smoothstep(0.,.75,el));', `float t=mix(${qn('airb', .6)},.95,smoothstep(0.,${qn('airh', .3)},el));`)
   .replace('return N?.975-.09*l:.84-.26*l;', `return N?${qn('airr0', .99)}-.05*l:.84-.26*l;`)
