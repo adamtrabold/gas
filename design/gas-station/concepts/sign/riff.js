@@ -300,7 +300,7 @@ function riff4() {
   // the name hung from the lower horn, one plate under another on short chains
   const pan = [[-3.7, 4.9], [2.0, 5.1], [2.4, 7.9], [-4.0, 7.3]];
   s += poly(pan, `fill="${DARKP}"`) + neon([...pan, pan[0]], { w: 1.2, op: .25, halo: 7 });
-  s += scriptName(-3.35, 5.6, 4.9, { flick: 6 });
+  s += scriptName(-3.3, 5.45, 4.6, { flick: 6 });
   // the shooting star: a tail of bulbs from up right down to a star near the ground; the head is the arrow
   const tail = [[3.9, 12.0], [3.2, 9.0], [2.4, 6.0], [1.6, 3.4], [1.1, 1.9]];
   s += bulbs(sample(tail, .32), true, .3);
@@ -361,9 +361,9 @@ function riff6() {
   s += poly(headTri(end, d, .6, .9), `fill="#3a3a3a"`);
   const curvePts = []; for (let i = 0; i < arc.length - 1; i++) for (let t = 0; t < 1; t += .1) { const a = arc[Math.max(0, i - 1)], p1 = arc[i], c = arc[i + 1], e = arc[Math.min(arc.length - 1, i + 2)]; const t2 = t * t, t3 = t2 * t; curvePts.push([0, 1].map(k => .5 * ((2 * p1[k]) + (-a[k] + c[k]) * t + (2 * a[k] - 5 * p1[k] + 4 * c[k] - e[k]) * t2 + (-a[k] + 3 * p1[k] - 3 * c[k] + e[k]) * t3))); }
   s += bulbs([...sample(curvePts, .32, .1, .1), ...sample(curvePts, .32, -.1, .26)], true, .3) + bulbs(sample(headTri([end[0] + d[0] * .1, end[1] + d[1] * .1], d, .38, .58), .26), true, 0);
-  s += person(-.6, true);
+  s += person(3.95, true);
   const notes = num(-4.1, 3.0, 1) + num(2.0, .65, 2) + num(0, 10.3, 3) + tag(40, 150, 'a wave runs across the bulbs, then the name|lights, then the arc runs over, then all flash') +
-    `<line x1="${px(-.75)}" y1="${py(2.3)}" x2="110" y2="700" stroke="#fff" stroke-width="1.4"/>` + tag(106, 700, 'the a|stutters', 'end') + riffFoot();
+    `<line x1="${px(-1.0)}" y1="${py(1.9)}" x2="150" y2="1018" stroke="#fff" stroke-width="1.4"/>` + tag(146, 1036, 'the a stutters', 'end') + riffFoot();
   return riffPage('A marquee on a stone wall', 'Lit at night', s, notes);
 }
 
