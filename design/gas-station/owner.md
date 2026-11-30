@@ -423,6 +423,12 @@ Asked: do the things feel made of the grain now? —
 
 (The surface grain is accepted as much better. Next, three things: the environment, specifically the distance; the interior of the station; the neon sign. For the interior: blueprint options first — floor plans to choose between — and nothing rendered until he has picked.)
 
+## 51. Interior: period blueprints first (verbatim)
+
+"I'd like to see common interiors blueprints from the era so I can get creative on repurposing. If you have thoughts cool"
+
+(For the interior he wants to see the common real layouts of the era, drawn as blueprints, so that he does the repurposing himself. The team's own ideas are welcome but secondary.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
