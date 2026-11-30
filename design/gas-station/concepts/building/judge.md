@@ -130,3 +130,21 @@ Take 1 8.5, take 3 8.5, take 2 8 once it stops reading as a letter (7 as drawn).
 **Verdict: pass. It goes to him.** `b-2` now does everything his sentence asks. It is back off the canopy, it cuts down into the building (the dashed edge inside it reads in the end and arrival views), and its foot is on the back corner, clear of the ground. `b-1` stays as the quiet option. The page is short and honest, with a mixable question.
 
 Leftovers are not blocking: the fork at `b-2`'s tip, the tick in `b-1`'s end view, and `b-2`'s title touching the BACK arrow. Clean them only if it takes a minute.
+
+## Built into the station (2026-11-30)
+
+Stills: `built-arrival-day`, `-night`, `-road-day`, `-end-day`, `-end-night`, `-front-day`, `-behind-day`, `-oldbuilding-arrival-day/night`, beside `b-2` and `base`.
+
+**Verdict: pass with named fixes; it does not replace the default yet. I take another look at the arrival pair.**
+
+**Right.** From down the road (`built-road-day`) and from the end (`built-end-day`) this is b-2. The black point rises behind the canopy and cuts down the back corner, stopping off the ground. It is one gesture, solid, without his name, with the canopy joined, the bay kept and more glass. It is the strongest building frame yet.
+
+**Blocking: from where he arrives, the chosen thing is not there.** In `built-arrival-day` it is a thin dark sliver lying on the roof at the right. In `built-arrival-night` it is gone. Those are the frames he sees first, and the one he chose must read in them. The arrival is otherwise no worse than the old one.
+
+**Fixes:**
+1. Make the point read from the arrival spot, day and night. Clad it as the drawing says ("rendered like the walls"), so the face toward the sun or moon takes light and only the shaded face is dark. Then check whether a small turn or a little more height brings the corner edge into the arrival view. Don't move the arrival.
+2. Put the drive light back over the pumps (night arrival: the pumps now sit in the canopy lamp only).
+3. Remove the open door and the broken pane. He said the glass stays, "filthy and cracked". If they are wanted, they go to him later as PROPOSED, not built in.
+4. Round ringed posts: fine (passed in round three).
+
+Re-shoot `built-arrival-day`, `-night` and `-end-night`.

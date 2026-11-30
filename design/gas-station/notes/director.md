@@ -303,3 +303,8 @@ Read these before judging anything.
 - **Verdict: pass with page fixes, no further look.** "Thin & dim" fixes the horizon (sky above the ridge 92.6 to 97.0 % ink); "thin" alone is brighter at the ridge. Denser ground separates near from lot (80.8 % against 49.3 %), keyed to slope not view, and day is identical.
 - **Fixes:** say density is on the ground only, not yet "throughout"; plain button labels ("thinner & darker", "+ darker ground"); correct the "thin" line.
 - **Next if he likes it:** density "throughout": walls, tower, sky.
+
+## Building built in, 2026-11-30 ("Built into the station" in `concepts/building/judge.md`)
+
+- **Verdict: pass with fixes; not default yet; another look at the arrival pair.** It is b-2 from the road and the end, but from the arrival spot the point is a sliver by day and invisible at night. Fix: clad it in wall tone so its lit face reads (sun and moon), and turn or raise it so the corner shows from arrival. Drive light back on the pumps. Remove the open door and broken pane (inventions; "glass kept, filthy and cracked").
+- **Calibration:** judge a chosen feature first from his arrival frame. A thing that reads only from views he has to walk to is not yet what he chose.
