@@ -16,6 +16,16 @@
 - **Night.** Fewer: two or three of the frame's banks show at night.
 - Cloud shade on the ranges is off behind the word (`cshade` returns 0). It read the old noise field.
 
+### After the director's sixth look (crowns, sameness, edge marks)
+
+- **Rows of lobes.** Each template is now rows of lobes: a base row, then two or three narrower rows above (one more for a broad bank), each shifted toward a random lean. The top row is the crown, two or three lobes; sometimes there are two crowns. Lobes are unequal (0.75 to 1.25 of the row size). Base-row lobes get smaller toward the ends and are pulled in, so nothing stands off. There are 18 domes a bank. A generator check kills any template whose crown is a single ball: the crown (the outline above 80 % of the height) must be at least 2.2 times as wide as deep and carry two bumps or more.
+- **Other checks.** Every lobe must sit well inside another. The outline must have no gap and fall away steadily from its top (a running-minimum check, since the old step check let gradual knobs through).
+- **Variety.** Four tall templates (aspect 1.3 to 1.95) and eight broad or middling ones (up to 2.9). There is exactly one tall pile a frame, and no two in a frame share a template.
+- **Shade, in three steps.** The pile's own underside and lee side (unchanged from the sixth look) is the shade. Inside the lit part, each lobe has a paper cap and a thin lower-lee crescent in the body tone (.15), so the lobes read as cauliflower. Tried and dropped: per-lobe dark shading, which read as a heap of balls; and a union-only body, which melted the lobes into one mass.
+- **Edge marks:** none in the re-shoot (up-day s3 and s9 are clean).
+- **Night ink:** top 98.7 %, middle 90.8 to 91.2 %, ground 73.7 %, all 84.3 %. The night tones are unchanged, but the new shapes mean `arrive-night-s1` is a different cloud from the one the director liked.
+- **Cost:** about 3 noise reads' worth without cloud. Inside a cloud about 4 passes over 18 domes, roughly 20 to 25 noise reads' worth.
+
 ### After the director's fifth look (the icon read)
 
 - **Templates rebuilt** (12 per visit, 10 domes each). Each has a big dome set off the middle, a second tier, and a crown well above. Each end steps down through two or three smaller, lower domes into the base, a different number on each side. The generator checks every template:

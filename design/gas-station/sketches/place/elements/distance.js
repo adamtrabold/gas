@@ -36,7 +36,7 @@ const FLATC = `
 // TONE: three flat steps nested in each bank by its outline (cloudT, below); the grain is the printer's, as for everything else.
 // CHECKED IN THE GENERATOR, not by picking seeds: every template's ends are lifted, every pile is 1.5 to 2.2 times as wide as tall with three levels; in the
 // arrival frame three banks or more, the largest at least 12.5 degrees (about a third of the frame), none cut by the frame's edges. A plan that fails is drawn again.
-const NS = 30, TL = 600, CV = .001, KQ = .14, ND = 10, DEG = Math.PI / 180;   // sectors for the shader's lookup (12 degrees); seconds for two lives; drift in cloud-heights a second (under a degree a minute); how flat a dome is along the line to you; domes a bank
+const NS = 30, TL = 600, CV = .001, KQ = .14, ND = 18, DEG = Math.PI / 180;   // sectors for the shader's lookup (12 degrees); seconds for two lives; drift in cloud-heights a second (under a degree a minute); how flat a dome is along the line to you; domes a bank
 const ARR = -4 * DEG, HALF = 21.6 * DEG;   // the arrival frame (#place: heading 4, which is 4 degrees west of north; 68 degrees tall on a phone, so about 43 wide)
 export const CHECK = {};   // what the generator made of the arrival frame (banks, the largest's width in degrees, any cut, any overlap): for checking scripts
 const wrap = a => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
@@ -46,23 +46,37 @@ function cloudPlan(seed) {
   const tpl = [], tall = []; let guard = 0;
   // the outline's top and bottom at t (across), for the checks
   const prof = (d, t) => { let top = -9; for (const e of d) { const h = e[3] * e[3] - (t - e[0]) ** 2; if (h > 0) top = Math.max(top, e[2] + Math.sqrt(h)); } return top; };
+  // a cluster of lobes: n overlapping domes of unequal size spread sideways round (x, y), wider than tall: the RKO card's cauliflower, never one ball
+  const lobes = (d, x, y, w, rr, n) => { for (let i = 0; i < n; i++) { const f = n > 1 ? i / (n - 1) - .5 : 0; d.push([x + f * w + (r() - .5) * .15 * w, (r() - .5) * .3 * rr, y + (r() - .5) * .35 * rr - Math.abs(f) * .5 * rr, rr * (.65 + .55 * r())]); } };
   while ((tpl.length < 12 || tall.length < 4) && guard++ < 40000) {
-    const d = [], R0 = .5, sk = r() < .5 ? -1 : 1, t0 = sk * (.08 + .22 * r()), y0 = R0 * (.12 + .25 * r());
-    d.push([t0, 0, y0, R0]);                                                                                          // the big dome, off the middle
-    const nT2 = 1 + (r() < .55 ? 1 : 0); for (let k = 0; k < nT2; k++) { const rr = R0 * (.55 + .15 * r()); d.push([t0 + sk * R0 * (k ? -.35 - .2 * r() : .05 + .3 * r()), (r() - .5) * .25 * rr, y0 + R0 * (.5 + .2 * r()), rr]); }   // the second tier
-    { const rr = R0 * (.36 + .12 * r()); d.push([t0 + sk * R0 * (.1 + .3 * r()) * (r() < .5 ? 1 : -1), (r() - .5) * .2 * rr, y0 + R0 * (1.02 + .3 * r()), rr]); }   // the crown, well above the rest
-    for (const side of [-1, 1]) {                                                                                    // each end steps down through smaller, lower domes into the base: a different number and fall each side
-      const n = side === sk ? 1 + Math.floor(r() * 2) : 2 + Math.floor(r() * 2); let t = t0, rp = R0, yp = y0;
-      for (let k = 0; k < n; k++) { const rr = rp * (.55 + .2 * r()); t += side * (rp + rr) * (.45 + .12 * r()); const y = Math.min(yp - rr * (.25 + .35 * r()), yp + rp - rr - .12 * R0); d.push([t, (r() - .5) * .4 * rr, Math.max(y, -rr * .55), rr]); rp = rr; yp = d[d.length - 1][2]; } }
-    while (d.length < ND) { const up = d.filter(e => e[3] > .3 * R0), e = up[Math.floor(r() * up.length)], a = .5 + r() * 2.1; d.push([e[0] + Math.cos(a) * e[3] * .5, e[1] - .05 * e[3], e[2] + Math.sin(a) * e[3] * .5, e[3] * (.55 + .15 * r())]); }   // billows sunk into the upper edges
+    // ROWS OF LOBES (judge.md sixth look: cauliflower, not balls): a base row of medium lobes, smaller toward its ends, then rows above it, each narrower, set
+    // over to one side (the lean) and sunk into the row below; the top row is the crown, two or three lobes. Every outer arc is a lobe of about the same size
+    const d = [], broad = r() < .4, R0 = .5, sk = r() < .5 ? -1 : 1, rows = broad ? 2 : 3 + (r() < .45 ? 1 : 0), lean = sk * (.08 + .3 * r());
+    let c = 0, hw = 1, y = 0, rr = broad ? .26 + .05 * r() : .3 + .06 * r();
+    for (let k = 0; k < rows; k++) {
+      const n = Math.max(2, Math.round(2 * hw / (1.25 * rr)) + (r() < .5 ? 0 : 1)), top = k === rows - 1;
+      for (let i = 0; i < n; i++) { const f = n > 1 ? i / (n - 1) * 2 - 1 : 0, ri = rr * (.75 + .5 * r()) * (k ? 1 : 1 - .45 * Math.abs(f) ** 1.6);
+        d.push([c + f * (hw - ri * (k ? .8 : 1.5)) + (r() - .5) * .15 * rr, (r() - .5) * .5 * ri, (k ? y + (r() - .5) * .3 * rr : -ri * (.15 + .3 * r())) - (k ? Math.abs(f) * .25 * rr : 0), ri]); }
+      if (top) break;
+      y += rr * (.7 + .25 * r()); c += lean * hw * .45; hw *= broad ? .62 + .1 * r() : .58 + .12 * r(); rr *= .82 + .1 * r();
+    }
+    if (d.length > ND) continue;
+    while (d.length < ND) { const e = d[Math.floor(r() * d.length)]; d.push([e[0] + (r() - .5) * e[3] * .6, e[1], e[2] - e[3] * (.2 + .2 * r()), e[3] * (.7 + .2 * r())]); }   // spare domes filled into the body, below the tops
     const lo = Math.min(...d.map(e => e[0] - e[3])), hi = Math.max(...d.map(e => e[0] + e[3])), k = 2 / (hi - lo), mid = (lo + hi) / 2;
     d.forEach(e => { e[0] = (e[0] - mid) * k; e[1] *= k; e[2] *= k; e[3] *= k; });
-    const P = Array.from({ length: 41 }, (_, i) => Math.max(0, prof(d, -1 + i * .05))), H = Math.max(...P), ip = P.indexOf(H);
-    let mono = true; for (let i = ip; i < 40; i++) if (P[i + 1] > P[i] + .06 * H) mono = false; for (let i = ip; i > 0; i--) if (P[i - 1] > P[i] + .06 * H) mono = false;   // falls away from the top on both sides: no knob at an end
-    const asym = P.reduce((a, v, i) => a + Math.abs(v - P[40 - i]), 0) / 41 / H;                                       // not the same both sides
-    const taper = P[2] < .45 * H && P[38] < .45 * H;
-    const lvls = new Set(d.map(e => Math.round(e[2] / (R0 * k) * 2.2))).size;
-    if (2 / H >= 1.3 && 2 / H <= 2.3 && mono && asym > .12 && taper && lvls >= 3 && Math.min(...d.map(e => e[3])) > .07) { if (2 / H <= 1.7 && tall.length < 4) { tall.push(tpl.length); tpl.push(d); } else if (tpl.length - tall.length < 8) tpl.push(d); }
+    const P = Array.from({ length: 81 }, (_, i) => Math.max(0, prof(d, -1 + i * .025))), H = Math.max(...P), ip = P.indexOf(H);
+    let mono = true; for (const st of [1, -1]) { let mn = H; for (let i = ip; i >= 0 && i <= 80; i += st) { mn = Math.min(mn, P[i]); if (P[i] > mn + .04 * H) mono = false; } }
+    { const nz = P.map(v => v > .002), a0 = nz.indexOf(true), a1 = nz.lastIndexOf(true); for (let i = a0; i <= a1; i++) if (!nz[i]) mono = false; }   // and no gap: one outline, nothing standing apart   // falls away from the top on both sides: no knob at an end
+    const asym = P.reduce((a, v, i) => a + Math.abs(v - P[80 - i]), 0) / 81 / H;                                       // not the same both sides
+    const taper = P[4] < .45 * H && P[76] < .45 * H;
+    // NO BALL ON TOP (judge.md sixth look): the crown, the outline above 80 % of the height, must be at least 2.2 times as wide as it is deep (a lone round dome is 1.5 to 2),
+    // and hold two bumps or more (local tops) so it is a cluster of lobes
+    const cw = P.filter(v => v > .8 * H).length * .025, bumps = P.filter((v, i) => i > 0 && i < 80 && v > .78 * H && v >= P[i - 1] && v > P[i + 1]).length;
+    const ball = cw < 2.2 * .2 * H || bumps < 2;
+    const joined = d.every((e, i) => d.some((g, j) => j !== i && Math.hypot(e[0] - g[0], e[2] - g[2]) < e[3] + g[3] - .35 * Math.min(e[3], g[3])));   // every lobe well into another: none stands off as a fleck or a knob
+    const ar = 2 / H, ok = joined && mono && asym > .1 && taper && !ball && Math.min(...d.map(e => e[3])) > .05;
+    if (ok && ar >= 1.3 && ar <= 1.95 && !broad && tall.length < 4) { tall.push(tpl.length); tpl.push(d); }
+    else if (ok && ar > 1.95 && ar <= 2.9 && tpl.length - tall.length < 8) tpl.push(d);
   }
   if (tpl.length < 12 || tall.length < 4) throw new Error('clouds: templates did not pass');   // never: they pass in a few thousand tries (checked over seeds)
   const W = { x: -(globalThis.GAS_WIND?.x ?? 1), n: (globalThis.GAS_WIND?.z ?? 0) };   // the clouds go with the wind across the ground (three's z is -north)
@@ -91,9 +105,9 @@ function cloudPlan(seed) {
   };
   // THE FRAME'S HANDOVERS ARE STAGGERED: its three intervals change lives a third of a turn apart, and a handover (shrink, then the next grows) takes a tenth of a turn, so never more than one is between lives: the frame always has two banks or more
   { const o = [0, 1, 2].sort(() => r() - .5); IV.filter(iv => iv.first).forEach((iv, i) => iv.ph = .25 + (o[i] - 1) * .5 / 3); }
-  // TEMPLATES: the frame's large bank (and the life after it) a tall one; no two lives in the frame alike, at load or after
+  // TEMPLATES: the frame's large bank (and the life after it) a tall one, the others broad or middling (one tall pile a frame); no two lives in the frame alike, at load or after
   const short = [...Array(12).keys()].filter(i => !tall.includes(i)), pick = (pool, not) => { let c = pool.filter(i => !not.includes(i)); if (!c.length) c = [...Array(12).keys()].filter(i => !not.includes(i)); return c[Math.floor(r() * c.length)]; }, used = [];
-  IV.forEach(iv => { const a = life(iv, 0), b = life(iv, 1); b.ph = (a.ph + .5) % 1; [a, b].forEach(l => { l.tp = iv.first ? pick(l.big ? tall : r() < .35 ? tall : short, used) : Math.floor(r() * 12); if (iv.first) used.push(l.tp); l.m = r() < .5 ? -1 : 1; B.push(l); }); });
+  IV.forEach(iv => { const a = life(iv, 0), b = life(iv, 1); b.ph = (a.ph + .5) % 1; [a, b].forEach(l => { l.tp = iv.first ? pick(l.big ? tall : short, used) : Math.floor(r() * 12); if (iv.first) used.push(l.tp); l.m = r() < .5 ? -1 : 1; B.push(l); }); });
   // the shader's lookup: for each 12-degree sector, the (up to three) intervals over it
   const SEC = Array.from({ length: NS }, (_, i) => { const a0 = i * 2 * Math.PI / NS, a1 = (i + 1) * 2 * Math.PI / NS, ids = [];
     IV.forEach((iv, j) => { for (const o of [-2 * Math.PI, 0, 2 * Math.PI]) { const lo = iv.lo + o, hi = iv.hi + o; if (hi > a0 && lo < a1 && !ids.includes(j)) ids.push(j); } }); return ids; });
@@ -123,9 +137,18 @@ const DIMC = `
     for(int j=0;j<ND;j++){vec4 e=CT[t0+j];float R=cdR(e,S,j);vec3 C=vec3(e.x*m*S,1.+e.z*S,e.y*S),q=ob-C;if(dot(q,q)<R*R)return 2.;
       vec3 oc=o-C;float pb=dot(oc,v),ds=pb*pb-va*(dot(oc,oc)-R*R);if(ds>0.&&(-pb-sqrt(ds))/va*D.y>=1.)r=1.;}
     return r;}
-  // cup: does the ray pass through the LIT BODY of this bank, the domes each drawn smaller and raised (their upper part)? where it doesn't, inside the bank, is a dome's shaded underside.
-  // the shade's edge is a run of arcs hanging under each dome, inside the outline: never a strip below the cloud
+  // cup: is this point in the LIT BODY of the lobe the ray meets (the nearest lobe face above the base)? each lobe keeps a smaller copy of itself, raised and set toward
+  // the light, lit; the rest of the lobe, its lower and lee crescent, is shade. So the shade is the underside of every lobe, inside the outline, its edge an arc of that lobe
   float cup(vec3 D,vec2 P,vec2 tg,vec2 rd,float S,float m,int t0,vec2 lq){
+    vec3 o=vec3(-dot(P,tg),0.,-dot(P,rd)/KQ),v=vec3(D.x*tg.x+D.z*tg.y,D.y,(D.x*rd.x+D.z*rd.y)/KQ);float va=dot(v,v),bt=1e9,bz=0.;vec3 bc=vec3(0.);float br=0.;
+    for(int j=0;j<ND;j++){vec4 e=CT[t0+j];float R=cdR(e,S,j);vec3 C=vec3(e.x*m*S,1.+e.z*S,e.y*S);
+      vec3 oc=o-C;float pb=dot(oc,v),ds=pb*pb-va*(dot(oc,oc)-R*R);if(ds>0.){float t=(-pb-sqrt(ds))/va;if(t*D.y>=1.&&t<bt){bt=t;bc=C;br=R;bz=e.z;}}}
+    if(bt>1e8)return 2.;
+    vec3 C=bc+vec3(lq.x*.18*br,(.26+.14*lq.y)*br,0.);float R=br*.8;vec3 oc=o-C;float pb=dot(oc,v),ds=pb*pb-va*(dot(oc,oc)-R*R);
+    return ds>0.?1.:0.;}   // 1 the lobe's lit cap, 0 its crescent
+  // cupU: the bank's big shade (judge.md sixth look, kept): is the ray in the LIT BODY of the whole bank, every lobe drawn smaller and raised toward the light? outside it,
+  // inside the bank, is the underside and lee side of the pile as a whole
+  float cupU(vec3 D,vec2 P,vec2 tg,vec2 rd,float S,float m,int t0,vec2 lq){
     vec3 o=vec3(-dot(P,tg),0.,-dot(P,rd)/KQ),v=vec3(D.x*tg.x+D.z*tg.y,D.y,(D.x*rd.x+D.z*rd.y)/KQ);float va=dot(v,v);
     for(int j=0;j<ND;j++){vec4 e=CT[t0+j];float R=cdR(e,S,j);vec3 C=vec3(e.x*m*S+lq.x*.25*R,1.+e.z*S+(.3+.2*lq.y)*R,e.y*S);R*=.74;
       vec3 oc=o-C;float pb=dot(oc,v),ds=pb*pb-va*(dot(oc,oc)-R*R);if(ds>0.)return 1.;}
@@ -149,8 +172,8 @@ const DIMC = `
     vec3 U=normalize(vec3(0.,1.,0.)-D*D.y),T=normalize(cross(U,D));                                                                   // up and across the picture, here
     vec3 X=T*sign(dot(T.xz,btg))*dot(L.xz,btg),Ld=X+lq.y*U;float st=1.;                                                              // Ld: toward the light, in the picture
     if(hit>1.5)st=2.;else{float k=bS/dd;
-      if(cup(D,bP,btg,brd,bS,bm,bt,vec2(lq.x*bm,lq.y))<.5)st=2.;else if(cin(normalize(D+.22*k*Ld),bP,btg,brd,bS,bm,bt)<.5)st=0.;}   // shade: outside every dome's lit body; else lit: the rim toward the light
-    if(night<.5){float w=skyA.w;return st<.5?0.:st<1.5?.1:.46+.03*w;}   // (the flat base takes the shade's own tone: it is the bottom of the shaded underside, not a band of its own)                   // by day: lit paper, the body a breath of grain (still lighter than the sky behind), the shade a step under the sky
+      vec2 l2=vec2(lq.x*bm,lq.y);st=cupU(D,bP,btg,brd,bS,bm,bt,l2)<.5?2.:cup(D,bP,btg,brd,bS,bm,bt,l2)>.5?0.:1.;}   // THREE STEPS: the pile's own underside and lee side the shade; within the lit part each lobe's cap paper and its lower lee crescent the body, so the lobes read as cauliflower, not one smooth mass   // shade: outside every dome's lit body; else lit: the rim toward the light
+    if(night<.5){float w=skyA.w;return st<.5?0.:st<1.5?.15:.46+.03*w;}   // (the flat base takes the shade's own tone: it is the bottom of the shaded underside, not a band of its own)                   // by day: lit paper, the body a breath of grain (still lighter than the sky behind), the shade a step under the sky
     float t=st<.5?.64:st<1.5?.73:.83;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.3+.25*step(1.5,st),.8*exp(-max(an-moonR,0.)/(moonR*.9)));}   // at night moonlit grey, a step or two off the dark sky; the shade and base at about the low sky's own tone, so the base never prints as a plank
     return t;}
   // THE BANKS' SHADE ON THE RANGES (back on behind the word; judge.md fourth look): is the ground R cloud-heights away in direction dir in a bank's shadow? g is the point on the base plane between it and the sun or moon
