@@ -6,7 +6,6 @@
 // THE INSIDE IS NOT DESIGNED (he is choosing a layout): an empty shell. Through the open door and one broken pane you see into a plain dark room. A wall closes the bays off from the office.
 // No lettering, no name. Measurements the look and the controls share are in core/plan.js. `oldbuilding` in the address builds the box before it (buildOld, below, unchanged).
 // Layers: 'shell' (all of it; the old box also has 'detail', its paint, shown only behind #team), and a group inside (k.parts.inner, behind #team only) that front-room.js builds onto.
-const OLD = /oldbuilding/i.test(location.hash + location.search);
 const W = { x0: -11, x1: 7, n0: 16, n1: 24, wall: 3.5, top: 4.4, eave: .15, head: 3.0, trans: 2.25, sill: .6 };     // b3d.js: B, ZB, ZT, HEAD, TRANS, SILL
 const BAYS = [[-10.1, -7.1], [-6.5, -3.5]], OFF = { w: [-2.2, -.65], d: [-.6, .6], e: [.65, 6.6] }, ENDG = [17, 20, 18.5], PART = -2.6;   // b3d.js: BAYS, OFF, the corner glass; the office wall (research.md: office x -2.6..7)
 const BLADE = { L: [.6, 16.6, 4.0], T: [9.8, 20.4, 7.6], F: [6.8, 23.8, 1.75], th: .2 };                                // b3d.js, b-2: let into the roof, the point, the foot halfway down the back corner
@@ -72,7 +71,7 @@ export default {
     const inner = new T.Group(); scene.add(inner); parts.inner = inner; if (!TEAM) inner.visible = false;   // (the old front room is built onto this, behind #team only; the inside is not designed)
     SU.bRect.value.set(x0, x1, -n1, -n0); SU.cbTop.value.setY(top);                                                        // the roof, for the earlier looks' worked-out shade
   },
-  frame(k, you) { if (backPlug) backPlug.visible = OLD ? !you.inside && !k.SOLO : !(you.inside && k.TEAM) && !k.SOLO; },
+  frame(k, you) { if (backPlug) backPlug.visible = !you.inside && !k.SOLO; },   // inside, the aisle (aisle.js) opens off the back wall, as before
 };
 
 // many geometries of one stuff into one (position, normal, uv)

@@ -31,7 +31,7 @@ import middle from './middle.js';
 import streetlights from './streetlights.js';
 
 export const ELEMENTS = [
-  desert, road, building, canopy, slab, pump,                    // in the owner's views, in the grain hand (the building is still a blank shell)
+  desert, road, building, canopy, slab, pump,                    // in the owner's views, in the grain hand. the building is the one he chose (b-2); `oldbuilding` in the address brings back the box before
   oilRack, airPost, bench, phoneBox, lampMarks, sign,            // earlier hand, only behind #team
   frontRoom, aisle, groundMarks,                                 // earlier hand, only behind #team
   sky, scrub, fenceOld,                                          // the sky and far land; the scrub; the earlier fence (behind #team)

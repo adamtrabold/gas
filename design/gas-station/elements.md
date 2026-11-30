@@ -194,6 +194,8 @@ Outside before inside, day before night. The inside is last, so nothing waits on
 
 ## 3. Canopy
 
+**As built with the chosen building — PROPOSED until the director passes it:** over the island in front of the office, running out of the building's own 0.9 m roof edge (same band, same stripes); two stout round posts, 0.32 m, with two ring collars and a plinth (base.png; the Richfield's rings); the three lamps as before, the working one at x 2.9, n 12.5, 3.04 m. `oldbuilding` brings back the canopy below. lights.md's canopy-lamp line still gives the old place.
+
 **Where:** over the island, joined to the front of the building west of the door. The door is clear of it.
 
 **Parts**
@@ -225,6 +227,15 @@ Outside before inside, day before night. The inside is last, so nothing waits on
 ---
 
 ## 4. Station front
+
+**As built: the building he chose — PROPOSED until the director passes it** (owner.md 72: "1"; `concepts/building/b-2.png`, numbers from `b3d.js`; on the base he approved, `base.png`). In `sketches/place/elements/building.js`, on the station by default. `oldbuilding` in the address brings back the box before it (with the canopy and pumps at the west end) for comparison; it goes once this passes.
+- A box 18 x 8 m (x -11 to 7, front at n 16), walls 3.5 m, stucco over brick. A 0.9 m roof edge all round on top (4.4 m), 0.15 m proud, with two faded, peeling stripes. One head line at 3 m. [his: like number two, proportionally sound]
+- Front, left to right: two bays with overhead doors of five panels, shut [his: at least one bay]; the office: a window, the door, a long window of five lights, each with a transom at 2.25 m; glass on the east end, n 17 to 20 [his: more glass]. Steel frames.
+- The angled shape: a solid plate 0.2 m thick through three points (let into the roof at x 0.6, n 16.6, 4.0 m; the point at x 9.8, n 20.4, 7.6 m; the foot at x 6.8, n 23.8, 1.75 m). It comes up out of the roof behind the canopy, passes the right end, and its right edge comes down the back right corner and stops halfway down the wall, off the ground [his: §64, §68, §69, §72]. Solid, no glass [his: §56]. Painted dark, the black of his drawing (PROPOSED: the drawing's "rendered like the walls" read as dark paint). Inside, it comes down through the ceiling to the back corner.
+- The canopy and pumps moved with the base to the office end (canopy x -2 to 7.15, n 9 to the wall; posts at x -1.3 and 6.3; island x 1.2 to 4.6; pumps at x 2.0 and 3.8). The bell line, the oil rack, the air post and the studies (`together`, `slab`, `pump`) moved with them.
+- THE INSIDE IS NOT DESIGNED: an empty shell, a wall at x -2.6 closing the bays off from the office. Glass is one-sided (the look's glass is not see-through): glass from outside, open from inside. The door stands open and one light of the long window is broken out (PROPOSED, after "garage panes broken", §16), so the empty room shows from outside there. No lettering, no name, no fittings.
+- Not yet: the window lettering, the card, the boarded side window and the step listed below were for the old box and are not on this one.
+
 
 **Where:** north side of the forecourt, facing the road, about 8 m deep. Left to right: garage door, canopy and pumps in front, window, door, window, bench.
 

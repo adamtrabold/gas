@@ -1,5 +1,15 @@
 # Notes — product designer (visual)
 
+## The chosen building, built into the station (after owner.md 72: "1")
+
+- **State:** the default station now has the b-2 building (`elements/building.js`, `canopy.js`), with the canopy and pumps at the office end as on the base. `oldbuilding` in the address brings back the box before; checked pixel-identical to the station before (arrival, day and night). Nothing committed. Entry in `elements.md` 3 and 4, PROPOSED until the director passes it.
+- **Touched:** `core/plan.js` (new measurements, `OLDB`, the island `IX IN PUMPS LDX LDN`, the room's west limit `RX0`), `core/kit.js` (hands them on), `core/routes.js` (the pump study and the studies follow the island; foot links keep `oldbuilding`), `core/controls.js` (one token: the room's west limit from plan.js), and the elements building, canopy, pump, slab, scrub, oil-rack, air-post. Not touched: look.js, printer.js, distance.js, radio-tower.js, site/.
+- **Seam:** radio-tower.js asks for the canopy-lamp and pump-globe glows at the old places. canopy.js and pump.js move those two glows to the new lamp and globe on the first frame. The tower should read `k.parts.canopyLamp` / `k.parts.pumpGlobe` instead (one line, its owner's).
+- **Calls:** I chose dark paint for the blade (his drawing's black), one-sided glass (glass outside, open inside) with the door open and one pane broken so the room shows, round ringed posts (base.png) where b3d drew square ones. The canopy lamp hangs 0.4 m lower, so its strength is scaled to keep the same pool.
+- **Short of the drawing:** from the arrival spot the point lines up with the canopy's right end and the right edge is hidden behind the canopy; it reads from down the road and from the end, as in b-2. At night the dark blade is nearly lost against the sky. The drive light (streetlights.js) no longer reaches the pumps. The edge inside the building shows only from inside.
+- **Stills:** `concepts/building/built-*.png` (script `built-shots.js`).
+- **Next:** the director's look; then delete `buildOld` and the `oldbuilding` word when he passes it.
+
 ## The horizon and grain density (after owner.md 73), a temporary row on the bar
 
 - **State:** a new bar row, `horizon: as now · thin · thin & dim · + dense ground` (words '', `hz1`, `hz2`, `hz2-dn`), in `index.html` `#opts` and `core/routes.js`. "As now" stays the default. Files: `elements/distance.js` (`HZ`, the band levels; the band can measure from the far ridge, `gR`), `core/look.js` (`DEPTH.dens`, the density on flat ground by view angle at night). Nothing committed by me.
