@@ -5,7 +5,7 @@ You said: "Also need streetlights appropriately placed with appropriate lighting
 A lone highway then had no streetlights at all. So the light is the station's own, and one on the power company's pole. Three lamps, each where it would really be (all PROPOSED):
 
 - **The lamp post** you said yes to, at the east end of the lot: a weak bulb under an enamel dome.
-- **A drive light** on a wooden pole at the road in front of the pumps, so a driver could see where to turn in. The strongest one; you see it as you arrive.
+- **A drive light** on a wooden pole at the road edge where you turn in, so a driver could see where to turn in. The strongest one; you see it as you arrive.
 - **A yard light** on the power pole across the road, the one that feeds the station. It is failing: now and then it goes out, stays dark, then slowly warms up again.
 
 Away from the lamps the night is as dark as before.

@@ -7,7 +7,8 @@
 - The sign, from first principles: one design, with the reasoning in six lines and a reason for each part. See "options", then "the sign".
 - Clouds: the version with dimension was pulled back. It came out as angular shards from where you arrive. The flat clouds are back while it is redone.
 - The radio tower, rebuilt after the RKO pictures: a tapering lattice tower with a starburst at the tip, flat rings opening in levels, lightning in them, and the glow. It shows with `-tower` in the address, for example `#place-night-tower`; about once every 75 seconds it fires. Pictures under "options", then "the radio tower".
-- In progress: streetlights; clouds with dimension.
+- Streetlights: three lamps, each with a reason — the lamp post on the slab, a drive light at the lot entrance, and the power company's failing lamp across the road. They show with `-lights` in the address, for example `#place-night-lights`. Pictures under "options", then "streetlights".
+- In progress: clouds with dimension.
 
 ## One thing to answer
 

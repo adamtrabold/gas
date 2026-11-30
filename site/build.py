@@ -135,7 +135,8 @@ for key, rel, route, tab in PAGES:
 # rewritten to that relative path. Anything else (another folder, inspo/, a missing file, a web address) shows its words only.
 OPTION_PAGES = [("interior", "concepts/interior", "interior plans"), ("distance", "concepts/distance", "the distance"),
                 ("sign", "concepts/sign", "the sign"),
-                ("building", "concepts/building", "the building"), ("tower", "concepts/tower", "the radio tower")]
+                ("building", "concepts/building", "the building"), ("tower", "concepts/tower", "the radio tower"),
+                ("streetlights", "concepts/streetlights", "streetlights")]
 PIC_EXT = (".png", ".svg", ".jpg", ".jpeg")
 options = []
 for key, folder, title in OPTION_PAGES:

@@ -32,9 +32,10 @@ const FLATC = `
   // little nearer, and so is the side toward the sun: there it is lit paper. Everything else is the bank's body, a light grey. The offsets are proportional to distance,
   // so the bands shrink toward the horizon. The banks are laid on the sky with a softened perspective (distance to the power .6, not 1): true perspective
   // squashed every bank near the horizon into long flat streaks with straight-looking edges, which was the other cause of the straight cuts. Now they stay heaped.
-  float cbank(vec2 u){vec2 a=u+CS+CW*tm;const mat2 R1=mat2(.8,.6,-.6,.8),R2=mat2(-.4,.92,-.92,-.4);
-    a+=(vec2(vn(a*.4+5.),vn(a*.4+11.))-.5)*1.6+(vec2(vn(a*1.1+5.),vn(a*1.1+11.))-.5)*.5;                                                               // a gentle warp: value noise's grid makes straight ridges, and a threshold of it straight cuts (the shards and wedges); warped and turned, no edge runs straight
-    vec2 b=R1*a,c=R2*a;return vn(a*.7+3.)*.62+vn((b+CM*tm)*1.8+9.)*.2+vn(c*4.6)*.07+.11*(1.-abs(2.*vn(b*2.4+2.)-1.));}   // the big octave carries the bank, the others only lobe its edge   // the last term: rounded puffs along every edge
+  float puff(vec2 p){vec2 g=floor(p);float b=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 c=g+vec2(float(i),float(j)),q=c+.5+(vec2(hsh(c+1.7),hsh(c+9.2))-.5)*.7;
+      b=max(b,1.-length(p-q)/(.5+.3*hsh(c+4.4)));}return b;}                                                   // round domes, one in each cell, every neighbour checked (so no dome is ever cut off at a cell's edge)
+  float cbank(vec2 u){vec2 a=u+CS+CW*tm;a+=(vec2(vn(a*.4+5.),vn(a*.4+11.))-.5)*1.2;                            // a slow warp: value noise's grid makes straight ridges, and a threshold of it straight cuts (the shards and wedges); warped, no edge runs straight
+    return vn(a*.7+3.)*.72+.28*puff((a+CM*tm)*2.3);}                                                           // the big octave is the bank; the domes are its billows: every edge of a bank is a run of rounded bumps, as in the RKO card
   float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=normalize(dir.xz)*pow(length(dir.xz)/dir.y,.6)*.75;float cl=.575+.3*(CL-.58)+.075*night+.1*smoothstep(.17,.036,dir.y);   // about a third of the sky by day (the field's 65th percentile), a sixth at night; thinning right on the horizon   // fewer, larger banks; fewer at night; few right on the horizon (no streaks)
     vec2 a=u*2.;float c=cbank(a);if(c<=cl)return -1.;vec3 L=LT();vec2 sd=normalize(L.xz+vec2(1e-4))*.12;
     float cb=cbank(a*1.06),ct=cbank(a*.95+sd);   // seen from below, the far side of a bank is its bottom on the screen (the flat base) and the near side its top

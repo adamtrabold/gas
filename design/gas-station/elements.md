@@ -610,7 +610,7 @@ You: "Also need streetlights appropriately placed with appropriate lighting effe
 **Parts**
 - No lamps along the road: a lone highway then had none — real (sources in `concepts/streetlights/research.md`)
 - **The lamp post** (element 9): a steel post on a collar, a gooseneck, an enamel dome, a bare bulb, at the east end of the slab — [you] [Route 66]; placing PROPOSED
-- **A drive light** at the road in front of the pumps: an 8 m wooden pole, a pipe arm with a brace, a radial-wave reflector — real period fixture; placing PROPOSED
+- **A drive light** at the road edge at the lot entrance, west of the canopy: an 8 m wooden pole, a pipe arm with a brace, a radial-wave reflector — real period fixture; placing PROPOSED
 - **A yard light** on the power pole across the road, the one the station's wire leaves from: a bracket, a ballast box, a domed housing with a photocell, a mercury bulb — real (utilities hung these on their own poles from the 1950s); PROPOSED here
 
 **Abandoned means**
