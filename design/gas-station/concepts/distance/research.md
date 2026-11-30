@@ -1,5 +1,48 @@
 # The distance: team notes (not for the owner)
 
+## Clouds with dimension (owner.md 62)
+
+**What he said:** "The clouds should have dimension to them."
+
+**How the clouds are drawn now** (`elements/distance.js`, `clayer`/`cloudT`):
+- **Two layers:**
+  - Near layer at plane height .3: sparser, offset in the noise, in front.
+  - Far layer at .5.
+  - On the one wind, the near layer drifts faster across the sky, so it moves past the far one. Lower also means larger.
+- **Three planes per layer:** the base and two above it, at +13 % and +26 % height. The threshold rises .045 per plane, so the upper parts are smaller.
+  - Along the ray, the first plane hit wins. The base is flat and seen from below; the sides and tops show above and beyond it.
+- **Light:** how lit a point is comes from a soft measure of whether the field falls away toward the real sun or moon (`smoothstep`). Each billow turns from lit to shade in grain.
+- **Day tones:**
+  - Base .2 lit to .48 shaded (plus up to .08 deep inside).
+  - Sides .07 to .34.
+  - Tops 0 (paper) to .22.
+- **Night tones:** .58–.84, brightest near the moon.
+- **Cover:**
+  - Cover is thinner low down (the far band of small clouds read as speckle).
+  - At night the threshold is .045 higher, so there is less cloud than by day.
+- **Night ink, arrival frame** (before → after):
+
+  | Area | Before | After |
+  |---|---|---|
+  | Sky top | 98.7 % | 98.3 % |
+  | Sky middle | 91.5 % | 88.9 % |
+  | Ground | 74.1 % | 74.1 % |
+  | Whole frame | 84.3 % | 83.9 % |
+
+**Cost:**
+- Per sky pixel above about 2° of height: up to 6 cloud-field reads where there is no cloud, and 4 to 8 where there is one. A field read is 3 value-noise reads.
+- That is +12 to 18 noise reads a sky pixel over the flat clouds (which used 1 to 2 field reads).
+- Nothing is marched beyond the three fixed planes. No draw calls or geometry are added.
+- Mountains and ground are unchanged.
+
+**Not done:**
+- Cloud shadow drifting over the lot. It needs the material pass in `core/look.js` (a cloud-field read and a wind-time uniform in every surface's shader). Core files are being edited by other designers right now, so it is noted as next.
+- In some seeds a near cloud still reads as a long smooth lozenge.
+
+**Stills:**
+- Before and after, the same sky looking up: `dist-clouds-before.png` and `dist-clouds-after.png`.
+- Re-shot: `dist-final-day`, `-night`, `-clouds`, `-clouds-night`.
+
 ## Now: mountains all round is the default (owner.md 52, 53)
 
 He picked "mountains all around with randomized clouds moving throughout the day and night". He then added wind in the brush and "maybe an occasional tumbleweed".

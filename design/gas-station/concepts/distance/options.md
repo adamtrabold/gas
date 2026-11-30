@@ -1,20 +1,17 @@
-# Mountains all round, with clouds
+# Clouds with dimension
 
-You said: "For the distance I like mountains all around with randomized clouds moving throughout the day and night", and asked for wind in the brush and "maybe an occasional tumbleweed".
+You said: "The clouds should have dimension to them."
 
-![By day: ranges all round behind the station, a few flat clouds low over them](dist-final-day.png)
-![At night: the ranges as dark steps, moonlit clouds over them](dist-final-night.png)
-![Down the road: poles and fence running to the ranges](dist-final-road.png)
-![Looking up: clouds by day, a boulder in front](dist-final-clouds.png)
-![Looking up at night: stars, and moonlit clouds low in the sky](dist-final-clouds-night.png)
-![A tumbleweed on the dirt with its shadow](dist-final-tumbleweed.png)
+![Before: flat white cloud shapes over the road](dist-clouds-before.png)
+![After: the same sky, the clouds now built up, white on top, shading to grey underneath](dist-clouds-after.png)
+![By day from where you arrive: billowed clouds over the mountains](dist-final-day.png)
+![At night: moonlit clouds with darker undersides](dist-final-night.png)
 
 What changed:
 
-- The mountains are now how the place always looks.
-- The clouds are different on each visit, drift slowly with one wind, and shade the mountains.
-- The brush moves in gusts.
-- Now and then a tumbleweed rolls past. PROPOSED, and easy to switch off.
-- Boulders and brush now fill the ground out to the mountains. PROPOSED.
+- Each cloud now has a flat grey base and billows that build up above it.
+- The side toward the sun is white, and it turns softly to grey away from the sun, all in the grain.
+- Nearer clouds are bigger and lower, and they drift past the farther ones.
+- At night the moon lights them the same way. Night stays as dark as before.
 
-**Are the mountains and clouds right, or what would you change?**
+**Do the clouds have enough dimension now?**

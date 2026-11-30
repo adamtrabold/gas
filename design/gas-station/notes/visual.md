@@ -1,5 +1,20 @@
 # Notes — product designer (visual)
 
+## Clouds with dimension (after owner.md 62)
+
+**What he said:** "The clouds should have dimension to them."
+
+**What changed:**
+- **Two layers.** Near ones are lower, larger and drift faster, so they move past the far ones.
+- **Three stacked planes per layer.** Each cloud has a flat base, billows above, and a soft lit-to-shade turn toward the real sun or moon, all in grain.
+- **Night stays dark.** Arrival sky middle 91.5 → 88.9 % ink, top 98.7 → 98.3 %, ground unchanged.
+
+**Cost:** +12 to 18 noise reads per sky pixel, no geometry. Detail is in `concepts/distance/research.md`.
+
+**Next:** cloud shadow over the lot is not done. It needs `core/look.js` while others are in core.
+
+**Trap hit again:** a `//` comment swallowed a `}` on a long GLSL line. Fixed.
+
 ## Fixes after the director's "The default" (judge.md)
 
 - **Boulders** (`boulders.js`, `middle.js`): now lumpy round bodies with smoothed facets, tone .42 with stains, no self-shadow. By day they are grained, never bare paper; at night a dark rounded shape.
