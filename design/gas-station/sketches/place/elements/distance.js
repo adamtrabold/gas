@@ -55,7 +55,7 @@ const A = `
 
 // B, THE BASIN. PROPOSED in its form, from his "mountains... in the distance" and the Rachel NV and Marfa photos (a flat valley floor with ranges far off on every side), and the DKNG night window (hills in steps, each paler).
 // Three ranges, sharp-topped, all the way round: the near one darkest, each further one a step paler, by day and at night (the air between is real at night too).
-// The one far thing: a row of dish antennas far out on the basin floor, all tilted the same way at the same piece of sky. PROPOSED, from "alien", New Mexico (his list of states, where such arrays stand), and the late-night radio already in the records (Art Bell).
+// The one far thing: a row of dish antennas far out on the basin floor, all tilted the same way at the same piece of sky. PROPOSED; traced to his word "alien", New Mexico (his list of states, where such arrays stand), and the late-night radio already in the records (Art Bell).
 const B = `
   float prof(vec2 cz,float s,float o,float lo,float hi){return lo+hi*pow(rdg(cz*s+o)*.6+vn(cz*s*2.7+o)*.28+vn(cz*s*9.+o)*.12,1.5);}
   float face(vec2 cz,float az,float h,float rim,float s,float o,float lo,float hi){float dep=rim-h;az+=dep*(.9+.5*vn(vec2(az*40.,dep*60.)));float e=.025,a=prof(vec2(cos(az+e),sin(az+e)),s,o,lo,hi)-prof(vec2(cos(az-e),sin(az-e)),s,o,lo,hi);vec3 n=normalize(vec3(-sign(a)*.9,.45,.55));vec3 L=night>.5?moonD:SUNV;return clamp(dot(n,L),0.,1.);}
