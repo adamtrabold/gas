@@ -14,7 +14,7 @@ Roof point one carries on past the corner, and its right edge comes down to the 
 
 ![Open A-frame](a-2.png)
 
-Two raked legs meet in a point over the right end. The building passes through the open A, and the canopy's edge rests on its cross-bar.
+Two raked legs meet in a point over the right end, and the building passes through between them. There's no cross-bar: the canopy's own edge runs into the legs.
 
 ## 3. Solid A through the corner
 

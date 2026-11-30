@@ -61,13 +61,15 @@ TAKES.push({ file: 'a-1.svg', title: '1. Roof point, carried down', sub: ['Roof 
   canopy: 'the plate rises straight off its front edge and passes through it; the right post is no longer needed.',
   front: [[9.4, 7.85, 'point at 7.2 m', 'start'], [12.4, -.45, 'foot on the ground', 'end']] });
 // (b) an open A-frame of two raked legs straddling the right end; the building and the canopy pass through it; its cross-bar carries the canopy's edge
-TAKES.push({ file: 'a-2.svg', title: '2. Open A-frame', sub: ['Two raked legs meet in a point over the right end;', 'the building passes through the open A.'],
+TAKES.push({ file: 'a-2.svg', title: '2. Open A-frame', sub: ['Two raked legs meet in a point over the right end;', 'the canopy edge runs into them; the building passes through.'],
   build(sc) { const top = [7.4, 13.2, 7.8], L = [3.4, 10.6, 0], R = [11.6, 15.6, 0];
     sc.S.push(beam(L, top, .45), beam(R, top, .45)); const t = ZB - .25 - 0; const lerp = (p, q, s) => p.map((v, i) => v + (q[i] - v) * s);
-    const s1 = (3.25) / 7.8; sc.S.push(beam(lerp(L, top, s1), lerp(R, top, s1), .35)); },
+    // no cross-bar: the canopy's own edge band runs out and into both legs, white like the rest of the roof
+    const pl = lerp(L, top, (ZB + ZT) / 2 / 7.8), pr = lerp(R, top, (ZB + ZT) / 2 / 7.8);
+    sc.S.push({ ...plate([[pl[0], pl[1], ZB], [pr[0], pr[1], ZB], [pr[0], pr[1], ZT], [pl[0], pl[1], ZT]], .3, 1), fill: 'w' }); },
   base: { dropPost: 1 },
-  stands: 'a welded steel A-frame on two footings, braced by its cross-bar; the LAX Theme Building’s arches (1961) stand over that building the same way.',
-  canopy: 'its right edge rests on the A’s cross-bar, so the right post goes.',
+  stands: 'a welded steel A-frame on two footings, braced by the canopy edge it carries; the LAX Theme Building’s arches (1961) stand over that building the same way.',
+  canopy: 'its edge band runs out and into both legs, so there is no separate cross-bar; the right post goes.',
   front: [[8.3, 8.3, 'point at 7.8 m', 'start']] });
 // (c) a solid A-plane slicing diagonally through the office corner: feet on the ground either side, apex over the corner
 TAKES.push({ file: 'a-3.svg', title: '3. Solid A through the corner', sub: ['A solid A-shaped wall slices through the office', 'corner; the building shows on either side of it.'],

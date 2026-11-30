@@ -26,7 +26,7 @@ export default {
   name: 'streetlights',
   shownIn: ['place'],
   solid: k => k.PLACE && ON(k) ? [[POST[0], POST[1], .3], [DPOLE[0], DPOLE[1], .35]] : [],
-  view: { study: 'place', hide: ['shell', 'canopy', 'slab', 'pumps', 'road', 'env', 'tower'], orbit: [-15.4, 6.2, 1.6, 4.2, 1.6, 14, .9, .12] },
+  view: { study: 'place', hide: ['shell', 'canopy', 'slab', 'pumps', 'road', 'env', 'tower'], orbit: [-15.3, 5.9, 1.5, 4.6, 1.6, 14, .9, .06] },
   build(k) {
     if (!ON(k)) return;
     const { T, scene, v, num, Q, inkMat, lamp, glow, rng, LIT, NIGHT, STILL, VIEWER, RAD } = k;
@@ -40,7 +40,7 @@ export default {
     const rod = (r0, r1, h, x, n, u, key, rot) => put(key, new T.CylinderGeometry(r0, r1, h, 20), [x, n, u + h / 2], rot);
     const tube = (pts, r, key) => put(key, new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => v(...p))), 24, r, 10, false));
     // a reflector: a lathe of [radius, height] points, open. waves: the radial-wave reflector's fluted rim
-    const shade = (prof, at, inKey, waves = 0) => { const g = new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 64);
+    const shade = (prof, at, inKey, waves = 0) => { const g = new T.LatheGeometry(prof.slice().reverse().map(([r, y]) => new T.Vector2(r, y)), 64);   // (points rising, so its front faces look outward)
       if (waves) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z), a = Math.atan2(z, x), f = 1 + waves * Math.sin(16 * a) * Math.min(1, Math.max(0, (r - .08) / .2)); p.setX(i, x * f); p.setZ(i, z * f); } g.computeVertexNormals(); }
       put('out', g.clone(), at); put(inKey, g, at); };
     // ---- A. THE LAMP POST: a tapered steel post on a collar, a gooseneck out to the west, an RLM-type dome, a bare bulb
