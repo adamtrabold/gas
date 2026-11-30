@@ -1,5 +1,41 @@
 # Notes — product designer (visual)
 
+## Clouds with dimension, third try, behind `#…-clouds` (judge.md, latest)
+
+**State:** the default is the flat clouds again (as published, commit 85d4950). Checked identical against the published night still. The dimensional clouds are only behind the word `clouds`; the foot links keep it (one additive bit in `core/routes.js`).
+
+**Cause of the shards and straight cuts:**
+1. The earlier tries read the field on several planes at different heights. Near the horizon those planes sample points tens of field units apart, so each plane laid an unrelated pattern over the last.
+2. Stepping a finite difference of the field cut straight edges across it.
+3. Plain value noise has grid-aligned ridges, which threshold into straight edges.
+4. True perspective squashed banks near the horizon into streaks.
+
+**Now (`DIMC` in `elements/distance.js`):**
+- One plane only. The softened perspective (distance^.6) keeps banks heaped low in the sky.
+- A slow warp breaks the grid.
+- The bank is one big octave plus a small weight of round domes, checked across all nine neighbours so none is cut. The domes scallop the edge only.
+- The tone steps nest inside each bank: a flat base where the bank ends just farther along the bearing, paper tops where it ends just nearer and toward the sun, a light body, deeper inside. Inside a bank the steps follow the smooth bank, so there is no field of ovals.
+- Clear overhead and thin right at the horizon. Fewer at night.
+
+**Night ink, arrival** (flat → dimensional): top 98.7 → 98.7 %, middle 91.5 → 92.3 %, ground 74.1 → 74.1 %.
+
+**Five seeds, arrival** (3, 1, 5, 9, 13):
+- Day: one to three rounded banks each, lit tops, darker flat bases.
+- Seed 1 has a big bank with a little cluster of loose ovals at its right end. One frame-edge sliver shows in seeds 5 and 9.
+- Seed 13 is a long flat-topped bank with a fairly straight right end.
+- Night: dim grey banks low down, sky dark.
+
+**Looking up** (`head=-70`, `pitch=26`):
+- Mostly clear sky, banks low.
+- Seed 13 shows a big bank with a straight vertical edge (day) and a grey mass (night).
+- Seed 1 at night shows a crescent-ish piece near the left edge.
+
+**Cost per sky pixel:** about 4 value-noise reads for the gate, then up to 4 more plus 18 hash reads (the domes) inside a cloud.
+
+**Stills** (`concepts/distance/`):
+- `clouds-arrive-day.png`, `clouds-arrive-night.png`, `clouds-up-day.png`, `clouds-up-night.png`.
+- Before/after pairs: `clouds-arrive-day-flat.png` and `clouds-up-day-flat.png` against their dimensional versions.
+
 ## Near clouds rebuilt (judge.md "Clouds")
 
 - **Near layer:** capped heaps of four billows with ridged edges, a flat base and three flat tone steps. No lozenge or disc can come out of any seed. Fewer at night, and dim.
