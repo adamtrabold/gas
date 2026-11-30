@@ -454,6 +454,12 @@ Asked which sign riff is closest, or what he'd take from each —
 
 (No pick. Keep pushing the creativity. Try the full name, "Adam Trabold", not only the surname. "hang some of the randomness principles even" is unclear as typed; read by the orchestrator, not confirmed by him, as: bring randomness into the sign too — as with the randomised clouds and the tower's random bolts — e.g. what lights, flickers or changes at random.)
 
+## 55. Building riffs (verbatim)
+
+"Buildings are doing too much now"
+
+(The four building riffs are overdone. Pull back.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
