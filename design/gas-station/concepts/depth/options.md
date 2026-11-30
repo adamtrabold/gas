@@ -25,6 +25,4 @@ By day, the paler air leaves the station and tower as they are:
 
 **My pick: 2, the paler air, with the grain left as it is.**
 
-Each is on the site to walk: add `-depth1`, `-depth2` or `-depth3` to the address, for example `#place-night-depth2`.
-
 Which of these gives you the separation you want, or what would you mix from them?

@@ -63,7 +63,7 @@ TAKES.push({ file: 'b-1.svg', title: 'Take one, moved back', sub: ['It cuts into
   front: [[10.0, 8.05, 'point at 7.6 m', 'end'], [13.3, 3.2, 'foot on the back', 'end'], [13.3, 2.55, 'corner of the roof', 'end']] });
 // b-2: the right edge runs on down the back corner and stops halfway down the wall, off the ground; the part inside the building is dashed
 TAKES.push({ file: 'b-2.svg', title: 'Take one, partway down the corner', sub: ['The same, but its right edge runs on down the back', 'corner and stops halfway down the wall, off the ground.'],
-  build(sc) { const L = [0.6, 16.6, ZB + .5], T = [9.8, 20.4, 7.6], F = [B.x1 - .2, B.n1 - .2, 1.75]; sc.S.push(plate([L, T, F], .35)); sc.hid = [[L, F], [L, T], [T, F]]; },
+  build(sc) { const L = [0.6, 16.6, ZB + .5], T = [9.8, 20.4, 7.6], F = [B.x1 - .2, B.n1 - .2, 1.75]; sc.S.push(plate([L, T, F], .2)); sc.hid = [[L, F], [L, T], [T, F]]; },
   base: {},
   stands: 'a steel frame clad in metal and rendered like the walls, let into the roof and fixed to the back corner down to halfway, clear of the ground. Black dashes: its edge inside the building.',
   canopy: 'untouched, with both posts back. The point stands behind it, clear of it.',
@@ -111,7 +111,7 @@ window.renderView = (desc, cam, W, H) => {
   for (const s of segs) {
     const A = proj(s.a), Bq = proj(s.b); const len = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]); const N = Math.max(2, Math.ceil(len / 1.2));
     let run = null, kind = null;
-    const flush = () => { if (run && run.length > 1 && kind) { const L = Math.hypot(run[run.length - 1][0] - run[0][0], run[run.length - 1][1] - run[0][1]); if (!(s.id === 2 && L < 40)) out.push({ k: kind, pts: run, id: s.id }); } run = null; };
+    const flush = () => { if (run && run.length > 1 && kind) { const L = Math.hypot(run[run.length - 1][0] - run[0][0], run[run.length - 1][1] - run[0][1]); if (!(s.id === 2 && L < 120)) out.push({ k: kind, pts: run, id: s.id }); } run = null; };
     for (let i = 0; i <= N; i++) {
       const t = i / N, p = s.a.clone().lerp(s.b, t), [x, y, d] = proj(p);
       let best = null; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const q = at(x + dx, y + dy); if (q && (!best || q[0] > best[0])) best = q; }

@@ -10,6 +10,6 @@ Each cloud is now a pile of uneven domes on a flat base, after the clouds on the
 
 ![A few minutes later, a different visit](clouds2-later-day-s3.png)
 
-These are on the station now. The flat ones are still there with `-flatclouds` in the address, for example `#place-day-flatclouds`.
+These are on the station now. The flat ones are still there: use the "clouds" buttons at the bottom of the station page.
 
 Do the clouds have enough dimension now?

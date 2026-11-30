@@ -4,20 +4,20 @@ You said: "I like 1 the best but instead of the canopy have it scooted back look
 
 So the canopy stays as it was, with both posts. The black point now comes up out of the roof behind the canopy, passes the right end, and its right edge comes back onto the building's back right corner. Solid, no glass. The building is otherwise unchanged. Each drawing shows the front, the right end, and the view as you arrive down the road. Everything here is PROPOSED.
 
-"The back corner" can mean the top of that corner or the whole corner, so here are both.
+It now stops on the back corner, off the ground.
 
-## 1. Lands on top of the back corner
+## 1. Stops halfway down the corner
 
-![Lands on top of the back corner](b-1.png)
+![Stops halfway down the corner](b-2.png)
 
-The right edge comes down onto the roof at the back corner and stops there. It is the quieter of the two, but it reads more as sitting on the roof than cutting through it.
+The right edge runs down the back corner and stops halfway down the wall. The dashes show its edge inside the building. From the end and as you arrive, the wall shows on both sides of it and the roof edge passes behind it, so it looks like it cuts through the building.
 
-## 2. Runs down the back corner
+## 2. Stops on top of the corner
 
-![Runs down the back corner](b-2.png)
+![Stops on top of the corner](b-1.png)
 
-The right edge carries on down the back corner to where it meets the ground. From the end and as you arrive, the wall shows on both sides of it and the roof edge passes behind it, so it looks like it cuts through the building.
+The right edge stops on the roof at the back corner. It's quieter, but it reads as a sail sitting on the roof rather than cutting through it.
 
-My pick is the second: it's the one that really looks like it's cutting through.
+My pick is the first: it's the one that really looks like it's cutting through.
 
-**Which one, or should the edge stop partway down the corner?**
+**Which one, or should it stop higher or lower on the corner?**

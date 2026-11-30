@@ -3,8 +3,8 @@
 ## Building, round five: take one moved back (concepts/building/options.md)
 
 - **His words:** §68 "instead of the canopy have it scooted back looking like it's cutting through the building"; §69 "back further visually cutting the building. The foot should connect to the back corner of the building instead of the ground." Canopy stays (both posts back).
-- **Drawn:** `b-1` foot on top of the back right corner; `b-2` right edge runs down that corner to its foot. Same base and views as round four, by `b3d.js`. Pick: b-2, the only one where you see building on both sides of the black (end view and arrival). b-1 sits on the roof. Detail and faults in `concepts/building/research.md`, top. Round four kept as `round-4.md`.
-- **Open with him:** which one, or the edge stopping partway down the corner. Nothing committed.
+- **Drawn (after the director's fixes):** `b-2` right edge runs down the back right corner and stops halfway down the wall, off the ground, with its edge inside the building dashed (end and arrival views). This is the pick. `b-1` stops on top of the corner: a sail on the roof, the quiet option. The ground version was dropped (he said not the ground). Same base and views as round four, by `b3d.js`. Detail and faults in `concepts/building/research.md`, top. Round four kept as `round-4.md`.
+- **Open with him:** "Which one, or should it stop higher or lower on the corner?" Nothing committed.
 
 ## Near and far (after owner.md 66), behind `depth1`, `depth2`, `depth3`
 
