@@ -25,6 +25,7 @@ import boulders from './boulders.js';
 import poles from './poles.js';
 import fence from './fence.js';
 import distance from './distance.js';
+import tumbleweed from './tumbleweed.js';
 
 export const ELEMENTS = [
   desert, road, building, canopy, slab, pump,                    // in the owner's views, in the grain hand (the building is still a blank shell)
@@ -32,5 +33,6 @@ export const ELEMENTS = [
   frontRoom, aisle, groundMarks,                                 // earlier hand, only behind #team
   sky, scrub, fenceOld,                                          // the sky and far land; the scrub; the earlier fence (behind #team)
   boulders, poles, fence,                                        // the environment's first turn
-  distance,                                                      // three studies of the distance, only behind #…-dista / -distb / -distc (owner.md 50)
+  distance,                                                      // the distance: mountains all the way round, and the clouds (owner.md 52). #…-olddist for the one before
+  tumbleweed,                                                    // now and then, blown by the wind (owner.md 53). ?tumble=0 switches it off
 ];
