@@ -469,6 +469,12 @@ Asked whether the quiet building riffs were the right amount —
 
 (Direction: the second quiet riff — the canopy and the roof as one roof carried on — but with better proportions. And a Googie triangle explored, as in the pictures he sent; the angled jut-out does not need glass in it. "Number two" is taken to mean the second of the three quiet riffs, the ones on the page when he answered.)
 
+## 57. Sign riffs, round three (verbatim)
+
+"I don't like any of these signs the one heading most in the right direction was last round with the plastic box and Trabold in neon below"
+
+(Round three is rejected, all five. The nearest so far is from round two: taken by the orchestrator to be "Added to over the decades" — mismatched pieces up a leaning mast, with a blank plastic box above the name — the only round-two riff with a plastic box. Not confirmed by him.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
