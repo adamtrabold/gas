@@ -281,3 +281,8 @@ Read these before judging anything.
 - **Fixes:** crowns made of clusters of unequal lobes, not one round ball (head, snowman, soft-serve by day; a ghostly figure at night); vary the pile across seeds; cull the edge sliver (`up-day-s9`) and the bite (`up-day-s3`).
 - **Page stills:** `arrive-day-s1`, `arrive-night-s1`, `later-day-s3`.
 - **Calibration:** the cloud's whole history has been a hunt for the "funny" read: saucer, lozenge, torn paper, icon, now head. Before anything else, scan every bank for one recognisable object. Perfect circles are the tell.
+
+## Clouds, seventh look, 2026-11-30: pass
+
+- To the owner: "Do the clouds have enough dimension now?" Page: `arrive-day-s1`, `arrive-night-s3` (re-picked), `later-day-s3`. Becomes the default; flat kept behind a word for revert.
+- Open for his reaction: lobes are paper with thin grey crescents, subtler than RKO. Seven looks to get here: the recurring blocker was always a recognisable-object read (saucer, pill, shards, icon, head), not tone or night.

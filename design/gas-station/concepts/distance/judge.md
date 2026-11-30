@@ -191,3 +191,20 @@ Keep everything else as it is.
 **Page stills (after the fixes):** day arrival `clouds2-arrive-day-s1`, night arrival `clouds2-arrive-night-s1`, later `clouds2-later-day-s3`. The question: "Do the clouds have enough dimension now?"
 
 **Placing (private):** arrival by day 8.5 (9 once the crowns are lobed), night 9, looking up 8.
+
+### Clouds, seventh look: short check (2026-11-30)
+
+`arrive-day-s3`, `-s13`, `-s1`, `arrive-night-s3`, `-s13`, `-s1`, `up-day-s9`, `later-day-s3`, at true size.
+
+**Verdict: pass. It goes to the owner with "Do the clouds have enough dimension now?"**
+
+- The crowns are now clusters of unequal lobes, wider than tall. No head, ball, snowman or seated figure on any frame I checked, by day or night. The big piles differ: s3 leans right with a broad crown, s13 is upright and compact, s1 is broad and rounded.
+- `up-day-s9`: the sliver is gone.
+- Night is unchanged (measured, all five seeds). The banks are moonlit cumulus, quiet.
+- The designer's shortfall is real but not blocking: the lobes print as paper with thin grey crescents, and they are subtler than the RKO card. Let him ask for more.
+
+**Page stills:** day `clouds2-arrive-day-s1`; night `clouds2-arrive-night-s3`, a re-pick (cleanest tall cauliflower, with the small banks low and quiet); later `clouds2-later-day-s3`.
+
+**Default:** I agree it replaces the flat clouds as the station's default now. Night is measured unchanged and the arrival is better. Keep the flat clouds behind a word so they can go straight back if he says no.
+
+**Placing (private):** arrival by day 9, night 9, looking up 8.5.
