@@ -2,7 +2,7 @@
 
 A small viewing site for the gas station project, generated from this repo and published with GitHub Pages.
 It looks and works like the synths-to-go site. It is for the prototypes and for how the place works
-(owner record, section 37). Three items in the nav, nothing else:
+(owner record, section 37), and for option pages the owner chooses between. Four items in the nav, nothing else:
 
 - **try** — the first page. The short note from `site/now.md` at the top, then the prototypes: the station
   (its views and hours are read from how `sketches/place/core/routes.js` routes its plain `#names`), the
@@ -13,10 +13,14 @@ It looks and works like the synths-to-go site. It is for the prototypes and for 
 - **how it works** — `concepts/05-left-on.md` (the concept), `concepts/controls.md` (moving and looking),
   `concepts/00-shared.md` (the shared place), `sound.md` (sound) and `architecture.md` (how it's built), as tabs
   under the one item.
+- **options** — web text with pictures, to choose between: `concepts/interior/options.md` ("interior plans"),
+  `concepts/distance/options.md` ("the distance") and `concepts/sign/options.md` ("the sign"), as tabs under the one
+  item. A page shows when its file exists and is skipped silently when it doesn't; with none, the item is not in the nav.
+  See "Option pages" below.
 
-Everything else stays in the repo and is not published: sheets and stills, notes, scores and judgments, the owner
-record, jobs, history, earlier concepts, and everything under `inspo/`. No images are published; the only image
-files in the output are the prototype's own paper textures. Addresses of pages the site used to have land on "try".
+Everything else stays in the repo and is not published: stills, notes, scores and judgments, the owner
+record, jobs, history, earlier concepts, and everything under `inspo/`. The only pictures published are the ones the
+option pages use, and the prototype's own paper textures. Addresses of pages the site used to have land on "try".
 
 ## Commands
 
@@ -35,6 +39,19 @@ files in the output are the prototype's own paper textures. Addresses of pages t
 - `app.html` is the viewer: styles and script, with the data dropped in by the build.
 - `now.md` is the one hand-kept file: a few lines on what changed last and the one thing being asked. It is shown
   as it is.
+
+## Option pages
+
+Each `options.md` is written in ordinary markdown, and its pictures are ordinary markdown images with relative paths
+(`![the north plan](plan-a.svg)`) beside it. The build copies each picture it references into `dist/options/<name>/`
+(only from inside that page's own `concepts/` folder, and only png, svg or jpg), rewrites the address to that relative
+path so it works from a sub-path on GitHub Pages, and shows it the full width of the column with the markdown's alt text.
+Tapping a picture opens the file itself in the browser, so it can be pinch-zoomed. A picture that can't be copied (another
+folder, a missing file, a web address) shows its words only. To add or rename a page, edit `OPTION_PAGES` in `build.py`;
+the nav word is `WORDS["options"]`.
+
+**Nothing from `design/gas-station/inspo/` is ever copied or linked.** The build fails if any path in `dist/` contains
+"inspo" or if an unexpected image turns up in the output.
 
 ## Elements in 3D
 

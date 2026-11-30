@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Build the gas station project site from the repo.
 
-    python3 site/build.py        -> site/dist/  (index.html, try/, controls-test/, sound-test/, .nojekyll)
+    python3 site/build.py        -> site/dist/  (index.html, try/, controls-test/, sound-test/, options/, .nojekyll)
 
 Adapted from the synths-to-go site generator: same approach, same look. The site is for the prototypes and for
-how the place works (owner.md 37). It has three parts and nothing else:
+how the place works (owner.md 37), plus option pages for him to choose between: web text with pictures. Four parts:
   try           the hosted prototypes, under the short hand-kept note in site/now.md
   elements      elements.md, then lights.md
   how it works  concepts/05-left-on.md, concepts/controls.md, concepts/00-shared.md, sound.md, architecture.md
+  options       concepts/interior/options.md, concepts/distance/options.md, concepts/sign/options.md (each one only if it exists)
 It renders those markdown records to HTML, copies the prototypes (the station's page and its modules: core/, elements/) with their
 three.js import path fixed (behaviour untouched), and writes one index.html with the data embedded and the viewer (app.html) inline.
-Relative URLs only, so it works from a sub-path on GitHub Pages. No images are published.
+Relative URLs only, so it works from a sub-path on GitHub Pages.
+Images: the only pictures published are the ones an options.md references (png, svg, jpg, from inside its own concepts/ folder),
+copied to options/<name>/ and linked by relative URL; each opens as the file itself. Nothing from inspo/ is ever copied or linked,
+and the build fails if any path in the output contains "inspo". The prototype's own paper textures are the only other images.
 Needs: Python 3 and the markdown package.
 """
 import os, re, json, html, shutil
@@ -22,7 +26,7 @@ GS = os.path.join(ROOT, "design/gas-station")
 DIST = os.path.join(HERE, "dist")
 
 # The words the site uses for its parts, in one place.
-WORDS = {"try": "try", "elements": "elements", "how": "how it works"}
+WORDS = {"try": "try", "elements": "elements", "how": "how it works", "options": "options"}
 NAME = "gas station"
 LINE = "the prototypes, and how the place works"
 
@@ -72,12 +76,18 @@ def loosen_lists(text):
         out.append(line); prev = line
     return "\n".join(out)
 
-def md(text, src=None):
+def md(text, src=None, pictures=None):
+    """pictures: a function (src, alt) -> html, used only for option pages; everywhere else images show their words only"""
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     h = markdown.markdown(loosen_lists(text), extensions=["tables", "fenced_code", "sane_lists"])
-    # no record embeds an image today; if one ever does, show its words only (inspiration images are never published)
-    h = re.sub(r"<img [^>]*?alt=\"([^\"]*)\"[^>]*>", lambda m: f'<span class="ref">[image: {m.group(1)}]</span>', h)
-    h = re.sub(r"<img [^>]*>", '<span class="ref">[image]</span>', h)
+    if pictures:
+        def img(m):
+            a = dict(re.findall(r'(\w+)="([^"]*)"', m.group(0)))
+            return pictures(html.unescape(a.get("src", "")), html.unescape(a.get("alt", "")))
+        h = re.sub(r"<img [^>]*>", img, h)
+    else:   # other records embed no images; if one ever does, show its words only (inspiration images are never published)
+        h = re.sub(r"<img [^>]*?alt=\"([^\"]*)\"[^>]*>", lambda m: f'<span class="ref">[image: {m.group(1)}]</span>', h)
+        h = re.sub(r"<img [^>]*>", '<span class="ref">[image]</span>', h)
     def link(m):
         href, inner = m.group(1), m.group(2)
         if href.startswith("http"): return f'<a class="u" href="{href}" rel="noopener" target="_blank">{inner}</a>'
@@ -118,6 +128,35 @@ docs = {}
 for key, rel, route, tab in PAGES:
     t = rd(rel)
     docs[key] = {"title": plain(h1(t)) or rel, "tab": tab, "route": route, "html": md(t, src=rel), "jump": [plain(h) for h, _ in sections(t) if h][:40]}
+
+# ------------------------------------------------------------------ option pages: web text with pictures, to choose between
+# Each is an options.md in its own concepts/ folder, with its pictures beside it. A page appears when its file exists and is
+# skipped silently when it doesn't. Only pictures inside that folder, png/svg/jpg, are copied (to options/<key>/); the URL is
+# rewritten to that relative path. Anything else (another folder, inspo/, a missing file, a web address) shows its words only.
+OPTION_PAGES = [("interior", "concepts/interior", "interior plans"), ("distance", "concepts/distance", "the distance"),
+                ("sign", "concepts/sign", "the sign")]
+PIC_EXT = (".png", ".svg", ".jpg", ".jpeg")
+options = []
+for key, folder, title in OPTION_PAGES:
+    src_md = G(folder, "options.md")
+    if not os.path.isfile(src_md): continue
+    base = os.path.realpath(G(folder))
+    def pictures(src, alt, key=key, base=base, folder=folder):
+        f = os.path.realpath(os.path.join(base, src.split("#")[0].split("?")[0]))
+        ok = (not re.match(r"[a-z]+:|//", src) and f.startswith(base + os.sep) and f.lower().endswith(PIC_EXT)
+              and "inspo" not in f.lower() and os.path.isfile(f))
+        if not ok: return f'<span class="ref">[picture: {html.escape(alt)}]</span>'
+        rel = os.path.relpath(f, base).replace(os.sep, "/")
+        out = os.path.join(DIST, "options", key, rel)
+        os.makedirs(os.path.dirname(out), exist_ok=True); shutil.copyfile(f, out)
+        url = f"options/{key}/{rel}"
+        return f'<a class="pic" href="{html.escape(url)}"><img src="{html.escape(url)}" alt="{html.escape(alt)}" loading="lazy"></a>'
+    t = rd(folder + "/options.md")
+    if re.search(r"\bsheets?\b", t, flags=re.I): print(f"WARNING: {folder}/options.md uses the word 'sheet'; the owner never wants it on the site")
+    options.append({"key": key, "tab": title, "route": "#options" if not options else "#options-" + key, "key_route": "#options-" + key,
+                    "title": plain(h1(t)) or title, "html": md(t, src=folder + "/options.md", pictures=pictures),
+                    "jump": [plain(h) for h, _ in sections(t) if h][:40]})
+if options: options[0]["route"] = "#options"
 
 # ------------------------------------------------------------------ the prototypes (copied; import path fixed; behaviour untouched)
 OLD_IMPORT = "'../ink-is-shadow/vendor/three.module.min.js'"
@@ -215,14 +254,20 @@ if "elements" in docs:
 # ------------------------------------------------------------------ the note at the top of the first page (hand-kept: site/now.md), as it is
 note = md(open(os.path.join(HERE, "now.md"), encoding="utf-8").read())
 
-data = {"project": {"name": NAME, "line": LINE}, "words": WORDS, "note": note, "protos": protos, "docs": docs}
+data = {"project": {"name": NAME, "line": LINE}, "words": WORDS, "note": note, "protos": protos, "docs": docs, "options": options}
 tpl = open(os.path.join(HERE, "app.html"), encoding="utf-8").read()
 js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(tpl.replace("/*DATA*/", js))
 open(os.path.join(DIST, ".nojekyll"), "w").close()
 
-# safety: no picture from the records may be in the output (the prototype's own paper textures are the only images)
-bad = [os.path.join(dp, f) for dp, _, fs in os.walk(DIST) for f in fs if f.lower().endswith((".jpg", ".jpeg", ".webp", ".gif", ".png")) and os.sep + os.path.join("try", "paper") not in dp]
+# safety: the only pictures in the output are the prototype's paper textures and the options pictures copied above
+bad = [os.path.join(dp, f) for dp, _, fs in os.walk(DIST) for f in fs
+       if f.lower().endswith((".jpg", ".jpeg", ".webp", ".gif", ".png", ".svg"))
+       and os.sep + os.path.join("try", "paper") not in dp and os.sep + "options" + os.sep not in dp + os.sep]
 assert not bad, f"unexpected images in the output: {bad}"
+# HARD RULE: nothing from inspo/ is ever published, by path or by link
+inspo = [os.path.join(dp, f) for dp, ds, fs in os.walk(DIST) for f in ds + fs if "inspo" in f.lower() or "inspo" in os.path.relpath(dp, DIST).lower()]
+assert not inspo, f"inspo/ must never be published, but the output has: {inspo}"
+assert not re.search(r"(?:src|href)=\\?[\"'][^\"']*inspo", js), "a link to inspo/ is in the page data"
 tot = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(DIST) for f in fs)
 print(f"prototypes {len(protos)} · pages {len(docs)} · elements in 3D {len(embedded)} · {tot/1048576:.1f} MiB -> {os.path.relpath(DIST, ROOT)}/")

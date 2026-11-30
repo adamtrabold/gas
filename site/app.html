@@ -63,6 +63,8 @@ details.jump a{display:block;padding:3px 0}
 .embedbar{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;font-size:13px;margin:6px 0 0}
 .embedbar button{font:inherit;color:inherit;background:none;border:1px solid var(--ink);padding:5px 10px;cursor:pointer}
 #lights{margin-top:44px;padding-top:6px;border-top:1.5px solid var(--ink)}
+.doc-html a.pic{display:block;margin:12px 0}
+.doc-html a.pic img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--paper)}
 .wide{max-width:900px}
 .wrap.wide{margin-left:max(0px,calc((100% - 1440px)/2));margin-right:auto}
 .purpose{font-size:15px;margin:0 0 20px;max-width:70ch}
@@ -95,7 +97,8 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 
 /* ------- the three parts */
 const WD = D.words, cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const SECTIONS = [["try","#try",WD.try],["elements","#elements",WD.elements],["how","#how",WD.how]];
+const OPTS = D.options || [];
+const SECTIONS = [["try","#try",WD.try],["elements","#elements",WD.elements],["how","#how",WD.how]].concat(OPTS.length ? [["options","#options",WD.options]] : []);
 function header(sel){
   return `<header class="band wrap"><div class="hgrid">
     <div class="name brand"><a href="#try">${esc(D.project.name)}</a></div>
@@ -131,11 +134,21 @@ function vHow(key){
   </main>${about()}`;
 }
 
+function vOpts(o){
+  return header("options") + `<main class="wrap">${point("Choices for you to look at and pick between. Tap a picture to open it full size.")}
+    <div class="chips" style="margin:0 0 20px">${OPTS.map(x=>`<a class="${x===o?"on":""}" href="${x.route}">${esc(x.tab)}</a>`).join("")}</div>
+    <article class="doc-html" id="doc">${jumpList(o.jump)}${o.html}</article>
+  </main>${about()}`;
+}
+
 /* ------- router. Addresses of pages the site no longer has land on "try". */
 function route(){
   let h = (location.hash || "").slice(1), html = null;
   try { h = decodeURIComponent(h); } catch(e){}
+  const opt = OPTS.find(x => x.route === "#" + h || x.key_route === "#" + h);
   if (h === "elements" || h === "lights") html = vElements();
+  else if (opt) html = vOpts(opt);
+  else if (h === "options" && OPTS.length) html = vOpts(OPTS[0]);
   else if (h === "how" || h === "concept") html = vHow(HOW[0]);
   else if (HOW.some(k => D.docs[k].route === "#" + h)) html = vHow(HOW.find(k => D.docs[k].route === "#" + h));
   if (html === null) { if (h && h !== "try") { try { history.replaceState(null, "", "#try"); } catch(e){} } html = vTry(); }
