@@ -1,22 +1,20 @@
-# The neon sign: five riffs with chance in them
+# The neon sign: one sign, four ways
 
-Your words: "let's keep pushing the creativity and bring some of the randomness principles even but also trying Adam Trabold"
+Your words: "the one heading most in the right direction was last round with the plastic box and Trabold in neon below"
 
-Each has your full name and a bulb arrow, lit at night, with a strip showing how it changes. All PROPOSED.
+What we changed: we stopped inventing new kinds of sign. This round stays with that one, a sign added to over the years, and draws it as a real object, with depth, paint, rust and tube standing off the letters. Each keeps the plastic box with TRABOLD in neon below it. All PROPOSED.
 
-**Never whole the same way twice.** Mismatched boxes zigzag down a leaning mast, Adam in script on top. *Random:* a draw each night decides which letters are dark (never the T, never two side by side).
-![Never whole the same way twice](riff3-1.png)
+**On a leaning pipe.** Last round's sign built properly: a starburst on top, the box, TRABOLD on tiles in a pinched panel, a bolted-on bulb arrow, an old box with its word gone, in a weedy curb island.
+![On a leaning pipe, at night](stack-1.png)
+![On a leaning pipe, by day](stack-1-day.png)
 
-**Static in the bulbs.** TRABOLD in steady neon, ADAM in bulbs above. *Random:* the bulbs crackle like static and flash when the tower out back throws a bolt; ADAM reads when they settle.
-![Static in the bulbs](riff3-2.png)
+**On a tapered post, with an angled panel.** Adam in script over TRABOLD on a black angled panel, the box set on top later, and an arrow down its side.
+![On a tapered post, with an angled panel](stack-2.png)
 
-**Turns in the wind.** An arrow on a pivot, TRABOLD on a pinched panel, Adam on a board on chains. *Random:* the wind that moves the brush turns the arrow and swings the board; the arrow points at the door only when the air is still.
-![Turns in the wind](riff3-3.png)
+**On a steel trestle.** TRABOLD on a long cabinet with the box on legs above it. ADAM hangs underneath, most of its tube dead.
+![On a steel trestle](stack-3.png)
 
-**Painted letters under lamps.** TRABOLD huge and painted under seven lamps; Adam small in neon. *Random:* a lamp fails one night and is back the next.
-![Painted letters under lamps](riff3-4.png)
+**On a stone planter.** Two posts and a leaning one. TRABOLD on a band, the box above it, and an angled top panel whose neon arrow breaks out into bulbs.
+![On a stone planter](stack-4.png)
 
-**The real moon.** The neon moon lights as much as tonight's real moon over Adam Trabold. *Random:* the shooting star, which is the arrow, fires now and then.
-![The real moon](riff3-5.png)
-
-**The question:** "Which of these is closest, or what would you take from each?"
+**The question:** "Is this closer, and which one?"

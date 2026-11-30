@@ -435,12 +435,13 @@ What I think a phone can take: 170 to 215 calls and 100,000 triangles is light f
 - The environment is one block marked "THE ENVIRONMENT, first turn". The road's and shoulder's drawing is in the grain block under `mk==3` and `mk==0`.
 - A `//` comment added in the middle of one of this file's very long lines swallows the rest of the line. It cost me two faults this turn.
 
-## Building (round two after owner.md 55, "Buildings are doing too much now"; round one after 52)
+## Building (round three after owner.md 56; round two after 55; round one after 52)
 
-- **Where:** `concepts/building/`. Round two: `quiet-1..3.svg/.png`, `quiet.js` (uses the kit exported from `riffs.js`, 34 px a metre). `options.md` is his page; `research.md` has a round-two section on top. Round one: `riff-1..4`, `riffs.js`, `round-1.md`. Both render with `render.js`.
-- **The lesson:** round one stacked five moves per riff (roof form, canopy, triangle, designed ceiling, borrowed materials), and two were Googie showpieces. He wants a plain, believable station with era touches "in places". One gesture per riff from now on.
-- **The three:** 1 Bigger windows: office glass grows and wraps the right corner; bare joists and bulbs on cords. 2 Roof carried on: canopy and roof become one plane with one edge band (Richfield), posts with rings, the same open steel joists inside and out. 3 Raised corner: the only triangle, a small shed lift over the right end of the office to 5.2 m with glass under it, and one long light in the high corner. All three keep the height, the pumps, the canopy, the door and the aisle opening. All make the painted garage door a real bay door.
-- **My pick: 2.** It's the quietest, and his "canopy needs to be connected" becomes the whole idea. But 1 is the plain box he can draw over, and 3 is there so he can see the triangle small. No pressing.
-- **Round one, for the record:** riffs 1–4 as in `round-1.md`. My pick then was the folded roof; the director already thought 2 and 3 leaned showpiece. Not sourced then: bowstring trusses on station bays, fluorescent strips in 1950s canopies, folded-plate construction.
-- **Not sourced now:** open-web steel joists' dates (general knowledge). Richfield post rings via a search summary only.
-- **Next:** his drawing, then his answer to "Is this the right amount, or still too much?". Redraw at his proportions before any 3D.
+- **Where:** `concepts/building/`. Now: `base.svg/.png` and `tri-1..4.svg/.png`, drawn by `tri.js`. Earlier: `quiet-1..3` + `quiet.js` (round two, `round-2.md`); `riff-1..4` + `riffs.js` (round one, `round-1.md`). `riffs.js` holds the drawing kit; it takes a scale per panel, an optional key and an optional scale note. `render.js` renders everything at phone width. `options.md` is his page; `research.md` has a section per round, newest on top.
+- **His line:** "like number two but more proportionally sound", plus a solid Googie triangle ("doesn't need glass in the angled jut out"). Before that: "doing too much". One gesture per riff still holds.
+- **What I found off in quiet 2:** canopy over the bay doors, not the office. Tops of things at three heights. Thin posts and a thin roof edge. A 5:1 long low box.
+- **What I changed (base):** 18 x 8 m, 4.4 m with a 0.9 m roof edge band. Two 3 x 3 m bays. One head line at 3 m with a transom at 2.25. The canopy (x -2..7, 7 m deep) and pumps move over the office. Posts 0.32 m with rings. The joists stay. The arrival view changes, because the canopy and pumps move east.
+- **The four triangles:** 1 raked blade (DKNG); 2 roof fin (Bob's); 3 angled dark panel on a slanted post (Desert Hills, blank); 4 wedge pylon standing on its point (motel post). All solid, apex 7–8 m, at the right end.
+- **My pick: 2, the roof fin.** It stays on the building, it's one plane, and from the arrival angle along the road it reads side-on. 3 and 4 read as second signs and compete with his sign.
+- **Not proven:** the proportions are by eye against the Richfield photo and our box-with-bays reconstruction. No outside dimensions.
+- **Next:** his answer to "Are the proportions right now, and which triangle is closest?". Then the chosen one in a front, side and three-quarter at his proportions before any 3D.
