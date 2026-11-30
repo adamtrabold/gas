@@ -5,7 +5,7 @@
 // - The highway itself was never lit. A two-lane rural road had no street lighting then (and 99% of rural two-lane road still had none in 1970). So there is no row of lamps down the road: the light is the station's own.
 // - Three lamps, each with a reason, all PROPOSED in their placing:
 //   A. THE LAMP POST he said yes to ("lamp post yes", §16; lights.md): a steel post with an enamel dome (RLM-type) on a gooseneck at the east end of the slab, a weak incandescent bulb. Lights the east forecourt. No shadow map.
-//   B. THE DRIVE LIGHT at the road: a wooden pole at the west front corner of the lot with a radial-wave reflector on a pipe arm, a 300 W incandescent bulb. It is there so a driver on an unlit road can see where to turn in.
+//   B. THE DRIVE LIGHT at the road: a wooden pole at the front of the lot, at the road in front of the pump island (where you see it as you arrive), with a radial-wave reflector on a pipe arm, a 300 W incandescent bulb. It is there so a driver on an unlit road can see where to turn in.
 //      The strongest light on the lot, and the one shadow caster: the pumps and canopy posts throw long shadows from it toward the wall. Its shadow map is worked out once and then only every ?shup= frames (the place hardly moves).
 //   C. THE YARD LIGHT on the utility pole across the road (poles.js, x -21.5): the pole the service wire to the station leaves from. A mercury-vapour "dusk to dawn" lamp, the kind utilities rented on their own poles from the
 //      1950s, added late in the station's life. It lights the road and the shoulder you arrive on. No shadow map. IT IS FAILING (his randomness, used once): it drops out, stays dark while it cools, then strikes again and
@@ -18,15 +18,15 @@ const ON = k => k.HASH.includes('lights') || k.HASH.includes('streetlights');
 // THE LAMPS, in one place: the bulb (x, n, u), the light (candela, reach in metres, cone half-angle in degrees, penumbra, where it is aimed), the glow (radius m, strength 0..1), and whether it casts a shadow map.
 const LAMPS = {
   a: { name: 'lamp post', bulb: [9.02, 9.8, 4.02], cd: 16, reach: 13, cone: 64, pen: .75, aim: [8.6, 9.6, 0], glow: [1.1, .6], shadow: false },
-  b: { name: 'drive light', bulb: [-15.28, -1.47, 6.74], cd: 80, reach: 30, cone: 72, pen: .55, aim: [-9.5, 5.5, 0], glow: [1.7, .75], shadow: true },
+  b: { name: 'drive light', bulb: [-4.72, -1.23, 6.74], cd: 80, reach: 15, cone: 50, pen: .6, aim: [-5.8, 5, 0], glow: [1.7, .75], shadow: true },
   c: { name: 'yard light', bulb: [-21.4, -12.22, 6.78], cd: 80, reach: 30, cone: 76, pen: .6, aim: [-19.5, -6, 0], glow: [1.9, .8], shadow: false },
 };
-const POST = [9.6, 9.8], DPOLE = [-16.4, -2.8], UPOLE = [-21.5, -13.6];
+const POST = [9.6, 9.8], DPOLE = [-4.4, -2.8], UPOLE = [-21.5, -13.6];
 export default {
   name: 'streetlights',
   shownIn: ['place'],
   solid: k => k.PLACE && ON(k) ? [[POST[0], POST[1], .3], [DPOLE[0], DPOLE[1], .35]] : [],
-  view: { study: 'place', hide: ['shell', 'canopy', 'slab', 'pumps', 'road', 'env', 'tower', 'boulders', 'middle', 'tumbleweed'], orbit: [-15.4, 6.3, 1.6, 3.4, 1.6, 14, .75, .05] },
+  view: { study: 'place', hide: ['shell', 'canopy', 'slab', 'pumps', 'road', 'env', 'tower', 'boulders', 'middle', 'tumbleweed'], orbit: [-4.72, 6.3, 1.25, 3.4, 1.6, 14, .75, .05] },
   build(k) {
     if (!ON(k)) return;
     const { T, scene, v, num, Q, inkMat, lamp, glow, rng, LIT, NIGHT, STILL, VIEWER, RAD } = k;
@@ -48,7 +48,7 @@ export default {
     tube([[POST[0], POST[1], 4.1], [POST[0], POST[1], 4.32], [POST[0] - .2, POST[1], 4.42], [POST[0] - .5, POST[1], 4.35], [9.02, 9.8, 4.2]], .028, 'steel');
     shade([[.03, .1], [.1, .085], [.17, .04], [.22, -.02], [.225, -.04]], [9.02, 9.8, 4.12], 'inAB'); put('bulbAB', new T.SphereGeometry(.055, 18, 12), LAMPS.a.bulb);
     // ---- B. THE DRIVE LIGHT: a wooden pole (8 m, a little lean), a pipe arm with a brace reaching toward the lot, a radial-wave reflector, a big bulb
-    { const [x, n] = DPOLE, ux = .64, un = .77, H = 7.9, at = (d, u) => [x + ux * d, n + un * d, u];
+    { const [x, n] = DPOLE, ux = -.2, un = .98, H = 7.9, at = (d, u) => [x + ux * d, n + un * d, u];
       rod(.1, .15, H, x, n, 0, 'wood', [.012, 0, -.01]);
       tube([at(0, 6.9), at(.8, 6.98), at(1.42, 7.0), at(1.6, 6.96)], .026, 'steel'); tube([at(0, 6.3), at(.75, 6.9)], .018, 'steel'); rod(.03, .03, .16, ...at(1.6, 6.82), 'steel');
       shade([[.05, .1], [.12, .085], [.22, .04], [.3, -.01], [.31, -.03]], at(1.6, 6.8), 'inAB', .045); put('bulbAB', new T.SphereGeometry(.075, 18, 12), LAMPS.b.bulb); }

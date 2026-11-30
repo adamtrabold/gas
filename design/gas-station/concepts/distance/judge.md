@@ -83,3 +83,20 @@ Stills only: `dist-clouds-before` / `-after`, `dist-final-day`, `-night`, `-clou
 ### Placing (private)
 
 Arrival by day 9, at night 9. Looking up 6 until the near layer is fixed.
+
+### Clouds, second look (2026-11-30)
+
+`dist-final-day`, `-night`, `-clouds`, `-clouds-night`, `dist-clouds-after` (rebuilt in "three flat steps").
+
+**Wrong for him. This is the final state, not interim.** The streetlights still I flagged was shot from this same build, three minutes later. Looking up is now fine: the near lozenges and night discs are gone. The arrival views, though, the frames he sees first, are worse than before. By day the sky is crowded with dozens of angular fragments with straight cuts and notches, streaking into horizontal shards near the ranges: torn paper, not cloud. At night the same shards cover the upper sky in large dark angular plates, so night's sky is busy, not quiet (top ink about 94.8 %, down from 98.7 %).
+
+**Pull them back now** to the flat clouds that shipped as "The default", which he had seen and accepted, until this is fixed.
+
+**What to change:**
+1. Far fewer and larger clouds in the arrival frame: about three to five banks, not dozens of pieces.
+2. Every edge a rounded, lobed billow: no straight cuts, notches or points.
+3. The three tone steps nested inside each billow, following its lobes (lit top lightest, base darker), not as separate shards.
+4. No streaky fragments along the horizon.
+5. At night, fewer still, so the sky stays mostly dark (top ink back near 98 %).
+
+Then re-shoot the arrival by day and night, and I look once more.
