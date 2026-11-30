@@ -29,34 +29,38 @@ export default {
   view: { study: 'place', hide: ['shell', 'canopy', 'slab', 'pumps', 'road', 'env', 'tower'], orbit: [-15.4, 6.2, 1.6, 4.2, 1.6, 14, .9, .12] },
   build(k) {
     if (!ON(k)) return;
-    const { T, scene, v, num, Q, inkMat, rod, lamp, glow, rng, LIT, NIGHT, STILL, VIEWER, RAD } = k;
+    const { T, scene, v, num, Q, inkMat, lamp, glow, rng, LIT, NIGHT, STILL, VIEWER, RAD } = k;
     const off = (Q.get('lightsoff') || '').split(',');
-    const steel = inkMat('steel', { tone: .55, round: [.2, 1], rust: 1, fine: .6 }), wood = inkMat('wood', { tone: .5, vert: true }), dark = inkMat('steel', { tone: .32, fine: .6, round: [1.4, .3] });
-    const add = (geo, m, at, rot) => { const o = new T.Mesh(geo, m); o.position.copy(v(...at)); if (rot) o.rotation.set(...rot); o.castShadow = true; o.receiveShadow = true; scene.add(o); return o; };
-    const tube = (pts, r, m) => add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => v(...p))), 24, r, 10, false), m, [0, 0, 0]);
-    // a reflector: a lathe of [radius, height] points, open. outside its own enamel; inside white enamel, lit by its bulb at night (a stuff that glows: emissive)
-    const shade = (prof, at, waves = 0) => { const g = new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 64);
-      if (waves) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z), a = Math.atan2(z, x), f = 1 + waves * Math.sin(16 * a) * Math.min(1, Math.max(0, (r - .08) / .2)); p.setX(i, x * f); p.setZ(i, z * f); } g.computeVertexNormals(); }
-      const out = inkMat('steel', { tone: .34, fine: .5, round: [1.6, .3], rust: 0 }), inn = inkMat('plaster', { tone: .9, fine: .5 }); out.side = T.FrontSide; inn.side = T.BackSide;
-      const o = add(g, out, at), i = add(g, inn, at); i.castShadow = false; return inn; };
+    // THE FIXTURES are made of eight meshes, not thirty: every part of one stuff is baked into one geometry (draw calls are the phone's budget)
     const bulbM = () => inkMat('glass', { tone: .85, fine: .5, round: [.3, .2] });
-    const parts = {};
+    const MAT = { steel: inkMat('steel', { tone: .55, round: [.2, 1], rust: 1, fine: .6 }), wood: inkMat('wood', { tone: .5, vert: true }), dark: inkMat('steel', { tone: .32, fine: .6, round: [1.4, .3] }),
+      out: inkMat('steel', { tone: .34, fine: .5, round: [1.6, .3] }), inAB: inkMat('plaster', { tone: .9, fine: .5 }), inC: inkMat('plaster', { tone: .9, fine: .5 }), bulbAB: bulbM(), bulbC: bulbM() };
+    MAT.inAB.side = MAT.inC.side = T.BackSide;   // the inside of a reflector: white enamel, lit by its own bulb at night (a stuff that glows: emissive). its outside is `out`
+    const G = {}, o3 = new T.Object3D(), put = (key, g, at = [0, 0, 0], rot = null) => { o3.position.copy(v(...at)); o3.rotation.set(...(rot || [0, 0, 0])); o3.updateMatrix(); const q = (g.index ? g.toNonIndexed() : g).applyMatrix4(o3.matrix); (G[key] ||= []).push(q); };
+    const rod = (r0, r1, h, x, n, u, key, rot) => put(key, new T.CylinderGeometry(r0, r1, h, 20), [x, n, u + h / 2], rot);
+    const tube = (pts, r, key) => put(key, new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => v(...p))), 24, r, 10, false));
+    // a reflector: a lathe of [radius, height] points, open. waves: the radial-wave reflector's fluted rim
+    const shade = (prof, at, inKey, waves = 0) => { const g = new T.LatheGeometry(prof.map(([r, y]) => new T.Vector2(r, y)), 64);
+      if (waves) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z), a = Math.atan2(z, x), f = 1 + waves * Math.sin(16 * a) * Math.min(1, Math.max(0, (r - .08) / .2)); p.setX(i, x * f); p.setZ(i, z * f); } g.computeVertexNormals(); }
+      put('out', g.clone(), at); put(inKey, g, at); };
     // ---- A. THE LAMP POST: a tapered steel post on a collar, a gooseneck out to the west, an RLM-type dome, a bare bulb
-    rod(.12, .14, .32, POST[0], POST[1], 0, steel); rod(.045, .07, 4.15, POST[0], POST[1], 0, steel);
-    tube([[POST[0], POST[1], 4.1], [POST[0], POST[1], 4.32], [POST[0] - .2, POST[1], 4.42], [POST[0] - .5, POST[1], 4.35], [9.02, 9.8, 4.2]], .028, steel);
-    parts.a = { inner: shade([[.03, .1], [.1, .085], [.17, .04], [.22, -.02], [.225, -.04]], [9.02, 9.8, 4.12]), bulb: add(new T.SphereGeometry(.055, 18, 12), bulbM(), [9.02, 9.8, 4.03]) };
+    rod(.12, .14, .32, POST[0], POST[1], 0, 'steel'); rod(.045, .07, 4.15, POST[0], POST[1], 0, 'steel');
+    tube([[POST[0], POST[1], 4.1], [POST[0], POST[1], 4.32], [POST[0] - .2, POST[1], 4.42], [POST[0] - .5, POST[1], 4.35], [9.02, 9.8, 4.2]], .028, 'steel');
+    shade([[.03, .1], [.1, .085], [.17, .04], [.22, -.02], [.225, -.04]], [9.02, 9.8, 4.12], 'inAB'); put('bulbAB', new T.SphereGeometry(.055, 18, 12), LAMPS.a.bulb);
     // ---- B. THE DRIVE LIGHT: a wooden pole (8 m, a little lean), a pipe arm with a brace reaching toward the lot, a radial-wave reflector, a big bulb
-    { const [x, n] = DPOLE, ux = .64, un = .77, H = 7.9; const p = rod(.1, .15, H, x, n, 0, wood); p.rotation.set(.012, 0, -.01);
-      const at = (d, u) => [x + ux * d, n + un * d, u];
-      tube([at(0, 6.9), at(.8, 6.98), at(1.42, 7.0), at(1.6, 6.96)], .026, steel); tube([at(0, 6.3), at(.75, 6.9)], .018, steel);
-      rod(.03, .03, .16, ...at(1.6, 6.82), steel);
-      parts.b = { inner: shade([[.05, .1], [.12, .085], [.22, .04], [.3, -.01], [.31, -.03]], at(1.6, 6.8), .045), bulb: add(new T.SphereGeometry(.075, 18, 12), bulbM(), LAMPS.b.bulb) }; }
+    { const [x, n] = DPOLE, ux = .64, un = .77, H = 7.9, at = (d, u) => [x + ux * d, n + un * d, u];
+      rod(.1, .15, H, x, n, 0, 'wood', [.012, 0, -.01]);
+      tube([at(0, 6.9), at(.8, 6.98), at(1.42, 7.0), at(1.6, 6.96)], .026, 'steel'); tube([at(0, 6.3), at(.75, 6.9)], .018, 'steel'); rod(.03, .03, .16, ...at(1.6, 6.82), 'steel');
+      shade([[.05, .1], [.12, .085], [.22, .04], [.3, -.01], [.31, -.03]], at(1.6, 6.8), 'inAB', .045); put('bulbAB', new T.SphereGeometry(.075, 18, 12), LAMPS.b.bulb); }
     // ---- C. THE YARD LIGHT on the utility pole across the road: a bracket, a ballast box, a domed open-bottom housing with a photocell on top, a long mercury bulb
     { const [x, n] = UPOLE, x0 = x + .1, u = 6.9;
-      tube([[x0, n + .12, u], [x0, n + .7, u + .1], [x0, n + 1.2, u + .16]], .024, steel); tube([[x0, n + .12, u - .5], [x0, n + .6, u + .06]], .016, steel);
-      add(new T.BoxGeometry(.13, .12, .28), dark, [x0, n + .55, u + .1 - .06]);
-      rod(.022, .022, .07, x0, n + 1.38, u + .1, dark);
-      parts.c = { inner: shade([[.04, .13], [.15, .1], [.22, .03], [.235, -.02]], [x0, n + 1.38, u - .02]), bulb: add(new T.SphereGeometry(.05, 16, 12).scale(1, 1.9, 1), bulbM(), LAMPS.c.bulb) }; }
+      tube([[x0, n + .12, u], [x0, n + .7, u + .1], [x0, n + 1.2, u + .16]], .024, 'steel'); tube([[x0, n + .12, u - .5], [x0, n + .6, u + .06]], .016, 'steel');
+      put('dark', new T.BoxGeometry(.13, .12, .28), [x0, n + .55, u + .04]); rod(.022, .022, .07, x0, n + 1.38, u + .1, 'dark');
+      shade([[.04, .13], [.15, .1], [.22, .03], [.235, -.02]], [x0, n + 1.38, u - .02], 'inC'); put('bulbC', new T.SphereGeometry(.05, 16, 12).scale(1, 1.9, 1), LAMPS.c.bulb); }
+    const mesh = {}; for (const [key, gs] of Object.entries(G)) { const at = ['position', 'normal', 'uv'], g = new T.BufferGeometry();
+      at.forEach(a => { const n = gs.reduce((s, q) => s + q.attributes[a].array.length, 0), arr = new Float32Array(n); let o = 0; gs.forEach(q => { arr.set(q.attributes[a].array, o); o += q.attributes[a].array.length; }); g.setAttribute(a, new T.BufferAttribute(arr, a === 'uv' ? 2 : 3)); });
+      const m = new T.Mesh(g, MAT[key]); m.castShadow = !key.startsWith('in') && !key.startsWith('bulb'); m.receiveShadow = true; scene.add(m); mesh[key] = m; }
+    const parts = { a: { inner: MAT.inAB, bulb: mesh.bulbAB }, b: { inner: MAT.inAB, bulb: mesh.bulbAB }, c: { inner: MAT.inC, bulb: mesh.bulbC } };
     // ---- THE LIGHTS: night only. By day nothing is in the scene.
     if (!NIGHT) return;
     const st = this.st = { L: {}, t0: performance.now() / 1000, STILL, VIEWER, LIT, frames: 0, shup: num('shup', 20) };
@@ -67,7 +71,7 @@ export default {
       if (d.shadow) { L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = .3; L.shadow.camera.far = d.reach + 4; L.shadow.bias = -.0015; L.shadow.normalBias = .03; L.shadow.radius = 3; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; }
       lamp(L, d.reach * .5);
       const P = parts[id]; P.inner.emissive.setScalar(.55); P.bulb.material = LIT;
-      st.L[id] = { L, cd, P, g: glow(d.bulb, d.glow[0], d.glow[1]), gs: d.glow[1], dim: id === 'c' ? bulbM() : null };
+      st.L[id] = { L, cd, P, g: glow(d.bulb, d.glow[0], d.glow[1]), gs: d.glow[1], dim: id === 'c' ? MAT.bulbC : null };
     }
     // the failing mercury lamp (C): a random life per visit (the visit's own seed, so a still repeats)
     if (st.L.c) { const W = globalThis.GAS_WIND || { seed: 1 }; st.r = rng(7100 + (W.seed % 1000)); st.hold = Q.has('yard') ? Math.max(0, Math.min(1, num('yard', 1))) : (STILL || VIEWER ? 1 : null);
