@@ -447,6 +447,13 @@ With three pictures:
 
 Pictures (inspo 35–37, black and white): a film still of a tall stone laboratory with a column of stacked metal rings hung from the ceiling, a spark running down through them, chains, a big spoked wheel, stacked dome insulators; an illustration of the monster strapped in a chair under a lamp with a forked lightning bolt behind his head, among coils, glass globes and cables; a film still of a laboratory — a body strapped to a table, a switchboard of dials and knife switches, a ribbed stack of insulator discs, chains, a caged lamp, big glass bulbs on a rack.
 
+## 54. Sign riffs, round two (verbatim)
+
+Asked which sign riff is closest, or what he'd take from each —
+"Not sure yet on sign let's keep pushing the creativity and hang some of the randomness principles even but also trying Adam Trabold"
+
+(No pick. Keep pushing the creativity. Try the full name, "Adam Trabold", not only the surname. "hang some of the randomness principles even" is unclear as typed; read by the orchestrator, not confirmed by him, as: bring randomness into the sign too — as with the randomised clouds and the tower's random bolts — e.g. what lights, flickers or changes at random.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

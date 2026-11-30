@@ -26,6 +26,8 @@ import poles from './poles.js';
 import fence from './fence.js';
 import distance from './distance.js';
 import tumbleweed from './tumbleweed.js';
+import radioTower from './radio-tower.js';
+import middle from './middle.js';
 
 export const ELEMENTS = [
   desert, road, building, canopy, slab, pump,                    // in the owner's views, in the grain hand (the building is still a blank shell)
@@ -35,4 +37,6 @@ export const ELEMENTS = [
   boulders, poles, fence,                                        // the environment's first turn
   distance,                                                      // the distance: mountains all the way round, and the clouds (owner.md 52). #…-olddist for the one before
   tumbleweed,                                                    // now and then, blown by the wind (owner.md 53). ?tumble=0 switches it off
+  radioTower,                                                    // the pirate radio tower out back (owner.md 53), only behind #…-tower until he says yes
+  middle,                                                        // the middle ground: boulder piles and brush between the lot and the ranges (first pass). ?middle=0 leaves it out
 ];

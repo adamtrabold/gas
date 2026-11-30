@@ -41,5 +41,5 @@ export default {
           for (let q = 0; q < 2; q++) { o.position.copy(v(x, n, 0)); o.rotation.set(0, a + q * 1.5708, 0); o.scale.setScalar(sz); o.updateMatrix(); im.setMatrixAt(i * 2 + q, o.matrix); } i++; }
         scene.add(im); } }
   },
-  frame(k) { WT.value = k.STILL ? 0 : performance.now() / 1000; },
+  frame(k) { WT.value = k.STILL ? k.num('ctime', 0) : performance.now() / 1000; },
 };

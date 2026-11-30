@@ -12,15 +12,17 @@ export default {
     const { T, scene, paintTex, num, rng } = k; on = num('tumble', 1); if (!on) return;
     const W = globalThis.GAS_WIND || { x: 1, z: 0, seed: 1 }; rnd = rng(9000 + (W.seed % 1000));
     // the tangle: many thin curved twigs inside a circle, denser toward the rim, as a dry tumbleweed is
-    const c = document.createElement('canvas'), cs = document.createElement('canvas'); c.width = c.height = cs.width = cs.height = 256; const g = c.getContext('2d'), gs = cs.getContext('2d'); g.strokeStyle = gs.strokeStyle = '#000'; g.lineCap = gs.lineCap = 'round'; const tr = rng(77);   // cs: the same tangle drawn thick, for the shadow only: a twig a centimetre wide is smaller than a texel of the sun's shadow map, so the thin tangle threw almost nothing
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.strokeStyle = '#000'; g.lineCap = 'round'; const tr = rng(77);
     for (let i = 0; i < 150; i++) { const a0 = tr() * 6.283, r0 = 30 + 92 * Math.sqrt(tr()), a1 = a0 + (tr() - .5) * 2.2, r1 = 30 + 92 * Math.sqrt(tr()), am = (a0 + a1) / 2 + (tr() - .5), rm = (r0 + r1) / 2 * (.7 + .5 * tr());
-      const lw = .8 + 2.2 * tr() * tr(); [[g, lw], [gs, lw * 3 + 9]].forEach(([x, w]) => { x.lineWidth = w; x.beginPath(); x.moveTo(128 + Math.cos(a0) * r0, 128 + Math.sin(a0) * r0); x.quadraticCurveTo(128 + Math.cos(am) * rm, 128 + Math.sin(am) * rm, 128 + Math.cos(a1) * r1, 128 + Math.sin(a1) * r1); x.stroke(); }); }
-    const map = paintTex(c), smap = paintTex(cs);
+      g.lineWidth = .8 + 2.2 * tr() * tr(); g.beginPath(); g.moveTo(128 + Math.cos(a0) * r0, 128 + Math.sin(a0) * r0); g.quadraticCurveTo(128 + Math.cos(am) * rm, 128 + Math.sin(am) * rm, 128 + Math.cos(a1) * r1, 128 + Math.sin(a1) * r1); g.stroke(); }
+    const map = paintTex(c);
     // three discs' worth of tangle, crossed on three axes, in one mesh
     const P = [], U = [], I = [], quad = (ax) => { const b = P.length / 3, q = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]; q.forEach(([s, t]) => { const p = ax === 0 ? [0, s, t] : ax === 1 ? [s, 0, t] : [s, t, 0]; P.push(...p); U.push(s + .5, t + .5); }); I.push(b, b + 1, b + 2, b, b + 2, b + 3); };
     [0, 1, 2].forEach(quad); const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); geo.setIndex(I);
-    tw = new T.Mesh(geo, new T.MeshBasicMaterial({ color: 0, map, alphaTest: .5, side: T.DoubleSide })); tw.castShadow = true; tw.frustumCulled = false; tw.visible = false;
-    tw.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: smap, alphaTest: .5, side: T.DoubleSide });
+    tw = new T.Mesh(geo, new T.MeshBasicMaterial({ color: 0, map, alphaTest: .5, side: T.DoubleSide })); tw.frustumCulled = false; tw.visible = false;
+    // its shadow: the paint's own cut-out casts nothing here (tried: a black-paint mesh, with or without a cut-out depth material, threw no shadow in the look; the scrub has the same fault),
+    // so a round body inside the tangle, in the look's own stuff, casts it. The eye never sees it (it writes neither colour nor depth); only the sun's or moon's shadow does
+    const bm = k.inkMat('steel', { tone: .5 }); bm.colorWrite = false; bm.depthWrite = false; const body = new T.Mesh(new T.IcosahedronGeometry(.36, 1), bm); body.castShadow = true; tw.add(body);
     scene.add(tw); next = 30 + 90 * rnd();
   },
   frame(k, you) {
