@@ -570,6 +570,13 @@ Asked "Which one, or should it stop higher or lower on the corner?":
 
 (He chooses the first: the angled shape's edge runs down the back corner and stops halfway down the wall, off the ground.)
 
+## 73. Horizon too light; play with grain density (verbatim)
+
+After the paler air went on the station:
+"The horizon behind the mountains might be too light? We can play with grain density more I think throughout"
+
+(The pale band behind the mountains may be too light. He wants grain density — how many specks — explored more across the whole picture.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
