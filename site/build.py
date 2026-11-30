@@ -174,8 +174,9 @@ if os.path.isfile(G(PROTO, "index.html")):
         "the station prototype's three.js import has changed: it should be the one line in core/three.js (fix PROTO_THREE in site/build.py)"
     srcs["core/three.js"] = srcs["core/three.js"].replace(PROTO_THREE, "'../vendor/three.module.min.js'")
     for f, s in srcs.items():   # the build stops if the prototype starts loading a file that isn't copied
-        refs = re.findall(r"""(?:\bfrom|\bimport)\s*['"]([^'"]+)['"]""", s) if f.endswith(".js") else re.findall(r"""(?:src|href)=["'](?!#|https?:)([^"']+)["']""", s)
+        refs = re.findall(r"""^\s*(?:(?:import|export)\b[^'"\n;]*?\bfrom|import)\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]""", s, flags=re.M) if f.endswith(".js") else re.findall(r"""(?:src|href)=["'](?!#|https?:)([^"']+)["']""", s)
         for r in refs:
+            if isinstance(r, tuple): r = r[0] or r[1]
             want = os.path.normpath(os.path.join(os.path.dirname(f), r)).replace(os.sep, "/")
             assert want in srcs or want == "vendor/three.module.min.js", f"the station prototype's {f} loads {r}, which site/build.py doesn't copy"
     for f, s in srcs.items():
