@@ -493,6 +493,12 @@ Asked whether the quiet building riffs were the right amount —
 
 ("roles" is a typo; read by the orchestrator, not confirmed, as "ripples" — the tower's rings. They should look more fluid and dynamic, like his Frankenstein pictures; have lightning-like bolts and the like in them; and glow the way light glows in black-and-white film — "noir glow".)
 
+## 61. The glow (verbatim)
+
+"The glow is related to the electricity in general"
+
+(The "noir glow" of §60 is not only for the tower's ripples: it belongs to the electricity in general — taken to mean every electric thing in the place: bolts and sparks, and by extension neon, lamps and streetlights.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

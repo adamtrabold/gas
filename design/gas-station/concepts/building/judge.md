@@ -47,3 +47,30 @@ They read on a phone as before: the plan and the ceiling cut clearly, the front 
 **Not blocking:** "posts with rings" on riff 2 is a detail he may ask about. If the rings are not on the Richfield's stepped columns, tag them PROPOSED.
 
 Placing (private): 2 is 8.5, 1 is 8.5, 3 is 8.
+
+---
+
+## Round three: number two set right, and four triangles (2026-11-30)
+
+Drawings only (`base.png`, `tri-1.png` to `tri-4.png`) at phone width, beside the 1934 Richfield (`inspo/01`), the Googie photos (`inspo/12`: Bob's; the Tramway-style station with its pointed roof wings; the LAX Theme Building) and the DKNG poster (`inspo/30`). His words (§56): "like number two but more proportionally sound. Also I want a googie triangle explored like I showed in the inspo... it doesn't need glass in the angled jut out".
+
+### Verdict: no, not yet. Drop two triangles and redraw one, then send without another look.
+
+**The base is sound now.** One roof line for building and canopy, a 0.9 m roof edge (about a fifth of the 4.4 m height, near the Richfield's ratio), every head at 3 m, and stout ringed posts, as on the Richfield. The canopy now projects over the glass office with the pumps in front of it, which is how the Richfield, and nearly every station of the type, is arranged. Still slightly off, not blocking: the long, low front (18 × 4.4 m, about 4 to 1) is less compact than the Richfield. That is fine for a roadside box, but keep the bay end plain so the eye goes to the office.
+
+**Moving the canopy and pumps is justified.** Before, the canopy stood over the bay doors, where a car could not both fill up and drive into a bay, so it was the cause of "not proportionally sound". It changes the arrival he knows (the pumps and the lamp pool move right). The page says so plainly under "What changed (PROPOSED)". Enough; no second version needed.
+
+**The triangles:** his inspo for "an angled jut out" is the roof itself raking up to a point: the DKNG poster's long canopy rising past the corner, and the station in his Googie photos with its pointed roof wings (whose jut is glazed, hence "it doesn't need glass"). Measured against that:
+
+1. **Drop the angled panel (3) and the wedge pylon (4).** Both are sign shapes (a blank sign panel on a slanted post; a sign pylon) at 7–8 m, beside the real sign. The designer says so. They compete with the sign and are the "doing too much" he named.
+2. **Redraw the raked blade (1) as the roof's own jut.** Today it is a small wedge sitting on top of the canopy, which makes it an add-on. Make it the canopy-and-roof plane itself lifting at the right end into a solid pointed triangle that juts past the corner, as in the poster. It stays one gesture. Keep it solid, no glass. Its height is the designer's call; it can reach 6–7 m because it is the roof, not an extra piece.
+3. **Keep the roof fin (2), and say one fact about it.** From the road it is seen end on, as a thin upright stick (its own front view). From the arrival that reads as a second pole beside the radio mast out back. It reads as a triangle only from an angle. Put that in its line, so he judges it knowing.
+
+### Not blocking
+
+- The front-right sketches are rough (lines don't meet, and the canopy floats a little). They carry the idea; fine for riffs.
+- The question is two questions. Better as one: "Which triangle is closest, or what would you change?" The proportions he will see for himself.
+
+### Placing (private)
+
+Base 8.5. Raked blade, once redrawn as the roof's jut, about 9 (closest to his pictures). Fin 7.5 (an end-on stick from the road). Panel and pylon 6 (drop).

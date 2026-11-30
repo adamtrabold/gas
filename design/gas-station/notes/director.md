@@ -214,3 +214,9 @@ Read these before judging anything.
 - In the place it is right. It rises over the roof by day; at night only the caged beacon blinks. The bolt is a flat paper zigzag and the waves are grain arcs. Night is kept: the bolt lights the lot for a moment (75.5 % to 64.2 % ink), and the sky is unchanged.
 - **Next:** bigger or more rings so it reads as his Frankenstein tower by day, not a utility mast. Leave the 40 s frequency dial for his phone (maybe 60–90 s).
 - **Calibration:** check every still in a set for the day curve. Close-up and viewer stills can slip back to the old look.
+
+## Building round three, 2026-11-30 ("Round three" in `concepts/building/judge.md`)
+
+- **Verdict: no, not yet; small changes, then send without another look.** The base is sound: one roof line, 0.9 m edge, heads at 3 m, stout ringed posts, Richfield-like. Moving the canopy and pumps over the office is justified (the canopy over the bays was the fault) and stated plainly.
+- **Changes:** drop the angled panel and wedge pylon (sign shapes that compete with the sign); redraw the raked blade as the roof's own solid jut, as in the DKNG poster and his pointed-roof station, not a wedge on top; note that the fin reads as a stick end on from the road.
+- **Calibration:** "like I showed in the inspo" means read the inspo for which element he means (here, the roof jut), not draw a triangle from every picture.
