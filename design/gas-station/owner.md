@@ -563,6 +563,13 @@ Asked whether the canopy goes away or stays:
 
 (Of the three ways to separate near from far he chooses the second: paler air far off, grain left as it is.)
 
+## 72. The building: the first drawing (verbatim)
+
+Asked "Which one, or should it stop higher or lower on the corner?":
+"1"
+
+(He chooses the first: the angled shape's edge runs down the back corner and stops halfway down the wall, off the ground.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
