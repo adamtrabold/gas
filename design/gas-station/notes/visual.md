@@ -2,6 +2,11 @@
 
 ## Latest turn: the distance, three studies (after owner.md 50)
 
+**Director's fixes, done (`concepts/distance/judge.md`).**
+1. **Mountains all the way round:** the shade edge follows the ridges. The azimuth used for the slope is shifted with depth below the crest (`face(... h, rim ...)`), so the edges run down and across, not straight down. `dist-b-day` and `dist-b-road` are re-shot.
+2. **One big mountain:** at night the lens cloud is only a dim, soft paleness. `dist-c-night` is re-shot. Day is unchanged.
+3. **`options.md`** is cut to about 250 words, with images, no file names or hashes, and the question "Which of these feels most like the place, or what would you take from each?" The routes and the detail that was cut are in `concepts/distance/research.md`.
+
 He said: "I want to think about the environment more now - specifically the distance." That asks us to think, so this turn gives him three options to react to and settles nothing. Nothing is committed or published by me. Every public route is pixel-identical when no study word is in the hash. I checked `place-day` and `place-night` against `surf-arrive-*` and both are identical. The foot links are unchanged.
 
 **The three** (`concepts/distance/options.md` is written for him; stills are in `concepts/distance/`, `dist-{a,b,c}-{day,night,road}.png`):

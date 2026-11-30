@@ -58,7 +58,7 @@ const A = `
 // The one far thing: a row of dish antennas far out on the basin floor, all tilted the same way at the same piece of sky. PROPOSED, from "alien", New Mexico (his list of states, where such arrays stand), and the late-night radio already in the records (Art Bell).
 const B = `
   float prof(vec2 cz,float s,float o,float lo,float hi){return lo+hi*pow(rdg(cz*s+o)*.6+vn(cz*s*2.7+o)*.28+vn(cz*s*9.+o)*.12,1.5);}
-  float face(vec2 cz,float az,float s,float o,float lo,float hi){float e=.025,a=prof(vec2(cos(az+e),sin(az+e)),s,o,lo,hi)-prof(vec2(cos(az-e),sin(az-e)),s,o,lo,hi);vec3 n=normalize(vec3(-sign(a)*.9,.45,.55));vec3 L=night>.5?moonD:SUNV;return clamp(dot(n,L),0.,1.);}
+  float face(vec2 cz,float az,float h,float rim,float s,float o,float lo,float hi){float dep=rim-h;az+=dep*(.9+.5*vn(vec2(az*40.,dep*60.)));float e=.025,a=prof(vec2(cos(az+e),sin(az+e)),s,o,lo,hi)-prof(vec2(cos(az-e),sin(az-e)),s,o,lo,hi);vec3 n=normalize(vec3(-sign(a)*.9,.45,.55));vec3 L=night>.5?moonD:SUNV;return clamp(dot(n,L),0.,1.);}
   // one dish: its foot on the horizon at a0, s high. 0 nothing, 1 its stand (dark), 2 the bowl's face, 3 the bowl's back
   float dish(float az,float h,float a0,float s){vec2 q=vec2(wrapA(az-a0),h)/s;if(abs(q.x)>.8||q.y>1.2)return 0.;
     vec2 r=q-vec2(0.,.7);float ca=.8,sa=.6;r=vec2(ca*r.x-sa*r.y,sa*r.x+ca*r.y);float e=length(r/vec2(.52,.16));
@@ -67,8 +67,8 @@ const B = `
     float ds=0.;for(int i=0;i<7;i++){float fi=float(i),a0=i<3?-.418+.034*fi:.168+.03*(fi-3.);float s=.011+.003*hsh(vec2(fi,2.));ds=max(ds,dish(az,h,a0,s));}
     if(ds>.5){if(ds<1.5)return night>.5?.97:.75;if(ds<2.5)return night>.5?.55:.03;return night>.5?.93:.55;}
     float br=step(.5,vn(vec2(az*230.,3.)))*(.0012+.0035*vn(vec2(az*520.,9.)))*step(.35,vn(cz*5.+2.));if(h<br)return night>.5?.975:.78;
-    float hN=max(0.,prof(cz,4.1,2.,-.02,.09));if(h<hN){float l=face(cz,az,4.1,2.,-.02,.09);return night>.5?.975-.03*l:.84-.24*l;}          // the near range: hills that come and go, darkest
-    float hM=prof(cz,2.6,5.,.035,.085);if(h<hM){float l=face(cz,az,2.6,5.,.035,.085);return night>.5?.915-.02*l:.62-.1*l;}                     // the middle range, all the way round
+    float hN=max(0.,prof(cz,4.1,2.,-.02,.09));if(h<hN){float l=face(cz,az,h,hN,4.1,2.,-.02,.09);return night>.5?.975-.03*l:.84-.24*l;}          // the near range: hills that come and go, darkest
+    float hM=prof(cz,2.6,5.,.035,.085);if(h<hM){float l=face(cz,az,h,hM,2.6,5.,.035,.085);return night>.5?.915-.02*l:.62-.1*l;}                     // the middle range, all the way round
     float hF=prof(cz,1.7,11.,.07,.09);if(h<hF)return night>.5?.84:.4;                                                                     // the far range, palest, flat in tone
     return upper(dir,el,.6,vec2(1.));}`;
 
@@ -88,9 +88,11 @@ const C = `
       return night>.5?clamp(.95-.08*l+.03*rock,0.,1.):clamp(.7-.45*l+.18*rock,0.,1.);}
     float r2=vn(cz*3.7+11.)*.55+vn(cz*9.1+5.)*.3+vn(cz*23.+1.)*.15,h2=.01+.05*r2*r2;if(h<h2)return night>.5?.9:.24;          // the low far range, elsewhere
     // the still cloud: three thin plates over the top, each smaller. paper above, a tone of grain under
-    for(int i=0;i<3;i++){float fi=float(i),dx=wrapA(az+.025-.008*fi)/(.15-.03*fi),dy=(h-(.36+.0085*fi))/(.0085-.0012*fi);float e=dx*dx+dy*dy;
-      if(e<1.)return night>.5?(dy>0.?.52:.72):(dy>-.1?0.:.22);}
-    return upper(dir,el,1.1,vec2(1.));}`;
+    if(night<.5)for(int i=0;i<3;i++){float fi=float(i),dx=wrapA(az+.025-.008*fi)/(.15-.03*fi),dy=(h-(.36+.0085*fi))/(.0085-.0012*fi);float e=dx*dx+dy*dy;
+      if(e<1.)return dy>-.1?0.:.22;}
+    float t=upper(dir,el,1.1,vec2(1.));
+    if(night>.5){float dx=wrapA(az+.02)/.19,dy=(h-.366)/.02,e=dx*dx+dy*dy;t=mix(t,.74,.45*smoothstep(1.,.15,e));}   // at night the cloud is only a dim, soft-edged paleness in the sky, not a lit disc (director, judge.md: it read as a saucer)
+    return t;}`;
 
 export default {
   name: 'distance',
