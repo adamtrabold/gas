@@ -292,3 +292,8 @@ Read these before judging anything.
 - **Verdict: pass with two page fixes, no further look.** Paler air far off (option 2) separates ranges and tower from the sky at night, and the tower lattice reads for the first time. Night is kept (top 99.0 %, whole 84.8 %), and day is unharmed. His grain-size idea is shown honestly: it is too coarse near and does little far.
 - **Fixes:** say plainly that the near ground and the lot are still one tone from the road; ask a question that allows any mix.
 - **Open:** foreground (near ground) against the lot is still unsolved. If he says "more", that is the next piece: value, not grain size.
+
+## Building, take one moved back, 2026-11-30 ("Take one, moved back" in `concepts/building/judge.md`)
+
+- **Verdict: pass with fixes; one quick look at the new drawing.** `b-1` (foot on the roof corner) is a sail on the roof, not a cut. `b-2` cuts but lands on the ground, against "instead of the ground". Replace it with a foot partway down the corner, with the part inside the roof dashed, and make that the pick. Remove the stray strokes. Ask "higher or lower on the corner?"
+- **Calibration:** an "honest" option that he has already refused in words is still asking him to judge through a rejection. Build the reading that satisfies every clause of his sentence.

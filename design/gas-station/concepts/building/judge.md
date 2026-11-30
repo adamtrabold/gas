@@ -107,3 +107,20 @@ Three distinct takes, each answering most of what he said in a different way. Ta
 ### Placing (private)
 
 Take 1 8.5, take 3 8.5, take 2 8 once it stops reading as a letter (7 as drawn).
+
+## Take one, moved back (2026-11-30)
+
+`b-1`, `b-2` against `a-1`, at true size, with `options.md`. His words (§68, §69): "scooted back looking like it's cutting through the building"; "I want it back further visually cutting the building. The foot should connect to the back corner of the building instead of the ground."
+
+**Verdict: pass with named fixes. I take one quick look at the new drawing, then it goes.**
+
+- **Moved back off the canopy:** done in both. The canopy is untouched, with both posts.
+- **`b-1` does not cut.** Nothing goes below the roof line, so it reads as a sail sitting on the roof (the designer says so). It is the literal reading of "the back corner", so keep it as the quiet option.
+- **`b-2` cuts, but its foot is on the ground,** which he said not to do. Showing it as the pick asks him to judge through something he has already refused. Replace it.
+
+**Fixes:**
+1. **Replace `b-2` with "partway down".** The right edge runs down the back corner and stops clear of the ground, about halfway down the wall. In the end view and the arrival view, draw the part inside the roof dashed, as in `a-1`, so it reads as cutting into the building. Make it the pick.
+2. **Remove the stray stroke at the foot** in each right-end view (`b-1` at the roof corner, `b-2` at the ground).
+3. **Page:** drop the ground version and its text. Say in one line that it now stops on the corner, off the ground. Then ask: "Which one, or should it stop higher or lower on the corner?"
+
+**Not doing too much:** one gesture, the building unchanged, every part with a reason. The page is short, PROPOSED, with no "sheet".
