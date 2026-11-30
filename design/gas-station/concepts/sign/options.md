@@ -1,27 +1,25 @@
-# The neon sign: three ways it could stand
+# The neon sign: six riffs
 
-Your words: "there's gotta be a googie arrow sign"; "it should be neon and historically accurate… maybe some of the letters could flicker"; "I want the best amalgamation". Your name on it and nothing else.
+Your words: "I want it to be more unique and cool and creative… I'll draw something up tonite but keep riffing."
 
-Each is drawn by day, tubes off, and lit at night. The dashed letter at night is the one that stutters. A person and the station's pump stand beside each for size. The stone base under each is PROPOSED.
+Quick drawings at night, each with your name and a bulb arrow. Numbers show the order things light; the dashed letter stutters. PROPOSED means we made it up.
 
-**Name in boxes down a pole.** Your name in seven dark boxes down a tall pole, with a bulb arrow bolted on beside it that hooks down toward the lot. The boxes come from your tall MOTEL sign at dusk, the arrow from the article you sent.
+**A radio mast.** A steel broadcast tower on wires with your name in boxes up its face; neon rings go out from the top one after another. PROPOSED, from the counter radio and Art Bell.
+![A radio mast](riff-1.png)
 
-![Name in boxes down a pole, by day](sign-a-day.png)
+**A rocket up the mast.** Your name across a swept wing whose tip is the arrow; above it a neon rocket climbs in three steps, like your MOTEL sign's diver going up, to a burst of lamps. PROPOSED.
+![A rocket up the mast](riff-2.png)
 
-![Name in boxes down a pole, lit at night](sign-a-night.png)
+**Added to over the decades.** Mismatched pieces up a leaning mast, oldest at the bottom: a box with its word gone, your name on tiles, a bolted-on arrow, a blank plastic box, a turning starburst; in a weedy curb island. PROPOSED, after the liquor-store and pink motel models.
+![Added to over the decades](riff-3.png)
 
-**Slanted panel on legs.** A wide slanted panel on two posts and a leaning strut, your name across it, a bulb arrow passing through it, and a blank lit board underneath (PROPOSED). The shape comes from your Desert Hills Motel sign, the arrow from the article.
+**The moon and a shooting star.** A big neon crescent, your always-epic moon, with your name hung below; a shooting star's bulb tail runs down to the star, which is the arrow. PROPOSED.
+![The moon and a shooting star](riff-4.png)
 
-![Slanted panel on legs, by day](sign-b-day.png)
+**The pump globe, made huge.** The globe off your pumps, twelve times bigger, on a rusted trestle like the hat sign; bulbs run round its rim. PROPOSED.
+![The pump globe, made huge](riff-5.png)
 
-![Slanted panel on legs, lit at night](sign-b-night.png)
+**A marquee on a stone wall.** Low and wide: your name over a field of bulbs, like the green lounge sign, on a stone wall, with one huge arrow arcing over. PROPOSED.
+![A marquee on a stone wall](riff-6.png)
 
-**One big arrow.** The whole sign is one huge arrow ringed with bulbs, your name down its length. The bulbs come from your Palms Motor Hotel sign, the arrow's shape from the article.
-
-![One big arrow, by day](sign-c-day.png)
-
-![One big arrow, lit at night](sign-c-night.png)
-
-**Our pick:** name in boxes down a pole. It's the truest to the article and the easiest to read at night.
-
-**The question:** "Here are three ways the neon sign could stand: your name in boxes down a tall pole with a bulb arrow beside it; a wide slanted panel on legs with your name across it; or the whole sign as one big arrow with your name down it. Which one do you want at the station?"
+**The question:** "Which of these is closest, or what would you take from each?"

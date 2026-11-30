@@ -27,3 +27,22 @@ Behind `options.md`. The drawings are made by `draw.js` and rendered by `shoot.j
 
 **Sources.** [1] Sygns, "Gas & glass: how neon lights work", sygns.com/blogs/magazine/how-neon-lights-work. [2] Encyclopedia.com, "Neon sign"; Science History Institute, "A blaze of crimson light: the story of neon". [3] Techwalla, "Neon light problems"; Oasis Neon Signs, "Why is my neon sign flickering?". [4] EngineerFix, "Can neon lights be repaired?". [5] US patents 1,574,674 (drum flasher for signs) and 2,000,700 (sign flasher); Mike Holt forum thread on vintage marquee switches (three circuits for a steady chase). [6] Dealers' listings of 1950s porcelain-and-neon and hand-painted neon signs (1stDibs). These were read as search summaries; two sign-trade sites (signsofthetimes.com, roadarch.com) could not be reached from here, so nothing above rests on them. Facts 2 to 4 are worth a second check before anyone builds a close-up.
 
+
+---
+
+## Round two: the six riffs (after owner.md §52)
+
+He saw round one (`round-1.md`, `sign-a/b/c-*`) and asked for "more unique and cool and creative". His new pictures (four miniature models: the green lounge storefront, the liquor-store sign, the pink motel sign, the hat sign; plus the DKNG poster again) share character: a picture or figure in neon, a sign shaped like a thing, mismatched pieces stacked over time, a topper, small secondary signs, rust, and a base it grows out of. Drawings: `riff-1..6.svg/.png`, made by `riff.js` (helpers copied from `draw.js`), rendered with `node shoot.js riff`. All are night only, loose, and every one is PROPOSED.
+
+| Riff | What it's traced to | Animation (what lights in what order) | Meets the ground |
+|---|---|---|---|
+| 1 A radio mast | The radio on the counter (concept), Art Bell on the wall (§39), late-night radio; broadcast rings as drawn on 1930s–50s radio logos (no source checked this turn) | Rings go out inner, middle, outer, then dark; a slow beacon on top; one letter stutters | Concrete pad, four guy wires to anchors |
+| 2 A rocket up the mast | The tall MOTEL sign's diver in three positions, reversed; the Space Age (late 1950s on); the DKNG poster's angled panels | Rocket low, middle, high, then the burst of lamps; then the wing's bulbs | Stepped concrete foot |
+| 3 Added to over the decades | The liquor-store model (starburst, pinched panel with one letter a tile, small bracket sign), the pink motel model (curb island, rust, small boxes), the article's story (pieces added over time) | Starburst turns; the tiles' tubes steady; arrow runs; plastic box steady; oldest box keeps one stuttering edge tube | Weedy curb island |
+| 4 The moon and a shooting star | His moon: "always epic… exaggerated" (§32); the pink motel's painted figure on a cloud in neon | Crescent lights; the name's plates one by one; the tail runs down to the star; stray star bulbs twinkle | Slim post on a small block |
+| 5 The pump globe, made huge | His pump photo's globes (`elements.md` 1); the hat sign on its steel trestle (tube standing off painted letters) | The rim's bulbs run round, then the name, then the arrow | Rusted trestle with cross bracing |
+| 6 A marquee on a stone wall | The green lounge model (script neon over a field of bulbs, bulb border); Desert Hills' stone; the 1963 arrow through a sign | A wave across the bulb field, then the name, then the arc runs over, then all flash | Long stone wall it grows from |
+
+**Left out on purpose.** A saucer hung from a crane (the Rachel inn photo): the alien material is evidence only, never a thing on show, and a saucer sign reads as a joke ("liminal not funny"). A guitar or anything about his music: too cute.
+
+**Period practice for the riffs** (my knowledge, not checked against a source this turn; check before a close-up). Radio masts carried a red obstruction beacon on top, flashing slowly. Rotating starbursts and spinners were a late-1950s–60s topper, motor-driven. Animated neon figures in steps (the diver) were switched by a motor-driven flasher, like the bulbs (fact 4 above). Giant objects as signs (the hat) were built as sheet metal over a steel frame.
