@@ -16,6 +16,19 @@
 - **Night.** Fewer: two or three of the frame's banks show at night.
 - Cloud shade on the ranges is off behind the word (`cshade` returns 0). It read the old noise field.
 
+### After the director's fourth look (fixes 1 to 3, and range shade)
+
+- **No plank.** Each template's outermost dome on both sides is lifted clear of the base, so the base stops inside the outer fifth of the span and the outline curves up from it. This is checked per template, a failing one is rebuilt, and twelve pass within about 2,200 tries on every seed. Piles are 1.5 to 2.2 times as wide as tall, three or more levels, always with a crown. Each has 10 domes (was 16). The small fringe domes went, because they printed as flecks.
+- **No stacking, ever.** The sky is cut into intervals of bearing. Each is one bank's width plus as far as that bank can drift in its life. Two lives take turns in an interval (each lives 200 s of a 400 s cycle, never both at once). So no two banks overlap, at load or later. The generator checks that every life stays inside its interval, drift included. The shader looks up the intervals per 12° sector (at most 3).
+- **Thinner base.** Domes are flattened to 0.14 of their depth (was 0.28), and the shade steps are shorter. The base reads as the shadow side of its own domes, not a layer.
+- **The frame.** It is laid out first: three banks (rarely four, dropped first if they don't fit), the largest 12.5° to 16° and nearer, so it sits higher. All 201 seeds pass, with no cut and no overlap.
+- **Drift** is slower: 0.0015 cloud-heights a second, under a degree a minute.
+- **Range shade is back on behind the word.** It reads the banks: the pile's shadow, stretched away from the sun by its height. In the arrival frame it hardly lands (0.01 % of pixels on seed 3, none on seed 9), because the banks are beyond the near range. Looking elsewhere it shows more.
+- **Night** is unchanged: top 98.7 %, middle 91.6 to 91.8 %, ground 73.7 % on all five seeds.
+- **Cost:** about 3 noise reads' worth a sky pixel without cloud (6 bank tests now, not 10). Inside a cloud about 18 to 20 (10 domes, up to 5 passes). Not measured on his phone.
+- **New stills:** `clouds2-later-day-s3.png` and `-s13.png`, 3 minutes after arrival. In s3 one life is handing over, so the frame shows a single bank for a while.
+- **Still weak:** fewer bumps than the RKO card. Banks still sit in one row (the "parade"), though the sizes and heights now differ more. A small hooked notch remains on the left bank of s5.
+
 **Night ink, arrival** (sky top / sky middle / ground; regions 0–20 %, 20–40 %, 68–100 % of the frame):
 
 | Seed | Top | Middle | Ground |

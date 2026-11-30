@@ -24,103 +24,127 @@ const FLATC = `
     float t=sh?.74:.6;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2,.85*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
     return t;}
 `;
-// ---- CLOUDS WITH DIMENSION, behind the word "clouds" (owner.md 62: "The clouds should have dimension to them"; judge.md "Clouds", third look).
-// BUILT, NOT THRESHOLDED. Three tries cut clouds out of noise and hoped good shapes fell out (lozenges, shards, saucers). Here a seeded generator places the banks
-// and builds each one: a flat base and a pile of round domes, big in the middle, smaller to the sides, two or three levels stacked, as on the RKO card. The sky
-// shader only casts a ray at a handful of real spheres (union, cut flat at the cloud base), so the outline is piled cumulus by construction and cannot be an oval,
-// a shard or a disc. Units: the cloud base is 1 up. Plane coordinates are (east, north).
-// DRIFT AND LIFE: every bank drifts on the one wind (GAS_WIND, the brush's) and lives TL seconds: it grows whole from nothing (its crown a little behind),
-// holds, and shrinks whole away, then forms again a little way along. Two lives share each place, half a life apart, handing over. Nothing pops in or out.
+// ---- CLOUDS WITH DIMENSION, behind the word "clouds" (owner.md 62: "The clouds should have dimension to them"; judge.md "Clouds", third and fourth looks).
+// BUILT, NOT THRESHOLDED. Three tries cut clouds out of noise and hoped good shapes fell out (lozenges, shards, saucers). Here a seeded generator builds each bank:
+// a flat base and a pile of round domes, big in the middle, smaller to the sides, two or three levels stacked, as on the RKO card. The outermost dome on each side
+// is lifted clear of the base, so a bank's outline curves down and in at both ends and its base is always narrower than its domes (judge.md fourth look, fix 1:
+// no plank). The sky shader casts a ray at those spheres (cut flat at the cloud base, 1 up), so the outline cannot be an oval, a shard or a disc.
+// NO BANK EVER OVER ANOTHER (fourth look, fix 2): the sky is cut into intervals of bearing, one bank's room each, wider than the bank by as far as it can drift
+// in its life. Two lives take turns in each interval, never at once. So no two banks overlap, at load or at any time after.
+// DRIFT AND LIFE: a bank drifts on the one wind (GAS_WIND, the brush's) for TL/2 seconds: it grows whole from nothing, holds, shrinks whole away; then the
+// other life of its interval forms. Nothing pops in or out.
 // TONE: three flat steps nested in each bank by its outline (cloudT, below); the grain is the printer's, as for everything else.
-// CHECKED IN THE GENERATOR (judge.md, third look), not by picking seeds: piles 1.5 to 2.6 times as wide as tall, three levels; in the arrival frame three banks
-// or more, the largest at least 12.5 degrees (about a third of the frame), none cut by the frame's edges, none over another. A plan that fails is drawn again.
-const CN = 30, TL = 300, CV = .005, KQ = .28, ND = 16;   // ND: domes a bank; KQ: how flat a dome is along the line to you   // places round the sky (12 degrees each), seconds a bank lives, how fast the clouds go (cloud-heights a second: about 2 degrees a minute at the usual distance)
-const ARR = -4 * Math.PI / 180, HALF = 21.6 * Math.PI / 180;   // the arrival frame (#place: heading 4, which is 4 degrees west of north; 68 degrees tall on a phone, so about 43 wide)
+// CHECKED IN THE GENERATOR, not by picking seeds: every template's ends are lifted, every pile is 1.5 to 2.2 times as wide as tall with three levels; in the
+// arrival frame three banks or more, the largest at least 12.5 degrees (about a third of the frame), none cut by the frame's edges. A plan that fails is drawn again.
+const NS = 30, TL = 400, CV = .0015, KQ = .14, ND = 10, DEG = Math.PI / 180;   // sectors for the shader's lookup (12 degrees); seconds for two lives; drift in cloud-heights a second (under a degree a minute); how flat a dome is along the line to you; domes a bank
+const ARR = -4 * DEG, HALF = 21.6 * DEG;   // the arrival frame (#place: heading 4, which is 4 degrees west of north; 68 degrees tall on a phone, so about 43 wide)
 export const CHECK = {};   // what the generator made of the arrival frame (banks, the largest's width in degrees, any cut, any overlap): for checking scripts
+const wrap = a => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
 function cloudPlan(seed) {
   let s = (seed * 48271 + 7) % 2147483647 || 1; const r = () => (s = (s * 48271) % 2147483647) / 2147483647; for (let i = 0; i < 5; i++) r();
-  // TEMPLATES: twelve piles of ND domes (t: across, q: depth, y: up from the base, rad), in units of the bank's half-width. Each is checked; a bad one is rebuilt
-  const tpl = [];
-  while (tpl.length < 12) {
-    const d = [], R0 = .44 + .08 * r(), t0 = (r() - .5) * .35, nL = 1 + Math.floor(r() * 2.6), nR = 1 + Math.floor(r() * 2.6);
-    d.push([t0, 0, -R0 * (.12 + .1 * r()), R0]);                                                              // the big dome in the middle
-    for (const side of [-1, 1]) { let t = t0, rp = R0; for (let k = 0; k < (side < 0 ? nL : nR); k++) { const rr = rp * (.6 + .18 * r()); t += side * (rp + rr) * (.48 + .1 * r()); d.push([t, (r() - .5) * .5 * rr, -rr * (.08 + .14 * r()), rr]); rp = rr; } }   // the low domes, smaller toward the ends, overlapping
-    const L2 = r() < .45 ? 2 : 1; for (let k = 0; k < L2; k++) { const rr = R0 * (.58 + .14 * r()); d.push([t0 + (L2 === 2 ? (k - .5) * R0 * (.9 + .3 * r()) : (r() - .5) * R0 * .6), (r() - .5) * .3 * rr, R0 * (.52 + .14 * r()), rr]); }   // stacked on top: the second level
-    if (r() < .75) { const rr = R0 * (.4 + .12 * r()); d.push([t0 + (r() - .5) * R0 * .5, (r() - .5) * .2 * rr, R0 * (1.02 + .18 * r()), rr]); }   // the third level, a crown
-    while (d.length < 9) { const j = 1 + Math.floor(r() * (d.length - 1)), e = d[j], rr = e[3] * (.45 + .15 * r()), a = .6 + r() * 1.9; d.push([e[0] + Math.cos(a) * e[3] * .78, e[1] + (r() - .5) * .2, Math.max(e[2] + Math.sin(a) * e[3] * .7, -rr * .3), rr]); }   // small domes on the shoulders
-    while (d.length < ND) { const up = d.filter(e => e[2] > -.05 * R0), e = up[Math.floor(r() * up.length)], a = .3 + r() * 2.5, rr = e[3] * (.26 + .14 * r()); d.push([e[0] + Math.cos(a) * e[3] * .82, e[1] - .1 * e[3], e[2] + Math.sin(a) * e[3] * .82, rr]); }   // and a fringe of little ones along every upper edge: cauliflower, as on the RKO card
+  // TEMPLATES: twelve piles of ND domes (across, depth, up from the base, radius), in units of the bank's half-width. Each is checked; a bad one is rebuilt
+  const tpl = []; let guard = 0;
+  while (tpl.length < 12 && guard++ < 20000) {
+    const d = [], R0 = .44 + .08 * r(), t0 = (r() - .5) * .3;
+    d.push([t0, 0, -R0 * (.1 + .1 * r()), R0]);                                                                  // the big dome in the middle
+    for (const side of [-1, 1]) { const n = 2 + Math.floor(r() * 1.8); let t = t0, rp = R0;                     // two or three to each side, smaller toward the end
+      for (let k = 0; k < n; k++) { const last = k === n - 1, rr = rp * (last ? .55 + .15 * r() : .62 + .14 * r()); t += side * (rp + rr) * (last ? .56 + .08 * r() : .5 + .08 * r());
+        d.push([t, (r() - .5) * .4 * rr, last ? rr * (1.2 + .25 * r()) : -rr * (.05 + .15 * r()), rr]); rp = rr; } }   // the last one lifted clear of the base: the end curves up into it
+    const L2 = r() < .6 ? 2 : 1; for (let k = 0; k < L2; k++) { const rr = R0 * (.58 + .14 * r()); d.push([t0 + (L2 === 2 ? (k - .5) * R0 * (.9 + .3 * r()) : (r() - .5) * R0 * .6), (r() - .5) * .3 * rr, R0 * (.52 + .14 * r()), rr]); }   // the second level
+    { const rr = R0 * (.42 + .12 * r()); d.push([t0 + (r() - .5) * R0 * .5, (r() - .5) * .2 * rr, R0 * (1.05 + .2 * r()), rr]); }   // the third, a crown, always: they build up
+    while (d.length < ND) { const up = d.filter(e => e[2] > -.05 * R0), e = up[Math.floor(r() * up.length)], a = .6 + r() * 1.9; d.push([e[0] + Math.cos(a) * e[3] * .55, e[1] - .05 * e[3], e[2] + Math.sin(a) * e[3] * .55, e[3] * (.5 + .12 * r())]); }   // billows sunk into the upper edges (no little domes standing off: they printed as flecks)
     const lo = Math.min(...d.map(e => e[0] - e[3])), hi = Math.max(...d.map(e => e[0] + e[3])), k = 2 / (hi - lo), mid = (lo + hi) / 2;
     d.forEach(e => { e[0] = (e[0] - mid) * k; e[1] *= k; e[2] *= k; e[3] *= k; });
     const top = Math.max(...d.map(e => e[2] + e[3])), lvls = new Set(d.map(e => Math.round(e[2] / (R0 * k) * 2))).size;
-    if (2 / top <= 2.6 && 2 / top >= 1.5 && lvls >= 3) tpl.push(d);                                           // width to height between 1.5 and 3 to 1, and really piled (no lozenge, no tower)
+    const bottom = t => { let b = 9; for (const e of d) { const h = e[3] * e[3] - (t - e[0]) ** 2; if (h > 0) b = Math.min(b, Math.max(0, e[2] - Math.sqrt(h))); } return b; };   // the outline's lowest point at t (0: on the base)
+    const ends = bottom(-.86) > .015 && bottom(.86) > .015 && bottom(-.94) > .05 && bottom(.94) > .05 && bottom(-.5) < .3 && bottom(.5) < .3;   // the base stops inside the outer fifth at each end and the outline curves up from it; the base still under the middle
+    if (2 / top <= 2.2 && 2 / top >= 1.5 && lvls >= 3 && ends && Math.min(...d.map(e => e[3])) > .1) tpl.push(d);
   }
-  // THE BANKS: one or none in each place, two lives each. at load (t = 0) the first life is at its middle and the second has not begun
+  if (!tpl.length) throw new Error('clouds: no template passed');   // never: 12 pass in a few hundred tries (checked over seeds); a page that loads must not ship an empty cloud
+  while (tpl.length < 12) tpl.push(tpl[tpl.length % Math.max(1, tpl.length)]);
   const W = { x: -(globalThis.GAS_WIND?.x ?? 1), n: (globalThis.GAS_WIND?.z ?? 0) };   // the clouds go with the wind across the ground (three's z is -north)
-  const B = [];
-  for (let i = 0; i < CN; i++) for (let sl = 0; sl < 2; sl++) {
-    const ph = sl ? 0 : .45 + .1 * r(), th = (i + .5 + (r() - .5) * .55) * 2 * Math.PI / CN, dd = 5.4 + 6 * r(), hw = (5 + 4 * r()) * Math.PI / 180;
-    B.push({ i, sl, th, d: dd, hw, ph: sl ? 0 : ph, tp: Math.floor(r() * 12), m: r() < .5 ? -1 : 1, on: r() < .82, night: r() < .7 });
-  }
-  // (the second life of each place starts forming at t = 0, as the first reaches its middle; the first melts from about a minute on, while the second holds)
-  // where a bank is at t = 0 (its bearing, as a share of the way round), and how wide it looks
-  const at0 = b => { const f = b.ph % 1, px = b.d * Math.sin(b.th) + W.x * CV * (f - .5) * TL, pn = b.d * Math.cos(b.th) + W.n * CV * (f - .5) * TL; return Math.atan2(px, pn); };
-  const wrap = a => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-  // THE ARRIVAL FRAME, checked here (judge.md, third look): three to five banks, the largest about a third of the frame wide, nothing cut by the frame's edges
-  const first = B.filter(b => b.sl === 0), inF = b => Math.abs(wrap(at0(b) - ARR)) < HALF, cut = b => [-1, 1].some(e => Math.abs(wrap(at0(b) - (ARR + e * HALF))) < b.hw * 1.05);
-  const lap = b => first.some(c => c !== b && c.on && Math.abs(wrap(at0(c) - at0(b))) < c.hw + b.hw - .4 * Math.min(c.hw, b.hw) && (inF(c) || inF(b)));   // two banks in the frame over each other: their flat bases stack into stripes
-  const place = b => { const hw0 = b.hw, th0 = b.th; for (let k = 0; k < 40; k++) { if (k) { b.th = (b.i + .5 + (r() - .5) * .9) * 2 * Math.PI / CN; b.hw = Math.max(5 * Math.PI / 180, hw0 * (1 - k / 60)); } if (!cut(b) && !lap(b)) return true; } b.th = th0; b.hw = hw0; return false; };   // move a bank within its place, a little smaller if need be, until no frame edge cuts it and it stands clear of the others
-  for (const b of first) if (b.on && !place(b)) b.on = false;
-  let F = first.filter(b => b.on && inF(b));
-  for (const b of first.filter(b => !b.on)) { if (F.length >= 4) break; const was = b.th; if (!inF(b)) continue; if (place(b)) { b.on = true; if (inF(b)) F.push(b); else b.on = false; } else b.th = was; }   // too few: fill empty places (aiming for four)
-  for (let k = 0; k < 12 && F.length < 3; k++) {   // still too few: the others give a little room, and an empty place in the frame is tried again
-    F.forEach(b => b.hw = Math.max(5 * Math.PI / 180, b.hw * .9));
-    for (const b of first.filter(b => !F.includes(b))) { const c = Math.abs(wrap((b.i + .5) * 2 * Math.PI / CN - ARR)); if (c > HALF + Math.PI / CN) continue; b.on = true; b.hw = 5.5 * Math.PI / 180; if (place(b) && inF(b)) { F.push(b); break; } b.on = false; } }
-  while (F.length > 5) { const sm = F.reduce((a, c) => c.hw < a.hw ? c : a); sm.on = false; F = F.filter(b => b !== sm); }   // too many: the smallest goes
-  if (F.length) { const big = F.reduce((a, c) => c.hw > a.hw ? c : a), was = big.hw; big.hw = Math.max(big.hw, 7.5 * Math.PI / 180); if (cut(big) || lap(big)) big.hw = was; }   // the largest: about a third of the frame (15 of 43 degrees)
-  CHECK.lap = F.some(lap); CHECK.n = F.length; CHECK.big = F.length ? Math.max(...F.map(b => b.hw)) * 360 / Math.PI : 0; CHECK.cut = F.some(cut) || first.some(b => b.on && cut(b));
-  // at night fewer, so the dark sky stays most of it, but never none in the arrival frame
-  const Fn = F.filter(b => b.night); if (Fn.length < 2) F.slice(0, 2).forEach(b => b.night = true); if (Fn.length > 3) Fn.slice(3).forEach(b => b.night = false);
-  return { tpl, B, W };
+  const mg = dd => Math.asin(Math.min(.9, (.25 * TL * CV + .03) / dd)) + .3 * DEG;   // how far round a bank at distance dd can drift either way in its life, and a little more
+  const reach = (hw, dd) => hw * 1.06 + mg(dd);   // (1.06: the domes breathe)
+  // THE ARRIVAL FRAME FIRST: three banks (sometimes four) laid across it, the largest about a third of it, none cut, none touching
+  let nF = r() < .2 ? 4 : 3;
+  let F = Array.from({ length: nF }, (_, i) => ({ hw: (i ? 4.4 + 1.8 * r() : 6.25 + 1.6 * r()) * DEG, d: i ? 5.8 + 3 * r() : 5.4 + 2 * r() }));   // the big one nearer: higher and larger; the rest at their own heights
+  const need = () => F.reduce((a, b) => a + 2 * reach(b.hw, b.d), 0) + (F.length + 1) * .4 * DEG;
+  for (let k = 0; k < 60 && need() > 2 * HALF; k++) { if (k === 20 && F.length > 3) F.pop(); F.slice(1).forEach(b => { b.hw = Math.max(3.8 * DEG, b.hw * .95); b.d = Math.min(9.5, b.d * 1.03); }); if (k > 40) F[0].hw = Math.max(6.25 * DEG, F[0].hw * .97); }   // too wide for the frame: the others give way (a fourth goes first), never the largest below 12.5 degrees
+  nF = F.length;
+  F.sort(() => r() - .5);
+  { const room = 2 * HALF - F.reduce((a, b) => a + 2 * reach(b.hw, b.d), 0), g = Array.from({ length: nF + 1 }, () => .2 + r()), gs = g.reduce((a, b) => a + b, 0);
+    let x = ARR - HALF; F.forEach((b, i) => { x += room * g[i] / gs; b.lo = x; x += 2 * reach(b.hw, b.d); b.hi = x; b.c = (b.lo + b.hi) / 2; });
+    F.forEach((b, i) => { if (i) b.lo = F[i - 1].hi = (F[i - 1].hi + b.lo) / 2; }); }   // each bank's interval reaches halfway into the gaps beside it
+  // THE REST OF THE SKY: intervals all the way round from the frame's right to its left, some left empty
+  const IV = F.map(b => ({ lo: b.lo, hi: b.hi, first: b }));
+  let x = IV[IV.length - 1].hi; const end = IV[0].lo + 2 * Math.PI;
+  while (end - x > 1e-6) { let w = (13 + 13 * r()) * DEG; if (end - x - w < 13 * DEG) w = end - x; IV.splice(IV.length, 0, { lo: x, hi: x + w }); x += w; }
+  // TWO LIVES IN EACH: the first in the frame is the planned bank, in the middle of its life at load; every other life is drawn to fit its interval
+  const B = [], life = (iv, sl) => {
+    const H = (iv.hi - iv.lo) / 2, c = (iv.hi + iv.lo) / 2;
+    if (iv.first && !sl) { const b = iv.first; return { th: b.c, d: b.d, hw: b.hw, ph: .22 + .06 * r(), on: true, night: true }; }
+    const dd = 5.4 + 6 * r(), mx = (H - mg(dd)) / 1.06, hw = Math.min(mx, (4 + 4.5 * r()) * DEG), sl2 = Math.max(0, mx - hw) * 1.06;
+    return { th: c + (r() - .5) * 2 * sl2, d: dd, hw, ph: r(), on: hw > 3.2 * DEG && r() < .85, night: r() < .7 };
+  };
+  IV.forEach(iv => { const a = life(iv, 0), b = life(iv, 1); b.ph = (a.ph + .5) % 1; [a, b].forEach(l => { l.tp = Math.floor(r() * 12); l.m = r() < .5 ? -1 : 1; B.push(l); }); });
+  if (F.length > 3) IV[Math.floor(r() * F.length)].first && (B[2 * Math.floor(r() * F.length)].night = false);   // at night fewer: one of four in the frame stays away
+  // the shader's lookup: for each 12-degree sector, the (up to three) intervals over it
+  const SEC = Array.from({ length: NS }, (_, i) => { const a0 = i * 2 * Math.PI / NS, a1 = (i + 1) * 2 * Math.PI / NS, ids = [];
+    IV.forEach((iv, j) => { for (const o of [-2 * Math.PI, 0, 2 * Math.PI]) { const lo = iv.lo + o, hi = iv.hi + o; if (hi > a0 && lo < a1 && !ids.includes(j)) ids.push(j); } }); return ids; });
+  const at0 = l => Math.atan2(l.d * Math.sin(l.th) + W.x * CV * (l.ph % 1 - .25) * TL, l.d * Math.cos(l.th) + W.n * CV * (l.ph % 1 - .25) * TL);
+  const inF = l => Math.abs(wrap(at0(l) - ARR)) < HALF, visible0 = l => l.on && (l.ph % 1) < .5, A0 = B.filter(l => visible0(l) && inF(l));
+  CHECK.n = A0.length; CHECK.big = A0.length ? Math.max(...A0.map(l => 2 * l.hw)) / DEG : 0;
+  CHECK.cut = B.filter(visible0).some(l => [-1, 1].some(e => Math.abs(wrap(at0(l) - (ARR + e * HALF))) < l.hw * 1.06));
+  CHECK.lap = IV.some((iv, i) => iv.hi - iv.lo < 0) || SEC.some(x => x.length > 3) || B.some((l, i) => { const iv = IV[i >> 1]; const o = wrap(l.th - iv.lo); return l.on && (o - reach(l.hw, l.d) < -1e-6 || o + reach(l.hw, l.d) > iv.hi - iv.lo + 1e-6); });   // every life stays inside its interval, drift and all
+  return { tpl, B, W, SEC };
 }
-let CP; for (let k = 0; k < 8; k++) { CP = cloudPlan(SEED + k * 7919); if (CHECK.n >= 3 && CHECK.big >= 12.5 && !CHECK.cut && !CHECK.lap) break; }   // a plan that fails the arrival check is built again from the next draw (rejected in the generator, never by picking seeds)
-const g4 = a => `vec4(${a.map(f).join(',')})`;
+let CP; for (let k = 0; k < 8; k++) { CP = cloudPlan(SEED + k * 7919); if (CHECK.n >= 3 && CHECK.big >= 12.5 && !CHECK.cut && !CHECK.lap) break; }   // a plan that fails the check is built again from the next draw (rejected in the generator, never by picking seeds)
+const g4 = a => `vec4(${a.map(f).join(',')})`, NB = CP.B.length;
 const DIMC = `
-  const int CN=${CN},ND=${ND};const float TL=${TL}.,CV=${f(CV)},KQ=${f(KQ)};const vec2 CWD=vec2(${f(CP.W.x)},${f(CP.W.n)});
+  const int NS=${NS},ND=${ND};const float TL=${TL}.,CV=${f(CV)},KQ=${f(KQ)};const vec2 CWD=vec2(${f(CP.W.x)},${f(CP.W.n)});
   const vec4 CT[${12 * ND}]=vec4[${12 * ND}](${CP.tpl.flat().map(g4).join(',')});                                  // the dome templates: across, depth, up, radius
-  const vec4 CB[${CN * 2}]=vec4[${CN * 2}](${CP.B.map(b => g4([Math.sin(b.th) * b.d, Math.cos(b.th) * b.d, Math.tan(b.hw) * b.d, b.ph])).join(',')});   // each bank: where it is in the middle of its life (east, north), half-width, phase of its life
-  const vec4 CB2[${CN * 2}]=vec4[${CN * 2}](${CP.B.map(b => g4([b.on ? 1 : 0, b.on && b.night ? 1 : 0, b.tp, b.m])).join(',')});   // shown by day, at night; template; mirrored
+  const vec4 CB[${NB}]=vec4[${NB}](${CP.B.map(b => g4([Math.sin(b.th) * b.d, Math.cos(b.th) * b.d, Math.tan(b.hw) * b.d, b.ph])).join(',')});   // each life: where it is at a quarter of its turn (east, north), half-width, phase
+  const vec4 CB2[${NB}]=vec4[${NB}](${CP.B.map(b => g4([b.on ? 1 : 0, b.on && b.night ? 1 : 0, b.tp, b.m])).join(',')});   // shown by day, at night; template; mirrored
+  const vec4 CSC[NS]=vec4[NS](${CP.SEC.map(x => g4([0, 1, 2, 3].map(i => x[i] ?? -1))).join(',')});   // for each sector, the intervals over it (-1: none)
   // A RAY AT THE DOMES. Each dome is a sphere squashed to KQ of its depth along the line to you: its outline from here is the same, but its foot, the flat base you
-  // see from below, is a thin band under the domes, never a lens round them. The ray meets the base plane once, 1/D.y along: if that point is inside a dome's foot,
-  // you see the flat base, and it is nearer than any dome face above it (all bases are at one height). Otherwise the nearest dome face above the base.
-  // cdome: is the ray D (in the bank's frame: o, v) in this bank at all? 0 no, 1 a dome face, 2 the base. R: the dome's radius now
-  float cdR(vec4 e,float S,float env,int j){return e.w*S*(.8+.2*clamp(env*2.-e.z,0.,1.))*(.95+.1*abs(fract(tm*.005+float(j)*.31)*2.-1.));}   // (a triangle wave, not a sine: no trig per dome)     // the crown builds up last; each dome breathes a little
-  float cin(vec3 D,vec2 P,vec2 tg,vec2 rd,float S,float m,int t0,float env){
+  // see from below, is a thin band under the domes. The ray meets the base plane once, 1/D.y along: if that point is inside a dome's foot, you see the flat base.
+  // Otherwise the nearest dome face above the base. cin: is the ray D in this bank at all? 0 no, 1 a dome face, 2 the base
+  float cdR(vec4 e,float S,int j){return e.w*S*(.95+.1*abs(fract(tm*.005+float(j)*.31)*2.-1.));}   // each dome breathes a little (a triangle wave: no trig per dome)
+  float cin(vec3 D,vec2 P,vec2 tg,vec2 rd,float S,float m,int t0){
     vec3 o=vec3(-dot(P,tg),0.,-dot(P,rd)/KQ),v=vec3(D.x*tg.x+D.z*tg.y,D.y,(D.x*rd.x+D.z*rd.y)/KQ),ob=o+v/D.y;float va=dot(v,v),r=0.;
-    for(int j=0;j<ND;j++){vec4 e=CT[t0+j];float R=cdR(e,S,env,j);vec3 C=vec3(e.x*m*S,1.+e.z*S,e.y*S),q=ob-C;if(dot(q,q)<R*R)return 2.;
+    for(int j=0;j<ND;j++){vec4 e=CT[t0+j];float R=cdR(e,S,j);vec3 C=vec3(e.x*m*S,1.+e.z*S,e.y*S),q=ob-C;if(dot(q,q)<R*R)return 2.;
       vec3 oc=o-C;float pb=dot(oc,v),ds=pb*pb-va*(dot(oc,oc)-R*R);if(ds>0.&&(-pb-sqrt(ds))/va*D.y>=1.)r=1.;}
     return r;}
+  // a life now: whether it is out (env > 0), where it is, how big. It drifts on the wind while it lives, grows whole and shrinks whole
+  bool clife(int id,out vec2 P,out vec2 rd,out vec2 tg,out float S,out vec4 b2){b2=CB2[id];if((night>.5?b2.y:b2.x)<.5)return false;vec4 b=CB[id];
+    float fl=fract(tm/TL+b.w),env=smoothstep(0.,.1,fl)*smoothstep(.5,.4,fl);if(env<.02)return false;
+    rd=normalize(b.xy);tg=vec2(rd.y,-rd.x);P=b.xy+CWD*CV*(fl-.25)*TL;S=b.z*env;return true;}
   float cloudT(vec3 dir){if(dir.y<.03||dir.y>.55)return -1.;
-    vec3 D=vec3(dir.x,dir.y,-dir.z);float az=atan(D.x,D.z);int s0=int(floor(az/6.28318*float(CN)+float(CN)));   // east, up, north. the place this direction looks into
-    float best=1e9,tb=1./D.y,bS=0.,bm=1.,benv=0.,hit=0.;int bt=0;vec2 bP=vec2(0.),btg=vec2(0.),brd=vec2(0.);
-    for(int k=-2;k<=2;k++)for(int sl=0;sl<2;sl++){int id=((s0+k)%CN)*2+sl;vec4 b2=CB2[id];if((night>.5?b2.y:b2.x)<.5)continue;vec4 b=CB[id];
-      float fl=fract(tm/TL+b.w),env=smoothstep(0.,.4,fl)*smoothstep(1.,.6,fl);if(env<.02)continue;                                  // its life: forming, holding, melting
-      vec2 rd=normalize(b.xy),tg=vec2(rd.y,-rd.x),P=b.xy+CWD*CV*(fl-.5)*TL;float S=b.z*env;                                   // where it is now, carried by the wind; it grows and shrinks whole, so it is always a pile
+    vec3 D=vec3(dir.x,dir.y,-dir.z);vec4 ids=CSC[int(floor(fract(atan(D.x,D.z)/6.28318)*float(NS)))];   // east, up, north. the intervals this direction looks into
+    float best=1e9,tb=1./D.y,bS=0.,bm=1.,hit=0.;int bt=0;vec2 bP=vec2(0.),btg=vec2(0.),brd=vec2(0.);
+    for(int q=0;q<4;q++){if(ids[q]<0.)break;for(int sl=0;sl<2;sl++){int id=int(ids[q])*2+sl;vec2 P,rd,tg;float S;vec4 b2;if(!clife(id,P,rd,tg,S,b2))continue;
       vec3 cb=vec3(P.x,1.+.45*S,P.y);float bb=dot(cb,D),cc=dot(cb,cb)-1.6*S*S;if(bb<0.||bb*bb<cc)continue;                               // a quick sphere round the whole bank
-      float c=cin(D,P,tg,rd,S,b2.w,int(b2.z)*ND,env);if(c<.5)continue;float t=c>1.5?tb:dot(P,rd);                                        // (banks are sorted by their distance; a base is nearest of all)
-      if(t<best){best=t;hit=c;bP=P;btg=tg;brd=rd;bS=S;bm=b2.w;bt=int(b2.z)*ND;benv=env;}}
+      float c=cin(D,P,tg,rd,S,b2.w,int(b2.z)*ND);if(c<.5)continue;float t=c>1.5?tb:dot(P,rd);
+      if(t<best){best=t;hit=c;bP=P;btg=tg;brd=rd;bS=S;bm=b2.w;bt=int(b2.z)*ND;}}}
     if(hit<.5)return -1.;
-    // THREE STEPS, nested in the bank and following its whole outline: a point is lit if a short step toward the light (as you see it: the sun or moon sets the side,
-    // the sky above lights every top a little) leaves the bank; it is in shade if a step the other way leaves it, or it is the flat base. Everything else is the body.
-    // The steps' edges are the bank's own bumpy outline moved inward, so they are arcs, never straight cuts, and every billow on top gets its lit rim.
+    // THREE STEPS, nested in the bank and following its whole outline: a point is in shade if steps down and away from the light (as you see it) leave the bank,
+    // or it is the flat base; else lit if a short step toward the light leaves it (the sun or moon sets the side, the sky above lights every top a little); else
+    // the body. The steps' edges are the bank's own outline moved inward, so they are arcs, and every billow on top gets its lit rim.
     vec3 L=LT();L.z=-L.z;vec2 lq=normalize(vec2(dot(L.xz,btg)*bm,max(L.y,0.)+.55));float dd=dot(bP,brd);
     vec3 U=normalize(vec3(0.,1.,0.)-D*D.y),T=normalize(cross(U,D));                                                                   // up and across the picture, here
     vec3 X=T*sign(dot(T.xz,btg))*dot(L.xz,btg),Ld=X+lq.y*U;float st=1.;                                                              // Ld: toward the light, in the picture
     if(hit>1.5)st=2.;else{float k=bS/dd;
-      vec3 aw=normalize(X+vec3(1e-4)),s1=aw*.6+.8*U,s2=aw*.95+.3*U,s3=aw*.1+U;float n=step(cin(normalize(D-.17*k*s1),bP,btg,brd,bS,bm,bt,benv),.5)+step(cin(normalize(D-.17*k*s2),bP,btg,brd,bS,bm,bt,benv),.5)+step(cin(normalize(D-.15*k*s3),bP,btg,brd,bS,bm,bt,benv),.5);if(n>1.5)st=2.;else if(cin(normalize(D+.22*k*Ld),bP,btg,brd,bS,bm,bt,benv)<.5)st=0.;}   // lit: the rim toward the light, all along the top (the shade goes first, so the dark base runs the whole flat bottom and ends on the outline's own curve)   // shade: the under-rim of the bank and of each billow, down and away from the light. two of three steps (down-away, more away, more down) must leave the bank: one step alone copied the steep feet of the domes as short vertical cuts
+      vec3 aw=normalize(X+vec3(1e-4)),s1=aw*.6+.8*U,s2=aw*.95+.3*U,s3=aw*.1+U;float n=step(cin(normalize(D-.11*k*s1),bP,btg,brd,bS,bm,bt),.5)+step(cin(normalize(D-.11*k*s2),bP,btg,brd,bS,bm,bt),.5)+step(cin(normalize(D-.1*k*s3),bP,btg,brd,bS,bm,bt),.5);   // two of three steps (down-away, more away, more down) must leave the bank: one step alone copied steep feet as short vertical cuts
+      if(n>1.5)st=2.;else if(cin(normalize(D+.22*k*Ld),bP,btg,brd,bS,bm,bt)<.5)st=0.;}
     if(night<.5){float w=skyA.w;return st<.5?0.:st<1.5?.12:hit>1.5?.42+.03*w:.38+.03*w;}                   // by day: lit paper, the body a breath of grain (still lighter than the sky behind), the shade a step under the sky
-    float t=st<.5?.64:st<1.5?.73:.83;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.3+.25*step(1.5,st),.8*exp(-max(an-moonR,0.)/(moonR*.9)));}   // at night moonlit grey, a step or two off the dark sky; the shade and base sit at about the low sky's own tone, so the base never prints as a black plank; brightest near the moon
+    float t=st<.5?.64:st<1.5?.73:.83;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.3+.25*step(1.5,st),.8*exp(-max(an-moonR,0.)/(moonR*.9)));}   // at night moonlit grey, a step or two off the dark sky; the shade and base at about the low sky's own tone, so the base never prints as a plank
     return t;}
-  float cshade(vec3 dir,float R){return 0.;}
+  // THE BANKS' SHADE ON THE RANGES (back on behind the word; judge.md fourth look): is the ground R cloud-heights away in direction dir in a bank's shadow? g is the point on the base plane between it and the sun or moon
+  float cshade(vec3 dir,float R){vec3 L=LT();L.z=-L.z;if(L.y<.02)return 0.;vec2 g=normalize(vec2(dir.x,-dir.z))*R+L.xz/L.y;
+    vec4 ids=CSC[int(floor(fract(atan(g.x,g.y)/6.28318)*float(NS)))];float sh=0.;
+    for(int q=0;q<4;q++){if(ids[q]<0.)break;for(int sl=0;sl<2;sl++){vec2 P,rd,tg;float S;vec4 b2;if(!clife(int(ids[q])*2+sl,P,rd,tg,S,b2))continue;
+      vec2 sv=L.xz/L.y*1.1*S,u=g-P;u-=sv*clamp(dot(u,sv)/dot(sv,sv),0.,1.);sh=max(sh,smoothstep(1.,.7,length(vec2(dot(u,tg),dot(u,rd)*1.3)/max(S,1e-3))));}}   // the whole pile's shadow: from its base to its top (1.1 S up), stretched away from the light
+    return sh;}
 `;
 const GLSL = `
   float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
