@@ -25,7 +25,7 @@ function letterT(ch, cx, utop, w, h) {
 }
 // the double tube: a wide line with its middle taken out, so two parallel lines. In the letter's own units.
 function tube(ch, tr, o) {
-  const d = GL[ch];
+  const d = (o.gl || GL)[ch];
   const { outer, inner, col, bg, dash, extra = '' } = o;
   return `<g transform="${tr}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${extra}>` +
     `<path d="${d}" stroke="${col}" stroke-width="${outer}" ${dash ? `stroke-dasharray="${dash}"` : ''} vector-effect="none"/>` +
@@ -153,13 +153,45 @@ function curveOf(p) {
 }
 const arcPts = (cx, cu, r, a0, a1, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + r * Math.cos(a), cu + r * Math.sin(a)]; });
 // the name, lit, in the style of round one; list of {ch, cx, top, w, h}
-function litName(list, bg, flickCh, deadCh, rot) {
+// display capitals with slab serifs, for a box or a tile (after the hat sign's display capitals)
+const SLAB = {
+  T: GL.T + ' M3,13 H7 M0,0 V2.2 M10,0 V2.2',
+  R: GL.R + ' M-1.6,0 H1.5 M-1.6,13 H2 M8.4,13 H11.6',
+  A: GL.A + ' M-1.8,13 H2.2 M7.8,13 H11.8',
+  B: GL.B + ' M-1.6,0 H1 M-1.6,13 H1',
+  O: GL.O,
+  L: GL.L + ' M-1.6,0 H2 M10,13 V10.4',
+  D: GL.D + ' M-1.6,0 H1 M-1.6,13 H1',
+};
+// Trabold in a hand script, drawn as tube pieces the way a glass bender would break it. Units: baseline 0, x-height 4, ascenders 9.2.
+const SCRIPT = [
+  [[-.4, 8.0], [1.2, 9.0], [3.5, 8.6], [6.0, 9.3]],                                                            // T, the bar
+  [[3.4, 8.8], [3.0, 5.5], [2.4, 2.0], [1.6, .1], [.5, .3], [.2, 1.4]],                                       // T, the stem
+  [[4.6, .1], [5.6, 3.0], [6.1, 4.1], [6.4, 3.7], [7.0, 4.0], [7.2, 3.4], [7.0, 1.5], [7.3, .1], [7.9, .3]],    // r
+  [[9.6, 3.6], [8.9, 4.1], [8.0, 3.4], [7.8, 1.6], [8.3, .2], [9.1, .6], [9.6, 2.4]],                           // a, bowl
+  [[9.7, 4.1], [9.5, 1.6], [9.7, .1], [10.4, .4]],                                                             // a, stem
+  [[10.4, .4], [11.2, 4.5], [11.8, 8.0], [11.6, 9.2], [11.1, 8.4], [11.0, 5], [11.0, 1.0], [11.5, .0], [12.6, .5], [13.0, 2.2], [12.6, 3.8], [11.6, 3.6], [11.1, 2.6]],   // b
+  [[14.6, 3.9], [13.7, 3.8], [13.3, 2.0], [13.8, .1], [14.8, .4], [15.1, 2.2], [14.6, 3.9], [15.6, 3.8]],      // o
+  [[15.6, 3.8], [16.6, 6.5], [17.1, 9.0], [16.6, 9.2], [16.2, 6.0], [16.2, 1.2], [16.6, .0], [17.4, .3]],      // l
+  [[19.4, 3.6], [18.6, 4.1], [17.7, 3.3], [17.5, 1.5], [18.0, .1], [18.9, .5], [19.4, 2.4]],                    // d, bowl
+  [[19.6, 9.2], [19.3, 4], [19.3, 1.0], [19.6, .0], [20.6, .6], [21.4, 1.8]],                                  // d, stem and tail
+];
+// the script name, its left at x0 and its baseline at u, `width` metres wide; flick = the piece that stutters
+function scriptName(x0, u, width, o = {}) {
+  const sc = width / 21.8, sl = .22, { flick = 6, w = 2.6, keep = null } = o;
+  const pts = SCRIPT.map(pc => pc.map(([x, y]) => [x0 + (x + .4 + y * sl) * sc, u + y * sc]));
+  let s = '';
+  if (keep) pts.forEach(pc => { s += `<path d="${curveOf(pc)}" fill="none" stroke="${keep}" stroke-width="${w * 6}" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  pts.forEach((pc, i) => { s += i === flick ? `<g opacity=".5">` + neon(pc, { curve: true, w, dash: '5 4', halo: 12 }) + `</g>` : neon(pc, { curve: true, w, halo: 13, op: .6 }); });
+  return s;
+}
+function litName(list, bg, flickCh, deadCh, rot, gl) {
   let s = '';
   for (const L of list) {
     const tr = letterT(L.ch, L.cx, L.top, L.w, L.h) + (L.skew ? ` skewX(${L.skew})` : '');
     const flick = L.ch === flickCh;
-    s += `<g opacity="${flick ? .35 : .8}">` + tube(L.ch, tr, { outer: 4.8, inner: 0, col: '#fff', bg: '#fff', extra: 'filter="url(#blur)"' }) + `</g>`;
-    s += tube(L.ch, tr, { outer: 1.9, inner: .9, col: flick ? '#aaa' : '#fff', bg, dash: flick ? '3 2.6' : (L.ch === deadCh ? '12 10 300' : null) });
+    s += `<g opacity="${flick ? .35 : .8}">` + tube(L.ch, tr, { gl, outer: gl ? 6 : 4.8, inner: 0, col: '#fff', bg: '#fff', extra: 'filter="url(#blur)"' }) + `</g>`;
+    s += tube(L.ch, tr, { gl, outer: gl ? 2.6 : 1.9, inner: gl ? 1.2 : .9, col: flick ? '#aaa' : '#fff', bg, dash: flick ? '3 2.6' : (L.ch === deadCh ? '12 10 300' : null) });
   }
   return s;
 }
@@ -182,7 +214,7 @@ function riff1() {
   s += rect(-1.6, 0, 1.6, .3, `fill="${MOONLIT}"`);
   // boxes bolted to the face of the mast
   stacked(0, 10.1, 1.0, .58, .72).forEach(L => { s += rect(-.42, L.top - .86, .42, L.top + .14, `fill="${DARKP}"`); });
-  s += litName(stacked(0, 10.0, 1.0, .5, .64), DARKP, 'B', 'R');
+  s += litName(stacked(0, 10.0, 1.0, .5, .64), DARKP, 'B', 'R', 0, SLAB);
   // the rings: three arcs each side of the top
   [.9, 1.5, 2.1].forEach((r, i) => { s += neon(arcPts(0, 11.2, r * .85, -35, 35, 12), { w: 2, op: .45 - i * .08 }) + neon(arcPts(0, 11.2, r * .85, 145, 215, 12), { w: 2, op: .45 - i * .08 }); });
   s += `<circle cx="${px(0)}" cy="${py(11.7)}" r="22" fill="#fff" opacity=".5" filter="url(#blur)"/><circle cx="${px(0)}" cy="${py(11.7)}" r="7" fill="#fff"/>`;
@@ -237,7 +269,7 @@ function riff3() {
   const pin = [[-3.0, 8.4], [0, 7.95], [3.0, 8.4], [2.45, 7.0], [3.0, 5.6], [0, 6.05], [-3.0, 5.6], [-2.45, 7.0]];
   g += `<path d="M${P(-3.0, 8.4)} Q${P(0, 7.7)} ${P(3.0, 8.4)} Q${P(2.2, 7.0)} ${P(3.0, 5.6)} Q${P(0, 6.3)} ${P(-3.0, 5.6)} Q${P(-2.2, 7.0)} ${P(-3.0, 8.4)} Z" fill="${DARKP}"/>`;
   row(0, 7.5, .52, .82, .2).forEach(L => { g += rect(L.cx - .33, L.top - .95, L.cx + .33, L.top + .12, `fill="#b0b0b0"`) + rect(L.cx - .33, L.top - .95, L.cx + .33, L.top + .12, `fill="#fff" opacity=".25" filter="url(#blur)"`); });
-  row(0, 7.4, .46, .7, .26).forEach(L => { const tr = letterT(L.ch, L.cx, L.top, L.w, L.h); g += tube(L.ch, tr, { outer: 3.4, inner: 0, col: '#111', bg: '#111' }) + tube(L.ch, tr, { outer: .9, inner: 0, col: '#fff', bg: '#fff', dash: L.ch === 'D' ? '3 2.6' : null }); });
+  row(0, 7.4, .46, .7, .26).forEach(L => { const tr = letterT(L.ch, L.cx, L.top, L.w, L.h); g += tube(L.ch, tr, { gl: SLAB, outer: 4.4, inner: 0, col: '#111', bg: '#111' }) + tube(L.ch, tr, { gl: SLAB, outer: .9, inner: 0, col: '#fff', bg: '#fff', dash: L.ch === 'D' ? '3 2.6' : null }); });
   // 1960s: a bulb arrow bolted on across the mast at a slant
   const ar = [[-2.4, 4.9], [1.6, 5.3]];
   g += `<path d="${pathOf(ar)}" fill="none" stroke="#3a3a3a" stroke-width="${.4 * S}"/>`;
@@ -266,8 +298,9 @@ function riff4() {
   s += poly([...outer, ...inner], `fill="${DARKP}"`);
   s += neon([...outer, ...inner, outer[0]], { w: 1.6, dbl: true });
   // the name hung from the lower horn, one plate under another on short chains
-  stacked(-.25, 8.25, .95, .55, .66).forEach((L, i) => { s += line([L.cx, L.top + .25], [L.cx, L.top + .1], '#777', 1.4) + rect(L.cx - .38, L.top - .78, L.cx + .38, L.top + .1, `fill="${DARKP}"`); });
-  s += litName(stacked(-.25, 8.15, .95, .52, .6), DARKP, 'L', 'B');
+  const pan = [[-3.7, 4.9], [2.0, 5.1], [2.4, 7.9], [-4.0, 7.3]];
+  s += poly(pan, `fill="${DARKP}"`) + neon([...pan, pan[0]], { w: 1.2, op: .25, halo: 7 });
+  s += scriptName(-3.35, 5.6, 4.9, { flick: 6 });
   // the shooting star: a tail of bulbs from up right down to a star near the ground; the head is the arrow
   const tail = [[3.9, 12.0], [3.2, 9.0], [2.4, 6.0], [1.6, 3.4], [1.1, 1.9]];
   s += bulbs(sample(tail, .32), true, .3);
@@ -276,9 +309,9 @@ function riff4() {
   // a few loose star bulbs that twinkle
   s += bulbs([[-3.2, 12.3], [-2.4, 11.0], [-3.6, 9.4], [2.8, 12.6], [-1.8, 12.9], [3.6, 7.6]], true, 0);
   s += person(-2.6, true);
-  const notes = num(-1.4, 10.6, 1) + num(-1.0, 6.0, 2) + num(3.1, 12.7, 3) +
+  const notes = num(-1.4, 10.6, 1) + num(-3.6, 8.1, 2) + num(3.1, 12.7, 3) +
     tag(470, 720, 'the tail runs|down to the|star: the arrow') + tag(40, 160, 'stars twinkle,|one at a time') +
-    `<line x1="${px(-.6)}" y1="${py(3.4)}" x2="150" y2="770" stroke="#fff" stroke-width="1.4"/>` + tag(146, 776, 'stutters', 'end') + riffFoot();
+    `<line x1="${px(.1)}" y1="${py(5.4)}" x2="230" y2="720" stroke="#fff" stroke-width="1.4"/>` + tag(226, 740, 'the o stutters', 'end') + riffFoot();
   return riffPage('The moon and a shooting star', 'Lit at night', s, notes);
 }
 
@@ -295,8 +328,7 @@ function riff5() {
   s += `<circle cx="${px(cx)}" cy="${py(cu)}" r="${R * S}" fill="${DARKP}"/>` + rect(-.5, 10.75, .5, 11.1, `fill="${MOONLIT}"`) + rect(-.9, 5.75, .9, 5.95, `fill="${MOONLIT}"`);
   s += `<circle cx="${px(cx)}" cy="${py(cu)}" r="${R * S}" fill="#fff" opacity=".18" filter="url(#blur2)"/>`;
   s += neon(arcPts(cx, cu, R - .15, 0, 360, 48), { w: 1.6, dbl: true });
-  s += neon([[-2.1, 8.95], [2.1, 8.95]], { w: 1.4 }) + neon([[-2.1, 7.45], [2.1, 7.45]], { w: 1.4 });
-  s += litName(row(0, 8.75, .46, 1.1, .13), DARKP, 'R', 'O');
+  s += scriptName(-2.05, 7.55, 4.0, { flick: 2, w: 2.4 });
   // bulbs round the rim, chasing
   s += bulbs(arcPts(cx, cu, R + .12, 0, 355, 40), true, .25);
   // the arrow through the trestle, pointing down to the lot
@@ -305,7 +337,7 @@ function riff5() {
   s += bulbs([...sample(ar, .3, .09, .1), ...sample(ar, .3, -.09, .25)], true, .33) + bulbs(sample(headTri([3.1, 2.68], d, .32, .5), .25), true, 0);
   s += person(-3.6, true) + pump(3.7, true);
   const notes = num(2.9, 10.6, 1) + num(2.9, 8.3, 2) + num(-3.2, 4.6, 3) + tag(360, 170, 'the rim runs round,|then the name,|then the arrow') +
-    `<line x1="${px(-1.2)}" y1="${py(8.2)}" x2="90" y2="420" stroke="#fff" stroke-width="1.4"/>` + tag(86, 426, 'stutters', 'end') + tag(420, 1030, 'the pump, for size') + riffFoot();
+    `<line x1="${px(-.9)}" y1="${py(8.1)}" x2="90" y2="420" stroke="#fff" stroke-width="1.4"/>` + tag(86, 426, 'the r|stutters', 'end') + tag(420, 1030, 'the pump, for size') + riffFoot();
   return riffPage('The pump globe, made huge', 'Lit at night', s, notes);
 }
 
@@ -321,8 +353,7 @@ function riff6() {
   s += `<g opacity=".55">` + bulbs(field, true, .5) + `</g>`;
   s += bulbs([...sample([b[0], b[1], b[2], b[3], b[0]], .3)], true, .15);
   // the name in big slanted tube over the bulbs, on a dark band so it reads
-  s += rect(-3.3, 2.15, 3.3, 3.95, `fill="${DARKP}"`);
-  s += litName(row(0, 3.75, .7, 1.4, .2, -10), DARKP, 'A', 'D');
+  s += scriptName(-3.25, 1.95, 6.2, { flick: 3, w: 3.2, keep: DARKP });
   // the arrow: a long arc of bulbs from behind the wall's left end, over the board, down to the right
   const arc = [[-3.7, 1.3], [-3.2, 6.4], [-1.0, 9.4], [1.5, 9.4], [3.0, 7.3], [3.45, 5.4]];
   s += `<path d="${curveOf(arc)}" fill="none" stroke="#3a3a3a" stroke-width="${.45 * S}"/>`;
@@ -332,9 +363,9 @@ function riff6() {
   s += bulbs([...sample(curvePts, .32, .1, .1), ...sample(curvePts, .32, -.1, .26)], true, .3) + bulbs(sample(headTri([end[0] + d[0] * .1, end[1] + d[1] * .1], d, .38, .58), .26), true, 0);
   s += person(-.6, true);
   const notes = num(-4.1, 3.0, 1) + num(2.0, .65, 2) + num(0, 10.3, 3) + tag(40, 150, 'a wave runs across the bulbs, then the name|lights, then the arc runs over, then all flash') +
-    `<line x1="${px(-1.2)}" y1="${py(2.6)}" x2="110" y2="700" stroke="#fff" stroke-width="1.4"/>` + tag(106, 706, 'stutters', 'end') + riffFoot();
+    `<line x1="${px(-.75)}" y1="${py(2.3)}" x2="110" y2="700" stroke="#fff" stroke-width="1.4"/>` + tag(106, 700, 'the a|stutters', 'end') + riffFoot();
   return riffPage('A marquee on a stone wall', 'Lit at night', s, notes);
 }
 
-[riff1, riff2, riff3, riff4, riff5, riff6].forEach((f, i) => fs.writeFileSync(OUT + `riff-${i + 1}.svg`, f()));
+[riff1, riff3, riff4, riff5, riff6].forEach((f, i) => fs.writeFileSync(OUT + `riff-${i + 1}.svg`, f()));
 console.log('riffs written');

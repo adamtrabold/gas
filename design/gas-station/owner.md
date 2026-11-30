@@ -438,6 +438,15 @@ With ten pictures (four new, six sent before):
 
 Pictures with this message. New (inspo 31–34, all miniature models by one maker, watermark johnsharpart.com): a bar storefront in black tile under a big green sign — script neon name over a field of bulbs, bulb-studded white border, a teal door with a porthole; a red liquor-store sign — a spinning starburst of lamps on top, a BAR box, a pinched four-pointed panel with one letter per white tile, a small "drive in window" sign on a bracket; a rusted motel sign — a painted figure on a blue cloud outlined in neon, a black angled panel with script and block letters, a tapered white post with small YES / NO boxes, in a weedy curb island; a sign shaped like a bowler hat on a rusted steel trestle, neon tube standing off painted letters. Sent before and sent again: the DKNG gas station poster (angled canopy running out from the building, sign with stacked angled panels), the tall MOTEL sign with the diver, The Palms, Desert Hills, the Googie photos (Bob's, the angular-roofed diner, the LAX Theme Building), the 1934 Richfield station (glass office, canopy joined to the building).
 
+## 53. Wind, a tumbleweed, and a radio tower (verbatim)
+
+With three pictures:
+"I'm also thinking there probably needs to be some environmental natural movement from wind or whatever on the cactuses and brush. Maybe an occasional tumbleweed. And I think I want a radio tower out back for a pirate radio station. It should have cartoon lightning bolts and waves subtly coming out of it randomly think metropolis or Frankenstein"
+
+(New: natural movement from wind on the cactuses and brush; maybe an occasional tumbleweed; a radio tower out back, for a pirate radio station, with cartoon lightning bolts and waves coming out of it — subtly, at random — in the manner of Metropolis or Frankenstein.)
+
+Pictures (inspo 35–37, black and white): a film still of a tall stone laboratory with a column of stacked metal rings hung from the ceiling, a spark running down through them, chains, a big spoked wheel, stacked dome insulators; an illustration of the monster strapped in a chair under a lamp with a forked lightning bolt behind his head, among coils, glass globes and cables; a film still of a laboratory — a body strapped to a table, a switchboard of dials and knife switches, a ribbed stack of insulator discs, chains, a caged lamp, big glass bulbs on a rack.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

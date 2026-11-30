@@ -13,7 +13,7 @@ const H = location.hash.toLowerCase().replace('#', '').split(/[-+,]/), Q = new U
 const SEED = Q.has('cseed') ? +Q.get('cseed') : Q.has('still') ? 7 : Math.floor(Math.random() * 1e5);   // the one random thing at load, on purpose: he asked for "randomized clouds". stills stay repeatable
 let sd = (SEED * 16807 + 11) % 2147483647 || 1; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 4; i++) r();
 const wa = r() * 6.2832, ws = .008 + .008 * r(), ma = wa + (r() - .5) * 1.5;                              // the wind: one way, in cloud-plane units a second (overhead about half a degree a second)
-const f = x => x.toFixed(5), CS = [r() * 200 - 100, r() * 200 - 100], CW = [Math.cos(wa) * ws, Math.sin(wa) * ws], CM = [Math.cos(ma) * ws * .6, Math.sin(ma) * ws * .6], CL = .63 + .06 * r();   // where in the noise; the wind; the second layer's extra slide; how few (higher, fewer)
+const f = x => x.toFixed(5), CS = [r() * 200 - 100, r() * 200 - 100], CW = [Math.cos(wa) * ws, Math.sin(wa) * ws], CM = [Math.cos(ma) * ws * .6, Math.sin(ma) * ws * .6], CL = .55 + .06 * r();   // where in the noise; the wind; the second layer's extra slide; how few (higher, fewer)
 
 const GLSL = `
   float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -28,7 +28,7 @@ const GLSL = `
   float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=dir.xz/dir.y*.5;float cl=CL+.025*night,c=cfield(u);if(c<=cl)return -1.;vec3 L=LT();   // a little fewer at night, so the dark sky stays most of it
     bool sh=cfield(u+normalize(L.xz+vec2(1e-4))*.18)>cl+.045;
     if(night<.5)return sh?.2+.1*skyA.w:0.;
-    float t=sh?.86:.7;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2,.85*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
+    float t=sh?.74:.6;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2,.85*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
     return t;}
   // is the ground R cloud-heights away in direction dir in a cloud's shade? (the cloud between it and the light)
   float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 0.;vec2 p=normalize(dir.xz)*R+L.xz/L.y;return smoothstep(CL-.01,CL+.03,cfield(p*.5));}

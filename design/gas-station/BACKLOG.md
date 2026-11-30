@@ -8,6 +8,8 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 - Distance: mountains all the way round becomes the default; randomised clouds moving through day and night; then middle ground (boulders, brush) and the moon. — visual designer
 - Sign: riff again, "more unique and cool and creative"; new references inspo 31–34. — visual designer
 - Building: riffs toward his amalgamation while he draws his own — more glass, at least one bay, ceiling with character, canopy connected, maybe an angled Googie triangle on the right. Drawings only. — visual designer
+- (§53) Wind moving the cactuses and brush; an occasional tumbleweed. — with the distance work
+- (§53) Radio tower out back, pirate radio; cartoon lightning bolts and waves coming off it, subtle, random; Metropolis / Frankenstein (inspo 35–37). — visual designer, new element
 - He is drawing something tonight: when it arrives it leads.
 
 ## Earlier (owner §50)

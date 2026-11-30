@@ -80,3 +80,9 @@ Sent with `owner.md` section 52 (miniature models by one maker, johnsharpart.com
 - 32 miniature liquor sign: starburst of lamps on top, BAR box, pinched four-pointed panel with a letter per tile, small bracket sign
 - 33 miniature rusted motel sign: painted figure on a neon-outlined cloud, black angled panel, tapered post with YES / NO boxes, weedy curb island
 - 34 miniature sign shaped like a bowler hat on a rusted steel trestle, neon tube standing off painted letters
+
+Sent with `owner.md` section 53 ("think metropolis or Frankenstein"; third-party, never published):
+
+- 35 film still: tall stone laboratory, a hanging column of stacked metal rings with a spark running through, chains, spoked wheel, dome insulators
+- 36 illustration: the monster in a chair under a lamp, forked lightning behind, coils, glass globes, cables
+- 37 film still: laboratory with a strapped body on a table, switchboard of dials and knife switches, ribbed insulator stack, caged lamp, glass bulbs
