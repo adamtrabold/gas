@@ -163,3 +163,18 @@ Re-shoot `built-arrival-day`, `-night` and `-end-night`.
 **Height and the eastward move:** acceptable. At 9.2 m it is still one gesture, and the arrival needs it.
 
 Re-shoot the arrival by day and night and `end-day`. The page stills come after that.
+
+### Built, third look (2026-11-30)
+
+`built-arrival-day`, `-arrival-night`, `-end-day`, at true size.
+
+**Verdict: pass. It replaces the old building as the default now, and goes to him.**
+
+- **By day (`built-arrival-day`)** a black wedge rises behind the canopy toward the point. It is b-2's black point, clear from where he arrives. The approved arrival is not harmed.
+- **At night (`built-arrival-night`)** a thin moonlit edge traces the rise. It is faint but findable. The wedge stays dark, and the night is quiet and still his night.
+- **From the end (`built-end-day`)** the black triangle cuts down the back corner and stops off the ground: the drawing he chose.
+- **The edge cap is honest.** It is a real part (a metal flashing along the edge of a clad form) with a reason: the moon catches it, so the shape exists at night. It is tagged PROPOSED. Keep it, and tell him it was added.
+
+**Page stills:** `built-arrival-day`, `built-arrival-night`, `built-end-day`.
+
+**Question:** "Is this the building you picked, now that you can walk round it?" Add one plain line: "The thin bright edge at night is new (PROPOSED)."
