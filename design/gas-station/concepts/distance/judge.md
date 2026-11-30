@@ -60,3 +60,26 @@ When both are fixed and re-shot, they join the default without another look from
 ### Placing (private)
 
 Arrival by day 9, arrival at night 9 (kept, and richer). Middle ground 6.5 until fixed.
+
+---
+
+## Clouds (2026-11-30)
+
+Stills only: `dist-clouds-before` / `-after`, `dist-final-day`, `-night`, `-clouds`, `-clouds-night`, at true pixels, beside the RKO title card (`inspo/38`), the DKNG night (`inspo/26`) and the Ruscha clouds (`inspo/06`). His words (§62): "The clouds should have dimension to them".
+
+### Verdict: no, not yet. The far clouds have it; the near ones are smooth blobs. One fix, then send without another look.
+
+**Right: the clouds low over the ranges, in the arrival views.** By day (`dist-final-day`) they are built-up billows on flat bases. The tops are lit toward the sun, the undersides are a step darker, and two layers overlap. They have dimension in the hand (flat hard-edged shapes, tone in grain, no outlines) and sit well with the RKO card's banked cumulus. At night (`dist-final-night`) the same banks are moonlit grey on dark, quiet. The sky's middle went from 91.5 % to 88.9 % ink and the ground is unchanged, so night is still his night.
+
+**Wrong: the near, overhead layer.** In `dist-clouds-after` (the pair he would be shown) and `dist-final-clouds`, the nearest clouds are long, smooth, inflated lozenges, like pills or blimps. Each has one even curve along the top and a soft airbrushed shading underneath. That is the smooth grey he rejected early on, and it is less like a cloud than the flat shapes before. At night (`dist-final-clouds-night`) the same near layer becomes floating ellipses and discs against the stars, which reads as saucers: the funny he ruled out. The designer flagged it as "some seeds"; it is in the evidence pair, so it is the seed he would see.
+
+**Fix:** give the near layer the same build as the far one, never a single smooth curve. Lobed, billowed tops (several bumps along every cloud, like the RKO cumulus), a flat base, and the grain shading stepped in two or three tones rather than airbrushed. Cap how long a cloud can be against its height, so no lozenge or disc can come out of any seed. Then re-shoot `dist-clouds-after`, `dist-final-clouds` and `dist-final-clouds-night`, and check a few other seeds looking up.
+
+### Not blocking
+
+- No cloud shadow on the lot yet: the next step for "dimension" you can feel.
+- Cost: 12–18 extra noise reads per sky pixel, unmeasured on his phone. Say so when it goes.
+
+### Placing (private)
+
+Arrival by day 9, at night 9. Looking up 6 until the near layer is fixed.

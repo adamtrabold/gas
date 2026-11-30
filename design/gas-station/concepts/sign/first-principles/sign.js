@@ -185,8 +185,8 @@ function make(o) {
   // ---------- the lettering ----------
   const sx = G.k, slant = SCRIPT_SLANT;
   const scriptTr = `translate(${px(G.ox)},${py(G.base)}) scale(${(sx * S).toFixed(3)}) skewX(${slant})`;
-  const capsH = 5.3; // script units
-  const capsX = 15.6, capsY = -12.2; // where ADAM's baseline starts, in script units (before slant)
+  const capsH = 4.7; // script units
+  const capsX = 18.9, capsY = -12.4; // where ADAM's baseline starts, in script units (before slant)
   const capsTr = (dx) => `${scriptTr} translate(${capsX + dx},${capsY - capsH}) scale(${capsH / 10}) skewX(${-slant})`;
   // NB: caps are upright; undo the slant inside their own transform and re-slant slightly for life
   const capsLetters = [];
@@ -199,7 +199,7 @@ function make(o) {
   const paintCaps = (col, dx, dy, w) => capsLetters.map(L => `<g transform="${capsTr(L.dx)}"><path d="${CAPS[L.ch]}" transform="translate(${dx},${dy})" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="square" stroke-linejoin="miter"/></g>`).join('');
   s += `<g clip-path="url(#cabClip)">`;
   s += `<g transform="${scriptTr}">${paintScript(C.paintSh, 0.55, 0.55)}${paintScript(C.paint, 0, 0)}</g>`;
-  if (o.adam) s += paintCaps(C.paintSh, 1.1, 1.1, capStrokeW * 2) + paintCaps(C.paint, 0, 0, capStrokeW * 2);
+  if (o.adam) s += paintCaps(C.paintSh, 1.1, 1.1, 3.3) + paintCaps(C.paint, 0, 0, 3.3);
   s += `</g>`;
   // tube: by day, glass over the paint with stand-offs; by night, light
   const tubeW = 0.42; // script units (about 1.2 in at this scale: a 12 mm tube reads as a thin bright line)
@@ -215,11 +215,11 @@ function make(o) {
     for (const u of [...allUnits, ...capsUnits]) {
       const k = (stut && u.key === stut) ? 0.18 : 1;
       if (k < .5) { s += `<g transform="${u.tr}">${drawTube(u, tubeW * 1.2, '#3a3a3a')}</g>`; continue; }
-      s += `<g transform="${u.tr}" opacity="${k}">` +
-        `<g filter="url(#g3)" opacity=".55">${drawTube(u, strokeW * 2.2, '#fff')}</g>` +
-        `<g filter="url(#g2)" opacity=".8">${drawTube(u, strokeW * .9, '#fff')}</g>` +
-        `<g filter="url(#g1)">${drawTube(u, tubeW * 2.6, '#fff')}</g>` +
-        `${drawTube(u, tubeW * 1.25, '#fff')}</g>`;
+      s += `<g opacity="${k}">` +
+        `<g filter="url(#g3)" opacity=".5"><g transform="${u.tr}">${drawTube(u, strokeW * 1.6, '#fff')}</g></g>` +
+        `<g filter="url(#g2)" opacity=".75"><g transform="${u.tr}">${drawTube(u, strokeW * .8, '#fff')}</g></g>` +
+        `<g filter="url(#g1)"><g transform="${u.tr}">${drawTube(u, tubeW * 2.4, '#fff')}</g></g>` +
+        `<g transform="${u.tr}">${drawTube(u, tubeW * 1.2, '#fff')}</g></g>`;
     }
   }
 
@@ -230,7 +230,7 @@ function make(o) {
   s += `<rect x="${px(bx.x0)}" y="${py(bx.u1)}" width="${(bx.x1 - bx.x0) * S}" height="${(bx.u1 - bx.u0) * S}" rx="${0.9 * S}" fill="${night ? '#151515' : '#d9d5cc'}" stroke="${night ? '#222' : '#2a2926'}" stroke-width="${0.16 * S}"/>`;
   if (night) {
     s += `<rect x="${px(bx.x0 + .3)}" y="${py(bx.u1 - .3)}" width="${(bx.x1 - bx.x0 - .6) * S}" height="${(bx.u1 - bx.u0 - .6) * S}" rx="${0.7 * S}" fill="#fff" opacity=".12" filter="url(#g3)"/>`;
-    s += `<rect x="${px(bx.x0 + .3)}" y="${py(bx.u1 - .3)}" width="${(bx.x1 - bx.x0 - .6) * S}" height="${(bx.u1 - bx.u0 - .6) * S}" rx="${0.7 * S}" fill="#9a9a9a"/>`;
+    s += `<rect x="${px(bx.x0 + .3)}" y="${py(bx.u1 - .3)}" width="${(bx.x1 - bx.x0 - .6) * S}" height="${(bx.u1 - bx.u0 - .6) * S}" rx="${0.7 * S}" fill="#7c7c7c"/>`;
     for (const x of [-2.2, 0, 2.2]) s += `<rect x="${px(x - .18)}" y="${py(bx.u1 - .45)}" width="${.36 * S}" height="${(bx.u1 - bx.u0 - .9) * S}" fill="#cfcfcf" filter="url(#g1)"/>`;
   } else {
     s += `<rect x="${px(bx.x0 + .3)}" y="${py(bx.u1 - .3)}" width="${(bx.x1 - bx.x0 - .6) * S}" height="${(bx.u1 - bx.u0 - .6) * S}" rx="${0.7 * S}" fill="#f1eee7"/>`;
@@ -305,18 +305,18 @@ function page(o) {
     extra += side(o.sideX, null, o.S, py);
     extra += `<text x="${o.sideX}" y="${py(-8) + 16}" class="n" text-anchor="middle">side</text>`;
     extra += dimV(-11.6, 0, 24.6, "24'-7\"", px, py, -1);
-    extra += dimV(-9.4, 0, 11.6, "11'-7\" clear", px, py, 1);
+    extra += dimV(4.3, 0, 11.6, "11'-7\" clear", px, py, 1);
     extra += `<g stroke="#6b6760" stroke-width=".8"><line x1="${px(-10.2)}" y1="${py(20.5)}" x2="${px(9.2)}" y2="${py(20.5)}"/><line x1="${px(-10.2)}" y1="${py(20.2)}" x2="${px(-10.2)}" y2="${py(20.8)}"/><line x1="${px(9.2)}" y1="${py(20.2)}" x2="${px(9.2)}" y2="${py(20.8)}"/></g><text x="${px(-7.5)}" y="${py(20.5) - 4}" class="d">19'-5"</text>`;
   }
   const title = `<text x="20" y="38" class="t ${o.night ? 'w' : ''}">${o.title}</text><text x="20" y="62" class="s ${o.night ? 'w' : ''}">${o.sub}</text>`;
   const notes = (o.notes || []).map((t, i) => `<text x="20" y="${H - 20 - (o.notes.length - 1 - i) * 22}" class="s ${o.night ? 'w' : ''}">${t}</text>`).join('');
   const style = `<style>.t{font:700 26px Helvetica,Arial,sans-serif;fill:#161616}.s{font:400 16px Helvetica,Arial,sans-serif;fill:#3b3a37}.n{font:400 11px Helvetica,Arial,sans-serif;fill:#55524d}.d{font:400 11px Helvetica,Arial,sans-serif;fill:#55524d}.w{fill:#d8d8d8}</style>`;
-  const grain = `<rect x="0" y="0" width="${W}" height="${H}" filter="url(#grain)" opacity="${o.night ? .5 : .55}"/>`;
+  const grain = `<rect x="0" y="0" width="${W}" height="${H}" filter="url(#grain)" opacity="${o.night ? .16 : .55}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${style}${defs}${s}${extra}${grain}${title}${notes}</svg>`;
 }
 
-const common = { S: 19, X0: 222, GY: 690, H: 1000, person: -8.2, pump: 9.9, sideX: 556, cut: true };
-const nightCommon = { S: 22.5, X0: 238, GY: 760, H: 1000, person: -7.8, pump: 9.6, cut: false };
+const common = { S: 16, X0: 214, GY: 500, H: 700, person: -8.4, pump: 9.9, sideX: 560, cut: true };
+const nightCommon = { S: 20.5, X0: 216, GY: 700, H: 860, person: -7.8, pump: 9.6, cut: false };
 const sets = [
   ['sign-day', { ...common, night: false, adam: true, title: 'Adam Trabold, by day', sub: 'Front, and side at right. Tubes off.', notes: ['A person (5\'-9") and the pump for size.'] }],
   ['sign-night', { ...nightCommon, night: true, adam: true, stutter: null, chase: 1, title: 'Adam Trabold, at night', sub: 'The bulbs run down the arrow toward the drive.', notes: [] }],

@@ -55,10 +55,10 @@ const beam = (p, q, w = .4, id = 2) => ({ t: 'beam', p, q, w, fill: 'k', id });
 const TAKES = [];
 // (a) roof point one, carried on: the roof's raked edge rises from the canopy, peaks past the corner, and its right edge comes down to the ground beyond the building
 TAKES.push({ file: 'a-1.svg', title: '1. Roof point, carried down', sub: ['Roof point one, carried on: the point passes the', 'corner and its right edge comes down to the ground.'],
-  build(sc) { sc.S.push(plate([[3.0, 9.0, ZT], [8.6, 11.2, 7.2], [12.4, 15.0, 0], [9.6, 15.0, 0], [6.9, 12.8, ZB]], .3)); },
+  build(sc) { sc.S.push(plate([[3.0, 9.0, ZT], [8.6, 11.6, 7.2], [12.4, 15.4, 0]], .3)); },
   base: { dropPost: 1 },
-  stands: 'Steel frame clad in sheet metal, standing on its own foot past the building and tied into the roof, as the Phillips 66 wing stood on one pylon.',
-  canopy: 'The canopy’s edge band runs straight up the rising edge; the right post is no longer needed.',
+  stands: 'steel frame clad in sheet metal, standing on its own foot past the building and tied into the roof, as the Phillips 66 wing stood on one pylon.',
+  canopy: 'the plate rises straight off its front edge and passes through it; the right post is no longer needed.',
   front: [[9.4, 7.85, 'point at 7.2 m', 'start'], [12.4, -.45, 'foot on the ground', 'end']] });
 // (b) an open A-frame of two raked legs straddling the right end; the building and the canopy pass through it; its cross-bar carries the canopy's edge
 TAKES.push({ file: 'a-2.svg', title: '2. Open A-frame', sub: ['Two raked legs meet in a point over the right end;', 'the building passes through the open A.'],
@@ -66,15 +66,15 @@ TAKES.push({ file: 'a-2.svg', title: '2. Open A-frame', sub: ['Two raked legs me
     sc.S.push(beam(L, top, .45), beam(R, top, .45)); const t = ZB - .25 - 0; const lerp = (p, q, s) => p.map((v, i) => v + (q[i] - v) * s);
     const s1 = (3.25) / 7.8; sc.S.push(beam(lerp(L, top, s1), lerp(R, top, s1), .35)); },
   base: { dropPost: 1 },
-  stands: 'A welded steel A-frame on two footings, braced by its cross-bar; the LAX Theme Building’s arches (1961) stand over that building the same way.',
-  canopy: 'The canopy’s right edge rests on the A’s cross-bar, so the right post goes.',
+  stands: 'a welded steel A-frame on two footings, braced by its cross-bar; the LAX Theme Building’s arches (1961) stand over that building the same way.',
+  canopy: 'its right edge rests on the A’s cross-bar, so the right post goes.',
   front: [[8.3, 8.3, 'point at 7.8 m', 'start']] });
 // (c) a solid A-plane slicing diagonally through the office corner: feet on the ground either side, apex over the corner
 TAKES.push({ file: 'a-3.svg', title: '3. Solid A through the corner', sub: ['A solid A-shaped wall slices through the office', 'corner; the building shows on either side of it.'],
   build(sc) { sc.S.push(plate([[5.2, 12.4, 0], [7.2, 16.4, 7.4], [9.6, 21.2, 0]], .35)); },
   base: {},
-  stands: 'A steel-framed wall on two footings, rendered like the walls, passing through the roof and the office corner with the roof flashed against it.',
-  canopy: 'The canopy is untouched; its back right corner meets the A where the A enters the building.',
+  stands: 'a steel-framed wall on two footings, rendered like the walls, passing through the roof and the office corner with the roof flashed against it.',
+  canopy: 'untouched; its back right corner meets the A where the A enters the building.',
   front: [[7.9, 7.85, 'point at 7.4 m', 'start']] });
 
 // ---------------------------------------------------------------- the 3D pass, in the browser
@@ -143,7 +143,7 @@ const K = 2;   // render at twice the drawing's pixels
 const S_ORTHO = 28;
 const FRONT = { h0: -12.2, h1: 13.5, v0: -.7, v1: 8.8 };
 const SIDE = { h0: 6.0, h1: 26.0, v0: -.7, v1: 8.8 };
-const PERSP = { w: 720, h: 420, pos: [26, -5, 1.7], at: [1.5, 18, 3.4], fov: 34 };
+const PERSP = { w: 720, h: 360, pos: [15.5, 1.0, 1.6], at: [-0.5, 18.5, 3.9], fov: 50 };
 
 function linesSvg(ls, ox, oy, k) {
   return ls.map(l => { const d = l.pts.map((p, i) => (i ? 'L' : 'M') + (ox + p[0] / k).toFixed(1) + ',' + (oy + p[1] / k).toFixed(1)).join('');

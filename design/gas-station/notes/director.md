@@ -226,3 +226,8 @@ Read these before judging anything.
 - **Verdict: no, not yet; the direction is right.** For the first time these are found objects assembled from his pictures (Joe's tiles and starburst, the Pink Motel panel, the Brown Derby trestle, the Desert Hills planter). `stack-1-day` is the best sign drawing in four rounds.
 - **Changes:** (1) a day drawing for every option, leading, with night second (at night the objects dissolve into glowing slabs and static); (2) crop tight so each sign fills the frame like his chunky models. Drop none.
 - **Calibration:** he judges signs as objects by their paint and build. Night-only drawings hid that in rounds two and three too.
+
+## Clouds with dimension, 2026-11-30 ("Clouds" in `concepts/distance/judge.md`)
+
+- **Verdict: no, not yet; one fix.** The far clouds over the ranges are right by day and night: billows on flat bases, lit tops, darker undersides, in the hand. Night is kept (sky middle 91.5 % to 88.9 %, ground unchanged).
+- **The near overhead layer is wrong:** smooth airbrushed lozenges by day, and floating discs at night that read as saucers. Give it lobed tops, stepped tones and a cap on length against height so no seed makes a lozenge, then re-shoot the overhead stills. Send without another look after that.
