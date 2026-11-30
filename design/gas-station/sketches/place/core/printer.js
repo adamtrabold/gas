@@ -6,13 +6,17 @@ import * as T from './three.js';
 import { Q, num, VIEWER, NN, GR, LOOK, PICK, DOTS, STILL } from './routes.js';
 import { RAD } from './plan.js';
 import { R, cam, FOV } from './stage.js';
-import { SU, SG, SGL } from './look.js';
+import { SU, SG, SGL, DEPTH } from './look.js';
 import { NIGHT, MOONI, MOON, SUN } from './lights.js';
 import { ELEMENTS } from '../elements/index.js';
 
 // the sky's GLSL comes from the one element that declares `sky`. with none, the sky is plain paper
 const SKYS = ELEMENTS.filter(e => e.sky); if (SKYS.length > 1) throw new Error('more than one element declares a sky: ' + SKYS.map(e => e.name).join(', '));
 const SKY = ELEMENTS.find(e => e.skyOver)?.skyOver || (SKYS.length ? SKYS[0].sky : 'float skyT(vec3 dir){return dir.y<0.?skyA.x:0.;}');   // skyOver: a study that stands in for the whole sky only when its word is in the address (elements/distance.js); otherwise unset and nothing changes
+// THE AIR (owner.md 66; #…-depth2, -depth3; core/look.js DEPTH): every surface's tone is pulled toward the air's with distance, air0 to air1 metres, at most airk
+// of the way at night (toward airn, the low night sky's tone) and airkd by day (toward the day's far tone). Far things go flatter and paler; near things keep
+// their full dark and light. With no word this is empty and the shader is the very same text as before
+const f4 = x => (+x).toFixed(4), AIRG = !DEPTH.air ? '' : `tn=mix(tn,night>.5?${f4(num('airn', .66))}:skyA.x,smoothstep(${f4(num('air0', 25))},${f4(num('air1', 110))},dist)*(night>.5?${f4(num('airk', .55))}:${f4(num('airkd', .45))}));`;
 export const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
   uniforms: { sunV: { value: SUN.clone() }, tm: { value: 0 }, /* sunV: the real sun, tm: seconds since load (?ctime in a still), for the sky (elements/distance.js: the ranges' light, the clouds' drift) */ t: { value: null }, td: { value: null }, res: { value: new T.Vector2() }, inv: { value: new T.Matrix4() }, eye: { value: new T.Vector3() }, night: { value: NIGHT ? 1 : 0 }, f: { value: 0 }, lost: { value: num('lost', NN || GR ? 1e5 : 105) }, grOn: { value: GR }, gpx: { value: 2 }, gsoft: { value: num('gsoft', .05) }, gcomp: { value: num('gcomp', .62) }, bn: { value: null }, moonD: { value: new T.Vector3(0, 1, 0) }, moonR: { value: 0 }, skyA: { value: new T.Vector4(.07, num('cloud', .6), VIEWER ? 1 : 0, 0) }, /* skyA.z: the object viewer shows a thing alone, with no sky or far land behind it */ pxa: SU.pxa, pxs: SU.pxs, bnT: SU.bnT, bnZt: SU.bnZt, ect: SU.ect, sgP: SU.sgP, sgQ: SU.sgQ, sgOn: SU.sgOn, lineOn: { value: num('line', GR ? 0 : 1) }, lw: { value: new T.Vector2(...[[1.25, 1], [1.7, .35], [.8, .5], [1.25, 1]][LOOK]) }, grey: { value: num('grey', LOOK === 3 || PICK ? 1 : 0) }, dbg: { value: num('dbg', 0) }, halo: { value: DOTS && !NN && !GR ? num('halo', 2.1) : num('halo', 0) }, farG: { value: NN && MOONI && !GR ? 1 : 0 } },
   vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
@@ -55,7 +59,7 @@ ${SKY}
 #endif
       
       else if(lit){vec4 w=inv*vec4(v*2.-1.,d*2.-1.,1.);vec3 p=w.xyz/w.w;float dist=distance(p,eye);tn=1.-c.r;
-        if(dist>80.){float inLot=step(abs(p.x),34.)*step(-3.3,-p.z)*step(-p.z,56.);tn=mix(tn,skyT(dir),max(smoothstep(80.,110.,dist)*inLot,p.y<.05?smoothstep(90.,125.,dist):0.));}}   // the lot and what stands on it are lost by 110 m (so the place can come round again unseen). the open ground goes plain at the same distance. the road and its poles are not lost: they repeat
+        if(dist>80.){float inLot=step(abs(p.x),34.)*step(-3.3,-p.z)*step(-p.z,56.);tn=mix(tn,skyT(dir),max(smoothstep(80.,110.,dist)*inLot,p.y<.05?smoothstep(90.,125.,dist):0.));}${AIRG}}   // the lot and what stands on it are lost by 110 m (so the place can come round again unseen). the open ground goes plain at the same distance. the road and its poles are not lost: they repeat
       if(tn>=0.)ink=sgOn<.5?grainInk(tn):printN(tn,d>=.99999?skyU(dir):c.b);}
     float g=f<-.5?0.:(fract(sin(dot(floor(v*res/pxs),vec2(12.9898,78.233)))*43758.5453)-.5)*.02;
     vec3 pap=paper*(1.+.34*(gr-.5)*grey*step(d,.99998)*step(.19,c.a)*step(c.a,.6));                // paper look: each thing's own paper in real grey under the ink. the open ground, the road and the sky stay plain                                               // paper look: each thing's own paper, in real grey, under the ink

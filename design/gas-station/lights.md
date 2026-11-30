@@ -66,9 +66,9 @@ On from dusk to dawn whatever you do. None is yours to switch off. The power nev
 | Wall lamps; a lamp over the door | — | — | — | — | **None** — PROPOSED. Nothing of yours shows one | — |
 | Phone box, east of the slab | 12 m east, 6 m north | — | — | — | **Dark** — PROPOSED (the glass is gone; so is its light) | — |
 
-### Streetlights — PROPOSED, behind #…-lights only
+### Streetlights — on the station (asked for: owner.md 59); the placing is PROPOSED. `nolights` in the address hides them
 
-You: "Also need streetlights appropriately placed with appropriate lighting effects." The road itself was never lit then, so these are the station's own lamps and the power company's. If you say yes, A takes the place of the lamp post row above. Sources and cost: `concepts/streetlights/research.md`.
+You: "Also need streetlights appropriately placed with appropriate lighting effects." The road itself was never lit then, so these are the station's own lamps and the power company's. A takes the place of the lamp post row above. Sources and cost: `concepts/streetlights/research.md`.
 
 | Light | Where (east, north, up) | What kind | Reach | Shadows | State | Your shadow |
 |---|---|---|---|---|---|---|

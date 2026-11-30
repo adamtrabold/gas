@@ -1,5 +1,5 @@
 // STREETLIGHTS (owner.md 59): "Also need streetlights appropriately placed with appropriate lighting effects". With "Lighting should work as in the real world" (§30) and night "should just be darker" (§26).
-// SHOWN ONLY BEHIND THE WORD `lights` (#place-night-lights, #place-day-lights, #view-streetlights-night) until he says yes. Without the word this file builds nothing, declares no stuff and no light, and every route is as it was.
+// PART OF THE STATION (he said "things don't need to be behind weird dashes"). The word `nolights` (#place-night-nolights) hides them: then this file builds nothing, declares no stuff and no light, and the route is as it was before the lamps.
 //
 // What really lit a station like this (concepts/streetlights/research.md has the sources; PROPOSED = ours):
 // - The highway itself was never lit. A two-lane rural road had no street lighting then (and 99% of rural two-lane road still had none in 1970). So there is no row of lamps down the road: the light is the station's own.
@@ -14,7 +14,7 @@
 // - Lights stay in the scene all night, whatever they do: the failing lamp only changes intensity, never `visible`, so nothing ever rebuilds a shader.
 // - Each lamp's glow (core/glow.js, the "noir glow" of electric light, owner.md 60–61) is asked for from the table LAMPS below: where, how big, how strong. ?glow=0 shows them without.
 // Dials: ?lpi= ?dri= ?yli= (candela of A, B, C), ?shup= (frames between B's shadow updates, 0 never after the first), ?yard= (hold C's level 0..1), ?lightsoff= (a comma list of a,b,c to leave out, for measuring).
-const ON = k => k.HASH.includes('lights') || k.HASH.includes('streetlights');
+const ON = k => !k.HASH.includes('nolights');
 // THE LAMPS, in one place: the bulb (x, n, u), the light (candela, reach in metres, cone half-angle in degrees, penumbra, where it is aimed), the glow (radius m, strength 0..1), and whether it casts a shadow map.
 const LAMPS = {
   a: { name: 'lamp post', bulb: [9.02, 9.8, 4.02], cd: 16, reach: 13, cone: 64, pen: .75, aim: [8.6, 9.6, 0], glow: [1.1, .6], shadow: false },

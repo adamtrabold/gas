@@ -44,6 +44,15 @@ SU.structOn.value = TEAM || TOG ? 1 : 0;   // (the earlier looks: is there a can
 // directions round you instead (skyU), the same in this pass and the printer, so the ground runs into the horizon with no seam.
 // SG: the grain as it was, fixed to the screen (#…-screen), kept so the owner can compare.
 export const SG = HASH.includes('screen') || Q.has('screen') ? 1 : 0;
+// NEAR AND FAR (owner.md 66: "I need more visual separation from foreground and background, especially at night. Maybe grain size should be coarse or finer
+// as you go front or back"). Two ways, each behind its own word until he picks; with neither word not one character of any shader changes.
+//  DEPTH.size (#…-depth1, and in -depth3): the grain's size follows distance, coarser near you and finer far off, the way real texture does (the speck is
+//    held on the screen otherwise, which takes away that cue). Size a speck x (d / dsz0) ^ -dszk, kept between dszf (far) and dszn (near).
+//  DEPTH.air (#…-depth2, and in -depth3): the air between you and the far things. At night a paler band of sky low down, behind the ranges, with the ranges
+//    stepped darker toward you (silhouettes against a lit backdrop); and every surface is pulled toward the air's tone with distance, so far things go flatter
+//    and paler and near things keep their full dark and light. That part is in core/printer.js and elements/distance.js.
+export const DEPTH = { size: ['depth1', 'depth3'].some(w => HASH.includes(w)), air: ['depth2', 'depth3'].some(w => HASH.includes(w)) };
+const DSZ = [num('dsz0', 10), num('dszk', .45), num('dszn', 2), num('dszf', .85)].map(x => x.toFixed(4));
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
   for (let it = 0; it < 4; it++) { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += a[y * N + ((x + i + N) % N)] * k[i + KR]; tmp[y * N + x] = q / ks; } for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += tmp[((y + i + N) % N) * N + x] * k[i + KR]; bl[y * N + x] = q / ks; }
     for (let i = 0; i < M; i++) { bl[i] = a[i] - bl[i]; idx[i] = i; } idx.sort((p, q) => bl[p] - bl[q]); for (let i = 0; i < M; i++) a[idx[i]] = (i + .5) / M; }
@@ -65,7 +74,7 @@ Object.assign(SU, { bnT: { value: BNZ.tex }, bnZt: { value: BNZ.lut }, ect: { va
   sgD: { value: new T.Vector4(num('dfloor', .02), num('dex', 1.1), num('dhi0', 1.5), num('dhi1', 2)) },   // the day (look-judge-4): a small floor of tone in the sun, the light's reach, where the very brightest go to paper
   sgQ: { value: new T.Vector4(num('gd0', 45), num('gd1', 75), num('dgam', 2.6), BNZ.sig) } });   // z: the day's curve (look-judge-4: a steep curve, so lit faces go light and sparse and shade stays deep, instead of one mid-grey)   // x, y: metres from you over which the grain goes over to the directions' grain (all of it by 75 m, before the printer's own far blend at 80 m); w: the spread of the noise read between its points
 // the GLSL of the surface grain, shared by the material (here) and the printer (core/printer.js)
-export const SGL = `
+const SGL0 = `
   float bnZ1(vec2 q,float j,float B){float S=B*exp2(j),a=j*2.3999632;vec2 u=q/(S*128.);return texture2D(bnT,fract(vec2(u.x*cos(a)-u.y*sin(a),u.x*sin(a)+u.y*cos(a))+vec2(.618034,.381966)*j)).r-.5;}   // each octave turned by the golden angle from the last, so the noise's own grid never lines up from one octave to the next (lined up, it made a lattice)
   // the grain's value at q, as a number spread round 0. q: a place in some map, F: how big a speck should be there, in the map's units; B: the map's base step (octaves are B times a power of 2)
   float sgZ(vec2 q,float F,float B){float u=log2(F/B),o=floor(u-.5),z=0.,ww=0.;for(int i=0;i<3;i++){float j=o+float(i),x=j-u,w=abs(x)<1.5?cos(1.0471976*x):0.;w*=w;z+=w*bnZ1(q,j,B);ww+=w*w;}return z/(sgQ.w*sqrt(max(ww,1e-6)));}
@@ -80,6 +89,9 @@ export const SGL = `
     if(wz>.002){float ay=max(abs(d.y),.3);uz=sgU(d.xz/ay+(d.y<0.?vec2(37.,11.):vec2(0.)),max(sgP.x*pxa/ay,sgP.y*pxa/(ay*ay)),1.);}
     return sgMix(u,uz,wz);}
 `;
+// with DEPTH.size the directions' grain (sky, far land, far ground) is printed at the far size; and dszF(d) is the size a surface's speck takes d metres away
+export const SGL = !DEPTH.size ? SGL0 : SGL0.replace('float skyU(vec3 d){', 'float skyU(vec3 d){float pxa=pxa*' + DSZ[3] + ';') +
+  `\n  float dszF(float d){return clamp(pow(max(d,.1)/${DSZ[0]},-${DSZ[1]}),${DSZ[3]},${DSZ[2]});}\n`;
 const SHADOW = T.ShaderChunk.shadowmap_pars_fragment.replace('float getShadow(', 'float getShadow0(') + `
 #ifdef USE_SHADOWMAP
   float blS(sampler2D m,vec2 sz,vec2 uv,float z){vec2 q=uv*sz-.5,f=fract(q),b=(floor(q)+.5)/sz,e=1./sz;return mix(mix(texture2DCompare(m,b,z),texture2DCompare(m,b+vec2(e.x,0.),z),f.x),mix(texture2DCompare(m,b+vec2(0.,e.y),z),texture2DCompare(m,b+e,z),f.x),f.y);}
@@ -235,7 +247,7 @@ export function inkMat(kind, { amb = 1, tone = 1, along = null, drift = false, v
           t=clamp(t+tm*grT.z*(.45+.55*t)+(.5-pg)*grT.w*smoothstep(0.,.2,t)*(1.-t*t),0.,1.);t=mix(t,t*.3,lt);t=max(t,ln*(.6+.35*t));
           float gn=t;   // b: in the screen grain (#…-screen) the tone again; in the surface grain, this point's grain: the threshold the printer prints its tone against
           if(sgOn>.5){vec3 V=vWp-cameraPosition;float ds=length(V);vec3 vd=V/ds;float cs=max(abs(dot(nW,vd)),.02),m=ds*pxa,far=smoothstep(sgQ.x,sgQ.y,ds),wd=max(smoothstep(sgP.z,sgP.w,1./cs),far);   // m: metres a pixel covers here, square on; 1/cs: how foreshortened
-            float u=wd<.998?sgU(gM,max(sgP.x*mix(gKm,1.,far)*m,sgP.y*m/cs),1.):0.;gn=wd>.002?sgMix(u,skyU(vd),wd):u;}
+            float u=wd<.998?sgU(gM,max(sgP.x*mix(gKm,1.,far)*m,sgP.y*m/cs)${DEPTH.size ? '*dszF(ds)' : ''},1.):0.;gn=wd>.002?sgMix(u,skyU(vd),wd):u;}
           gl_FragColor=vec4(1.-t,clamp(.5+(pg-.5)*pkk.x+pkk.y,0.,1.),gn,drift>.5||dot(along,along)>0.?.18:slabOn>.5||flatK>.5?.2:isT<.5?.225:.25);return;}
         if(pick>.5&&isT<.5&&nightU<.5)tone*=dayK;
         if(pick>.5){if(isT>.5){tO=tf;if(nightU<.5){float sh=isT>1.5?0.:structSh(vWp)*veil;if(youOn>.5)sh=max(sh,(1.-youSh(vWp))*veilYou);tone=sh*.6;}}}   // the picks. a thing keeps its own shading (tO, in dots) at every hour. by day the light only lays a veil of lines over it where a roof or you stand in the sun's way; at night the dark is added

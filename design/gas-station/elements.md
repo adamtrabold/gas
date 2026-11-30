@@ -585,7 +585,7 @@ You: "I want an employee of the month on the wall in a frame and it should be a 
 
 ---
 
-## 17. Radio tower, out back — PROPOSED, behind #…-tower only
+## 17. Radio tower, out back — on the station (you: "Tower looks great"); `notower` in the address hides it. The empty hoops stay PROPOSED
 
 You: "a radio tower out back for a pirate radio station… cartoon lightning bolts and waves subtly coming out of it randomly think metropolis or Frankenstein"; then "more old school… flat ripples… multiple levels"; "more fluid and dynamic… lightning y bolts… noir glow"; "The glow is related to the electricity in general"; "a tower more inspired by rko"
 
@@ -603,7 +603,7 @@ You: "a radio tower out back for a pirate radio station… cartoon lightning bol
 
 ---
 
-## 18. Streetlights — PROPOSED, behind #…-lights only
+## 18. Streetlights — on the station (asked for: owner.md 59); where each stands is PROPOSED. `nolights` in the address hides them
 
 You: "Also need streetlights appropriately placed with appropriate lighting effects"
 

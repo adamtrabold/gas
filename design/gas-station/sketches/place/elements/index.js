@@ -38,7 +38,7 @@ export const ELEMENTS = [
   boulders, poles, fence,                                        // the environment's first turn
   distance,                                                      // the distance: mountains all the way round, and the clouds (owner.md 52). #…-olddist for the one before
   tumbleweed,                                                    // now and then, blown by the wind (owner.md 53). ?tumble=0 switches it off
-  radioTower,                                                    // the pirate radio tower out back (owner.md 53), only behind #…-tower until he says yes
+  radioTower,                                                    // the pirate radio tower out back (owner.md 53), on the station by default; `notower` in the address hides it (and its glow on the canopy lamp and pump globe)
   middle,                                                        // the middle ground: boulder piles and brush between the lot and the ranges (first pass). ?middle=0 leaves it out
-  streetlights,                                                  // the lot's lamps: lamp post, drive light, yard light (owner.md 59), only behind #…-lights until he says yes
+  streetlights,                                                  // the lot's lamps: lamp post, drive light, yard light (owner.md 59), on the station by default; `nolights` in the address hides them
 ];

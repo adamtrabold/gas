@@ -3,7 +3,7 @@
 //   owner.md 58: "more old school and the circles to come out as if they were flat ripples not vertical ripples. There sound be multiple levels that are moving outward from a center level both horizontally and vertically"
 //   owner.md 60: "more fluid and dynamic like the inspo and to also have lightning y bolts and stuff. They should have noir glow"   owner.md 61: "The glow is related to the electricity in general"
 //   owner.md 65: "What about a tower more inspired by rko" (inspo 38–40: the title card's tower, and the real one on the studio roof)
-// SHOWN ONLY BEHIND THE WORD `tower` (#place-night-tower, #place-day-tower, #view-radio-tower) until he says yes. Without the word this file builds nothing, declares no stuff and no light, and every route is as it was.
+// PART OF THE STATION (he said "Tower looks great"). The word `notower` (#place-night-notower) hides it, and the electric glow round the canopy lamp and the pump globe that comes with it: then this file builds nothing, declares no stuff and no light, and the route is as it was before the tower.
 //
 // What it is (concepts/tower/research.md has the sources; PROPOSED = ours, traced to his words or pictures). The manner of the RKO tower, not its mark: no globe, no letters, not that composition.
 // - A self-supporting four-legged lattice tower of the late 1920s: legs splayed wide at the foot, a steep taper, X-braced panels, to a small deck at 18 m; on a ribbed insulator stack, a slim upper tower to 29.5 m.
@@ -32,10 +32,10 @@ export default {
   name: 'radio-tower',
   layer: 'tower',
   shownIn: ['place'],
-  solid: k => k.PLACE && k.HASH.includes('tower') ? [...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [TX + a * W0, TN + b * W0, .75]), [HUT[0] - 1.35, HUT[0] + 1.35, HUT[1] - 1.1, HUT[1] + 1.1]] : [],
+  solid: k => k.PLACE && !k.HASH.includes('notower') ? [...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [TX + a * W0, TN + b * W0, .75]), [HUT[0] - 1.35, HUT[0] + 1.35, HUT[1] - 1.1, HUT[1] + 1.1]] : [],
   view: { study: 'place', hide: ['shell', 'detail', 'canopy', 'slab', 'pumps', 'road', 'env'], orbit: [TX, 14, -TN, 50, 8, 85, -.35, .1] },
   build(k) {
-    if (!k.HASH.includes('tower')) return;
+    if (k.HASH.includes('notower')) return;
     const { T, scene, v, num, inkMat, box, wire, lamp, glow, rng, K, LIT, Wc, NIGHT, STILL, VIEWER, BN, TOG } = k;
     const st = this.st = {};
     const Wst = inkMat('steel', { tone: .3 }), Wru = inkMat('steel', { tone: .42, rust: 1.6, seed: [4, 9] }), Wpor = inkMat('plaster', { tone: .95, round: [2, 1] }), Whut = inkMat('plaster', { tone: .8, stain: 1 }), Wtin = inkMat('tin', { tone: .7, rust: 1 });
@@ -89,7 +89,7 @@ export default {
     const SMAX = 1400, spos = new Float32Array(SMAX * 4 * 3), sidx = []; for (let i = 0; i < SMAX; i++) { const a = i * 4; sidx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3, a, a + 2, a + 1, a + 2, a + 3, a + 1); }
     const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(spos, 3)); sg.setIndex(sidx); sg.setDrawRange(0, 0);
     const spark = new T.Mesh(sg, LIT); spark.frustumCulled = false; spark.castShadow = false; spark.visible = false; scene.add(spark);
-    // ---- THE GLOW (core/glow.js): round the hub lamp (always at night, as it blinks), round the sparks, round a bolt. Behind the word `tower` only, for now: round the canopy lamp and the lit pump globe too (owner.md 61)
+    // ---- THE GLOW (core/glow.js): round the hub lamp (always at night, as it blinks), round the sparks, round a bolt. Hidden by `notower` along with the tower: round the canopy lamp and the lit pump globe too (owner.md 61)
     const gLamp = glow([TX, TN, HUB], 2.4, .8), gSpark = glow([TX, TN, UC], 7, 0), gBolt = glow([TX, TN, HUB], 9, 0);
     if (NIGHT && TOG) { glow([-6.8, 12, 3.44], 1.6, .75); glow([-8.2, 11.5, 2.07], .9, .55); }
     // the light the electricity gives, for real: only at night; in the scene all night at nothing, so it never makes the phone build its shaders again (putting a light in or out does). its shadow is worked out once as each happening starts
