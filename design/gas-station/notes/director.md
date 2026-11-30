@@ -297,3 +297,9 @@ Read these before judging anything.
 
 - **Verdict: pass with fixes; one quick look at the new drawing.** `b-1` (foot on the roof corner) is a sail on the roof, not a cut. `b-2` cuts but lands on the ground, against "instead of the ground". Replace it with a foot partway down the corner, with the part inside the roof dashed, and make that the pick. Remove the stray strokes. Ask "higher or lower on the corner?"
 - **Calibration:** an "honest" option that he has already refused in words is still asking him to judge through a rejection. Build the reading that satisfies every clause of his sentence.
+
+## Horizon and density (§73), 2026-11-30 (`concepts/depth/judge.md`)
+
+- **Verdict: pass with page fixes, no further look.** "Thin & dim" fixes the horizon (sky above the ridge 92.6 to 97.0 % ink); "thin" alone is brighter at the ridge. Denser ground separates near from lot (80.8 % against 49.3 %), keyed to slope not view, and day is identical.
+- **Fixes:** say density is on the ground only, not yet "throughout"; plain button labels ("thinner & darker", "+ darker ground"); correct the "thin" line.
+- **Next if he likes it:** density "throughout": walls, tower, sky.

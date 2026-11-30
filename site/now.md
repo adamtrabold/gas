@@ -8,8 +8,8 @@
 - Clouds with dimension are on the station now: piled domes on a flat base, lit by the sun or the moon, different on every visit. Pictures under "options", then "the distance". The flat ones come back with the "clouds" buttons at the bottom of the station page.
 - The radio tower is on the station now: a tapering lattice tower with a starburst at the tip, flat rings opening in levels, lightning in them, and the glow. About once every 75 seconds it fires. Pictures under "options", then "the radio tower".
 - Streetlights are on the station now: three lamps, each with a reason — the lamp post on the slab, a drive light at the lot entrance, and the power company's failing lamp across the road. Pictures under "options", then "streetlights".
-- Near and far: the paler air far off, your pick, is on the station now.
+- Near and far: the paler air far off, your pick, is on the station now. New: a "horizon" row of buttons at the bottom of the station page, to try a thinner, darker band behind the mountains and denser grain in the ground near you. Pictures under "options", then "near and far".
 
 ## One thing to answer
 
-On the sign: does it make sense as your sign, and what's wrong with it?
+At night, with the horizon buttons: which band do you like, and do you want the darker ground with it?
