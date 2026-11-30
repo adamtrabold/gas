@@ -124,3 +124,9 @@ Take 1 8.5, take 3 8.5, take 2 8 once it stops reading as a letter (7 as drawn).
 3. **Page:** drop the ground version and its text. Say in one line that it now stops on the corner, off the ground. Then ask: "Which one, or should it stop higher or lower on the corner?"
 
 **Not doing too much:** one gesture, the building unchanged, every part with a reason. The page is short, PROPOSED, with no "sheet".
+
+### Quick look (2026-11-30)
+
+**Verdict: pass. It goes to him.** `b-2` now does everything his sentence asks. It is back off the canopy, it cuts down into the building (the dashed edge inside it reads in the end and arrival views), and its foot is on the back corner, clear of the ground. `b-1` stays as the quiet option. The page is short and honest, with a mixable question.
+
+Leftovers are not blocking: the fork at `b-2`'s tip, the tick in `b-1`'s end view, and `b-2`'s title touching the BACK arrow. Clean them only if it takes a minute.
