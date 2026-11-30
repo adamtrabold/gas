@@ -257,3 +257,4 @@ Read these before judging anything.
 - **Verdict: yes, with two changes and a second look at the re-shoots.** RKO in manner (four legs, starburst of rods, globe lamp, hoops) without copying the mark. Flat rings in levels, out and up and down, fluid with lightning. Glow as film glow. Night kept when quiet (84.3 %).
 - **Changes:** cap the rings' spread (they fill the whole sky at full spread: not "subtly"); re-shoot the day close-up (61 % bare paper again), fixing the viewer's day curve at the source.
 - **Rule from now on:** anything moving across the sky, and any viewer close-up, gets a second look after fixes.
+- **Streetlights, second look:** no, one change. The drive pole now slices through the canopy and pumps in the arrival frame; move it west past the canopy post to the lot entrance, re-shoot, then send.

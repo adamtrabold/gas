@@ -28,3 +28,13 @@ Fifth director, 2026-11-30. Stills only (all nine in `concepts/streetlights/`) a
 ## Placing (private)
 
 Fixtures and glow 8.5. Arrival as shot 6 (nothing to see). Under the light 6 (reads as day).
+
+### Second look (2026-11-30)
+
+`sl-arrive-night` against `-without`, `sl-under-night`, `sl-road-night`, `options.md`.
+
+**Verdict: no, one change.** Fixes 2–4 are done. Under the light is now a pool fading to dark (60 % ink); the road view reads; the question is right. But the drive light's pole now stands in front of the canopy, between its west post and the first pump, so in the arrival frame it slices straight through the canopy and the lit pump bay. That is the frame's focal point and the picture he approved twice, cut by a vertical line. It hurts the arrival.
+
+**Change:** move the pole west, past the canopy's west post, to the road edge at the lot's west entrance. That is where a drive light marking the turn-in would stand anyway. It should stand clear of the canopy against the dark sky, still in frame, with its head and pool reading. Re-shoot the pair. Then send, no further look.
+
+Not blocking: under the light the viewer casts two shadows, one sharp and one soft. If a second lamp really reaches there, that is real light and fine; if not, find the stray caster.
