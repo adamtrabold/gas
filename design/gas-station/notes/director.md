@@ -173,3 +173,10 @@ Read these before judging anything.
 - **Fixes:** (1) the near range in "Mountains all the way round" has dark slabs with vertical edges that read as buildings, so the light and shade must follow the ridges; (2) the lens cloud in "One big mountain" reads as a flying saucer at night, so dim it and soften its edge, or drop it at night; (3) cut `options.md` from 992 words to about 300, take file names and hashes out of his text, and ask "Which of these feels most like the place, or what would you take from each?"
 - **Not blocking:** the big mountain's lit flank has no silhouette; the range steps barely read at night; no middle ground and no moon yet.
 - **Pattern this round (sign, interior, distance):** good work, pages too long every time. Make it a standing brief line: what he reads is pictures, a sentence or two each, PROPOSED tags, one question; research goes in a team file.
+
+## Sign riffs, round two, 2026-11-30 (`concepts/sign/judge.md`, "Round two")
+
+- **Verdict: no, not yet; two changes, then send without another look.** The six riffs are more unique than round one, read on a phone, and the page is short with a question that allows mixing.
+- **Changes:** (1) all six use the same thin block sans for the name, while his four new pictures get their character from lettering (script, tiles, script over block), so re-letter at least three; (2) drop the rocket as cartoon Googie, tipping into funny and literal alien (its wing-arrow can move onto another riff).
+- **Not blocking:** the pump globe makes the sign about gas; "Added to over the decades" wants a day drawing later; a painted picture and a pinched panel are missing from his pictures, and the picture must not be added unasked.
+- **Calibration:** when he says "more unique", look first at what carries character in his pictures (here, lettering and wear), not only at the silhouette.

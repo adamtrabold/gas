@@ -13,7 +13,7 @@ const H = location.hash.toLowerCase().replace('#', '').split(/[-+,]/), Q = new U
 const SEED = Q.has('cseed') ? +Q.get('cseed') : Q.has('still') ? 7 : Math.floor(Math.random() * 1e5);   // the one random thing at load, on purpose: he asked for "randomized clouds". stills stay repeatable
 let sd = (SEED * 16807 + 11) % 2147483647 || 1; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 4; i++) r();
 const wa = r() * 6.2832, ws = .008 + .008 * r(), ma = wa + (r() - .5) * 1.5;                              // the wind: one way, in cloud-plane units a second (overhead about half a degree a second)
-const f = x => x.toFixed(5), CS = [r() * 200 - 100, r() * 200 - 100], CW = [Math.cos(wa) * ws, Math.sin(wa) * ws], CM = [Math.cos(ma) * ws * .6, Math.sin(ma) * ws * .6], CL = .62 + .07 * r();   // where in the noise; the wind; the second layer's extra slide; how few (higher, fewer)
+const f = x => x.toFixed(5), CS = [r() * 200 - 100, r() * 200 - 100], CW = [Math.cos(wa) * ws, Math.sin(wa) * ws], CM = [Math.cos(ma) * ws * .6, Math.sin(ma) * ws * .6], CL = .63 + .06 * r();   // where in the noise; the wind; the second layer's extra slide; how few (higher, fewer)
 
 const GLSL = `
   float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -23,10 +23,10 @@ const GLSL = `
   vec3 LT(){return night>.5?moonD:sunV;}                                                                      // the one light out here now: the real sun by day, the real moon at night (core/printer.js)
   // THE CLOUD FIELD on a plane overhead, one unit up: drifts with the wind (tm: seconds), its middle layer sliding a little faster so the shapes change as they go
   const vec2 CS=vec2(${f(CS[0])},${f(CS[1])}),CW=vec2(${f(CW[0])},${f(CW[1])}),CM=vec2(${f(CM[0])},${f(CM[1])});const float CL=${f(CL)};
-  float cfield(vec2 u){vec2 a=u+CS+CW*tm;return vn(a*.42+3.)*.55+vn((a+CM*tm)*1.1+9.)*.3+vn(a*2.9)*.15;}
+  float cfield(vec2 u){vec2 a=u+CS+CW*tm;return vn(a*.75+3.)*.55+vn((a+CM*tm)*1.9+9.)*.3+vn(a*4.6)*.15;}
   // a cloud in the direction dir: its tone, or -1 for none. the side toward the light is lit, the far side a tone darker
   float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=dir.xz/dir.y*.5;float cl=CL+.025*night,c=cfield(u);if(c<=cl)return -1.;vec3 L=LT();   // a little fewer at night, so the dark sky stays most of it
-    bool sh=cfield(u+normalize(L.xz+vec2(1e-4))*.3)>cl+.045;
+    bool sh=cfield(u+normalize(L.xz+vec2(1e-4))*.18)>cl+.045;
     if(night<.5)return sh?.2+.1*skyA.w:0.;
     float t=sh?.86:.7;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2,.85*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
     return t;}

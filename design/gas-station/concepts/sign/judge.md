@@ -34,3 +34,31 @@ The drawings are good: three signs that differ in kind, each built from his phot
 "Here are three ways the neon sign could stand: your name in boxes down a tall pole with a bulb arrow beside it; a wide slanted panel on legs with your name across it; or the whole sign as one big arrow with your name down it. Which one do you want at the station?"
 
 Send the six drawings with it, day and night side by side for each option.
+
+---
+
+## Round two: six riffs (2026-11-30)
+
+Drawings only (`riff-1.png` to `riff-6.png`, lit at night) at phone width, beside his new pictures (`inspo/31–34`: Green Mill, Joe's Liquor, Pink Motel, Brown Derby) and §52.
+
+His words: "I want it to be more unique and cool and creative… I'll draw something up tonite but keep riffing."
+
+### Verdict: no, not yet. Two changes, then send without another look.
+
+The riffs are a real step from round one. They are six different ideas, not three ways to stand the same sign, and several have a story the place already owns: the radio mast with Art Bell, the moon he wants epic, the sign added to over the decades. They read on a phone. The page is 312 words, plain, every riff tagged PROPOSED, and the question lets him mix ("Which of these is closest, or what would you take from each?"). Good.
+
+Two things keep them safe or off his rule.
+
+1. **The lettering is the same on all six, and it is the safe choice.** Every riff letters TRABOLD in the same thin, condensed, block sans. His four new pictures get most of their character from the lettering: a big script over a bulb field (Green Mill), one letter to a tile (Joe's), script over block on an angled panel (Pink Motel), a script "The" over display capitals (Brown Derby). Re-letter at least three riffs so the name itself carries character: a hand-lettered script; script with block; letters on tiles; a display face that fits the shape. Keep it legible from across the road. Same drawings otherwise. This is the single biggest lever on "unique and cool".
+2. **Drop the rocket (riff 2).** A neon rocket climbing a mast to a burst is the cartoon Googie: the "funny" he ruled out. With the alien things hidden in the place it also turns the theme literal. Its swept wing ending in the arrow is good, so move that onto another riff if wanted. Five riffs is plenty.
+
+### Not blocking
+
+- **The pump globe made huge** is a strong mimetic idea (the Brown Derby logic), but it makes the sign about gas, and he struck GAS from it. Keep it; he can judge.
+- **Added to over the decades** is the closest to the character of his pictures (Joe's stacked parts, the Pink Motel's weedy curb island and rust). It would gain most from a day drawing, where the paint and rust show. Later, not now.
+- **Missing from his pictures, for him to raise if he wants:** a painted picture outlined in neon (the Pink Motel figure on a cloud), and a pinched or star-cornered panel (Joe's). The first breaks "your name and nothing else", so do not add it unasked. The pinched panel could appear on a re-lettered riff at no cost.
+- All six are night only. Right for riffs; a sign's character by day is paint and rust, so day drawings come once he points at one.
+
+### Placing (private)
+
+Radio mast 8.5, decades 8.5, moon 8, marquee 7.5, globe 7.5, rocket 6 (drop). As riffs to set beside his own drawing, not as scores to defend.
