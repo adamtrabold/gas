@@ -3,21 +3,21 @@
 // from the direction each pixel looks (skyT: its GLSL belongs to the sky element, elements/sky.js). It also owns the drawing's size and density.
 // The contour, the halo and "far things are lost" are the earlier looks'. Owned by whoever holds the look (see ../README.md).
 import * as T from './three.js';
-import { Q, num, VIEWER, NN, GR, LOOK, PICK, DOTS } from './routes.js';
+import { Q, num, VIEWER, NN, GR, LOOK, PICK, DOTS, STILL } from './routes.js';
 import { RAD } from './plan.js';
 import { R, cam, FOV } from './stage.js';
 import { SU, SG, SGL } from './look.js';
-import { NIGHT, MOONI, MOON } from './lights.js';
+import { NIGHT, MOONI, MOON, SUN } from './lights.js';
 import { ELEMENTS } from '../elements/index.js';
 
 // the sky's GLSL comes from the one element that declares `sky`. with none, the sky is plain paper
 const SKYS = ELEMENTS.filter(e => e.sky); if (SKYS.length > 1) throw new Error('more than one element declares a sky: ' + SKYS.map(e => e.name).join(', '));
 const SKY = ELEMENTS.find(e => e.skyOver)?.skyOver || (SKYS.length ? SKYS[0].sky : 'float skyT(vec3 dir){return dir.y<0.?skyA.x:0.;}');   // skyOver: a study that stands in for the whole sky only when its word is in the address (elements/distance.js); otherwise unset and nothing changes
 export const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
-  uniforms: { t: { value: null }, td: { value: null }, res: { value: new T.Vector2() }, inv: { value: new T.Matrix4() }, eye: { value: new T.Vector3() }, night: { value: NIGHT ? 1 : 0 }, f: { value: 0 }, lost: { value: num('lost', NN || GR ? 1e5 : 105) }, grOn: { value: GR }, gpx: { value: 2 }, gsoft: { value: num('gsoft', .05) }, gcomp: { value: num('gcomp', .62) }, bn: { value: null }, moonD: { value: new T.Vector3(0, 1, 0) }, moonR: { value: 0 }, skyA: { value: new T.Vector4(.07, num('cloud', .6), VIEWER ? 1 : 0, 0) }, /* skyA.z: the object viewer shows a thing alone, with no sky or far land behind it */ pxa: SU.pxa, pxs: SU.pxs, bnT: SU.bnT, bnZt: SU.bnZt, ect: SU.ect, sgP: SU.sgP, sgQ: SU.sgQ, sgOn: SU.sgOn, lineOn: { value: num('line', GR ? 0 : 1) }, lw: { value: new T.Vector2(...[[1.25, 1], [1.7, .35], [.8, .5], [1.25, 1]][LOOK]) }, grey: { value: num('grey', LOOK === 3 || PICK ? 1 : 0) }, dbg: { value: num('dbg', 0) }, halo: { value: DOTS && !NN && !GR ? num('halo', 2.1) : num('halo', 0) }, farG: { value: NN && MOONI && !GR ? 1 : 0 } },
+  uniforms: { sunV: { value: SUN.clone() }, tm: { value: 0 }, /* sunV: the real sun, tm: seconds since load (?ctime in a still), for the sky (elements/distance.js: the ranges' light, the clouds' drift) */ t: { value: null }, td: { value: null }, res: { value: new T.Vector2() }, inv: { value: new T.Matrix4() }, eye: { value: new T.Vector3() }, night: { value: NIGHT ? 1 : 0 }, f: { value: 0 }, lost: { value: num('lost', NN || GR ? 1e5 : 105) }, grOn: { value: GR }, gpx: { value: 2 }, gsoft: { value: num('gsoft', .05) }, gcomp: { value: num('gcomp', .62) }, bn: { value: null }, moonD: { value: new T.Vector3(0, 1, 0) }, moonR: { value: 0 }, skyA: { value: new T.Vector4(.07, num('cloud', .6), VIEWER ? 1 : 0, 0) }, /* skyA.z: the object viewer shows a thing alone, with no sky or far land behind it */ pxa: SU.pxa, pxs: SU.pxs, bnT: SU.bnT, bnZt: SU.bnZt, ect: SU.ect, sgP: SU.sgP, sgQ: SU.sgQ, sgOn: SU.sgOn, lineOn: { value: num('line', GR ? 0 : 1) }, lw: { value: new T.Vector2(...[[1.25, 1], [1.7, .35], [.8, .5], [1.25, 1]][LOOK]) }, grey: { value: num('grey', LOOK === 3 || PICK ? 1 : 0) }, dbg: { value: num('dbg', 0) }, halo: { value: DOTS && !NN && !GR ? num('halo', 2.1) : num('halo', 0) }, farG: { value: NN && MOONI && !GR ? 1 : 0 } },
   vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader: `
-  precision highp float;varying vec2 v;uniform sampler2D t,td;uniform vec2 res;uniform mat4 inv;uniform vec3 eye;uniform float night,f,lost,pxa,pxs,lineOn,grey,dbg,halo,farG,grOn,gpx,gsoft,gcomp,moonR;uniform vec2 lw;uniform sampler2D bn,bnT,bnZt,ect;uniform vec3 moonD;uniform vec4 skyA,sgP,sgQ;uniform float sgOn;
+  precision highp float;varying vec2 v;uniform sampler2D t,td;uniform vec2 res;uniform mat4 inv;uniform vec3 eye;uniform float night,f,lost,pxa,pxs,lineOn,grey,dbg,halo,farG,grOn,gpx,gsoft,gcomp,moonR;uniform vec2 lw;uniform sampler2D bn,bnT,bnZt,ect;uniform vec3 moonD;uniform vec4 skyA,sgP,sgQ;uniform float sgOn;uniform vec3 sunV;uniform float tm;
   // ---- THE PRINTER (owner.md 46): every tone becomes fine grain here, and nowhere else. The grain is the PAPER's: it is fixed to the screen, about half a point across, with no rows and no pattern
   // (a blue noise: every grain keeps its distance from the next), so there is nothing to beat against the phone's pixels and nothing to shimmer: when you stand still not one grain moves, and when you move the tones slide under it.
   float grainInk(float t){if(t<=.012)return 0.;if(t>=.988)return 1.;float n=.03+.94*texture2D(bn,gl_FragCoord.xy/(gpx*128.)).r;t=mix(.5+(t-.5)*gcomp,t,pow(abs(2.*t-1.),3.));return smoothstep(n-gsoft,n+gsoft,t);}   // (gcomp: the pattern is read between its points, which crowds its values toward the middle; the tone is squeezed the same way first, so a 40% tone prints 40% ink)
@@ -59,6 +59,7 @@ ${SKY}
     if(dbg>.5)gl_FragColor=dbg<1.5?vec4(vec3(c.r),1.):dbg<2.5?vec4(vec3(c.g),1.):dbg<3.5?vec4(vec3(c.b),1.):vec4(vec3(fract(zl(d))),1.);}` }));
 // the grain's pattern, a blue noise 128 points square, is made in core/look.js (BNZ): the screen grain (#…-screen) reads it here as it always did
 quad.material.uniforms.bn.value = SU.bnT.value;
+quad.onBeforeRender = () => { quad.material.uniforms.tm.value = STILL ? num('ctime', 0) : performance.now() / 1000; };   // the clouds drift (elements/distance.js); a still holds one moment
 if (GR && MOONI) { const u = quad.material.uniforms, l = .62 * (MOONI / Math.PI * Math.max(MOON.y, 0) + .01); u.moonD.value.copy(MOON); u.moonR.value = num('moonsize', 13) / 2 * RAD; u.skyA.value.x = SU.nightB.value.x + (SU.nightT.value.x - SU.nightB.value.x) * Math.pow(1 - Math.min(1, l / SU.nightB.value.z), SU.nightB.value.w); }   // the far desert floor at night: the tone of open moonlit ground
 { const u = quad.material.uniforms; u.skyA.value.w = GR && !SG ? 1 : 0; if (GR && !SG && !NIGHT) u.skyA.value.x = num('farday', .22); }   // the day with no blinding highlights (owner.md 49): the sky and the far desert floor carry a tone
 export const ps = new T.Scene(), pc = new T.Camera(); ps.add(quad); export let rt, DPX = 1;
