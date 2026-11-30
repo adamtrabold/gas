@@ -544,6 +544,13 @@ Pictures (inspo 38–40): the film company's title card in black and white — a
 
 (Of the three A-shape takes he likes the first best — the roof point carried down past the corner to the ground. He wants the angled shape moved back so it looks like it cuts through the building, "instead of the canopy". Not yet clear whether the canopy goes away or the shape simply stops lining up with it.)
 
+## 69. The building: where the angled shape goes (verbatim)
+
+Asked whether the canopy goes away or stays:
+"Right now it cuts through the canopy I want it back further visually cutting the building. The foot should connect to the back corner of the building instead of the ground."
+
+(The canopy stays. The angled shape moves back so it cuts through the building, not the canopy. Its foot lands on the back corner of the building, not on the ground.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
