@@ -315,7 +315,7 @@ function weather(x0, u0, x1, u1, seed, n = 8) {
 const pipe = (x, u0, u1, w = .12) => rect(x - w, u0, x + w, u1, `fill="${T.pipe}"`) + rect(x - w, u0, x - w * .3, u1, `fill="${T.pipeLit}"`);
 const conduit = pts => `<path d="${pathOf(pts)}" fill="none" stroke="${NIGHT_ON ? '#222' : '#444'}" stroke-width="2.4"/>`;
 // glow on a face from its own neon (night only)
-const faceGlow = (pts, k = .22) => NIGHT_ON ? poly(pts, `fill="#fff" opacity="${k}" filter="url(#blur2)"`) : '';
+const faceGlow = (pts, k = .22) => (k *= .6, 0) || NIGHT_ON ? poly(pts, `fill="#fff" opacity="${k}" filter="url(#blur2)"`) : '';
 // neon on standoffs: lit (or glass by day), clips along it, and a blacked-out return where the tube jumps
 function tubeOn(list, o = {}) {
   const { gl = SLAB, dead = [], flick = -1, paint = true, bg } = o; let s = '';
@@ -325,8 +325,8 @@ function tubeOn(list, o = {}) {
     // its shadow on the face: the tube stands off
     s += `<g transform="translate(3,3)">` + tube(L.ch, tr, { gl, outer: 1.2, inner: 0, col: '#0a0a0a', bg: '#0a0a0a' }) + `</g>`;
     if (!NIGHT_ON) { s += tube(L.ch, tr, { gl, outer: 1.5, inner: .5, col: '#7a7a7a', bg: o.paintCol || T.paint }); }
-    else if (dead.includes(i)) s += tube(L.ch, tr, { gl, outer: 1.5, inner: .5, col: '#4e4e4e', bg: o.paintCol || T.paint });
-    else { s += `<g opacity="${i === flick ? .35 : .75}">` + tube(L.ch, tr, { gl, outer: 6, inner: 0, col: '#fff', bg: '#fff', extra: 'filter="url(#blur)"' }) + `</g>` + tube(L.ch, tr, { gl, outer: 1.8, inner: .6, col: '#fff', bg: o.paintCol || T.paint, dash: i === flick ? '3 2.6' : null }); }
+    else if (dead.includes(i)) s += tube(L.ch, tr, { gl, outer: 1.4, inner: .5, col: '#333', bg: o.paintCol || T.paint });
+    else { s += `<g opacity="${i === flick ? .3 : .5}">` + tube(L.ch, tr, { gl, outer: 5, inner: 0, col: '#fff', bg: '#fff', extra: 'filter="url(#blur)"' }) + `</g>` + tube(L.ch, tr, { gl, outer: 1.8, inner: .6, col: '#fff', bg: o.paintCol || T.paint, dash: i === flick ? '3 2.6' : null }); }
     if (i < list.length - 1) { const n = list[i + 1]; s += `<path d="M${P(L.cx + L.w * .45, L.top - L.h)} Q${P((L.cx + n.cx) / 2, L.top - L.h - .12)} ${P(n.cx - n.w * .5, n.top - n.h * .1)}" fill="none" stroke="#111" stroke-width="2.2"/>`; }
   });
   return s;
@@ -429,7 +429,7 @@ function st2() {
   s += tubeOn(rowOf(NAME, .15, 6.2, .58, 1.15, .2), { flick: 5 });
   pan.forEach(([x, u]) => s += bolt(x + (x < 0 ? .2 : -.2), u + (u < 5 ? .18 : -.2)));
   // the arrow down the panel's right side, hooking under
-  s += bulbArrow([[3.95, 9.4], [3.6, 4.25], [2.7, 3.4]], .42, .55, .3, 15);
+  s += bulbArrow([[3.45, 9.6], [3.2, 4.25], [2.4, 3.4]], .42, .55, .3, 15);
   return s + personX(-3.2);
 }
 
@@ -455,7 +455,7 @@ function st3(adamDead = [1, 2, 3]) {
   s += plasticBox(-1.6, 7.25, 1.6, 8.55, .34, { deadLamp: 2, seed: 9 });
   s += starburst(0, 9.75, .9, 27);
   // the arrow off the cabinet's end, down to the lot
-  s += bulbArrow([[3.0, 4.55], [3.65, 3.6], [3.65, 2.3]], .4, .5, .3, 19);
+  s += bulbArrow([[2.8, 4.55], [3.3, 3.6], [3.3, 2.3]], .4, .5, .3, 19);
   s += conduit([[-.2, 7.25], [-.2, 6.75]]) + conduit([[1.4, 4.7], [1.9, .25]]);
   return s + personX(-3.6);
 }
@@ -477,7 +477,7 @@ function st4() {
   s += extrude(top, .36, T.face, T.side) + weather(-2.5, 8.4, 3.4, 10.5, 37, 10) + faceGlow(top, .12);
   const arr = [[3.0, 10.0], [-.6, 9.5], [-1.3, 8.95], [-.7, 9.0], [-1.6, 8.6], [-1.2, 9.25]];
   s += NIGHT_ON ? neon([[2.9, 9.6], [-.9, 9.2]], { w: 1.6, dbl: true }) + neon([[-.5, 9.75], [-1.3, 9.2], [-.6, 8.75]], { w: 1.6, dbl: true }) : `<path d="M${P(2.9, 9.6)} L${P(-.9, 9.2)} M${P(-.5, 9.75)} L${P(-1.3, 9.2)} L${P(-.6, 8.75)}" fill="none" stroke="#777" stroke-width="2"/>`;
-  s += bulbArrow([[-2.3, 9.0], [-3.6, 8.0], [-3.6, 6.9]], .38, .5, .35, 23);
+  s += bulbArrow([[-2.2, 9.0], [-3.25, 8.1], [-3.25, 7.0]], .38, .5, .35, 23);
   return s + personX(3.4);
 }
 

@@ -1,6 +1,20 @@
 # Building riffs: sources and notes (team file)
 
-## Round two: three quiet riffs (after owner.md §55, "Buildings are doing too much now")
+## Round three: number two set right, and four solid triangles (after owner.md §56)
+
+- **Files:** `base.svg/.png` (front, side, plan, ceiling cut) and `tri-1..4.svg/.png` (front and a three-quarter sketch from the front right), drawn by `tri.js` with the kit in `riffs.js`. Front and side views are at 33 px a metre; the plan and ceiling cut at half that. The three-quarter sketch is an oblique (x + 0.55 d, z + 0.12 d), not to scale. Round two moved to `round-2.md`.
+- **Why quiet riff 2 was not "proportionally sound" (our reading):** (1) the canopy sat over the bay doors, where no station puts its pumps; the Richfield (inspo 01) and the box-with-bays type put the canopy in front of the office. (2) The tops of things sat at three heights: bay door 3.0, windows 2.6, door 2.25. (3) The posts were 0.18 m on an 8.4 m span, with a 0.6 m roof edge on a 20 m front. (4) The box was 20 x 3.8 m, about 5 to 1, long and low with nothing to break it.
+- **What changed:** the box is 18 x 8 m (the west end comes in 2 m; the aisle opening and the door at x 0 are unchanged). Wall 3.5 m plus a 0.9 m roof edge band with two stripes, 4.4 m in all (was 3.8). Two bays with 3 x 3 m doors; office x -2.6..7. One head line at 3.0 m for bay doors, windows and the door's transom, and a transom bar at 2.25 m lined up with the door head. Sills 0.6 m; the corner glass on the east wall runs n 17..20. The canopy is x -2..7, n 9..16 (as wide as the office, 7 m deep), at the roof's height with the same band. Posts are 0.32 m with ring collars and a plinth, at x -1.3 and 6.3. Pumps at x 2.0 and 3.8 under it. Lamps carry over (dead, on, gone). The ceiling is open steel joists inside and out, as in quiet riff 2.
+- **Arrival view:** the canopy and pumps move from the west end (x -11.6..-2.2) to the office at the east end. That is the biggest change to the walked place. `lights.md` and `canopy.js` would follow if he says yes.
+- **The triangles (all solid, all at the right end, apex 7–8 m, about 1.7 times the building):**
+  1 Raked blade: a solid plane from the roof edge at x 3 to a point at x 8.9, about 7 m high, over the canopy's right front corner (DKNG poster, inspo 30; the diner's raked planes, inspo 12).
+  2 Roof fin: a solid triangle in the line of the east wall, its base on the roof from the back to over the canopy, rising to 7.8 m. End-on from the road, side-on from along it (Bob's sign rising from the roof, inspo 12).
+  3 Angled panel: a blank dark panel, wider at the top, on one slanted post just off the east end (Desert Hills, inspo 25). Blank, because his name goes on the sign only. It may read as a second sign, so it competes with the sign.
+  4 Wedge pylon: the right front post becomes a solid wedge standing on its point, wider at the top, to about 7.4 m (the rusted motel's tapered post, inspo 33). It also competes with the sign pole.
+- **Sources:** proportions are by eye against inspo 01 and our reconstruction of the box with bays (`../interior/plans.js`, plan C, 17 x 8.5 m). No new outside sources this round. The Phillips 66 batwing and Googie dates are in the round-one notes below.
+
+## Round two: three quiet riffs (after owner.md §55)
+
 
 - **Files:** `quiet-1..3.svg/.png`, drawn by `quiet.js` (uses the kit in `riffs.js`; 34 px a metre so the front view is bigger). Render: `node quiet.js && NODE_PATH=/opt/node-tools/node_modules node render.js`. His page is `options.md`; round one moved to `round-1.md`.
 - **Rules followed (coordinator's brief):** start from the standing box and the Richfield. One gesture per riff. No added materials. Height as now, except riff 3's corner. Pumps and canopy where they stand. More glass from bigger office windows. Simplest canopy join. The ceiling gets its character from one thing. The triangle is in one riff only.
