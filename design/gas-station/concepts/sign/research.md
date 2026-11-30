@@ -54,22 +54,21 @@ He saw round one (`round-1.md`, `sign-a/b/c-*`) and asked for "more unique and c
 
 ---
 
-## Round three: six riffs with chance in them (after owner.md §54)
+## Round three: five riffs with chance in them (after owner.md §54)
 
-His words: "let's keep pushing the creativity and bring some of the randomness principles even but also trying Adam Trabold" (the typo "hang" was confirmed as "bring"). Round two moved to `round-2.md`. The drawings are `riff3-1..6.svg/.png`, made by `riff3.js` (helpers from `riff.js`) and rendered with `node shoot.js riff3`. Each is one lit drawing plus a strip of four states, looked at at phone width. All are PROPOSED.
+His words: "let's keep pushing the creativity and bring some of the randomness principles even but also trying Adam Trabold" (the typo "hang" was confirmed as "bring"). Round two moved to `round-2.md`. The drawings are `riff3-1..5.svg/.png`, made by `riff3.js` (helpers from `riff.js`) and rendered with `node shoot.js riff3`. Each is one lit drawing plus a strip of four states, looked at at phone width. All are PROPOSED.
 
 | Riff | Random | Fixed | The full name, two voices | Traced to |
 |---|---|---|---|---|
 | 1 Never whole the same way twice | Which letters are dark: a fresh draw each night (and per visit) | Never the T; never two dark side by side in TRABOLD; ADAM may be mostly dark; the arrow always runs | Adam in script on a small panel above; TRABOLD in square-footed capitals, one letter to a box, each box different | The tall MOTEL sign (one letter a box); the liquor-store and decades pieces (mismatched); the DKNG poster's leaning mast; his "some of the letters could flicker" |
 | 2 Static in the bulbs | Which bulbs are lit, moment to moment, like radio static; all flash when the pirate tower's random bolt fires (§53) | TRABOLD in neon, always steady | ADAM spelled in bulbs; TRABOLD in neon | The green lounge's bulb field; the 1963 arrow through a sign; §53's random bolts |
 | 3 Turns in the wind | The wind (the same wind that moves the brush and the clouds): where the arrow points, how far the board swings | The name; it is all lit | Adam in script on a hanging board (a later add-on); TRABOLD in standoff tube over painted capitals on a pinched panel | The liquor-store's pinched panel and bracket sign; §52 randomised clouds |
-| 4 A flasher that has lost its order | Which piece lights when; each piece on its own timer, as if the flasher drum broke | What each piece looks like when it lights | Adam in script on a round disc; TRABOLD on tiles | The liquor-store model (starburst, tiles); the pink motel's curb island; motor flashers (fact 4) |
-| 5 Painted letters under lamps | Which of the seven lamps work tonight | Adam in neon, always on; the arrow runs | A small word and a huge one: Adam small in neon script; TRABOLD huge, painted, lit by lamps (real lights in the scene) | The hat sign's painted letters; billboard gooseneck lamps (period practice, unsourced); Desert Hills' stone and slanted top |
-| 6 The real moon | When the shooting star fires | The name; the moon's shape follows tonight's real moon (not random, real) | Adam in script over TRABOLD in block on an angled panel | His moon (§32: "could also be cool to match real moon cycle"); the pink motel's angled panel; round two's moon, taken further |
+| 4 Painted letters under lamps | Which of the seven lamps work tonight | Adam in neon, always on; the arrow runs | A small word and a huge one: Adam small in neon script; TRABOLD huge, painted, lit by lamps (real lights in the scene) | The hat sign's painted letters; billboard gooseneck lamps (period practice, unsourced); Desert Hills' stone and slanted top |
+| 5 The real moon | When the shooting star fires | The name; the moon's shape follows tonight's real moon (not random, real) | Adam in script over TRABOLD in block on an angled panel | His moon (§32: "could also be cool to match real moon cycle"); the pink motel's angled panel; round two's moon, taken further |
 
-**How the name reads half dark** is shown in each strip: riff 1's four nights, riff 4's lone arrow, riff 5's "one left".
+**How the name reads half dark** is shown in each strip: riff 1's four nights, riff 4's "one left".
 
-**Kept from round two:** the moon (now real-phase), and the tiles and starburst of the decades sign (now with no fixed order). Everything else is new. The swept wing, globe and marquee are not carried on.
+**Kept from round two:** the moon (now real-phase). Everything else is new. **Cut after the director's check (`judge.md`):** "A flasher that has lost its order" (too many pieces on timers, mostly dark in its own picture; its idea lives on in riffs 1 and 4). The swept wing, globe and marquee are not carried on.
 
 **What the letters can spell when some go out** (letters dropped, the order kept). From ADAM TRABOLD: ADAM, BOLD, OLD, TOLD, MOLD, DATA, DAD, MAD, DAM, TAB, AD, AM, AT. MAD, DAD and DAM are gags. "ADAM TOLD" and "TOLD" are coy. "OLD" is the only quiet, true one (an abandoned station), but a sign spelling it on purpose is a wink. **Dropped:** no riff spells a word on purpose. Riff 1's rules (never the T, never two dark side by side) keep the name from collapsing into any of these.
 

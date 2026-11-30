@@ -4,7 +4,7 @@
 ## Latest
 
 - Three quieter building riffs: the box that stands, with one change each. See "options", then "the building".
-- Sign riffs from round two are still under "options", then "the sign". A third round, with chance as the idea and your full name, is nearly ready.
+- Sign riffs, round three: chance as the idea of each sign, and "Adam Trabold" in two voices. Each has a strip of four states showing how it changes. See "options", then "the sign".
 - In progress: mountains all round as the station's distance, with moving clouds, wind in the brush and a tumbleweed; the radio tower out back.
 
 ## One thing to answer
