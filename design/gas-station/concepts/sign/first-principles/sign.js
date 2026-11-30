@@ -77,9 +77,9 @@ function make(o) {
   let s = '';
   const defs = `<defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.sky0}"/><stop offset="1" stop-color="${C.sky1}"/></linearGradient>
-  <filter id="g1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(S * 0.12).toFixed(2)}"/></filter>
-  <filter id="g2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(S * 0.38).toFixed(2)}"/></filter>
-  <filter id="g3" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${(S * 1.3).toFixed(2)}"/></filter>
+  <filter id="g1" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="${(S * 0.12).toFixed(2)}"/></filter>
+  <filter id="g2" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="${(S * 0.38).toFixed(2)}"/></filter>
+  <filter id="g3" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="${(S * 1.3).toFixed(2)}"/></filter>
   <filter id="grain" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency="1.35" numOctaves="2" seed="7" stitchTiles="stitch"/>
     <feColorMatrix type="matrix" values="0 0 0 0 ${night ? 1 : 0}  0 0 0 0 ${night ? 1 : 0}  0 0 0 0 ${night ? 1 : 0}  ${night ? '0 0 0 1.6 -0.78' : '0 0 0 1.9 -0.86'}"/>
@@ -199,7 +199,7 @@ function make(o) {
   const paintCaps = (col, dx, dy, w) => capsLetters.map(L => `<g transform="${capsTr(L.dx)}"><path d="${CAPS[L.ch]}" transform="translate(${dx},${dy})" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="square" stroke-linejoin="miter"/></g>`).join('');
   s += `<g clip-path="url(#cabClip)">`;
   s += `<g transform="${scriptTr}">${paintScript(C.paintSh, 0.55, 0.55)}${paintScript(C.paint, 0, 0)}</g>`;
-  if (o.adam) s += paintCaps(C.paintSh, 1.1, 1.1, 3.3) + paintCaps(C.paint, 0, 0, 3.3);
+  if (o.adam) s += paintCaps(C.paintSh, 1.0, 1.0, 2.9) + paintCaps(C.paint, 0, 0, 2.9);
   s += `</g>`;
   // tube: by day, glass over the paint with stand-offs; by night, light
   const tubeW = 0.42; // script units (about 1.2 in at this scale: a 12 mm tube reads as a thin bright line)
@@ -230,7 +230,7 @@ function make(o) {
   s += `<rect x="${px(bx.x0)}" y="${py(bx.u1)}" width="${(bx.x1 - bx.x0) * S}" height="${(bx.u1 - bx.u0) * S}" rx="${0.9 * S}" fill="${night ? '#151515' : '#d9d5cc'}" stroke="${night ? '#222' : '#2a2926'}" stroke-width="${0.16 * S}"/>`;
   if (night) {
     s += `<rect x="${px(bx.x0 + .3)}" y="${py(bx.u1 - .3)}" width="${(bx.x1 - bx.x0 - .6) * S}" height="${(bx.u1 - bx.u0 - .6) * S}" rx="${0.7 * S}" fill="#fff" opacity=".12" filter="url(#g3)"/>`;
-    s += `<rect x="${px(bx.x0 + .3)}" y="${py(bx.u1 - .3)}" width="${(bx.x1 - bx.x0 - .6) * S}" height="${(bx.u1 - bx.u0 - .6) * S}" rx="${0.7 * S}" fill="#7c7c7c"/>`;
+    s += `<rect x="${px(bx.x0 + .3)}" y="${py(bx.u1 - .3)}" width="${(bx.x1 - bx.x0 - .6) * S}" height="${(bx.u1 - bx.u0 - .6) * S}" rx="${0.7 * S}" fill="#686868"/>`;
     for (const x of [-2.2, 0, 2.2]) s += `<rect x="${px(x - .18)}" y="${py(bx.u1 - .45)}" width="${.36 * S}" height="${(bx.u1 - bx.u0 - .9) * S}" fill="#cfcfcf" filter="url(#g1)"/>`;
   } else {
     s += `<rect x="${px(bx.x0 + .3)}" y="${py(bx.u1 - .3)}" width="${(bx.x1 - bx.x0 - .6) * S}" height="${(bx.u1 - bx.u0 - .6) * S}" rx="${0.7 * S}" fill="#f1eee7"/>`;
@@ -289,11 +289,11 @@ function side(ox, P0, S, py) {
 }
 
 // ---------- dimension line ----------
-function dimV(x, u0, u1, label, px, py, side = 1) {
+function dimV(x, u0, u1, label, px, py, side = 1, lu = null) {
   const X = px(x);
   return `<g stroke="#6b6760" stroke-width=".8"><line x1="${X}" y1="${py(u0)}" x2="${X}" y2="${py(u1)}"/>` +
     `<line x1="${X - 3}" y1="${py(u0)}" x2="${X + 3}" y2="${py(u0)}"/><line x1="${X - 3}" y1="${py(u1)}" x2="${X + 3}" y2="${py(u1)}"/></g>` +
-    `<text x="${X + side * 5}" y="${(py(u0) + py(u1)) / 2 + 3}" class="d" text-anchor="${side > 0 ? 'start' : 'end'}">${label}</text>`;
+    `<text x="${X + side * 5}" y="${lu != null ? py(lu) : (py(u0) + py(u1)) / 2 + 3}" class="d" text-anchor="${side > 0 ? 'start' : 'end'}">${label}</text>`;
 }
 
 function page(o) {
@@ -304,7 +304,7 @@ function page(o) {
   if (!o.night) {
     extra += side(o.sideX, null, o.S, py);
     extra += `<text x="${o.sideX}" y="${py(-8) + 16}" class="n" text-anchor="middle">side</text>`;
-    extra += dimV(-11.6, 0, 24.6, "24'-7\"", px, py, -1);
+    extra += dimV(-11.6, 0, 24.6, "24'-7\" overall", px, py, 1, 23.2);
     extra += dimV(4.3, 0, 11.6, "11'-7\" clear", px, py, 1);
     extra += `<g stroke="#6b6760" stroke-width=".8"><line x1="${px(-10.2)}" y1="${py(20.5)}" x2="${px(9.2)}" y2="${py(20.5)}"/><line x1="${px(-10.2)}" y1="${py(20.2)}" x2="${px(-10.2)}" y2="${py(20.8)}"/><line x1="${px(9.2)}" y1="${py(20.2)}" x2="${px(9.2)}" y2="${py(20.8)}"/></g><text x="${px(-7.5)}" y="${py(20.5) - 4}" class="d">19'-5"</text>`;
   }
@@ -316,7 +316,7 @@ function page(o) {
 }
 
 const common = { S: 16, X0: 214, GY: 500, H: 700, person: -8.4, pump: 9.9, sideX: 560, cut: true };
-const nightCommon = { S: 20.5, X0: 216, GY: 700, H: 860, person: -7.8, pump: 9.6, cut: false };
+const nightCommon = { S: 20.5, X0: 216, GY: 650, H: 720, person: -7.8, pump: 9.6, cut: false };
 const sets = [
   ['sign-day', { ...common, night: false, adam: true, title: 'Adam Trabold, by day', sub: 'Front, and side at right. Tubes off.', notes: ['A person (5\'-9") and the pump for size.'] }],
   ['sign-night', { ...nightCommon, night: true, adam: true, stutter: null, chase: 1, title: 'Adam Trabold, at night', sub: 'The bulbs run down the arrow toward the drive.', notes: [] }],
