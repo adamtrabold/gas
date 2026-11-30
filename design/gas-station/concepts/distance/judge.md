@@ -165,3 +165,29 @@ Re-shot stills, at true size with crops: `clouds2-arrive-day-s1/3/5/9/13`, `-arr
 Re-shoot the same set, plus `later-day-s3` and `-s13`. If it passes, the stills for his page will be day arrival, one night arrival, and one later-day still. I'll choose them then.
 
 **Placing (private):** arrival by day 7 (down from 8: cartoon read), night 8.5, looking up by day 6.5.
+
+### Clouds, sixth look: tall banks (2026-11-30)
+
+Third re-shoot, every still at true size: `clouds2-arrive-day-s1/3/5/9/13`, `-arrive-night-s1/3/5/9/13`, `-up-day-s3/s9`, `-up-night-s3/s9`, `-later-day-s3/s13`, `-compare-day`.
+
+**Verdict: pass with named fixes. The dimension is there now. One shape fault stands between this and the owner, so I take a short look at the re-shoot before it goes.**
+
+**Checked and true:**
+- Every frame has a tall bank, two or three tiers, the RKO pile in our hand. For the first time the clouds in the arrival view have real volume.
+- The shade is the underside and lee side of each dome, inside the outline. No strip, no plank, no icon outline.
+- No bases stacking. At least two banks in every frame, including `later-day-s3` and `-s13`.
+- Small banks partly behind the ranges add depth. I count that as a gain.
+- Night unchanged, measured: sky top 98.7 %, frame 84.4–84.5 % on all five seeds (84.8 approved). `arrive-night-s1` is the best night frame in six looks: a moonlit peak, quiet.
+
+**Fixes:**
+1. **Perfect-circle crowns.** The top of each big pile is a single round ball sitting on the stack. It reads as a head, a snowman or soft-serve: `arrive-day-s3`, `-s13` and `-s9`, and `up-day-s9` (a ball-topped lump). At night it becomes a ghostly sitting figure with a head (`arrive-night-s3`, `-s13`). That is "funny" again, and the owner would see it before he saw dimension. Build the crown and the side domes from clusters of smaller, overlapping lobes of unequal size, so no single dome reads as a full circle, and keep the crown wider than its height. The RKO tops are cauliflower, not balls.
+2. **Same pile on every seed.** The designer says so too. It also fails "randomized". Vary the lean direction and the crown position, sometimes give two crowns, sometimes make the bank broad rather than tall. At most one tall pile per frame.
+3. **Edge marks.** `up-day-s9`: a dark sliver at the left frame edge (a bank's shade side with no white). `up-day-s3`: the shaded bite in a bank's side. Cull both.
+
+Keep everything else as it is.
+
+**Second look:** short, at `arrive-day-s3`, `-s13`, `arrive-night-s3`, `-s13` and `up-day-s9` only. If no crown reads as a head or a ball, it goes to him.
+
+**Page stills (after the fixes):** day arrival `clouds2-arrive-day-s1`, night arrival `clouds2-arrive-night-s1`, later `clouds2-later-day-s3`. The question: "Do the clouds have enough dimension now?"
+
+**Placing (private):** arrival by day 8.5 (9 once the crowns are lobed), night 9, looking up 8.

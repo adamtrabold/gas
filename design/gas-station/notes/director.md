@@ -274,3 +274,10 @@ Read these before judging anything.
 - **Verdict: reject this version; flat stays default; I look again.** The four fixes were made literally (no base past domes, no stripes, no flecks, night 84.5 % unchanged), but the banks became the ☁ icon: round puffs on a flat bottom, round end knobs, an offset drop-shadow line, mostly one tier. Worse dimension than the round before, and a cartoon read.
 - **Fixes:** restore two-to-three-tier height (last round's s5/s9 stacks); lopsided, tapering ends, no symmetric or repeated profile; dark tone inside the outline, never an offset strip; never one lone bank at a slot handover.
 - **Calibration:** a fix aimed at one defect can delete the asked-for quality. Re-check the owner's sentence ("dimension") on every re-shoot, not only my fix list. Three tells for clip-art clouds: flat bottom with round end knobs, symmetry, an offset dark line under.
+
+## Clouds, sixth look, 2026-11-30 ("Clouds, sixth look" in `concepts/distance/judge.md`)
+
+- **Verdict: pass with named fixes; short second look on five stills, then to him.** Tall piled banks with the shade inside the outline: the dimension he asked for. Night unchanged (84.5 %); `arrive-night-s1` is the best night yet.
+- **Fixes:** crowns made of clusters of unequal lobes, not one round ball (head, snowman, soft-serve by day; a ghostly figure at night); vary the pile across seeds; cull the edge sliver (`up-day-s9`) and the bite (`up-day-s3`).
+- **Page stills:** `arrive-day-s1`, `arrive-night-s1`, `later-day-s3`.
+- **Calibration:** the cloud's whole history has been a hunt for the "funny" read: saucer, lozenge, torn paper, icon, now head. Before anything else, scan every bank for one recognisable object. Perfect circles are the tell.
