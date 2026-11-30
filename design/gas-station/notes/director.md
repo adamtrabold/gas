@@ -180,3 +180,10 @@ Read these before judging anything.
 - **Changes:** (1) all six use the same thin block sans for the name, while his four new pictures get their character from lettering (script, tiles, script over block), so re-letter at least three; (2) drop the rocket as cartoon Googie, tipping into funny and literal alien (its wing-arrow can move onto another riff).
 - **Not blocking:** the pump globe makes the sign about gas; "Added to over the decades" wants a day drawing later; a painted picture and a pinched panel are missing from his pictures, and the picture must not be added unasked.
 - **Calibration:** when he says "more unique", look first at what carries character in his pictures (here, lettering and wear), not only at the silhouette.
+
+## Building riffs, 2026-11-30 (`concepts/building/judge.md`)
+
+- **Verdict: no, not yet; two small changes, then send without another look.** Four genuinely different roof ideas, each answering all five wishes with the angled form on the right. A fair spread from Route 66 with one Googie gesture (riff 1) to near-showpiece (riffs 2 and 3). The ceilings come from real lights. The page is short with a mixing question. Readable on a phone with a pinch.
+- **Changes:** (1) remove "HIS NAME" from the office glass in riff 1 (his name goes on the sign only); (2) one line on the page saying the pumps and canopy move and some roofs get taller in all four.
+- The black tile and porthole door are sourced to his bar miniature, and the aisle exists in the build. Both are fine.
+- **Calibration:** his own pictures can carry things his rules forbid (the name on the Richfield glass). The rule wins.

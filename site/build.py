@@ -8,7 +8,7 @@ how the place works (owner.md 37), plus option pages for him to choose between: 
   try           the hosted prototypes, under the short hand-kept note in site/now.md
   elements      elements.md, then lights.md
   how it works  concepts/05-left-on.md, concepts/controls.md, concepts/00-shared.md, sound.md, architecture.md
-  options       concepts/interior/options.md, concepts/distance/options.md, concepts/sign/options.md (each one only if it exists)
+  options       concepts/interior/options.md, concepts/distance/options.md, concepts/sign/options.md, concepts/building/options.md, concepts/tower/options.md (each one only if it exists)
 It renders those markdown records to HTML, copies the prototypes (the station's page and its modules: core/, elements/) with their
 three.js import path fixed (behaviour untouched), and writes one index.html with the data embedded and the viewer (app.html) inline.
 Relative URLs only, so it works from a sub-path on GitHub Pages.
@@ -134,7 +134,8 @@ for key, rel, route, tab in PAGES:
 # skipped silently when it doesn't. Only pictures inside that folder, png/svg/jpg, are copied (to options/<key>/); the URL is
 # rewritten to that relative path. Anything else (another folder, inspo/, a missing file, a web address) shows its words only.
 OPTION_PAGES = [("interior", "concepts/interior", "interior plans"), ("distance", "concepts/distance", "the distance"),
-                ("sign", "concepts/sign", "the sign")]
+                ("sign", "concepts/sign", "the sign"),
+                ("building", "concepts/building", "the building"), ("tower", "concepts/tower", "the radio tower")]
 PIC_EXT = (".png", ".svg", ".jpg", ".jpeg")
 options = []
 for key, folder, title in OPTION_PAGES:

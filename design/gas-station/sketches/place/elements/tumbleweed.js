@@ -3,7 +3,7 @@
 // about 70 m upwind of where you stand, passes you a few metres to thirty metres off to one side, rolls and hops a little, and goes on 70 m downwind, then is gone.
 // It never rolls through the station or the canopy (a path that would is not taken). Flat black paint like the scrub, a tangle of twigs you can see through,
 // and it throws a real shadow from the sun or the moon (the shadow is cut out of the same tangle).
-// ?tumble=0 switches it off. In a still it never appears, unless ?tumble=2: then one sits 9 m in front of you, for the record.
+// ?tumble=0 switches it off. In a still it never appears, unless ?tumble=2: then one sits 6 m in front of you, for the record.
 let tw = null, rnd = null, next = 0, cur = null, on = 1;
 export default {
   name: 'tumbleweed',
@@ -12,20 +12,20 @@ export default {
     const { T, scene, paintTex, num, rng } = k; on = num('tumble', 1); if (!on) return;
     const W = globalThis.GAS_WIND || { x: 1, z: 0, seed: 1 }; rnd = rng(9000 + (W.seed % 1000));
     // the tangle: many thin curved twigs inside a circle, denser toward the rim, as a dry tumbleweed is
-    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.strokeStyle = '#000'; g.lineCap = 'round'; const tr = rng(77);
+    const c = document.createElement('canvas'), cs = document.createElement('canvas'); c.width = c.height = cs.width = cs.height = 256; const g = c.getContext('2d'), gs = cs.getContext('2d'); g.strokeStyle = gs.strokeStyle = '#000'; g.lineCap = gs.lineCap = 'round'; const tr = rng(77);   // cs: the same tangle drawn thick, for the shadow only: a twig a centimetre wide is smaller than a texel of the sun's shadow map, so the thin tangle threw almost nothing
     for (let i = 0; i < 150; i++) { const a0 = tr() * 6.283, r0 = 30 + 92 * Math.sqrt(tr()), a1 = a0 + (tr() - .5) * 2.2, r1 = 30 + 92 * Math.sqrt(tr()), am = (a0 + a1) / 2 + (tr() - .5), rm = (r0 + r1) / 2 * (.7 + .5 * tr());
-      g.lineWidth = .8 + 2.2 * tr() * tr(); g.beginPath(); g.moveTo(128 + Math.cos(a0) * r0, 128 + Math.sin(a0) * r0); g.quadraticCurveTo(128 + Math.cos(am) * rm, 128 + Math.sin(am) * rm, 128 + Math.cos(a1) * r1, 128 + Math.sin(a1) * r1); g.stroke(); }
-    const map = paintTex(c);
+      const lw = .8 + 2.2 * tr() * tr(); [[g, lw], [gs, lw * 3 + 9]].forEach(([x, w]) => { x.lineWidth = w; x.beginPath(); x.moveTo(128 + Math.cos(a0) * r0, 128 + Math.sin(a0) * r0); x.quadraticCurveTo(128 + Math.cos(am) * rm, 128 + Math.sin(am) * rm, 128 + Math.cos(a1) * r1, 128 + Math.sin(a1) * r1); x.stroke(); }); }
+    const map = paintTex(c), smap = paintTex(cs);
     // three discs' worth of tangle, crossed on three axes, in one mesh
     const P = [], U = [], I = [], quad = (ax) => { const b = P.length / 3, q = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]; q.forEach(([s, t]) => { const p = ax === 0 ? [0, s, t] : ax === 1 ? [s, 0, t] : [s, t, 0]; P.push(...p); U.push(s + .5, t + .5); }); I.push(b, b + 1, b + 2, b, b + 2, b + 3); };
     [0, 1, 2].forEach(quad); const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); geo.setIndex(I);
     tw = new T.Mesh(geo, new T.MeshBasicMaterial({ color: 0, map, alphaTest: .5, side: T.DoubleSide })); tw.castShadow = true; tw.frustumCulled = false; tw.visible = false;
-    tw.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map, alphaTest: .5, side: T.DoubleSide });
+    tw.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: smap, alphaTest: .5, side: T.DoubleSide });
     scene.add(tw); next = 30 + 90 * rnd();
   },
   frame(k, you) {
     if (!tw) return; const W = globalThis.GAS_WIND || { x: 1, z: 0 }, t = performance.now() / 1000;
-    if (k.STILL) { if (k.num('tumble', 1) === 2) { const fx = -Math.sin(you.heading), fz = -Math.cos(you.heading); tw.scale.setScalar(.9); tw.position.set(you.eye.x + fx * 9, .45, you.eye.z + fz * 9); tw.rotation.set(.4, .7, .2); tw.visible = true; } return; }
+    if (k.STILL) { if (k.num('tumble', 1) === 2) { const fx = -Math.sin(you.heading), fz = -Math.cos(you.heading); tw.scale.setScalar(.9); tw.position.set(you.eye.x + fx * 6, .45, you.eye.z + fz * 6); tw.rotation.set(.4, .7, .2); tw.visible = true; } return; }
     if (!cur) { if (t < next) return;
       // a path: along the wind, passing you to one side; refused if it would cross the station, canopy or slab (x -18..16, n -3.4..29), up to a few tries
       for (let i = 0; i < 6 && !cur; i++) { const off = (rnd() < .5 ? -1 : 1) * (5 + 25 * rnd()), sx = you.eye.x - W.x * 70 - W.z * off, sz = you.eye.z - W.z * 70 + W.x * off; let hit = false;
