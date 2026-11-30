@@ -462,6 +462,13 @@ Then, on the unclear part: "I meant bring some of the... typo" — so it reads "
 
 (The four building riffs are overdone. Pull back.)
 
+## 56. The building: the second quiet riff, and the triangle (verbatim)
+
+Asked whether the quiet building riffs were the right amount —
+"Re building I think I want like number two but more proportionally sound. Also I want a googie triangle explored like I showed in the inspo... it doesn't need glass in the angled jut out"
+
+(Direction: the second quiet riff — the canopy and the roof as one roof carried on — but with better proportions. And a Googie triangle explored, as in the pictures he sent; the angled jut-out does not need glass in it. "Number two" is taken to mean the second of the three quiet riffs, the ones on the page when he answered.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
