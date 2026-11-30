@@ -551,6 +551,12 @@ Asked whether the canopy goes away or stays:
 
 (The canopy stays. The angled shape moves back so it cuts through the building, not the canopy. Its foot lands on the back corner of the building, not on the ground.)
 
+## 70. Buttons, not typing in the address (verbatim)
+
+"Instead of making me type things into the url just put buttons on the page like the others"
+
+(Choosing between options happens with buttons on the page, like the existing ones at the bottom, never by typing words into the address.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

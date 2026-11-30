@@ -56,18 +56,18 @@ const beam = (p, q, w = .4, id = 2) => ({ t: 'beam', p, q, w, fill: 'k', id });
 const TAKES = [];
 // b-1: the foot on the back corner of the roof (his words read literally: on the building, off the ground)
 TAKES.push({ file: 'b-1.svg', title: 'Take one, moved back', sub: ['It cuts into the roof behind the canopy, passes the', 'right end, and lands on the back corner of the roof.'],
-  build(sc) { sc.S.push(plate([[0.6, 16.6, ZB + .5], [9.8, 20.4, 7.6], [B.x1 + .15, B.n1 + .15, ZT]], .35)); },
+  build(sc) { sc.S.push(plate([[0.6, 16.6, ZB + .5], [9.8, 20.4, 7.6], [B.x1 - .05, B.n1 - .05, ZT - .05]], .35)); },
   base: {},
   stands: 'a steel frame clad in metal and rendered like the walls, its base let into the roof and its foot fixed to the back corner of the roof, over the corner of the walls.',
   canopy: 'untouched, with both posts back. The point stands behind it, clear of it.',
   front: [[10.0, 8.05, 'point at 7.6 m', 'end'], [13.3, 3.2, 'foot on the back', 'end'], [13.3, 2.55, 'corner of the roof', 'end']] });
-// b-2: the same, but the right edge comes all the way down the back corner to its foot
-TAKES.push({ file: 'b-2.svg', title: 'Take one, down the back corner', sub: ['The same, but its right edge carries on down the', 'back corner of the building to the corner’s foot.'],
-  build(sc) { sc.S.push(plate([[0.6, 16.6, ZB + .5], [9.8, 20.4, 7.6], [B.x1 + .15, B.n1 + .15, 0]], .35)); },
+// b-2: the right edge runs on down the back corner and stops halfway down the wall, off the ground; the part inside the building is dashed
+TAKES.push({ file: 'b-2.svg', title: 'Take one, partway down the corner', sub: ['The same, but its right edge runs on down the back', 'corner and stops halfway down the wall, off the ground.'],
+  build(sc) { const L = [0.6, 16.6, ZB + .5], T = [9.8, 20.4, 7.6], F = [B.x1 - .2, B.n1 - .2, 1.75]; sc.S.push(plate([L, T, F], .35)); sc.hid = [[L, F], [L, T], [T, F]]; },
   base: {},
-  stands: 'a steel frame clad in metal and rendered like the walls, let into the roof and running down the back corner, fixed to it all the way.',
+  stands: 'a steel frame clad in metal and rendered like the walls, let into the roof and fixed to the back corner down to halfway, clear of the ground. Black dashes: its edge inside the building.',
   canopy: 'untouched, with both posts back. The point stands behind it, clear of it.',
-  front: [[10.0, 8.05, 'point at 7.6 m', 'end'], [13.3, 1.4, 'down the back', 'end'], [13.3, .75, 'corner', 'end']] });
+  front: [[10.0, 8.05, 'point at 7.6 m', 'end'], [13.3, 1.1, 'stops halfway down', 'end'], [13.3, .45, 'the back corner', 'end']] });
 
 // ---------------------------------------------------------------- the 3D pass, in the browser
 const PAGE = `<!doctype html><html><body style="margin:0;background:#fff"><script type="module">
@@ -106,6 +106,7 @@ window.renderView = (desc, cam, W, H) => {
   const segs = [];
   objs.forEach(({ o, g }) => { const e = new THREE.EdgesGeometry(g, 20).attributes.position.array; for (let i = 0; i < e.length; i += 6) segs.push({ a: new THREE.Vector3(e[i], e[i + 1], e[i + 2]), b: new THREE.Vector3(e[i + 3], e[i + 4], e[i + 5]), id: o.id }); });
   desc.seg.forEach(([p, q]) => segs.push({ a: V(...p), b: V(...q), id: 1 }));
+  if (desc.hid && !cam.noHid) desc.hid.forEach(([p, q]) => segs.push({ a: V(...p), b: V(...q), id: 3 }));
   const out = [];
   for (const s of segs) {
     const A = proj(s.a), Bq = proj(s.b); const len = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]); const N = Math.max(2, Math.ceil(len / 1.2));
@@ -116,7 +117,8 @@ window.renderView = (desc, cam, W, H) => {
       let best = null; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const q = at(x + dx, y + dy); if (q && (!best || q[0] > best[0])) best = q; }
       const here = at(x, y);
       let k = null;
-      if (!best) k = null;
+      if (s.id === 3) { k = (d > best[0] + .03 + d * .004 && here && here[1] === 1) ? 'hb' : null; }
+      else if (!best) k = null;
       else if (d <= best[0] + .03 + d * .004) k = 'v';
       else if (here && here[1] === 2 && s.id !== 2) k = 'h';
       if (k !== kind) { flush(); kind = k; run = []; }
@@ -139,6 +141,7 @@ const PERSP = { w: 720, h: 380, pos: [15.5, 1.0, 1.6], at: [1.5, 18.0, 4.9], fov
 
 function linesSvg(ls, ox, oy, k) {
   return ls.map(l => { const d = l.pts.map((p, i) => (i ? 'L' : 'M') + (ox + p[0] / k).toFixed(1) + ',' + (oy + p[1] / k).toFixed(1)).join('');
+    if (l.k === 'hb') return `<path d="${d}" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/>`;
     return l.k === 'v' ? `<path d="${d}" fill="none" stroke="#000" stroke-width="${l.id === 2 ? 2.4 : 1.9}" stroke-linejoin="round" stroke-linecap="round"/>`
       : `<path d="${d}" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 4"/>`; }).join('');
 }
@@ -153,7 +156,7 @@ function linesSvg(ls, ox, oy, k) {
   for (const T of TAKES) {
     const sc = baseScene(T.base); T.build(sc);
     const fw = Math.round((FRONT.h1 - FRONT.h0) * S_ORTHO * K), fh = Math.round((FRONT.v1 - FRONT.v0) * S_ORTHO * K);
-    const front = await pg.evaluate(([d, c, w, h]) => window.renderView(d, c, w, h), [sc, { kind: 'ortho', l: FRONT.h0, r: FRONT.h1, t: FRONT.v1, b: FRONT.v0, pos: [0, -200, 0], at: [0, 0, 0] }, fw, fh]);
+    const front = await pg.evaluate(([d, c, w, h]) => window.renderView(d, c, w, h), [sc, { kind: 'ortho', noHid: true, l: FRONT.h0, r: FRONT.h1, t: FRONT.v1, b: FRONT.v0, pos: [0, -200, 0], at: [0, 0, 0] }, fw, fh]);
     const sw = Math.round((SIDE.h1 - SIDE.h0) * S_ORTHO * K), sh = fh;
     const side = await pg.evaluate(([d, c, w, h]) => window.renderView(d, c, w, h), [sc, { kind: 'ortho', l: SIDE.h0, r: SIDE.h1, t: SIDE.v1, b: SIDE.v0, pos: [200, 0, 0], at: [0, 0, 0] }, sw, sh]);
     const persp = await pg.evaluate(([d, c, w, h]) => window.renderView(d, c, w, h), [sc, { kind: 'persp', fov: PERSP.fov, pos: PERSP.pos, at: PERSP.at }, PERSP.w * K, PERSP.h * K]);
