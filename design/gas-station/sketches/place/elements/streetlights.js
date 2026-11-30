@@ -15,10 +15,12 @@
 // - Each lamp's glow (core/glow.js, the "noir glow" of electric light, owner.md 60–61) is asked for from the table LAMPS below: where, how big, how strong. ?glow=0 shows them without.
 // Dials: ?lpi= ?dri= ?yli= (candela of A, B, C), ?shup= (frames between B's shadow updates, 0 never after the first), ?yard= (hold C's level 0..1), ?lightsoff= (a comma list of a,b,c to leave out, for measuring).
 const ON = k => !k.HASH.includes('nolights');
+const OLD = /oldbuilding/i.test(location.hash + location.search);   // `oldbuilding`: the pumps at the west end, as before
 // THE LAMPS, in one place: the bulb (x, n, u), the light (candela, reach in metres, cone half-angle in degrees, penumbra, where it is aimed), the glow (radius m, strength 0..1), and whether it casts a shadow map.
 const LAMPS = {
   a: { name: 'lamp post', bulb: [9.02, 9.8, 4.02], cd: 16, reach: 13, cone: 64, pen: .75, aim: [8.6, 9.6, 0], glow: [1.1, .6], shadow: false },
-  b: { name: 'drive light', bulb: [-8.02, -1.23, 6.74], cd: 45, reach: 12, cone: 46, pen: .6, aim: [-8.6, 4, 0], glow: [1.8, .9], shadow: true },
+  b: OLD ? { name: 'drive light', bulb: [-8.02, -1.23, 6.74], cd: 45, reach: 12, cone: 46, pen: .6, aim: [-8.6, 4, 0], glow: [1.8, .9], shadow: true }
+    : { name: 'drive light', bulb: [-6.68, -1.57, 6.74], cd: 130, reach: 24, cone: 34, pen: .6, aim: [2.0, 10.5, 0], glow: [1.8, .9], shadow: true },   // with the building he chose the pumps stand at the office end: the arm turns to them and the light reaches them (the same pole)
   c: { name: 'yard light', bulb: [-21.4, -12.22, 6.78], cd: 80, reach: 30, cone: 76, pen: .6, aim: [-19.5, -6, 0], glow: [1.9, .8], shadow: false },
 };
 const POST = [9.6, 9.8], DPOLE = [-7.7, -2.8], UPOLE = [-21.5, -13.6];
@@ -48,7 +50,7 @@ export default {
     tube([[POST[0], POST[1], 4.1], [POST[0], POST[1], 4.32], [POST[0] - .2, POST[1], 4.42], [POST[0] - .5, POST[1], 4.35], [9.02, 9.8, 4.2]], .028, 'steel');
     shade([[.03, .1], [.1, .085], [.17, .04], [.22, -.02], [.225, -.04]], [9.02, 9.8, 4.12], 'inAB'); put('bulbAB', new T.SphereGeometry(.055, 18, 12), LAMPS.a.bulb);
     // ---- B. THE DRIVE LIGHT: a wooden pole (8 m, a little lean), a pipe arm with a brace reaching toward the lot, a radial-wave reflector, a big bulb
-    { const [x, n] = DPOLE, ux = -.2, un = .98, H = 7.9, at = (d, u) => [x + ux * d, n + un * d, u];
+    { const [x, n] = DPOLE, ux = OLD ? -.2 : .637, un = OLD ? .98 : .772, H = 7.9, at = (d, u) => [x + ux * d, n + un * d, u];
       rod(.1, .15, H, x, n, 0, 'wood', [.012, 0, -.01]);
       tube([at(0, 6.9), at(.8, 6.98), at(1.42, 7.0), at(1.6, 6.96)], .026, 'steel'); tube([at(0, 6.3), at(.75, 6.9)], .018, 'steel'); rod(.03, .03, .16, ...at(1.6, 6.82), 'steel');
       shade([[.05, .1], [.12, .085], [.22, .04], [.3, -.01], [.31, -.03]], at(1.6, 6.8), 'inAB', .045); put('bulbAB', new T.SphereGeometry(.075, 18, 12), LAMPS.b.bulb); }

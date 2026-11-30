@@ -1,14 +1,13 @@
 # Notes — product designer (visual)
 
-## The chosen building, built into the station (after owner.md 72: "1")
+## The chosen building, built into the station (after owner.md 72: "1"; director: pass with named fixes, judge.md "Built into the station")
 
-- **State:** the default station now has the b-2 building (`elements/building.js`, `canopy.js`), with the canopy and pumps at the office end as on the base. `oldbuilding` in the address brings back the box before; checked pixel-identical to the station before (arrival, day and night). Nothing committed. Entry in `elements.md` 3 and 4, PROPOSED until the director passes it.
-- **Touched:** `core/plan.js` (new measurements, `OLDB`, the island `IX IN PUMPS LDX LDN`, the room's west limit `RX0`), `core/kit.js` (hands them on), `core/routes.js` (the pump study and the studies follow the island; foot links keep `oldbuilding`), `core/controls.js` (one token: the room's west limit from plan.js), and the elements building, canopy, pump, slab, scrub, oil-rack, air-post. Not touched: look.js, printer.js, distance.js, radio-tower.js, site/.
-- **Seam:** radio-tower.js asks for the canopy-lamp and pump-globe glows at the old places. canopy.js and pump.js move those two glows to the new lamp and globe on the first frame. The tower should read `k.parts.canopyLamp` / `k.parts.pumpGlobe` instead (one line, its owner's).
-- **Calls:** I chose dark paint for the blade (his drawing's black), one-sided glass (glass outside, open inside) with the door open and one pane broken so the room shows, round ringed posts (base.png) where b3d drew square ones. The canopy lamp hangs 0.4 m lower, so its strength is scaled to keep the same pool.
-- **Short of the drawing:** from the arrival spot the point lines up with the canopy's right end and the right edge is hidden behind the canopy; it reads from down the road and from the end, as in b-2. At night the dark blade is nearly lost against the sky. The drive light (streetlights.js) no longer reaches the pumps. The edge inside the building shows only from inside.
-- **Stills:** `concepts/building/built-*.png` (script `built-shots.js`).
-- **Next:** the director's look; then delete `buildOld` and the `oldbuilding` word when he passes it.
+- **State:** the default station has the b-2 building (`elements/building.js`, `canopy.js`), canopy and pumps at the office end. `oldbuilding` brings back the box before; pixel-identical to the station before (arrival day and night, checked after the fixes too). Nothing committed by me. `elements.md` 3 and 4, PROPOSED until the director passes it.
+- **Director's fixes, done:** (1) the triangle finished like the walls (tone 1.5, dial `?bladetone=`), point moved to x 11.2, n 20.4, 9.2 m so it clears the canopy from the arrival; the foot unchanged (halfway down the back corner). The corner edge itself cannot show from the arrival: the front of the building hides the back corner. (2) drive light: same pole, arm and aim turned to the pumps (cd 130, reach 24, cone 34; `oldbuilding` as before). (3) glass whole, door glazed; no broken pane. (4) round ringed posts kept. Glow line in radio-tower.js now reads `k.parts.canopyLamp` / `k.parts.pumpGlobe` (the frame-time hacks are gone).
+- **Touched core:** plan.js (`OLDB`, `RX0`, `IX IN PUMPS LDX LDN`), kit.js, routes.js (studies follow the island; foot links keep `oldbuilding`), controls.js (room's west limit).
+- **Trade-off:** the pale finish loses b-2's black by day: from down the road, the end and behind, the shaded face is mid-grey and sits close to the shaded walls. At night it reads strongly. The day lot is very pale (the existing look).
+- **Stills:** `concepts/building/built-*.png` (`built-shots.js`).
+- **Next:** the director's look at the arrival pair; then delete `buildOld` and the `oldbuilding` branches.
 
 ## The horizon and grain density (after owner.md 73), a temporary row on the bar
 

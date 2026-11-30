@@ -1,6 +1,6 @@
 // ELEMENT 1, THE PUMP, two of them (elements.md 1). They stand on the island in front of the office (core/plan.js: PUMPS, IN), under the canopy; `oldbuilding` puts them back at the west end.
 const OLD = /oldbuilding/i.test(location.hash + location.search);
-let globeAt = null, moved = false;
+let globeAt = null;
 // a pump you can walk up to: plinth, body with a round shoulder, a clock-face dial each side, a counter window, seams and rivets, a hose looped to its nozzle, a globe on a neck
 export default {
   name: 'pump',
@@ -67,8 +67,5 @@ export default {
     // the pump alone (#pump): the other one is put away
     if (!TEAM || SOLO) { if (SOLO) things[TALL ? 'pumpW' : 'pumpE'].visible = false; if (Q.has('one')) things.pumpE.visible = false; }
     k.parts.pumpGlobe = globeAt;   // where the lit globe is, for anything that glows with it
-  },
-  // radio-tower.js asks for the lit globe's glow where the west pump used to stand (x -8.2, n 11.5, 2.07 m). Move it to the globe, once. (A seam: the tower should read k.parts.pumpGlobe.)
-  frame(k) { if (moved || k.OLDB || !globeAt) return; moved = true; const from = k.v(-8.2, 11.5, 2.07), to = k.v(globeAt[0], globeAt[1], 2.07);
-    k.scene.traverse(o => { const a = o.material && o.material.uniforms && o.material.uniforms.at; if (a && a.value.distanceTo(from) < .01) a.value.copy(to); }); },
+  }
 };

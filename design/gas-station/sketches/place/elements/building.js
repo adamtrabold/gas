@@ -3,12 +3,12 @@
 // overhead doors, then the office: a window, the door, a long window of five lights, each with a transom at 2.25 m; glass on the east end. The canopy (canopy.js) runs out of the same roof edge.
 // The angled shape (owner.md 64, 68, 69, 72): a solid triangle, no glass. It comes up out of the roof behind the canopy, its point passes the right end at 7.6 m, and its right edge comes back down
 // the back right corner and stops halfway down the wall, off the ground. Its edge inside the building is inside the building: you see it through the office glass, coming down to the back corner.
-// THE INSIDE IS NOT DESIGNED (he is choosing a layout): an empty shell. Through the open door and one broken pane you see into a plain dark room. A wall closes the bays off from the office.
+// THE INSIDE IS NOT DESIGNED (he is choosing a layout): an empty shell. The glass is whole and one-sided (glass from outside, open from inside). A wall closes the bays off from the office.
 // No lettering, no name. Measurements the look and the controls share are in core/plan.js. `oldbuilding` in the address builds the box before it (buildOld, below, unchanged).
 // Layers: 'shell' (all of it; the old box also has 'detail', its paint, shown only behind #team), and a group inside (k.parts.inner, behind #team only) that front-room.js builds onto.
 const W = { x0: -11, x1: 7, n0: 16, n1: 24, wall: 3.5, top: 4.4, eave: .15, head: 3.0, trans: 2.25, sill: .6 };     // b3d.js: B, ZB, ZT, HEAD, TRANS, SILL
 const BAYS = [[-10.1, -7.1], [-6.5, -3.5]], OFF = { w: [-2.2, -.65], d: [-.6, .6], e: [.65, 6.6] }, ENDG = [17, 20, 18.5], PART = -2.6;   // b3d.js: BAYS, OFF, the corner glass; the office wall (research.md: office x -2.6..7)
-const BLADE = { L: [.6, 16.6, 4.0], T: [9.8, 20.4, 7.6], F: [6.8, 23.8, 1.75], th: .2 };                                // b3d.js, b-2: let into the roof, the point, the foot halfway down the back corner
+const BLADE = { L: [.6, 16.6, 4.0], T: [11.2, 20.4, 9.2], F: [6.8, 23.8, 1.75], th: .2 };                               // b3d.js, b-2: let into the roof, the point, the foot halfway down the back corner. The point is 1.4 m further out and 1.6 m higher than b-2's (9.8, 20.4, 7.6), so it clears the canopy's end from where you arrive (judge.md, built: fix 1)
 let backPlug;
 export default {
   name: 'building',
@@ -53,21 +53,21 @@ export default {
     for (let i = 1; i < 5; i++) { const x = OFF.e[0] + (OFF.e[1] - OFF.e[0]) * i / 5; bx('frame', x - fb / 2, x + fb / 2, fn0, fn1, SL, HD); }
     bx('frame', x1 - .15, x1 - .07, ENDG[0], ENDG[1], TR, TR + fb); bx('frame', x1 - .15, x1 - .07, ENDG[2] - fb / 2, ENDG[2] + fb / 2, SL, HD);
     // ---- GLASS. The look's glass is not see-through, so each pane is one-sided: from outside it is glass (dark, with its slanting reflections, as in his drawing), from inside you see out.
-    // Abandoned (elements.md 4): the door stands open, and one light of the long window is broken out (PROPOSED), so from outside the empty room shows there. Glass lets the sun through: it throws no shadow
+    // The glass is whole, the door too (a glass door, which you walk through: the controls' door at x 0). Glass lets the sun through: it throws no shadow
     const gn = n0 + .11, gl = (a, b, u0, u1) => pl('glass', b - a, u1 - u0, (a + b) / 2, gn, (u0 + u1) / 2), ge = (a, b, u0, u1) => pl('glass', b - a, u1 - u0, x1 - .11, (a + b) / 2, (u0 + u1) / 2, 0, Math.PI / 2);
-    [OFF.w, OFF.d, OFF.e].forEach(([a, b]) => gl(a, b, TR + fb, HD)); gl(OFF.w[0], OFF.w[1], SL, TR);
-    for (let i = 0; i < 5; i++) if (i !== 1) gl(OFF.e[0] + (OFF.e[1] - OFF.e[0]) * i / 5, OFF.e[0] + (OFF.e[1] - OFF.e[0]) * (i + 1) / 5, SL, TR);
+    [OFF.w, OFF.d, OFF.e].forEach(([a, b]) => gl(a, b, TR + fb, HD)); gl(OFF.w[0], OFF.w[1], SL, TR); gl(OFF.d[0], OFF.d[1], 0, TR);
+    for (let i = 0; i < 5; i++) gl(OFF.e[0] + (OFF.e[1] - OFF.e[0]) * i / 5, OFF.e[0] + (OFF.e[1] - OFF.e[0]) * (i + 1) / 5, SL, TR);
     ge(ENDG[0], ENDG[1], TR + fb, HD); ge(ENDG[0], ENDG[2], SL, TR); ge(ENDG[2], ENDG[1], SL, TR);
     // ---- THE BAY DOORS: overhead doors of five panels, shut, set back a little in the opening; the dark between the panels is the bay behind
     BAYS.forEach(([a, b]) => { for (let i = 0; i < 5; i++) bx('door', a, b, n0 + .05, n0 + .095, i * HD / 5 + .014, (i + 1) * HD / 5 - .014); });
     const MAT = { wall: Wm, edge: inkMat('roofedge', { tone: .9 }), roof: Wm, frame: inkMat('steel', { tone: .5, rust: .6, fine: .6 }), glass: inkMat('glass', { tone: .55, fine: .6 }), door: inkMat('steel', { tone: .9, rust: .35, stain: .5, fine: .7 }) };
     for (const [key, gs] of Object.entries(G)) { const m = new T.Mesh(merge(T, gs), MAT[key]); m.castShadow = key !== 'glass'; m.receiveShadow = true; scene.add(m); }
     backPlug = new T.Mesh(at(new T.BoxGeometry(AX1 - AX0, H, WT), (AX0 + AX1) / 2, n1 - WT / 2, H / 2), Wm); backPlug.castShadow = backPlug.receiveShadow = true; scene.add(backPlug);   // seen from outside, the back wall is whole
-    // ---- THE ANGLED SHAPE: a solid plate through three points, 0.2 m thick. A steel frame clad and rendered like the walls (b-2, PROPOSED), painted dark: the black of his drawing
+    // ---- THE ANGLED SHAPE: a solid plate through three points, 0.2 m thick. A steel frame clad and rendered like the walls (b-2's own note): the face toward the sun or the moon is light, the other in shade
     { const P = [BLADE.L, BLADE.T, BLADE.F].map(p => v(...p)), nv = new T.Vector3().crossVectors(P[1].clone().sub(P[0]), P[2].clone().sub(P[0])).normalize(), u = P[1].clone().sub(P[0]).normalize(), w = new T.Vector3().crossVectors(nv, u);
       const sh = new T.Shape(P.map(p => { const d = p.clone().sub(P[0]); return new T.Vector2(d.dot(u), d.dot(w)); })), g = new T.ExtrudeGeometry(sh, { depth: BLADE.th, bevelEnabled: false });
       g.translate(0, 0, -BLADE.th / 2); g.applyMatrix4(new T.Matrix4().makeBasis(u, w, nv).setPosition(P[0]));
-      const m = new T.Mesh(g, inkMat('plaster', { tone: k.num('bladetone', .16), stain: 1 })); m.castShadow = m.receiveShadow = true; scene.add(m); }
+      const m = new T.Mesh(g, inkMat('plaster', { tone: k.num('bladetone', 1.5), stain: 1 })); m.castShadow = m.receiveShadow = true; scene.add(m); }
     const inner = new T.Group(); scene.add(inner); parts.inner = inner; if (!TEAM) inner.visible = false;   // (the old front room is built onto this, behind #team only; the inside is not designed)
     SU.bRect.value.set(x0, x1, -n1, -n0); SU.cbTop.value.setY(top);                                                        // the roof, for the earlier looks' worked-out shade
   },

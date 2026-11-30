@@ -2,11 +2,11 @@
 // running out of the building's own roof edge: one flat roof, 0.9 m deep, with the same edge band and its two faded stripes (the band is building.js's `roofedge`), the underside stained.
 // Two stout round steel posts, 0.32 m, each with two ring collars near the top and a plinth (the Richfield's ringed posts, base.png), rusted. Three lamps underneath, as before: one working,
 // one dead, one gone (PROPOSED). The canopy lamp is the one light: a bulb under an enamel shade, lit at night. `oldbuilding` in the address builds the canopy before it (buildOld, below, unchanged).
-// THE GLOW round the working lamp is asked for by radio-tower.js (it goes with the tower: `notower`), at where the lamp used to hang; frame() moves it to the lamp (once). See elements.md 3.
+// THE GLOW round the working lamp is asked for by radio-tower.js (it goes with the tower: `notower`), at k.parts.canopyLamp. See elements.md 3.
 const OLD = /oldbuilding/i.test(location.hash + location.search);
 const CX0 = -11.6, CX1 = -2.2, CN0 = 8.4, CZ = 3.9, CFH = .46;                                         // the canopy before (oldbuilding)
 const C = { x0: -2.0, x1: 7.15, n0: 9.0, n1: 15.85, z: 3.5, top: 4.4, posts: [[-1.3, 9.7], [6.3, 9.7]], lamps: [[.3, 'dead'], [2.9, 'on'], [5.5, 'gone']], ln: 12.5 };   // b3d.js: C, POSTS, ZB, ZT. lamps: as before, the working one over the island, half a metre behind the pumps
-let lampAt = null, moved = false;
+let lampAt = null;
 export default {
   name: 'canopy',
   shownIn: ['together', 'place'],
@@ -49,10 +49,7 @@ export default {
     canLamp.visible = canLamp.intensity > 0;   // a light that is off is taken out of the list
     lamp(canLamp, 16);
     k.parts.canopyLamp = lampAt;   // where the working bulb hangs, for anything that glows with it
-  },
-  // radio-tower.js asks for the canopy lamp's glow at the old lamp's place (x -6.8, n 12, 3.44 m). Move it to this lamp, once. (A seam: the tower should read k.parts.canopyLamp.)
-  frame(k) { if (moved || k.OLDB || !lampAt) return; moved = true; const from = k.v(-6.8, 12, 3.44), to = k.v(...lampAt);
-    k.scene.traverse(o => { const a = o.material && o.material.uniforms && o.material.uniforms.at; if (a && a.value.distanceTo(from) < .01) a.value.copy(to); }); },
+  }
 };
 
 // many geometries of one stuff into one (position, normal, uv)

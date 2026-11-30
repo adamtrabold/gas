@@ -91,7 +91,7 @@ export default {
     const spark = new T.Mesh(sg, LIT); spark.frustumCulled = false; spark.castShadow = false; spark.visible = false; scene.add(spark);
     // ---- THE GLOW (core/glow.js): round the hub lamp (always at night, as it blinks), round the sparks, round a bolt. Hidden by `notower` along with the tower: round the canopy lamp and the lit pump globe too (owner.md 61)
     const gLamp = glow([TX, TN, HUB], 2.4, .8), gSpark = glow([TX, TN, UC], 7, 0), gBolt = glow([TX, TN, HUB], 9, 0);
-    if (NIGHT && TOG) { glow([-6.8, 12, 3.44], 1.6, .75); glow([-8.2, 11.5, 2.07], .9, .55); }
+    if (NIGHT && TOG) { const cl = k.parts.canopyLamp, pg = k.parts.pumpGlobe; glow(cl || [-6.8, 12, 3.44], 1.6, .75); glow(pg ? [pg[0], pg[1], 2.07] : [-8.2, 11.5, 2.07], .9, .55); }   // where canopy.js and pump.js say the lamp and the lit globe are
     // the light the electricity gives, for real: only at night; in the scene all night at nothing, so it never makes the phone build its shaders again (putting a light in or out does). its shadow is worked out once as each happening starts
     let L = null; if (NIGHT && num('boltlight', 1)) { L = new T.SpotLight(0xffffff, 0, 0, 1.25, .35, 2); L.position.copy(v(TX + 1.4, TN - 1.4, HUB - .3)); L.target.position.copy(v(TX - 1, TN - 26, 0)); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = 1; L.shadow.camera.far = 140; L.shadow.bias = -.002; L.shadow.radius = 2; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; scene.add(L, L.target); lamp(L, 6); }
     const PEAK = num('boltl', 1500), EVERY = Math.max(5, num('every', 75)), t0 = performance.now() / 1000, r = rng(53);
