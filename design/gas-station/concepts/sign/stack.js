@@ -228,6 +228,7 @@ function scriptWord(pieces, units, letterOf, x0, u, width, o = {}) {
   const pts = pieces.map(pc => pc.map(([x, y]) => [x0 + (x + .4 + y * sl) * sc, u + y * sc]));
   let s = '';
   if (keep) pts.forEach(pc => { s += `<path d="${curveOf(pc)}" fill="none" stroke="${keep}" stroke-width="${w * 6}" stroke-linecap="round" stroke-linejoin="round"/>`; });
+  if (typeof NIGHT_ON !== 'undefined' && !NIGHT_ON) { pts.forEach(pc => { s += `<path d="${curveOf(pc)}" fill="none" stroke="${T.paint}" stroke-width="${w * 2.6}" stroke-linecap="round" stroke-linejoin="round"/>`; }); pts.forEach(pc => { s += `<path d="${curveOf(pc)}" fill="none" stroke="#7a7a7a" stroke-width="${w * .6}" stroke-linecap="round"/>`; }); return s; }
   pts.forEach((pc, i) => {
     const L = letterOf[i];
     if (dead.includes(L)) s += `<path d="${curveOf(pc)}" fill="none" stroke="#555" stroke-width="${w}" stroke-linecap="round"/>`;
@@ -258,7 +259,7 @@ function bulbWord(word, cx, top, w, h, gap, litFn) {
   return litBulbs(pts, litFn);
 }
 // bulbs lit by a rule: litFn(i) true = lit. Unlit bulbs show as dark glass.
-function litBulbs(pts, litFn) { let s = ''; pts.forEach((p, i) => { if (litFn(i)) s += `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="${(.17 * S).toFixed(1)}" fill="#fff" opacity=".22" filter="url(#blur)"/><circle cx="${px(p[0])}" cy="${py(p[1])}" r="${(.055 * S).toFixed(1)}" fill="#fff"/>`; else s += `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="${(.05 * S).toFixed(1)}" fill="#2e2e2e"/>`; }); return s; }
+function litBulbs(pts, litFn) { let s = ''; pts.forEach((p, i) => { if (litFn(i)) s += `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="${(.34 * S).toFixed(1)}" fill="#fff" opacity=".16" filter="url(#blur2)"/><circle cx="${px(p[0])}" cy="${py(p[1])}" r="${(.16 * S).toFixed(1)}" fill="#fff" opacity=".35" filter="url(#blur)"/><circle cx="${px(p[0])}" cy="${py(p[1])}" r="${(.055 * S).toFixed(1)}" fill="#fff"/>`; else s += `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="${(.05 * S).toFixed(1)}" fill="#2e2e2e"/>`; }); return s; }
 const chance = (seed, p) => { const r = rng(seed); return () => r() < p; };
 const ttag = (tx, ty, t, anchor = 'start', fs = 25) => t.split('|').map((l, i) => `<text x="${tx}" y="${ty + i * fs * 1.15}" font-size="${fs}" text-anchor="${anchor}" fill="#fff">${l}</text>`).join('');
 const tline = (x, u, tx, ty) => `<line x1="${px(x)}" y1="${py(u)}" x2="${tx}" y2="${ty}" stroke="#fff" stroke-width="2"/>`;
@@ -289,7 +290,7 @@ ${foot.split('|').map((l, j) => `<text x="22" y="${H3 - 30 + j * 19}" font-size=
 const DX = .34, DU = .22;
 let T = {};
 const TONES = {
-  night: { face: '#2b2b2b', side: '#1b1b1b', top: '#363636', pipe: '#4c4c4c', pipeLit: '#626262', tile: '#bdbdbd', tileSide: '#6a6a6a', plastic: '#d2d2d2', plasticDim: '#8c8c8c', paint: '#a6a6a6', paintDark: '#1e1e1e', rust: '#161616', peel: '#3c3c3c', steel: '#3e3e3e', concrete: '#474747', concreteSide: '#2e2e2e', weed: '#5a5a5a', bulbDead: '#2c2c2c' },
+  night: { face: '#202020', side: '#2a2a2a', top: '#4c4c4c', pipe: '#4c4c4c', pipeLit: '#626262', tile: '#bdbdbd', tileSide: '#6a6a6a', plastic: '#d2d2d2', plasticDim: '#8c8c8c', paint: '#a6a6a6', paintDark: '#1e1e1e', rust: '#161616', peel: '#3c3c3c', steel: '#3e3e3e', concrete: '#474747', concreteSide: '#2e2e2e', weed: '#5a5a5a', bulbDead: '#2c2c2c' },
   day: { face: '#5c5c5c', side: '#3a3a3a', top: '#8a8a8a', pipe: '#8c8c8c', pipeLit: '#b4b4b4', tile: '#ececec', tileSide: '#a8a8a8', plastic: '#d8d8d8', plasticDim: '#c4c4c4', paint: '#eaeaea', paintDark: '#3a3a3a', rust: '#2c2c2c', peel: '#9c9c9c', steel: '#6a6a6a', concrete: '#bcbcbc', concreteSide: '#8a8a8a', weed: '#4a4a4a', bulbDead: '#9a9a9a' },
 };
 let NIGHT_ON = true;
@@ -321,12 +322,12 @@ function tubeOn(list, o = {}) {
   const { gl = SLAB, dead = [], flick = -1, paint = true, bg } = o; let s = '';
   list.forEach((L, i) => {
     const tr = letterT(L.ch, L.cx, L.top, L.w, L.h);
-    if (paint) s += tube(L.ch, tr, { gl, outer: 5.2, inner: 0, col: o.paintCol || T.paint, bg: T.paint });
+    if (paint) s += tube(L.ch, tr, { gl, outer: 6.2, inner: 0, col: o.paintCol || T.paint, bg: T.paint });
     // its shadow on the face: the tube stands off
     s += `<g transform="translate(3,3)">` + tube(L.ch, tr, { gl, outer: 1.2, inner: 0, col: '#0a0a0a', bg: '#0a0a0a' }) + `</g>`;
     if (!NIGHT_ON) { s += tube(L.ch, tr, { gl, outer: 1.5, inner: .5, col: '#7a7a7a', bg: o.paintCol || T.paint }); }
     else if (dead.includes(i)) s += tube(L.ch, tr, { gl, outer: 1.4, inner: .5, col: '#333', bg: o.paintCol || T.paint });
-    else { s += `<g opacity="${i === flick ? .3 : .5}">` + tube(L.ch, tr, { gl, outer: 5, inner: 0, col: '#fff', bg: '#fff', extra: 'filter="url(#blur)"' }) + `</g>` + tube(L.ch, tr, { gl, outer: 1.8, inner: .6, col: '#fff', bg: o.paintCol || T.paint, dash: i === flick ? '3 2.6' : null }); }
+    else { s += `<g opacity="${i === flick ? .15 : .32}">` + tube(L.ch, tr, { gl, outer: 16, inner: 0, col: '#fff', bg: '#fff', extra: 'filter="url(#blur2)"' }) + `</g><g opacity="${i === flick ? .3 : .6}">` + tube(L.ch, tr, { gl, outer: 6, inner: 0, col: '#fff', bg: '#fff', extra: 'filter="url(#blur)"' }) + `</g>` + tube(L.ch, tr, { gl, outer: 2.6, inner: .7, col: '#fff', bg: o.paintCol || T.paint, dash: i === flick ? '3 2.6' : null }); }
     if (i < list.length - 1) { const n = list[i + 1]; s += `<path d="M${P(L.cx + L.w * .45, L.top - L.h)} Q${P((L.cx + n.cx) / 2, L.top - L.h - .12)} ${P(n.cx - n.w * .5, n.top - n.h * .1)}" fill="none" stroke="#111" stroke-width="2.2"/>`; }
   });
   return s;
@@ -377,9 +378,15 @@ function stoneBlock(x0, x1, h) {
 }
 function pinched(x0, u0, x1, u1) { const cx = (x0 + x1) / 2, cu = (u0 + u1) / 2, k = .28; const p = []; for (let t = 0; t <= 1; t += .1) p.push([x0 + (x1 - x0) * t, u1 - k * Math.sin(Math.PI * t)]); for (let t = 0; t <= 1; t += .1) p.push([x1 - k * 1.6 * Math.sin(Math.PI * t), u1 - (u1 - u0) * t]); for (let t = 0; t <= 1; t += .1) p.push([x1 - (x1 - x0) * t, u0 + k * Math.sin(Math.PI * t)]); for (let t = 0; t <= 1; t += .1) p.push([x0 + k * 1.6 * Math.sin(Math.PI * t), u0 + (u1 - u0) * t]); return p; }
 function personX(x) { return person(x, NIGHT_ON); }
-function stackPage(title, sub, body, foot) {
-  const pg = page({ title, sub, night: NIGHT_ON, body, notes: `<text x="22" y="1062" font-size="17" fill="${NIGHT_ON ? '#fff' : '#111'}">A person stands beside it for size.</text><text x="22" y="1084" font-size="17" fill="${NIGHT_ON ? '#fff' : '#111'}">${foot}</text>` });
-  return pg;
+function stackPage(title, sub, body, foot, bx) {
+  const [xa, xb, top] = bx, fg = NIGHT_ON ? '#fff' : '#111';
+  const vx0 = Math.max(0, px(xa) - 14), vx1 = Math.min(600, px(xb) + 14), vy0 = Math.max(0, py(top) - 96), vy1 = py(0) + 70;
+  let pg = page({ title: '', sub: '', night: NIGHT_ON, body, notes: '' });
+  pg = pg.replace('viewBox="0 0 600 1100"', `viewBox="${vx0} ${vy0} ${vx1 - vx0} ${vy1 - vy0}"`);
+  if (!NIGHT_ON) pg = pg.replace('k3="1.5" k4="-0.75"', 'k3="1.5" k4="-0.75"'); else pg = pg.replace('k3="1.5" k4="-0.75"', 'k3="1.15" k4="-0.575"');
+  const txt = `<g font-family="Helvetica, Arial, sans-serif" fill="${fg}"><text x="${vx0 + 16}" y="${vy0 + 40}" font-size="27" font-weight="700">${title}</text><text x="${vx0 + 16}" y="${vy0 + 66}" font-size="18">${sub}</text>` +
+    `<text x="${vx0 + 16}" y="${vy1 - 30}" font-size="16">A person stands beside it for size.</text><text x="${vx0 + 16}" y="${vy1 - 9}" font-size="16">${foot}</text></g>`;
+  return pg.replace('</svg>', txt + '</svg>');
 }
 
 // ---------- 1. ON A LEANING PIPE: round two's sign, built properly.
@@ -409,7 +416,7 @@ function st1() {
   s += `<g transform="rotate(3 ${px(0)} ${py(.3)})">${g}</g>`;
   // a little bracket sign on its own post, tubes dead
   s += pipe(3.0, .3, 1.6, .05) + extrude(boxPts(2.4, 1.05, 3.7, 1.55), .2, T.face, T.side) + rect(2.55, 1.2, 3.55, 1.4, `fill="#000" opacity=".2"`);
-  return s + personX(-3.3);
+  return s + personX(-3.25);
 }
 
 // ---------- 2. ON A TAPERED POST, WITH AN ANGLED PANEL: Adam over TRABOLD; the box set on top later.
@@ -429,7 +436,7 @@ function st2() {
   s += tubeOn(rowOf(NAME, .15, 6.2, .58, 1.15, .2), { flick: 5 });
   pan.forEach(([x, u]) => s += bolt(x + (x < 0 ? .2 : -.2), u + (u < 5 ? .18 : -.2)));
   // the arrow down the panel's right side, hooking under
-  s += bulbArrow([[3.45, 9.6], [3.2, 4.25], [2.4, 3.4]], .42, .55, .3, 15);
+  s += bulbArrow([[3.25, 9.6], [3.0, 4.25], [2.2, 3.4]], .42, .55, .3, 15);
   return s + personX(-3.2);
 }
 
@@ -482,15 +489,15 @@ function st4() {
 }
 
 const STACKS = [
-  ['On a leaning pipe', st1, 'Random: which tiles’ tubes and which bulbs are out tonight.'],
-  ['On a tapered post, with an angled panel', st2, 'Random: the box’s lamps fail and come back.'],
-  ['On a steel trestle', st3, 'Random: which letters of ADAM still light; most nights only one.'],
-  ['On a stone planter', st4, 'Random: which bulbs in the arrow are dead tonight.'],
+  ['On a leaning pipe', st1, 'Random: which tubes and bulbs are out tonight.', [-3.6, 3.85, 11.95]],
+  ['On a tapered post, with an angled panel', st2, 'Random: the box’s lamps fail and come back.', [-3.45, 3.75, 9.85]],
+  ['On a steel trestle', st3, 'Random: which letters of ADAM still light.', [-3.75, 3.7, 10.75]],
+  ['On a stone planter', st4, 'Random: which bulbs in the arrow are dead tonight.', [-3.5, 3.9, 10.85]],
 ];
-STACKS.forEach(([title, f, foot], i) => {
+STACKS.forEach(([title, f, foot, bx], i) => {
   NIGHT_ON = true; T = TONES.night;
-  fs.writeFileSync(OUT + `stack-${i + 1}.svg`, stackPage(title, 'Lit at night', f(), foot));
+  fs.writeFileSync(OUT + `stack-${i + 1}.svg`, stackPage(title, 'Lit at night', f(), foot, bx));
+  NIGHT_ON = false; T = TONES.day;
+  fs.writeFileSync(OUT + `stack-${i + 1}-day.svg`, stackPage(title, 'By day, tubes off', f(), 'By day: paint, rust, glass tubes, dead bulbs.', bx));
 });
-NIGHT_ON = false; T = TONES.day;
-fs.writeFileSync(OUT + 'stack-1-day.svg', stackPage('On a leaning pipe', 'By day, tubes off', st1(), 'By day: paint, rust, the tiles, the dead bulbs.'));
 console.log('stacks written');

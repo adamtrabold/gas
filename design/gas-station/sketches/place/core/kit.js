@@ -7,6 +7,7 @@ import { BX0, BX1, FN, BN, BH, WT, AX0, AX1, ALEN, DZ, EDGE, LAT, RAD, TAU } fro
 import { scene, v } from './stage.js';
 import { SU, inkMat } from './look.js';
 import { NIGHT, DAY, SUN, MOON, MOONI, FARL, HOUR } from './lights.js';
+import { glow } from './glow.js';
 
 // ---- the stock materials. (made here, in this order, before anything is built: the order things are drawn in follows it)
 const Wm = inkMat('plaster', { bare: VIEW ? 1 : 0 }), Wg = inkMat('dirt', { drift: true, bare: VIEWER ? 1 : 0, tone: GR ? .62 : 1 }), Wt = inkMat('steel', { tone: .62 }), Wd = inkMat('steel', { tone: .6 }), Wp = inkMat('steel', { vert: true, round: [.7, 4] }), Wl = inkMat('steel', { round: [TAU * .27, Math.PI * .27], fine: .7 }), Wa = inkMat('plaster', { amb: 0 }), Wr = inkMat('blacktop', { tone: GR ? .2 : .42, along: new T.Vector2(1, 0) }),
@@ -38,6 +39,7 @@ export const k = {
   T, scene, v, num, Q, HASH, parts, things,
   // making things
   inkMat, box, plane, rod, label, thing, mark, wire, layer, lamp, rng, paintTex, sheetR, dr, THING, SU,
+  glow,   // the glow of electricity (core/glow.js): k.glow([x, n, u], radius, strength) -> { set(strength) }. Night only
   // the stock materials
   Wm, Wg, Wt, Wd, Wp, Wl, Wa, Wr, Wc, Wk, Wn, Wgl, K, LIT,
   // the view that is open, and the look

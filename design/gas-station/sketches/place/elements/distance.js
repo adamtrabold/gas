@@ -25,12 +25,22 @@ const GLSL = `
   // THE CLOUD FIELD on a plane overhead, one unit up: drifts with the wind (tm: seconds), its middle layer sliding a little faster so the shapes change as they go
   const vec2 CS=vec2(${f(CS[0])},${f(CS[1])}),CW=vec2(${f(CW[0])},${f(CW[1])}),CM=vec2(${f(CM[0])},${f(CM[1])});const float CL=${f(CL)};
   float cfield(vec2 u){vec2 a=u+CS+CW*tm;return vn(a*.75+3.)*.55+vn((a+CM*tm)*1.9+9.)*.3+vn(a*4.6)*.15;}
-  // a cloud in the direction dir: its tone, or -1 for none. the side toward the light is lit, the far side a tone darker
-  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=dir.xz/dir.y*.5;float cl=CL+.025*night,c=cfield(u);if(c<=cl)return -1.;vec3 L=LT();   // a little fewer at night, so the dark sky stays most of it
-    bool sh=cfield(u+normalize(L.xz+vec2(1e-4))*.18)>cl+.045;
-    if(night<.5)return sh?.2+.1*skyA.w:0.;
-    float t=sh?.74:.6;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2,.85*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
-    return t;}
+  // CLOUDS WITH DIMENSION (owner.md 62: "The clouds should have dimension to them"). Two layers: a far, higher one (plane height .5) and a near, lower one (.3), so the near
+  // clouds are larger, lower and, on the same wind, drift faster across the sky than the far ones (parallax). Each cloud is a column standing on its layer: the field
+  // is read on three planes, its base and two above it, and the threshold rises with height, so the upper parts are smaller (billows) and the base is flat.
+  // Looking along a ray from below, the first plane hit wins: the flat base is a shaded underside; above and beyond it, the sides and tops show, lit on the side
+  // toward the real sun (or moon) and a tone darker away from it. So inside one shape there are three or four tone steps, all printed as grain. No outlines.
+  float clayer(vec3 dir,float h,vec2 off,float cl,float sp){vec3 L=LT();vec2 ld=normalize(L.xz+vec2(1e-4))*.16*h/.5;
+    for(int k=0;k<3;k++){float fk=float(k),hk=h*(1.+.13*fk),ck=cl+.045*fk;vec2 p=dir.xz/dir.y*hk/.5*sp+off;float c=cfield(p);
+      if(c>ck){float lit=step(cfield(p+ld),c+.012),deep=smoothstep(ck+.03,ck+.1,c);                    // lit: the field falls away toward the light here, so this face looks at it
+        if(night<.5){float w=skyA.w;return k==0?mix(.27+.06*w,.12,lit)+.06*deep*(1.-lit):k==1?mix(.22+.08*w,.05,lit):mix(.16+.06*w,0.,lit);}
+        float t=k==0?mix(.84,.72,lit):k==1?mix(.8,.64,lit):mix(.76,.58,lit);
+        if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2+.15*(1.-lit),.8*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
+        return t;}}
+    return -1.;}
+  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;float cl=CL+.025*night;                                  // a little fewer at night, so the dark sky stays most of it
+    float t=clayer(dir,.3,vec2(37.,11.),cl+.035,1.);if(t>=0.)return t;                                      // the near layer, sparser, in front
+    return clayer(dir,.5,vec2(0.),cl,1.);}
   // is the ground R cloud-heights away in direction dir in a cloud's shade? (the cloud between it and the light)
   float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 0.;vec2 p=normalize(dir.xz)*R+L.xz/L.y;return smoothstep(CL-.01,CL+.03,cfield(p*.5));}
   // the sky above the land: by day elements/sky.js's gradient; at night its dark sky, moon and stars (unchanged); the clouds over both

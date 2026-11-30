@@ -1,4 +1,4 @@
-# The building: number two, set right, and four triangles
+# The building: number two, set right, and three triangles
 
 You said: "I think I want like number two but more proportionally sound. Also I want a googie triangle explored like I showed in the inspo... it doesn't need glass in the angled jut out."
 
@@ -8,30 +8,24 @@ You said: "I think I want like number two but more proportionally sound. Also I 
 
 ![Number two, set right](base.png)
 
-## 1. Raked blade
+## 1. Roof point, modest
 
-![Raked blade](tri-1.png)
+![Roof point, modest](tri-1.png)
 
-From the long blade rising to a point in the DKNG gas station poster (PROPOSED).
+The roof itself rakes up at the right end into a solid point, like the canopy rising past the corner in the DKNG poster and the pointed roofs in your Googie photos (PROPOSED).
 
-## 2. Roof fin
+## 2. Roof point, bolder
 
-![Roof fin](tri-2.png)
+![Roof point, bolder](tri-2.png)
 
-From the Bob's sign rising out of the roof in your Googie photos (PROPOSED).
+The same idea bigger, so you can judge how much (PROPOSED).
 
-## 3. Angled panel
+## 3. Roof fin
 
-![Angled panel](tri-3.png)
+![Roof fin](tri-3.png)
 
-From the Desert Hills sign's dark angled panel and slanted post. It's left blank (PROPOSED).
+From the Bob's sign rising out of the roof in your Googie photos. Seen straight from the road it is a thin stick, like a second pole next to the radio mast (PROPOSED).
 
-## 4. Wedge pylon
-
-![Wedge pylon](tri-4.png)
-
-From the rusted motel miniature's post that narrows to the ground (PROPOSED).
-
-My pick is the roof fin. It stays on the building and reads best from down the road.
+My pick is the modest roof point. It's the roof itself doing the one thing, closest to your pictures.
 
 **Are the proportions right now, and which triangle is closest?**

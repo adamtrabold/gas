@@ -31,7 +31,7 @@ export default {
   view: { study: 'place', hide: ['shell', 'detail', 'canopy', 'slab', 'pumps', 'road', 'env'], orbit: [TX, 13, -TN, 50, 8, 85, -.6, .1] },
   build(k) {
     if (!k.HASH.includes('tower')) return;
-    const { T, scene, v, num, inkMat, box, wire, lamp, rng, K, LIT, Wc, NIGHT, STILL, VIEWER, BN } = k;
+    const { T, scene, v, num, inkMat, box, wire, lamp, glow, rng, K, LIT, Wc, NIGHT, STILL, VIEWER, BN } = k;
     const st = this.st = {};
     const Wst = inkMat('steel', { tone: .3 }), Wru = inkMat('steel', { tone: .42, rust: 1.6, seed: [4, 9] }), Wpor = inkMat('plaster', { tone: .95, round: [2, 1] }), Whut = inkMat('plaster', { tone: .8, stain: 1 }), Wtin = inkMat('tin', { tone: .7, rust: 1 });
     const add = (m, shadow = true) => { m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; };
@@ -66,54 +66,71 @@ export default {
     { const dr = new T.Mesh(new T.PlaneGeometry(.8, 1.85), K); dr.position.copy(v(HUT[0] - .3, HUT[1] - 1.06, .95)); dr.rotation.y = Math.PI; scene.add(dr); }
     { const pw = new T.InstancedMesh(new T.BoxGeometry(1, .02, .02), K, 10); wire(pw, v(TX + 1.2, BN + .05, 3.3), v(HUT[0] - .9, HUT[1] - 1.05, 2.05), .5, 0, 10); add(pw).userData.layer = 'shell'; }   // (tagged with the building, so the viewer, which puts the building away, puts this away too)
 
-    // ---- THE RIPPLES. One mesh, every ring in it: its points are rewritten each frame while ripples are out (a ring's radius, width and level all change, which a scale can't do). Both faces, so they show from below
+    // ---- THE RIPPLES. One mesh, every ring in it: its points are rewritten each frame while ripples are out (radius, width, level and wobble all change along a ring, which a scale can't do). Both faces, so they show from below
     const NR = LEV.length * PER, VR = (RSEG + 1) * 2, pos = new Float32Array(NR * VR * 3), nor = new Float32Array(NR * VR * 3), idx = [];
     for (let q = 0; q < NR; q++) for (let s = 0; s < RSEG; s++) { const a = q * VR + s * 2, b = a + 2; idx.push(a, b, a + 1, a + 1, b, b + 1, a, a + 1, b, a + 1, b + 1, b); }
     for (let i = 0; i < nor.length; i += 3) nor[i + 1] = 1;
     const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.BufferAttribute(pos, 3)); rg.setAttribute('normal', new T.BufferAttribute(nor, 3)); rg.setAttribute('uv', new T.BufferAttribute(new Float32Array(NR * VR * 2), 2)); rg.setIndex(idx);
-    // its tone is its own light (a dark stuff that glows), so it reads the same in any light: grey grain on the night, darker than the day sky. it fades by thinning, so the grain stays grain
-    const waveM = inkMat('plaster', { tone: 0, bare: 1, amb: 0 }); waveM.emissive.setScalar(NIGHT ? num('wavenight', .32) : num('waveday', .1));
+    // the rings give their own light (a dark stuff that glows), so they read the same in any light: pale grain on the night, darker than the day sky. they fade by thinning and breaking, so the grain stays grain
+    const waveM = inkMat('plaster', { tone: 0, bare: 1, amb: 0 }); waveM.emissive.setScalar(NIGHT ? num('wavenight', .5) : num('waveday', .1));
     const rip = new T.Mesh(rg, waveM); rip.castShadow = false; rip.frustumCulled = false; rip.visible = false; scene.add(rip);
-    // ---- THE BOLTS: flat cartoon zigzags of bare paper on a plane that faces you when one strikes
-    const fx = new T.Group(); fx.position.copy(v(TX, TN, HS + 1.0)); scene.add(fx); fx.visible = false;
-    const r = rng(53);
-    const boltG = s => { const R2 = rng(s), L = 6.5 + R2() * 2, N = 4 + Math.floor(R2() * 2), w0 = .75 + R2() * .25, sh = [];
-      const one = (x0, y0, len, n, w, dir) => { const pts = []; for (let i = 0; i <= n; i++) { const t = i / n, off = i === 0 || i === n ? 0 : (i % 2 ? 1 : -1) * (.42 + R2() * .2) * len / n; pts.push([x0 + Math.cos(dir) * len * t - Math.sin(dir) * off, y0 + Math.sin(dir) * len * t + Math.cos(dir) * off, w * (1 - t) + .02]); }
-        const sp = new T.Shape(); pts.forEach(([x, y, h], i) => { const nx = -Math.sin(dir) * h, ny = Math.cos(dir) * h; i ? sp.lineTo(x + nx, y + ny) : sp.moveTo(x + nx, y + ny); }); for (let i = pts.length - 1; i >= 0; i--) { const [x, y, h] = pts[i]; sp.lineTo(x + Math.sin(dir) * h * .55, y - Math.cos(dir) * h * .55); } sh.push(sp); return pts; };   // zigzag, heavy at the root, a point at the end
-      const p = one(.25, 0, L, N, w0 * .5, 0); if (R2() < .7) { const q = p[2]; one(q[0], q[1], L * .45, 3, w0 * .28, (R2() < .5 ? 1 : -1) * (.5 + R2() * .3)); }   // most of them fork once
-      return new T.ShapeGeometry(sh); };
-    const BG = [1, 2, 3, 4, 5].map(boltG), bolts = [0, 1].map(() => { const m = new T.Mesh(BG[0], LIT); m.castShadow = false; fx.add(m); return m; });
-    // the bolt's light: only at night; in the scene all night at nothing, so a bolt never makes the phone build its shaders again (putting a light in or out does). its shadow is worked out only when a bolt fires
-    let L = null; if (NIGHT && num('boltlight', 1)) { L = new T.SpotLight(0xffffff, 0, 0, 1.25, .35, 2); L.position.copy(v(TX, TN, HS)); L.target.position.copy(v(TX - 1, TN - 26, 0)); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = 2; L.shadow.camera.far = 140; L.shadow.bias = -.002; L.shadow.radius = 2; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; scene.add(L, L.target); lamp(L, 6); }
-    const PEAK = num('boltl', 1500), EVERY = Math.max(5, num('every', 75)), t0 = performance.now() / 1000;
-    Object.assign(st, { mid: new T.Vector3(), fx, bolts, BG, rip, pos, rg, globe, globeOff, L, PEAK, r, kind: null, at: t0 + 15 + Math.max(0, -Math.log(1 - r() * .999) * EVERY * .5), gap: () => Math.max(20, -Math.log(1 - r() * .999) * EVERY), NIGHT, STILL, VIEWER, LIT });
-    const hold = num('tfire', 0); if (hold) { st.hold = hold; st.tt = num('tt', hold === 2 ? 1.1 : .03); this.fire(st, hold === 2 ? 'waves' : 'bolt', t0, VIEWER ? [TX + 50 * Math.sin(num('az', -.6)), -TN + 50 * Math.cos(num('az', -.6))] : [num('x', 0), -num('n', -21)]); }
+    // ---- THE SPARKS: arcs between ring levels, arcs crawling round a ring, little forks thrown off a rim, the spark running down the spire through the stack, and the big bolt. All thin ribbons of bare paper (paint),
+    // rebuilt each frame while one is out, laid square to you. One mesh, one draw call. Their shapes change 18 times a second and come from a stream seeded by the moment, so a still repeats
+    const SMAX = 900, spos = new Float32Array(SMAX * 4 * 3), sidx = []; for (let i = 0; i < SMAX; i++) { const a = i * 4; sidx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3, a, a + 2, a + 1, a + 2, a + 3, a + 1); }
+    const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(spos, 3)); sg.setIndex(sidx); sg.setDrawRange(0, 0);
+    const spark = new T.Mesh(sg, LIT); spark.frustumCulled = false; spark.castShadow = false; spark.visible = false; scene.add(spark);
+    // ---- THE GLOW (core/glow.js): round the lamp (always at night, as it blinks), round the sparks at the top, round a bolt. And, behind the word `tower` only for now, round the canopy lamp and the lit pump globe (owner.md 61: the glow is the electricity's, everywhere)
+    const gLamp = glow([TX, TN, HS + .82], 2.2, .8), gSpark = glow([TX, TN, UC], 6, 0), gBolt = glow([TX, TN, HS - 2], 5, 0);
+    if (NIGHT && k.TOG) { glow([-6.8, 12, 3.44], 1.6, .75); glow([-8.2, 11.5, 2.07], .9, .55); }
+    // the light the electricity gives, for real: only at night; in the scene all night at nothing, so a spark never makes the phone build its shaders again (putting a light in or out does). its shadow is worked out once as each happening starts
+    let L = null; if (NIGHT && num('boltlight', 1)) { L = new T.SpotLight(0xffffff, 0, 0, 1.25, .35, 2); L.position.copy(v(TX + 1.6, TN - 1.6, UC)); L.target.position.copy(v(TX - 1, TN - 26, 0)); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = 1; L.shadow.camera.far = 140; L.shadow.bias = -.002; L.shadow.radius = 2; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; scene.add(L, L.target); lamp(L, 6); }
+    const PEAK = num('boltl', 1500), EVERY = Math.max(5, num('every', 75)), t0 = performance.now() / 1000, r = rng(53);
+    Object.assign(st, { T, rip, pos, rg, spark, spos, sg, gLamp, gSpark, gBolt, globe, globeOff, L, PEAK, r, kind: null, at: t0 + 15 + Math.max(0, -Math.log(1 - r() * .999) * EVERY * .5), gap: () => Math.max(20, -Math.log(1 - r() * .999) * EVERY), NIGHT, STILL, VIEWER, LIT });
+    const hold = num('tfire', 0); if (hold) { st.hold = hold; st.tt = num('tt', hold === 2 ? 1.0 : .03); this.fire(st, hold === 2 ? 'waves' : 'bolt', t0); }
   },
-  // start a happening: pick its bolts and face them toward you
-  fire(st, kind, now, eye) { st.kind = kind; st.start = now; const { fx, bolts, BG, r } = st; fx.rotation.set(0, Math.atan2(eye[0] - fx.position.x, eye[1] - fx.position.z), 0); fx.visible = kind === 'bolt';
-    bolts.forEach((b, i) => { b.visible = false; b.geometry = BG[Math.floor(r() * BG.length)];
-      if (i === 0) b.rotation.set(0, 0, -Math.PI / 2 + (r() - .5) * .35); else { const right = r() < .5, tilt = -(.1 + r() * .7); b.rotation.set(0, 0, right ? tilt : Math.PI - tilt); }   // the first strikes down the spire through the rings; a second may jump out sideways
-      b.userData.on = kind === 'bolt' && (i === 0 || r() < .4); });
-    if (kind === 'bolt' && st.L) { fx.updateMatrixWorld(true); st.L.position.copy(st.mid.set(2.5, 0, 0).applyMatrix4(bolts[0].matrixWorld)).add(new T0(1.2, 0, 0)); st.L.shadow.needsUpdate = true; } },
+  fire(st, kind, now) { st.kind = kind; st.start = now; st.seed = 1 + Math.floor(st.r() * 1e6); if (st.L) st.L.shadow.needsUpdate = true; },
   frame(k, you) {
     const st = this.st; if (!st || !st.rip) return; const now = performance.now() / 1000;
-    if (st.NIGHT) { const b = st.hold || st.STILL || st.VIEWER ? true : (now % 3) < .9; st.globe.material = b ? st.LIT : st.globeOff; }
-    if (st.hold) { this.show(st, st.tt); return; }
+    if (st.NIGHT) { const b = st.hold || st.STILL || st.VIEWER ? true : (now % 3) < .9; st.globe.material = b ? st.LIT : st.globeOff; st.gLamp.set(b ? .8 : 0); }
+    if (st.hold) { this.show(st, st.tt, you.eye); return; }
     if (st.STILL || st.VIEWER) return;
-    if (!st.kind && now >= st.at) this.fire(st, st.r() < .25 ? 'bolt' : 'waves', now, [you.x, -you.n]);
-    if (st.kind) { const t = now - st.start; if (t > 4.6) { st.kind = null; st.fx.visible = st.rip.visible = false; if (st.L) st.L.intensity = 0; st.at = now + st.gap(); return; } this.show(st, t); }
+    if (!st.kind && now >= st.at) this.fire(st, st.r() < .25 ? 'bolt' : 'waves', now);
+    if (st.kind) { const t = now - st.start; if (t > 3.6) { st.kind = null; st.rip.visible = st.spark.visible = false; st.gSpark.set(0); st.gBolt.set(0); if (st.L) st.L.intensity = 0; st.at = now + st.gap(); return; } this.show(st, t, you.eye); }
   },
-  // what shows t seconds into a happening. bolt: on 70 ms, off 60, on again 170 (dimmer), gone; the ripples start as it goes. ripples alone: from the start
-  show(st, t) { const b = st.kind === 'bolt', fl = !b ? 0 : t < .07 ? 1 : t < .13 ? 0 : t < .3 ? .6 : 0;
-    st.bolts.forEach(m => { m.visible = fl > 0 && m.userData.on; });
-    if (st.L) st.L.intensity = st.PEAK * fl;
-    st.rip.visible = this.ripples(st, t - (b ? .22 : 0)) > 0; },
-  // the ripples at time t: each level starts in turn (centre, then one above and one below, then the next two), each sends PER rings outward. a ring grows from 0.9 m to about 9 m in 2.2 s and thins to nothing; its level drifts away from the centre as it goes
-  ripples(st, t) { const P = st.pos, D = 2.2; let shown = 0;
-    LEV.forEach((j, li) => { for (let q = 0; q < PER; q++) { const n = li * PER + q, s = Math.abs(j) * .3 + q * .6, p = (t - s) / D, on = p > 0 && p < 1, rad = .9 + 8.2 * Math.pow(Math.max(p, 0), .75), w = on ? .55 * Math.pow(1 - p, 1.4) * (1 - Math.abs(j) * .14) : 0, u = UC + j * LGAP * (1 + .7 * Math.max(p, 0)), base = n * (RSEG + 1) * 6;
-        if (on) shown++;
-        for (let sg = 0; sg <= RSEG; sg++) { const a = sg / RSEG * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), o = base + sg * 6; P[o] = TX + c * rad; P[o + 1] = u; P[o + 2] = -TN + sn * rad; P[o + 3] = TX + c * (rad + w); P[o + 4] = u; P[o + 5] = -TN + sn * (rad + w); } } });
-    st.rg.attributes.position.needsUpdate = true; return shown; },
+  // everything that shows t seconds into a happening, seen from E
+  show(st, t, E) {
+    const b = st.kind === 'bolt', fl = !b ? 0 : t < .07 ? 1 : t < .13 ? 0 : t < .3 ? .6 : 0, tr = t - (b ? .22 : 0);
+    // a stream of its own for this moment: the sparks change 18 times a second
+    let s = (st.seed * 7919 + Math.floor(t * 18) * 104729) % 2147483646 + 1; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const rings = this.ripples(st, tr), life = Math.max(0, Math.min(1, tr / .25)) * Math.max(0, 1 - Math.max(0, tr - 1.2) / 1.4);   // how alive it is: comes up fast, dies away over the second half
+    // the sparks
+    const P = st.spos; let n = 0; const T = st.T, A = new T.Vector3(), B = new T.Vector3(), D = new T.Vector3(), S = new T.Vector3(), M = new T.Vector3();
+    const seg = (a, b2, w) => { if (n >= 900) return; D.subVectors(b2, a); M.addVectors(a, b2).multiplyScalar(.5); S.subVectors(E, M).cross(D).normalize().multiplyScalar(w / 2); const o = n * 12; [[a, 1], [a, -1], [b2, 1], [b2, -1]].forEach(([p, sg], i) => { P[o + i * 3] = p.x + S.x * sg; P[o + i * 3 + 1] = p.y + S.y * sg; P[o + i * 3 + 2] = p.z + S.z * sg; }); n++; };
+    const zig = (a, b2, k, j, w, fork) => { let prev = a.clone(); for (let i = 1; i <= k; i++) { const q = new T.Vector3().lerpVectors(a, b2, i / k); if (i < k) q.add(new T.Vector3((R() - .5) * j, (R() - .5) * j * .6, (R() - .5) * j)); seg(prev, q, w * (1 - .5 * i / k)); if (fork && i === 2 && R() < .6) zig(q, q.clone().add(new T.Vector3((R() - .5) * 2.4, -R() * 1.6, (R() - .5) * 2.4)), 3, j * .6, w * .6, false); prev = q; } };
+    const onRing = (q, a, lift = 0) => { const g = rings[q]; return g ? new T.Vector3(TX + Math.cos(a) * g.rad, g.u + lift, -TN + Math.sin(a) * g.rad) : null; };
+    if (b && fl > 0) { const top = new T.Vector3(TX, HS + .9, -TN); zig(top, new T.Vector3(TX + (R() - .5) * .8, HG - 3.5, -TN), 7, 1.1, .5, true); if (R() < .5) zig(top, top.clone().add(new T.Vector3((R() - .5) * 12, -3 - R() * 3, (R() - .5) * 12)), 6, 1.4, .35, true); }   // the bolt: down the spire through the stack (inspo 35), sometimes a second one out sideways (inspo 36)
+    if (life > 0 && R() < .25 + .75 * life) zig(new T.Vector3(TX, HS + .7, -TN), new T.Vector3(TX + (R() - .5) * .3, UC - 2.6, -TN), 6, .7, .16, true);   // the spark running down through the stack, writhing
+    const live = rings.map((g, q) => g ? q : -1).filter(q => q >= 0);
+    if (live.length) {
+      for (let i = 0, na = Math.floor(R() * 3 * life + life); i < na; i++) { const q = live[Math.floor(R() * live.length)], g = rings[q], q2 = rings.findIndex((h, w) => h && w !== q && Math.abs(h.lev - g.lev) === 1); if (q2 < 0) continue; const a = R() * 6.283; zig(onRing(q, a), onRing(q2, a + (R() - .5) * .5), 4, .5, .09, false); }   // arcs jumping between levels
+      for (let i = 0, nc = Math.floor(R() * 2 * life + .5); i < nc; i++) { const q = live[Math.floor(R() * live.length)], a0 = R() * 6.283, len = .4 + R() * .6; let prev = onRing(q, a0); for (let j = 1; j <= 6; j++) { const p = onRing(q, a0 + len * j / 6, (R() - .5) * .35); seg(prev, p, .08); prev = p; } }   // an arc crawling round a ring
+      for (let i = 0, nf = Math.floor(R() * 5 * life); i < nf; i++) { const q = live[Math.floor(R() * live.length)], a = R() * 6.283, p = onRing(q, a), out = new T.Vector3(Math.cos(a), (R() - .3) * .8, Math.sin(a)); zig(p, p.clone().addScaledVector(out, .6 + R() * 1.1), 2, .35, .06, false); }   // little forks thrown off a rim
+    }
+    st.sg.setDrawRange(0, n * 12); st.sg.attributes.position.needsUpdate = true; st.spark.visible = n > 0;
+    // the glow and the light: they follow the sparks' life, flickering with them
+    const fk = .65 + .35 * R();
+    st.gSpark.set(life * fk * .75); st.gBolt.set(fl * .95);
+    if (st.L) st.L.intensity = st.PEAK * fl + st.PEAK * .12 * life * fk;
+  },
+  // the ripples at time t. each level starts in turn (the centre, then one above and one below, then the next two) and sends PER rings outward. a ring eases out from 0.9 m to about 9 m in 2.2 s; it wobbles,
+  // thickens and thins along its length, breaks into pieces as it goes, warps a little up and down like water, and thins away; its level drifts away from the centre. returns, per ring, where it is (or null)
+  ripples(st, t) { const P = st.pos, D = 2.2, out = [];
+    LEV.forEach((j, li) => { for (let q = 0; q < PER; q++) { const n = li * PER + q, s = Math.abs(j) * .28 + q * .55, p = (t - s) / D, on = p > 0 && p < 1, e = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 2.4), rad = .9 + 8.4 * e,
+        w = on ? .7 * Math.pow(1 - p, 1.2) * (1 - Math.abs(j) * .13) : 0, u = UC + j * LGAP * (1 + .8 * e), base = n * (RSEG + 1) * 6, ph = n * 1.7 + 3.1, brk = .12 + .5 * p;
+        out.push(on ? { rad, u, lev: j } : null);
+        for (let sg = 0; sg <= RSEG; sg++) { const a = sg / RSEG * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), o = base + sg * 6;
+          const wob = 1 + .07 * Math.sin(3 * a + ph + 5 * t) + .04 * Math.sin(7 * a - ph * 2 - 7 * t), thick = .5 + .5 * Math.sin(5 * a + ph * 3 + 4 * t) * Math.sin(2 * a - ph + 2.5 * t), gap = .5 + .5 * Math.sin(4 * a + ph * 5 - 3 * t + Math.sin(9 * a + ph) * .8);
+          const R0 = rad * wob, W = gap < brk ? 0 : w * (.25 + 1.2 * thick), du = .35 * e * Math.sin(2 * a + ph - 3 * t) + .12 * Math.sin(6 * a + ph * 4 + 6 * t);
+          P[o] = TX + c * R0; P[o + 1] = u + du; P[o + 2] = -TN + sn * R0; P[o + 3] = TX + c * (R0 + W); P[o + 4] = u + du; P[o + 5] = -TN + sn * (R0 + W); } } });
+    st.rg.attributes.position.needsUpdate = true; st.rip.visible = out.some(Boolean); return out; },
 };
-// a small stand-in so fire() can nudge a vector without the kit's T (elements import nothing)
-function T0(x, y, z) { this.x = x; this.y = y; this.z = z; }
