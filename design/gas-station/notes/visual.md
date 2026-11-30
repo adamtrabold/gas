@@ -1,5 +1,14 @@
 # Notes — product designer (visual)
 
+## Near clouds rebuilt (judge.md "Clouds")
+
+- **Near layer:** capped heaps of four billows with ridged edges, a flat base and three flat tone steps. No lozenge or disc can come out of any seed. Fewer at night, and dim.
+- **Far banks:** stepped shading, two planes, kept low.
+- **Cost:** about 10 noise reads per sky pixel (was up to 24), about 4 overhead.
+- **Not yet re-measured:** night sky ink in the final night still.
+- **Spot-check and detail:** in `concepts/distance/research.md`.
+- **Only file touched:** `elements/distance.js`.
+
 ## Clouds with dimension (after owner.md 62)
 
 **What he said:** "The clouds should have dimension to them."

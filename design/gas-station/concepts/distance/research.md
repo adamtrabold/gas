@@ -1,5 +1,41 @@
 # The distance: team notes (not for the owner)
 
+## Near layer rebuilt (judge.md "Clouds")
+
+**The problem:** the near layer came out as smooth lozenges, airbrushed, and as discs at night.
+
+**How the near layer is built now:**
+- **Heaps in cells.** Each near cloud is a heap in its own cell of the sky: four billows in a row, of different sizes, so it is never longer than about twice its width.
+- **Billowed edges.** A ridged noise pushes each edge in and out.
+- **Base and top.** There is a flat base plane and a top plane 18 % higher.
+- **Three flat tone steps,** set by which way each part faces the light. Nothing is airbrushed.
+- **Fewer near heaps at night,** and only a step off the dark sky.
+
+**How the far banks changed:**
+- Their shading is now three flat steps too, and they have two planes instead of three.
+- They stay low in the sky. Overhead belongs to the near layer.
+
+**Spot-check, looking up (seeds 1, 5, 9, 13, 21):**
+- No lozenges or discs by day or at night.
+- One near heap in seed 9 reads as overlapping round billows.
+- Low banks are in every seed.
+- From the arrival, the near heaps at the top of the frame are drawn out sideways by perspective.
+
+**Night ink, arrival frame** (approved night → now):
+
+| Area | Approved | Now |
+|---|---|---|
+| Sky top | 98.7 % | 94.8 % |
+| Sky middle | 91.5 % | 91.2 % |
+| Ground | 74.1 % | 74.1 % |
+
+These numbers are from the pass that dimmed the near heaps at night. The final night still was taken after two more small changes and was not re-measured.
+
+**Cost per sky pixel:**
+- About 10 value-noise reads with no cloud, and up to about 13 inside one.
+- Overhead (more than about 30° up) about 4, because the far banks are skipped there.
+- The flat clouds took 3 to 6. The last version took up to 24.
+
 ## Clouds with dimension (owner.md 62)
 
 **What he said:** "The clouds should have dimension to them."

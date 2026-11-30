@@ -26,7 +26,7 @@ export default {
   name: 'streetlights',
   shownIn: ['place'],
   solid: k => k.PLACE && ON(k) ? [[POST[0], POST[1], .3], [DPOLE[0], DPOLE[1], .35]] : [],
-  view: { study: 'place', hide: ['shell', 'canopy', 'slab', 'pumps', 'road', 'env', 'tower', 'boulders', 'middle', 'tumbleweed'], orbit: [-15.3, 5.9, 1.5, 4.6, 1.6, 14, .9, .06] },
+  view: { study: 'place', hide: ['shell', 'canopy', 'slab', 'pumps', 'road', 'env', 'tower', 'boulders', 'middle', 'tumbleweed'], orbit: [-15.4, 6.3, 1.6, 3.4, 1.6, 14, .75, .05] },
   build(k) {
     if (!ON(k)) return;
     const { T, scene, v, num, Q, inkMat, lamp, glow, rng, LIT, NIGHT, STILL, VIEWER, RAD } = k;
