@@ -18,7 +18,6 @@ Away from the lamps the night is as dark as before.
 
 ![Standing under the drive light](sl-under-night.png)
 
-![Arriving by day](sl-arrive-day.png)
 
 ![The drive light up close](sl-fixture-night.png)
 
