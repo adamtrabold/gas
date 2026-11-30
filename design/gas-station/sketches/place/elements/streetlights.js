@@ -17,9 +17,9 @@
 const ON = k => k.HASH.includes('lights') || k.HASH.includes('streetlights');
 // THE LAMPS, in one place: the bulb (x, n, u), the light (candela, reach in metres, cone half-angle in degrees, penumbra, where it is aimed), the glow (radius m, strength 0..1), and whether it casts a shadow map.
 const LAMPS = {
-  a: { name: 'lamp post', bulb: [9.02, 9.8, 4.02], cd: 34, reach: 13, cone: 64, pen: .75, aim: [8.6, 9.6, 0], glow: [1.1, .6], shadow: false },
-  b: { name: 'drive light', bulb: [-15.28, -1.47, 6.74], cd: 170, reach: 30, cone: 72, pen: .55, aim: [-9.5, 5.5, 0], glow: [1.7, .75], shadow: true },
-  c: { name: 'yard light', bulb: [-21.4, -12.22, 6.78], cd: 120, reach: 30, cone: 76, pen: .6, aim: [-19.5, -6, 0], glow: [1.9, .8], shadow: false },
+  a: { name: 'lamp post', bulb: [9.02, 9.8, 4.02], cd: 16, reach: 13, cone: 64, pen: .75, aim: [8.6, 9.6, 0], glow: [1.1, .6], shadow: false },
+  b: { name: 'drive light', bulb: [-15.28, -1.47, 6.74], cd: 80, reach: 30, cone: 72, pen: .55, aim: [-9.5, 5.5, 0], glow: [1.7, .75], shadow: true },
+  c: { name: 'yard light', bulb: [-21.4, -12.22, 6.78], cd: 80, reach: 30, cone: 76, pen: .6, aim: [-19.5, -6, 0], glow: [1.9, .8], shadow: false },
 };
 const POST = [9.6, 9.8], DPOLE = [-16.4, -2.8], UPOLE = [-21.5, -13.6];
 export default {

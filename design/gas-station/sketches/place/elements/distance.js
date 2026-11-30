@@ -30,17 +30,33 @@ const GLSL = `
   // is read on three planes, its base and two above it, and the threshold rises with height, so the upper parts are smaller (billows) and the base is flat.
   // Looking along a ray from below, the first plane hit wins: the flat base is a shaded underside; above and beyond it, the sides and tops show, lit on the side
   // toward the real sun (or moon) and a tone darker away from it. So inside one shape there are three or four tone steps, all printed as grain. No outlines.
-  float clayer(vec3 dir,float h,vec2 off,float cl,float sp){vec3 L=LT();vec2 ld=normalize(L.xz+vec2(1e-4))*.16*h/.5;
-    for(int k=0;k<3;k++){float fk=float(k),hk=h*(1.+.13*fk),ck=cl+.045*fk;vec2 p=dir.xz/dir.y*hk/.5*sp+off;float c=cfield(p);
-      if(c>ck){float lit=smoothstep(-.035,.03,c-cfield(p+ld)),deep=smoothstep(ck+.03,ck+.1,c);                    // lit: how much the field falls away toward the light here (a soft turn, so each billow is rounded)
-        if(night<.5){float w=skyA.w;return k==0?mix(.44+.04*w,.2,lit)+.08*deep:k==1?mix(.3+.04*w,.07,lit)+.04*deep*(1.-lit):mix(.18+.04*w,0.,lit);}   // base the darkest (a step under the sky), sides between, sunlit tops paper
-        float t=k==0?mix(.84,.72,lit):k==1?mix(.8,.64,lit):mix(.76,.58,lit);
-        if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2+.15*(1.-lit),.8*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
-        return t;}}
+  // night tone of a cloud face, moonlit, brightest near the moon. lit 0..1
+  float nightT(vec3 dir,float k,float lit){float t=k<.5?mix(.84,.72,lit):mix(.78,.6,lit);if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2+.15*(1.-lit),.8*exp(-max(an-moonR,0.)/(moonR*.9)));}return t;}
+  // THE FAR LAYER (banks low over the ranges): the cloud field read on two planes, the base and one above it with a higher threshold (the billowed top), lit softly toward the light
+  float clayer(vec3 dir,float h,vec2 off,float cl){vec3 L=LT();vec2 ld=normalize(L.xz+vec2(1e-4))*.16*h/.5;
+    for(int k=0;k<2;k++){float fk=float(k),hk=h*(1.+.2*fk),ck=cl+.07*fk;vec2 p=dir.xz/dir.y*hk/.5+off;float c=cfield(p);
+      if(c>ck){float lit=smoothstep(-.035,.03,c-cfield(p+ld)),deep=smoothstep(ck+.03,ck+.1,c);
+        if(night<.5){float w=skyA.w;return k==0?mix(.44+.04*w,.2,lit)+.08*deep:mix(.18+.04*w,0.,lit);}
+        return nightT(dir,fk,lit);}}
     return -1.;}
-  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;float cl=CL+.045*night+.07*smoothstep(.2,.05,dir.y);   // fewer low down (the far band of small clouds read as speckle) and a little fewer at night, so the dark sky stays most of it
-    float t=clayer(dir,.3,vec2(37.,11.),cl+.1,1.);if(t>=0.)return t;                                      // the near layer, sparser, in front
-    return clayer(dir,.5,vec2(0.),cl+.035,1.);}
+  // THE NEAR LAYER (overhead, lower and larger): each cloud is its own heap in a cell of the sky, so none can be longer than about twice its width (no lozenge, no disc,
+  // judge.md "Clouds"). Its edge is pushed in and out by a ridged noise, so every cloud has several billows along it; it stands on a flat base (the lower plane) with a
+  // smaller billowed top above it (the upper plane). Shading in three flat steps by which way each part of the heap faces the light, not airbrushed. One noise read a plane.
+  float heap(vec2 p,float sz,out vec2 nq){vec2 g=floor(p),f=fract(p);float best=-1.;nq=vec2(0.);
+    for(int j=0;j<2;j++)for(int i=0;i<2;i++){vec2 c=g+vec2(float(i),float(j))-step(.5,1.-f)*0.;vec2 cc=floor(p-.5)+vec2(float(i),float(j));float hs=hsh(cc*1.31+7.);if(hs>.42)continue;
+      vec2 ce=cc+.5+(vec2(hsh(cc+3.1),hsh(cc+8.7))-.5)*.3;float an=hsh(cc+5.3)*3.14,rx=(.26+.12*hsh(cc+1.9))*sz,ry=rx*(.5+.3*hsh(cc+4.4));vec2 d=p-ce;d=vec2(cos(an)*d.x+sin(an)*d.y,-sin(an)*d.x+cos(an)*d.y);
+      vec2 q=d/vec2(rx,ry);float e=1.-length(q);if(e>best){best=e;nq=q;}}
+    return best;}
+  float nearT(vec3 dir,float h){vec3 L=LT();vec2 ld=normalize(L.xz+vec2(1e-4));
+    for(int k=0;k<2;k++){float fk=float(k),hk=h*(1.+.18*fk);vec2 p=(dir.xz/dir.y*hk/.5+CS+CW*tm)*.62+vec2(37.,11.);vec2 q;float e=heap(p,1.-.3*fk,q);if(e<-.6)continue;
+      float b=rdg(p*7.3+fk*3.)*.55+vn(p*15.+9.)*.45;e+=.42*(b-.55);                                       // billows: the edge in and out, several bumps round every heap
+      if(e>.0){float f=dot(normalize(q+vec2(1e-4)),ld)*.7+(b-.55)*1.2+.25*(e>.35?1.:0.);float lit=f>.35?1.:f>-.2?.5:0.;   // three steps: lit, half, shade
+        if(night<.5){float w=skyA.w;return k==0?mix(.46+.04*w,.18,lit):mix(.24+.04*w,0.,lit);}
+        return nightT(dir,fk,lit);}}
+    return -1.;}
+  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;float cl=CL+.045*night+.07*smoothstep(.2,.05,dir.y);   // fewer low down and a little fewer at night
+    float t=nearT(dir,.3);if(t>=0.)return t;                                                                  // the near layer, in front
+    return clayer(dir,.5,vec2(0.),cl+.035);}
   // is the ground R cloud-heights away in direction dir in a cloud's shade? (the cloud between it and the light)
   float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 0.;vec2 p=normalize(dir.xz)*R+L.xz/L.y;return smoothstep(CL-.01,CL+.03,cfield(p*.5));}
   // the sky above the land: by day elements/sky.js's gradient; at night its dark sky, moon and stars (unchanged); the clouds over both

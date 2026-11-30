@@ -49,7 +49,7 @@ ${SKY}
       float far=lost+(n3(p*.06)-.5)*30.;if(dist>far&&dist<330.)ink=night;if(farG>.5&&dist>240.)ink=1.;                               // far things are lost
     }
     if(grOn>.5){vec4 wf=inv*vec4(v*2.-1.,1.,1.);vec3 dir=normalize(wf.xyz/wf.w-eye);float tn=-1.;
-      if(d>=.99999)tn=skyA.z>.5?(night>.5?.93:0.):skyT(dir);if(d>=.99999&&c.g>.502)tn=min(tn,1.-(c.g-.5)*2.);   /* a glow in the sky (core/glow.js): the cleared sky's green is exactly .5; only a glow raises it */
+      if(d>=.99999)tn=skyA.z>.5?(night>.5?.93:0.):skyT(dir);if(d>=.99999&&abs(c.a-.193)<.002)tn=min(tn,1.-c.r);   /* a glow in the sky (core/glow.js): it marks alpha .193 where the cleared sky has 1; its light is in red */
       else if(lit){vec4 w=inv*vec4(v*2.-1.,d*2.-1.,1.);vec3 p=w.xyz/w.w;float dist=distance(p,eye);tn=1.-c.r;
         if(dist>80.){float inLot=step(abs(p.x),34.)*step(-3.3,-p.z)*step(-p.z,56.);tn=mix(tn,skyT(dir),max(smoothstep(80.,110.,dist)*inLot,p.y<.05?smoothstep(90.,125.,dist):0.));}}   // the lot and what stands on it are lost by 110 m (so the place can come round again unseen). the open ground goes plain at the same distance. the road and its poles are not lost: they repeat
       if(tn>=0.)ink=sgOn<.5?grainInk(tn):printN(tn,d>=.99999?skyU(dir):c.b);}

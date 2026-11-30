@@ -143,7 +143,7 @@ const K = 2;   // render at twice the drawing's pixels
 const S_ORTHO = 28;
 const FRONT = { h0: -12.2, h1: 13.5, v0: -.7, v1: 8.8 };
 const SIDE = { h0: 6.0, h1: 26.0, v0: -.7, v1: 8.8 };
-const PERSP = { w: 720, h: 360, pos: [15.5, 1.0, 1.6], at: [-0.5, 18.5, 3.9], fov: 50 };
+const PERSP = { w: 720, h: 380, pos: [15.5, 1.0, 1.6], at: [1.5, 18.0, 4.9], fov: 41 };
 
 function linesSvg(ls, ox, oy, k) {
   return ls.map(l => { const d = l.pts.map((p, i) => (i ? 'L' : 'M') + (ox + p[0] / k).toFixed(1) + ',' + (oy + p[1] / k).toFixed(1)).join('');

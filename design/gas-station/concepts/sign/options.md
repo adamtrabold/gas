@@ -1,23 +1,30 @@
-# The neon sign: one sign, four ways
+# The sign, started again
 
-Your words: "the one heading most in the right direction was last round with the plastic box and Trabold in neon below"
+Your words: "Signs are becoming nonsensical go fr first principles"
 
-What we changed: we stayed with that one sign and drew it as a real object, with depth, paint, rust and tube standing off the letters, and the glow of old film at night. Each keeps the plastic box with TRABOLD in neon below it. All PROPOSED.
+How I reasoned it:
 
-**On a leaning pipe.** Last round's sign built properly: starburst, box, TRABOLD on tiles, a bolted-on arrow, an old box with its word gone, a weedy curb.
-![On a leaning pipe, by day](stack-1-day.png)
-![On a leaning pipe, at night](stack-1.png)
+- A road sign of the 1950s was read from a moving car, by day as paint and at night as tube. So it says one thing, big.
+- A sign shop drew it as one object and built it in steel and glass, so every part has a job.
+- Its arrow has one job: point at the driveway.
+- Yours sells nothing ("Gas is unnecessary"). So the name is the whole sign.
+- In all your sign photos the name is in script. A name in script on a sign with nothing else on it is a signature.
+- So the sign is your signature, and the signature's last stroke runs off the panel and becomes the arrow.
 
-**On a tapered post, with an angled panel.** Adam in script over TRABOLD on a black angled panel, the box set on top later.
-![On a tapered post, with an angled panel, by day](stack-2-day.png)
-![On a tapered post, with an angled panel, at night](stack-2.png)
+The top box is the station's old brand box with the brand's face taken out. The lamps are still on.
 
-**On a steel trestle.** TRABOLD on a long cabinet, the box above, ADAM hanging below with most of its tube dead.
-![On a steel trestle, by day](stack-3-day.png)
-![On a steel trestle, at night](stack-3.png)
+By day, from the front and the side, with a person and the pump for size:
 
-**On a stone planter.** TRABOLD on a band, the box above, a top panel whose neon arrow breaks out into bulbs.
-![On a stone planter, by day](stack-4-day.png)
-![On a stone planter, at night](stack-4.png)
+![The sign by day](first-principles/sign-day.png)
 
-**The question:** "Is this closer, and which one?"
+At night. The bulbs run down to the drive, and ADAM's old tube sometimes stutters:
+
+![The sign at night](first-principles/sign-night.png)
+
+The same sign with only Trabold:
+
+![Trabold alone, at night](first-principles/variant-night.png)
+
+All PROPOSED: the script lettering, the slanted panel, the box, the pole and the arrow.
+
+**The question:** "Does this make sense as your sign, and what's wrong with it?"
