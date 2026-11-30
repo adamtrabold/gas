@@ -10,6 +10,7 @@
 - **Cost:** about 3 noise reads' worth a sky pixel without cloud, about 25 to 30 inside one. In software the whole frame takes about 15 % longer. Not measured on his phone.
 - **Still weak:** less volume than the RKO card. The base overhangs slightly at bank ends. Banks can overlap live after load. Night steps are close together.
 - **After the fourth look:** template ends are lifted, so no base runs past its domes. Banks keep to their own intervals of the sky and two lives take turns, so they never overlap, even after drifting. The fringe flecks are gone and the base is thinner. Range shade is back on but barely lands in the arrival frame. Night is untouched. Detail in research.md.
+- **After the fifth look:** tall, lopsided templates with tapered ends (no knobs, never symmetric), checked in the generator. A tall bank is always in the frame. Shade is each dome's underside, inside the outline, with no strip. Handovers are staggered so the frame never holds one lone bank. Night is unchanged. Detail in research.md.
 - **Next:** the director's look at `clouds2-*`. Then perhaps cloud shade on the ranges and lot from the same spheres.
 
 ## Clouds with dimension, third try, behind `#…-clouds` (judge.md, latest)

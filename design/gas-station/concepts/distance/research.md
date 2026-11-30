@@ -16,6 +16,22 @@
 - **Night.** Fewer: two or three of the frame's banks show at night.
 - Cloud shade on the ranges is off behind the word (`cshade` returns 0). It read the old noise field.
 
+### After the director's fifth look (the icon read)
+
+- **Templates rebuilt** (12 per visit, 10 domes each). Each has a big dome set off the middle, a second tier, and a crown well above. Each end steps down through two or three smaller, lower domes into the base, a different number on each side. The generator checks every template:
+  - the outline falls away from the top on both sides, so no knob at an end;
+  - the left-right difference averages over 12 % of the height, so it is never symmetric;
+  - both ends taper below 45 % of the height;
+  - there are three tiers or more;
+  - it is 1.3 to 2.3 times as wide as tall.
+- **Tall bank.** At least four templates are tall (1.7 to 1 or narrower). The frame's large bank always takes one, and so does the life that follows it. No two lives in the frame share a template.
+- **Shade.** It is now each dome's underside: the part outside a smaller, raised copy of the dome, set toward the light. Its edge is a run of arcs inside the outline. The flat base takes the same tone, so there is no strip below the cloud. Day shade is .46, body .1, lit paper. Night tones are unchanged.
+- **No lone bank.** A life is 300 s of a 600 s cycle, and the handover (shrink, then the next grows) takes 60 s. The frame's three intervals hand over 100 s apart. The generator checks a whole cycle every 4 s: the frame always holds at least two fully grown banks. Drift is 0.001 cloud-heights a second.
+- **All 201 seeds pass:** three banks, a tall one in the frame, no lone bank, no cut, no overlap.
+- **Night ink:** top 98.7 %, middle 91.3 to 91.8 %, ground 73.7 %.
+- **Cost:** inside a cloud, one lit-body pass replaces the three shade steps. That is about 3 passes over 10 domes, roughly 12 to 15 noise reads' worth. Without cloud it is about 3, as before.
+- **Still weak:** the big banks look alike across visits (one leaning pile with a crown). Small banks near the horizon are partly hidden by the ranges. One shaded bite on the left side of a bank in `up-day-s3`.
+
 ### After the director's fourth look (fixes 1 to 3, and range shade)
 
 - **No plank.** Each template's outermost dome on both sides is lifted clear of the base, so the base stops inside the outer fifth of the span and the outline curves up from it. This is checked per template, a failing one is rebuilt, and twelve pass within about 2,200 tries on every seed. Piles are 1.5 to 2.2 times as wide as tall, three or more levels, always with a crown. Each has 10 domes (was 16). The small fringe domes went, because they printed as flecks.
