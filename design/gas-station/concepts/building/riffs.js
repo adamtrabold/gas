@@ -22,28 +22,30 @@ function picture(r) {
     const nl = pn.note ? [].concat(pn.note) : [];
     nl.forEach((l, i) => out.push(`<text x="${M}" y="${y + 56 + i * 27}" font-size="20" font-style="italic" class="t">${esc(l)}</text>`));
     const top = y + 44 + nl.length * 27;
+    const S0 = S; if (pn.S) S = pn.S;
     const h0 = pn.h0 ?? X0, v1 = pn.v1;
     const P = (h, v) => [f1(M + (h - h0) * S), f1(top + (v1 - v) * S)];
     const g = kit(P, pn.kind);
     pn.draw(g);
     out.push(g.render());
     y = top + (v1 - pn.v0) * S + 26;
+    S = S0;
   }
   // ---- footer: scale bar, key, notes
   const foot = [];
   let fy = y + 34;
-  const bw = S;
+  const SB = r.barS || S, bw = SB;
   foot.push(`<text x="${M}" y="${fy}" font-size="22" font-weight="700" class="t">SCALE</text>`);
   for (let i = 0; i < 10; i++) foot.push(`<rect x="${M + 100 + i * bw}" y="${fy - 18}" width="${bw}" height="14" fill="${i % 2 ? '#fff' : '#000'}" stroke="#000" stroke-width="2"/>`);
   for (let i = 0; i <= 10; i += 2) foot.push(`<text x="${M + 100 + i * bw}" y="${fy + 18}" font-size="20" text-anchor="middle" class="t">${i}</text>`);
   foot.push(`<text x="${M + 100 + 10 * bw + 14}" y="${fy - 4}" font-size="20" class="t">metres</text>`);
   const ft = 3.048;
-  foot.push(`<line x1="${M + 100}" y1="${fy + 34}" x2="${M + 100 + 3 * ft * S}" y2="${fy + 34}" stroke="#000" stroke-width="2"/>`);
-  for (let i = 0; i <= 3; i++) foot.push(`<line x1="${f1(M + 100 + i * ft * S)}" y1="${fy + 28}" x2="${f1(M + 100 + i * ft * S)}" y2="${fy + 40}" stroke="#000" stroke-width="2"/><text x="${f1(M + 100 + i * ft * S)}" y="${fy + 62}" font-size="20" text-anchor="middle" class="t">${i * 10}</text>`);
-  foot.push(`<text x="${f1(M + 100 + 3 * ft * S + 30)}" y="${fy + 40}" font-size="20" class="t">feet</text>`);
-  foot.push(`<text x="${VW - M}" y="${fy}" font-size="20" text-anchor="end" font-style="italic" class="t">all three drawings</text><text x="${VW - M}" y="${fy + 26}" font-size="20" text-anchor="end" font-style="italic" class="t">at this one scale</text>`);
+  foot.push(`<line x1="${M + 100}" y1="${fy + 34}" x2="${M + 100 + 3 * ft * SB}" y2="${fy + 34}" stroke="#000" stroke-width="2"/>`);
+  for (let i = 0; i <= 3; i++) foot.push(`<line x1="${f1(M + 100 + i * ft * SB)}" y1="${fy + 28}" x2="${f1(M + 100 + i * ft * SB)}" y2="${fy + 40}" stroke="#000" stroke-width="2"/><text x="${f1(M + 100 + i * ft * SB)}" y="${fy + 62}" font-size="20" text-anchor="middle" class="t">${i * 10}</text>`);
+  foot.push(`<text x="${f1(M + 100 + 3 * ft * SB + 30)}" y="${fy + 40}" font-size="20" class="t">feet</text>`);
+  if (r.scaleNote !== false) foot.push(`<text x="${VW - M}" y="${fy}" font-size="20" text-anchor="end" font-style="italic" class="t">${(r.scaleNote || ['all three drawings', 'at this one scale'])[0]}</text><text x="${VW - M}" y="${fy + 26}" font-size="20" text-anchor="end" font-style="italic" class="t">${(r.scaleNote || ['all three drawings', 'at this one scale'])[1]}</text>`);
   fy += 100;
-  foot.push(`<text x="${M}" y="${fy}" font-size="22" font-weight="700" class="t">KEY</text>`); fy += 36;
+  if (!r.noKey) { foot.push(`<text x="${M}" y="${fy}" font-size="22" font-weight="700" class="t">KEY</text>`); fy += 36; }
   const keyRows = [
     [`<line x1="0" y1="0" x2="0" y2="-34" stroke="#000" stroke-width="3"/><path d="M0,-34 A34,34 0 0 1 34,0" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="5 4"/>`, 'door, and the way it swings'],
     [`<rect x="0" y="-8" width="44" height="12" fill="#fff" stroke="#000" stroke-width="2"/><line x1="0" y1="-2" x2="44" y2="-2" stroke="#000" stroke-width="2"/>`, 'window or glass wall'],
@@ -53,7 +55,7 @@ function picture(r) {
     [`<g><rect x="0" y="-22" width="44" height="28" fill="#fff" stroke="#000" stroke-width="2"/><path d="M8,-2 L20,-16 M18,0 L32,-16" stroke="#000" stroke-width="1.5"/></g>`, 'glass, in the front view'],
     ...(r.keyExtra || []),
   ];
-  keyRows.forEach(([gg, t], i) => { const col = i % 2, row = Math.floor(i / 2); const gx = M + col * 380, gy = fy + row * 46; foot.push(`<g transform="translate(${gx},${gy})">${gg}</g><text x="${gx + 60}" y="${gy}" font-size="21" class="t">${t}</text>`); });
+  if (r.noKey) keyRows.length = 0; else keyRows.forEach(([gg, t], i) => { const col = i % 2, row = Math.floor(i / 2); const gx = M + col * 380, gy = fy + row * 46; foot.push(`<g transform="translate(${gx},${gy})">${gg}</g><text x="${gx + 60}" y="${gy}" font-size="21" class="t">${t}</text>`); });
   fy += Math.ceil(keyRows.length / 2) * 46 + 14;
   r.notes.forEach(l => { foot.push(`<text x="${M}" y="${fy}" font-size="21" class="t" font-style="italic">${esc(l)}</text>`); fy += 30; });
   const H = Math.ceil(fy + 10);

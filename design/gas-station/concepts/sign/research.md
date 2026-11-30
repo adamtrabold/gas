@@ -1,5 +1,10 @@
 # The neon sign: team notes (not for him)
 
+**Why three rounds missed (written before round four):**
+1. Rounds one and three were ideas about signs: clever structures and rules. What he leans to is a believable found object, a real sign added to over decades, like his miniatures and photos.
+2. He asked for "the best amalgamation" of his pictures, "historically accurate". We kept inventing past them instead of assembling from them.
+3. Our drawings were thin diagram lines. His references are objects with weight, cabinet depth, paint, rust and tube standing off the face. So round four draws the object, not the idea.
+
 Behind `options.md`. The drawings are made by `draw.js` and rendered by `shoot.js` in this folder. The director's check is `judge.md`.
 
 **Check before anyone builds a close-up:** facts 2 to 4 below came from search summaries, not from pages read in full. Two sign-trade sites (signsofthetimes.com, roadarch.com) could not be reached from here, so nothing rests on them.

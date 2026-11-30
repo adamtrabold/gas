@@ -475,6 +475,12 @@ Asked whether the quiet building riffs were the right amount —
 
 (Round three is rejected, all five. The nearest so far is from round two: taken by the orchestrator to be "Added to over the decades" — mismatched pieces up a leaning mast, with a blank plastic box above the name — the only round-two riff with a plastic box. Not confirmed by him.)
 
+## 58. The radio tower (verbatim)
+
+"I want the radio tower to look more old school and the circles to come out as if they were flat ripples not vertical ripples. There sound be multiple levels that are moving outward from a center level both horizontally and vertically"
+
+(The tower should look older. The rings should lie flat — horizontal, like ripples on water round the mast — not stand upright facing the viewer. There should be several levels of them, spreading from a centre level: each ring growing outward, and the levels spreading up and down from the centre one.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
