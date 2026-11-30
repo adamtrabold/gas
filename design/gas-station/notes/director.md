@@ -166,3 +166,10 @@ Read these before judging anything.
 - **Fixes:** cut `options.md` from 1,660 words to about 300, with sources and caveats in a team file; the team's thoughts cut to three PROPOSED lines; the question made open ("What would you like to do with the inside? Start from one of these, mix them, or tell me what goes where"), because he wants to be creative himself, not pick one of four; remove "the concept's long aisle would start here" from the as-it-stands plan; clear the label collisions in plan C; American spelling.
 - Once those are done it can go without another look.
 - **Calibration, again:** we keep writing research reports where he asked for pictures. Default for anything he reads: pictures, a sentence each, one question.
+
+## Distance studies check, 2026-11-30 (`concepts/distance/judge.md`)
+
+- **Verdict: no, not yet; three small fixes, then send without another look.** The three directions differ in kind, are built in the approved hand, and leave night kept.
+- **Fixes:** (1) the near range in "Mountains all the way round" has dark slabs with vertical edges that read as buildings, so the light and shade must follow the ridges; (2) the lens cloud in "One big mountain" reads as a flying saucer at night, so dim it and soften its edge, or drop it at night; (3) cut `options.md` from 992 words to about 300, take file names and hashes out of his text, and ask "Which of these feels most like the place, or what would you take from each?"
+- **Not blocking:** the big mountain's lit flank has no silhouette; the range steps barely read at night; no middle ground and no moon yet.
+- **Pattern this round (sign, interior, distance):** good work, pages too long every time. Make it a standing brief line: what he reads is pictures, a sentence or two each, PROPOSED tags, one question; research goes in a team file.
