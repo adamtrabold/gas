@@ -243,3 +243,10 @@ Read these before judging anything.
 - **Verdict: no, not yet; the design is right.** The signature becomes the arrow; the emptied brand box with its lamps on; one pipe in a curb island. Every part has a reason, and the night glow holds.
 - **Fix the lettering first:** monoline (needs brush thick-thin with one tube line on it), a weak r, a kinked a-b join, crowded b-o-l-d, ADAM colliding with the T. Then I look once more at the lettering only.
 - **Second look, lettering:** yes, the sign goes to him. Brush script with real thick-thin, the r fixed, the joins smooth, ADAM clear, and it reads "Trabold" at a glance day and night. Remaining, for him to redraw: the day tube reads as a double inline stripe; the script is a little upright and level.
+
+## Streetlights, 2026-11-30 (`concepts/streetlights/judge.md`)
+
+- **Verdict: no, not yet; four changes.** The three lamps each have a real reason, night away from them is unchanged, and the fixture glow is grain thinning, the noir glow in the hand.
+- **Changes:** (1) the arrival with and without lamps differ by a 120 × 30 px sliver, so put the drive light in the arrival view; (2) under the drive light the frame is 34 % ink, lighter than day, so a tighter pool with steeper falloff; (3) re-shoot the day fixture, which is 74 % bare paper; (4) ask "Are these the right lights, or do you want lamps along the road too?"
+- **Seen in passing:** the day arrival's clouds are faceted polygons. Don't show him that.
+- **Calibration:** diff the with/without pair. A change he can't see in the first frame isn't an answer.
