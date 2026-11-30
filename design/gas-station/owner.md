@@ -526,6 +526,12 @@ With three pictures:
 
 Pictures (inspo 38–40): the film company's title card in black and white — a tapering four-legged lattice tower with cross-bracing standing on a globe among clouds, zigzag lightning bolts radiating from its tip like a starburst, large faint concentric rings spreading across the sky, glowing script lettering; a colour photo of the studio building's corner — a lattice tower on a globe on the roof, with big letters stacked down the tower each inside a ring, a pale streamlined wall with spaced letters, period cars, an old globe street lamp; a black-and-white photo of the same building — the tower on its globe with the stacked ringed letters and a starburst of bolts at its tip, a fluted corner pier, zigzag bolt panels between the posters.
 
+## 66. Tower approved; depth separation (verbatim)
+
+"Tower looks great but I need more visual separation from foreground and background, especially at night. Maybe grain size should be coarse or finer as you go front or back"
+
+(The radio tower is approved. He wants things near you and things far away to read apart more clearly, most of all at night. His suggestion, offered as a maybe: grain that gets coarser or finer with distance.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
