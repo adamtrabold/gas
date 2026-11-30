@@ -80,3 +80,22 @@ His words: "let's keep pushing the creativity and bring some of the randomness p
 **For the builder, all riffs:** randomness must still be repeatable for stills (`k.rng(seed)`, the night's seed from the date); with reduced motion, no flicker, no static, no swinging.
 
 **Period notes** (unsourced, check before a close-up): gooseneck lamps on arms lit painted billboards and signs from the 1930s; wind-turned signs and spinners were mounted on bearings; animated bulbs ran off motor flasher drums, and a worn drum would skip and run out of order (my reasoning, not a source).
+
+---
+
+## Round four: one sign, four ways (after owner.md §57)
+
+His words: "I don't like any of these signs the one heading most in the right direction was last round with the plastic box and Trabold in neon below". We read that as round two's "Added to over the decades" (`round-2.md`, `riff-2.png`); that's the coordinator's identification, not confirmed by him. Round three moved to `round-3.md`. The reasons the earlier rounds missed are at the top of this file.
+
+The drawings are `stack-1..4.svg/.png` (night) and `stack-1-day.svg/.png`, made by `stack.js` (helpers from `riff3.js`, drawn at a larger scale) and rendered with `node shoot.js stack`. They're drawn as objects: extruded faces with returns and cabinet depth, tube on standoffs casting a small shadow on the paint, blacked-out jumps between letters, bolts, conduit to a transformer box, rust streaks and peeling paint as tone, glow on the faces at night, and a vacuum-formed plastic box with a rim, lamps behind it, a crack and the ghost of old stick-on letters.
+
+| Stack | Kept: box above TRABOLD in neon | The rest | ADAM | Random (one line) | Traced to |
+|---|---|---|---|---|---|
+| 1 On a leaning pipe | Box on brackets; TRABOLD on seven tiles, tube over painted letters, in a pinched panel | Starburst topper; bolted-on hooked bulb arrow; oldest box, word gone; small bracket sign on its own post; weedy curb island | Absent | Which tiles' tubes and which bulbs are out tonight | Round two's sign; the liquor-store model (starburst, pinched panel, tiles, bracket sign); the pink motel's curb island |
+| 2 On a tapered post, with an angled panel | Box set crooked on top of the panel on struts; TRABOLD in tube over paint | Black angled panel; tapered post with two small blank boxes; bulb arrow down the panel's side, hooking under | Script, over TRABOLD | The box's lamps fail and come back | The pink motel model (angled panel, script over block, tapered post, small boxes, curb island) |
+| 3 On a steel trestle | Box on short legs above a long cabinet with TRABOLD | Angle-iron trestle on footings; starburst; arrow off the cabinet's end | Small box on chains beneath, in neon, most of it dead | Which letters of ADAM still light | The hat sign's trestle and tube standing off paint; the liquor-store starburst |
+| 4 On a stone planter | Box between the band and the top panel; TRABOLD on a band | Stone planter with two posts and a raked one; angled top panel with a neon arrow breaking out into a bulb arrow | Absent | Which bulbs in the arrow are dead tonight | The Desert Hills Motel sign (planter, posts, raked post, band, angled top panel, arrow); the tall MOTEL sign's tube |
+
+**Beside his models at phone width:** these read as objects now, but his models are cropped tighter, chunkier, and saturated with paint and rust. The 3D build (real depth, scanned paper, his grain on the surfaces) is where that weight will come from. In a drawing, the next step would be a closer crop and heavier letters.
+
+**Period notes** (unsourced, check before a close-up): vacuum-formed plastic boxes were lit by fluorescent tubes behind the face; neon jumps between letters were painted black on the glass (blockout); transformers sat in a steel box on the pole or inside the cabinet (fact 2).
