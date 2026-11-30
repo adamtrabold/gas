@@ -67,7 +67,7 @@ TAKES.push({ file: 'b-2.svg', title: 'Take one, partway down the corner', sub: [
   base: {},
   stands: 'a steel frame clad in metal and rendered like the walls, let into the roof and fixed to the back corner down to halfway, clear of the ground. Black dashes: its edge inside the building.',
   canopy: 'untouched, with both posts back. The point stands behind it, clear of it.',
-  front: [[10.0, 8.05, 'point at 7.6 m', 'end'], [13.3, 1.1, 'stops halfway down', 'end'], [13.3, .45, 'the back corner', 'end']] });
+  front: [[10.0, 8.05, 'point at 7.6 m', 'end'], [13.4, 1.1, 'stops halfway', 'end'], [13.4, .45, 'down the corner', 'end']] });
 
 // ---------------------------------------------------------------- the 3D pass, in the browser
 const PAGE = `<!doctype html><html><body style="margin:0;background:#fff"><script type="module">
@@ -111,7 +111,7 @@ window.renderView = (desc, cam, W, H) => {
   for (const s of segs) {
     const A = proj(s.a), Bq = proj(s.b); const len = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]); const N = Math.max(2, Math.ceil(len / 1.2));
     let run = null, kind = null;
-    const flush = () => { if (run && run.length > 1 && kind) out.push({ k: kind, pts: run, id: s.id }); run = null; };
+    const flush = () => { if (run && run.length > 1 && kind) { const L = Math.hypot(run[run.length - 1][0] - run[0][0], run[run.length - 1][1] - run[0][1]); if (!(s.id === 2 && L < 40)) out.push({ k: kind, pts: run, id: s.id }); } run = null; };
     for (let i = 0; i <= N; i++) {
       const t = i / N, p = s.a.clone().lerp(s.b, t), [x, y, d] = proj(p);
       let best = null; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const q = at(x + dx, y + dy); if (q && (!best || q[0] > best[0])) best = q; }
