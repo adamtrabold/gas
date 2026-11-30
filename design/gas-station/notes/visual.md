@@ -1,5 +1,16 @@
 # Notes — product designer (visual)
 
+## Clouds, fourth try: built, not thresholded (behind `#…-clouds`; judge.md third look)
+
+- **State:** the default is still the flat clouds, pixel-identical (place-day and place-night checked). The new clouds are behind the word `clouds` only. Only `elements/distance.js` was touched. Nothing is committed.
+- **What:** a seeded generator builds piles of round domes on a flat base (12 checked templates of 16 domes; banks in 30 places round the sky). The sky shader casts a ray at those spheres, which are squashed in depth so the foot is a thin flat band. Three flat steps are nested by the bank's own outline: lit if a step toward the light leaves the bank, shade if steps down and away do, otherwise the body. Banks drift on the brush's wind and grow and shrink whole over a 300 s life. Full detail: `concepts/distance/research.md`, top.
+- **Bad cases killed in the generator:** the arrival frame always has three banks, the largest at least 12.5° of 43°, nothing cut, nothing overlapping. A failing plan is redrawn. All of 201 seeds pass.
+- **Trap:** the camera's heading counts toward the west, so the arrival bearing is -4°, not +4°. Getting this wrong is why frame-edge checks "failed".
+- **Night ink, arrival, all five seeds:** top 98.7 %, middle 91.0 to 92.0 %, ground 73.7 %. The flat default reads 98.7 / 91.6 / 73.7 on the same regions.
+- **Cost:** about 3 noise reads' worth a sky pixel without cloud, about 25 to 30 inside one. In software the whole frame takes about 15 % longer. Not measured on his phone.
+- **Still weak:** less volume than the RKO card. The base overhangs slightly at bank ends. Banks can overlap live after load. Night steps are close together.
+- **Next:** the director's look at `clouds2-*`. Then perhaps cloud shade on the ranges and lot from the same spheres.
+
 ## Clouds with dimension, third try, behind `#…-clouds` (judge.md, latest)
 
 **State:** the default is the flat clouds again (as published, commit 85d4950). Checked identical against the published night still. The dimensional clouds are only behind the word `clouds`; the foot links keep it (one additive bit in `core/routes.js`).

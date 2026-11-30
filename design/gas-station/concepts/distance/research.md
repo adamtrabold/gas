@@ -1,5 +1,50 @@
 # The distance: team notes (not for the owner)
 
+## Clouds built, not thresholded (judge.md "Clouds", third look; owner.md 62)
+
+**Why the method changed.** All three failures cut clouds out of noise fields and hoped good shapes fell out: lozenges and discs, then shards, then small ovals with a dark rim. Thresholded noise can't promise a silhouette. So now the clouds are built, behind the same word (`#place-day-clouds`, `#place-night-clouds`). The default routes are unchanged (place-day and place-night checked pixel-identical before and after).
+
+**How it works** (`DIMC` and `cloudPlan` in `elements/distance.js`; only file touched):
+- **Generator (JS, at load, seeded).** Twelve dome templates. Each is a big middle dome, smaller low domes to each side, one or two stacked on top, usually a crown, then shoulder domes and a fringe of small ones along the upper edges: 16 domes in all. Each template is checked: width to height between 1.5 and 2.6, and three levels. A template that fails is rebuilt.
+- **Banks.** The sky is split into 30 places of 12°. Each place holds two lives of one bank (bearing, distance 5.4 to 11.4 cloud-heights, half-width 5° to 9°, template, mirror).
+- **Arrival check, in the generator.** It needs three banks or more in the frame. The largest must be at least 12.5° (the frame is 43°). No bank may be cut by the frame's edges, and no in-frame bank may sit over another (their flat bases stacked into stripes). If a plan fails, it is drawn again from the next value. Over 201 seeds, all pass. Each has three banks, the largest 12.5° to 18°. The arrival bearing is -4° (heading counts toward the west), which the last try got wrong.
+- **Shader.** A ray against real spheres, cut flat at the cloud base (height 1). Each dome is squashed to 0.28 of its depth along the line to you. Its outline from here is unchanged, but its foot (the base you see from below) becomes a thin flat band, never a lens. If the ray meets the base plane inside a dome's foot, that is the base. Otherwise the nearest dome face above it. A pixel tests only the banks of its own place and two either side (10 banks), each first against one bounding sphere.
+- **Three steps, nested by the bank's outline.** A point is lit if a short step toward the light, as you see it, leaves the bank. The sun or moon sets the side, and the sky lights every top a little. A point is in shade if two of three short steps down and away from the light leave the bank, or if it is the flat base. Everything else is the body. The step edges are the bank's own bumpy outline moved inward, so they are arcs. The shade is tested first, so the base runs the whole flat bottom.
+  - Day tones: lit 0, body .12 (still lighter than the sky behind), shade .38 to .41, base .42 to .45.
+  - Night tones: lit .64, body .73, shade and base .83, about the low sky's own tone, so the base never prints as a black plank.
+- **Drift and life.** Banks move on the brush's wind (`GAS_WIND`) at 0.005 cloud-heights a second, about 2° a minute at the usual distance. Each life lasts 300 s. A bank grows whole from nothing (its crown a little behind), holds, and shrinks whole away. A place's two lives are half a life apart and hand over, so nothing pops. Domes breathe ±5% on a slow triangle wave. At load the first life is in its middle and the second has not begun, so the arrival frame is the checked plan.
+- **Night.** Fewer: two or three of the frame's banks show at night.
+- Cloud shade on the ranges is off behind the word (`cshade` returns 0). It read the old noise field.
+
+**Night ink, arrival** (sky top / sky middle / ground; regions 0–20 %, 20–40 %, 68–100 % of the frame):
+
+| Seed | Top | Middle | Ground |
+|---|---|---|---|
+| flat default | 98.7 % | 91.6 % | 73.7 % |
+| 3 | 98.7 % | 91.6 % | 73.7 % |
+| 1 | 98.7 % | 91.7 % | 73.7 % |
+| 5 | 98.7 % | 92.0 % | 73.7 % |
+| 9 | 98.7 % | 91.0 % | 73.7 % |
+| 13 | 98.7 % | 91.7 % | 73.7 % |
+
+**Cost per sky pixel:**
+- Outside 1.7° to 33° of height: nothing beyond one compare.
+- In that band with no cloud: one `atan` and 10 bank tests (a `fract`, two `smoothstep`s, a `normalize` and a bounding sphere each). That is about 3 value-noise reads' worth, with no noise reads and no trig per bank.
+- Inside a cloud: up to about 6 passes over one bank's 16 domes (finding the hit, three shade steps, one lit step). That is a square root per dome, roughly 25 to 30 noise reads' worth, on the 5 to 15 % of the frame that is cloud. No geometry and no draw calls are added.
+- Software renderer, emulated iPhone 14, arrival by day: 4.1 s a frame flat against 4.8 s constructed, about +15 % for the whole frame. That is relative only. The frame rate on his phone is not measured.
+
+**Stills** (`concepts/distance/`, true iPhone 14 density, `surf-shots.js`):
+- `clouds2-arrive-day-s{3,1,5,9,13}.png` and `clouds2-arrive-night-s{…}.png`.
+- `clouds2-up-day-s{3,9}.png` (`head=-70&pitch=26`) and `clouds2-up-night-s{3,9}.png` (`pitch=22`).
+- `clouds2-compare-day.png`: the flat default on the left, seed 3 on the right.
+
+**Still weak:**
+- Next to the RKO card these are clean illustrated piles, not its soft, many-bumped volume. The fringe domes barely read at phone size.
+- The dark base runs a little past the domes at the ends of some banks (seeds 9 and 13 most).
+- Live, after load, banks in neighbouring places can drift over one another, and their bases then stack into thin stripes for a while. Only the arrival frame is checked for this.
+- Looking up, banks are cut by the frame's edges as you turn, as they must be.
+- At night the steps are close together: quiet, but less dimension than by day.
+
 ## Near layer rebuilt (judge.md "Clouds")
 
 **The problem:** the near layer came out as smooth lozenges, airbrushed, and as discs at night.
