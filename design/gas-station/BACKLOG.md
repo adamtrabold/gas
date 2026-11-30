@@ -3,7 +3,14 @@
 Kept by the orchestrator. One line per item: what, why, who, state. Newest decisions from the owner are in `owner.md`; this is the work that follows from them.
 States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what) · LATER · DONE.
 
-## Now (owner §50)
+## Now (owner §52)
+
+- Distance: mountains all the way round becomes the default; randomised clouds moving through day and night; then middle ground (boulders, brush) and the moon. — visual designer
+- Sign: riff again, "more unique and cool and creative"; new references inspo 31–34. — visual designer
+- Building: riffs toward his amalgamation while he draws his own — more glass, at least one bay, ceiling with character, canopy connected, maybe an angled Googie triangle on the right. Drawings only. — visual designer
+- He is drawing something tonight: when it arrives it leads.
+
+## Earlier (owner §50)
 
 - Interior: blueprint options (floor plans) for him to choose between. Nothing rendered before he picks. — systems designer
 - The distance: what's out there beyond the lot (far land, mesas, mountains, sky, clouds, what's on the horizon), as options. — visual designer

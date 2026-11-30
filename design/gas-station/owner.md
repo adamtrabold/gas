@@ -429,6 +429,15 @@ Asked: do the things feel made of the grain now? —
 
 (For the interior he wants to see the common real layouts of the era, drawn as blueprints, so that he does the repurposing himself. The team's own ideas are welcome but secondary.)
 
+## 52. The distance picked; the building; the sign again (verbatim)
+
+With ten pictures (four new, six sent before):
+"For the distance I like mountains all around with randomized clouds moving throughout the day and night. For the interior I'm going to do an amalgamation but I do know I want more glass and definitely at least one bay. I also am thinking it needs something more vibey ceiling wise. Canopy needs to be connected, and maybe an angled googie triangle thing on the right side? Idk here are some of the inspo shots that come to mind for what I'm thinking. Also here are some more neon signs... including the reference before... I want it to be more unique and cool and creative... I'll draw something up tonite but keep riffing."
+
+(Settled: the distance is mountains all the way round, with clouds that are randomised and move through the day and the night. The building: he will make his own amalgamation and will draw something tonight; known so far — more glass, at least one bay, a ceiling with more character, the canopy connected to the building, and maybe an angled Googie triangle form on the right side ("Idk"). The sign: the three options were not unique or creative enough — "more unique and cool and creative". The team is to keep riffing meanwhile.)
+
+Pictures with this message. New (inspo 31–34, all miniature models by one maker, watermark johnsharpart.com): a bar storefront in black tile under a big green sign — script neon name over a field of bulbs, bulb-studded white border, a teal door with a porthole; a red liquor-store sign — a spinning starburst of lamps on top, a BAR box, a pinched four-pointed panel with one letter per white tile, a small "drive in window" sign on a bracket; a rusted motel sign — a painted figure on a blue cloud outlined in neon, a black angled panel with script and block letters, a tapered white post with small YES / NO boxes, in a weedy curb island; a sign shaped like a bowler hat on a rusted steel trestle, neon tube standing off painted letters. Sent before and sent again: the DKNG gas station poster (angled canopy running out from the building, sign with stacked angled panels), the tall MOTEL sign with the diver, The Palms, Desert Hills, the Googie photos (Bob's, the angular-roofed diner, the LAX Theme Building), the 1934 Richfield station (glass office, canopy joined to the building).
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

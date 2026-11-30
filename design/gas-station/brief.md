@@ -73,3 +73,10 @@ Grain reference the owner sent (`owner.md` section 46): screenshots from DKNG St
 - 30 a mid-century gas station poster (angled canopy, sign, pumps, car) in flat shapes with light grain, above a close crop of it
 
 Sign reference the owner linked (`owner.md` section 16): `inspo/sign-article/` — README with what the article says, and its nine images (patent drawings of the "Superior arrow", a "Spell-Out" MOTEL sign, Dynalite and Big Sig plastic signs).
+
+Sent with `owner.md` section 52 (miniature models by one maker, johnsharpart.com; third-party, never published):
+
+- 31 miniature bar storefront: black tile, big green sign with script neon over a bulb field, bulb-studded border, teal porthole door
+- 32 miniature liquor sign: starburst of lamps on top, BAR box, pinched four-pointed panel with a letter per tile, small bracket sign
+- 33 miniature rusted motel sign: painted figure on a neon-outlined cloud, black angled panel, tapered post with YES / NO boxes, weedy curb island
+- 34 miniature sign shaped like a bowler hat on a rusted steel trestle, neon tube standing off painted letters
