@@ -153,3 +153,9 @@ Read these before judging anything.
 - **Fix next, not blocking:** lit wall against low sky by day is a weak step (9 against 11), so check it from other stands; the dirt patches may read as stains; a soft blob in the overhead night still (probably moon glow), to confirm; the day sky straight up is flat; the day-only dirt matter is a cheat, to be extended to night later.
 - **Private placing:** day 8.5, pumps 9, night 8.5.
 - **To him:** one question ("is this the grain you meant, made of the things?"), plus a plain line that only his phone can show motion, fizz and frame rate.
+
+## Sign options check, 2026-11-30 (`concepts/sign/judge.md`)
+
+- **Verdict: no, not yet; small fixes, then send.** The three drawings are good: different in kind (pole with boxed letters, slanted panel on legs, one big arrow), built honestly from his three photos and the article, readable at phone width by day, no "sheet", and the one question is right.
+- **Fixes:** (1) cut `options.md` from 1,700 words to what he reads; history, flicker mechanics and sources go to a team file, with the search-summary warning kept; (2) plain names, no "The Wing", "The Tower" or "the Diver"; (3) the arrow must read as an arrow at night (head and tail outline lit; on the pole and big-arrow options it is a column of dots); give the pole option's arrow the notched tail for Googie; (4) tag the stone base PROPOSED.
+- **Calibration:** he gets the pictures and one question, not our research. Long option files repeat "this is overwhelming".

@@ -15,6 +15,54 @@ The systems files, in the order to read them:
 - `lights.md` — every light.
 - **`sound.md` — every sound. New this turn. Not yet seen by the owner or the director.**
 
+## Interior: era floor plans (2026-11-30, owner §50 and a follow-up)
+
+**His words:** "For the interior I want to see some blueprint options before we render anythkng" (§50), then, passed on by the orchestrator: "I'd like to see common interiors blueprints from the era so I can get creative on repurposing. If you have thoughts cool". The second message changed the job. The lead is now the **common real layouts of the era** for him to repurpose himself. Our own ideas come second and are short.
+
+**Delivered** in `concepts/interior/`:
+- `options.md`, written for him: plain words, one question at the end.
+- `plan-ours.svg/png`: the standing shell, empty.
+- `plan-a` cottage station; `plan-b` cottage with a bay; `plan-c` box with two bays; `plan-d` station with a house behind. Each has an SVG and a PNG.
+- The PNGs are rendered at 390 px wide at 3x and checked by eye. The drawings come from `plans.js` (metres in, SVG out); re-render with `render.js` (Playwright). Edit the numbers in `plans.js`, never the SVGs by hand.
+
+**Why these four:** they are the distinct common types in the Jakle and Sculle typology, as summarised by History Colorado, the UVM Landscape Change pages and NPS Preservation Brief 46, plus the rural operator's dwelling (Osterman's, Peach Springs AZ; Provine, Hydro OK).
+- Left out: the shed, which is too small to have an inside worth repurposing, and the 1950s stylised box, which is the box with two bays with more glass and more bays. That point is one line in the box entry.
+- Each drawing says it is our reconstruction of a type, not a copy of one building.
+- The sizes are my typical estimates; no source gave dimensions.
+- **Research limit:** nps.gov and historycolorado.org would not open from this session (not on the network allow list). Every claim from them came through WebSearch summaries. I have not read Jakle and Sculle directly. If anyone has to stand on a detail, allow those hosts and check it.
+
+**Fit to the standing building** (`core/plan.js`, `elements/building.js`):
+- The shell is 20 × 8 m, x −13…7, front at n = 16.
+- Front openings: garage door painted on only (x −10.52…−6.68), west window (−4.6…−2.0, sill 0.9), door (−0.6…0.6), east window (4.0…6.2, low sill).
+- Back: the aisle opening (4.6…6.4). Partition at x −5.2, shown behind #team only.
+- This is already a two-bay oblong box in size (66 × 26 ft against about 56 × 28), so the box with two bays is the near-exact fit. It needs:
+  - a real garage door;
+  - a second bay door, unless we keep one bay;
+  - rest room doors on the back or a side wall (PROPOSED).
+- The house behind needs a back-wall door and a small house about 3 m north.
+
+**Repurposing thoughts given to him (all PROPOSED):**
+- The office is the arrival.
+- The bays are where work lives. Precedent: Brief 46's Newport RI box station turned gallery, "service bays function as open exhibit space".
+- The lift as a plinth; the grease pit as a room under the floor.
+- One outside-entered rest room door opens on something else.
+- The store room door is where the concept's long aisle starts, so the impossible part begins behind an ordinary door.
+- The house behind is where he sleeps; its lit window from the road says "out, not hiding".
+- Employee of the Month in one of three places: behind the counter facing the door (my pick), over the bay workbench, or by the rest room key hook ("ask attendant for key").
+
+**My own option plans, written up before the reshape and never drawn.** Kept here for when he asks for "thoughts":
+- A. Shop and the long aisle, the concept as written: a deep line through.
+- B. One long room, partitions gone, his studio: you move side to side under a row of pull-cord tubes. From "I always wanted to own an old gas station to make into something", §2.
+- C. By the book: office as hub, closed doors to the bay, store room and his back room, rest rooms from outside.
+- D. Two halves joined only outdoors: the frozen station in front, his rooms behind, reached by going round to a back door.
+
+My pick was B, with the aisle kept behind the store room door. It is the most "making it into something", and every light you pull adds to one room you can see whole.
+
+**The one question for him:** "Which of these would you like to start from: the cottage, the cottage with a bay, the box with two bays, or the station with a house behind?"
+
+**Not changed:** `elements.md` 13 and 14, `05-left-on.md` and `lights.md` stay as they were until he picks. When he does, the front room and aisle entries and the Employee of the Month's place get rewritten from his pick.
+- Note for whoever draws it: in `front-room.js` the clock is on the inside of the front wall, while `elements.md` puts the clock, chart and Employee of the Month together behind the counter. Reconcile this when the interior is drawn.
+
 ## Sound: what I did this turn, and why
 
 Task: the sound list, "so he can begin from something concrete and say wrong / missing / strike". He has said only: "we need sound effects at least" (2) and, on the place having its own sound, "yes but idk how to even begin there" (6); music as work or atmosphere "idk yet" (2). He is a musician.

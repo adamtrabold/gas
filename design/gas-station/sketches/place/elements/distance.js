@@ -40,7 +40,7 @@ const A = `
   float skyT(vec3 dir){float hl=max(length(dir.xz),1e-4),h=dir.y/hl,az=atan(dir.x,-dir.z);vec2 cz=vec2(cos(az),sin(az));float el=atan(h);
     // the light: a point of paper on the horizon, a little glow of grain round it. night only
     float la=wrapA(az+.175),lh=h-.0011,lr=length(vec2(la,lh)),pr=pxa*pxs;
-    if(night>.5&&lr<1.1*pr)return 0.;
+    if(night>.5&&lr<1.1*pr)return 0.;if(abs(la)<.01&&h>.05)return 0.;
     if(h<0.)return skyA.x;
     float mir=night>.5?0.:.0036;                                                                                  // the shimmer band, about a sixth of a degree, by day
     float br=step(.62,vn(vec2(az*260.,3.)))*(.0008+.0022*vn(vec2(az*610.,9.)))*step(.45,vn(cz*5.+2.));if(h<br)return night>.5?.97:.66;   // brush: thinner and sparser than now
