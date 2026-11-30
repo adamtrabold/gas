@@ -127,6 +127,8 @@ function kit(P, kind) {
       const [x, y] = P(h, zb - .05); L.top.push(`<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#000" stroke-width="2"/>`);
     },
     tubeEnd(h, z) { const [x, y] = P(h, z); L.top.push(`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="#000" stroke-width="2"/>`); },
+    raw(str, layer = 'top') { L[layer].push(str); },
+    scale() { return S; },
     render() { return L.back.join('') + L.mid.join('') + L.top.join('') + L.text.join(''); },
   };
   return k;
