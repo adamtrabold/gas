@@ -47,6 +47,7 @@ function draw(p) {
     else if (k === 'dash') { const [xa, ya, xb, yb] = a; out.push(R(xa, ya, xb, yb, 'fill="none" stroke="#000" stroke-width="2" stroke-dasharray="10 7"')); }
     else if (k === 'room') { const [x, y, label, f = 32] = a; top.push(txt(x, y, label, { fs: f, bold: true })); }
     else if (k === 'label') { const [x, y, label, o = {}] = a; top.push(txt(x, y, label, { fs: o.fs || 24, anchor: o.anchor, italic: o.italic, bold: o.bold })); }
+    else if (k === 'vlabel') { const [x, y, label, o = {}] = a; top.push(`<g transform="translate(${X(x)},${Y(y)}) rotate(-90)">${txt(0, 0, label, { fs: o.fs || 18, px: 0, py: 0 })}</g>`); }
     else if (k === 'lead') { const [xa, ya, xb, yb] = a; top.push(`<line x1="${X(xa)}" y1="${Y(ya)}" x2="${X(xb)}" y2="${Y(yb)}" stroke="#000" stroke-width="1.5"/><circle cx="${X(xb)}" cy="${Y(yb)}" r="4" fill="#000"/>`); }
     else if (k === 'toilet') { const [x, y, rot = 0] = a; // tank against the wall at (x,y), bowl pointing rot degrees (0 = into -y)
       top.push(`<g transform="translate(${X(x)},${Y(y)}) rotate(${rot})"><rect x="${-L(.25)}" y="${-L(.1)}" width="${L(.5)}" height="${L(.2)}" fill="#fff" stroke="#000" stroke-width="2"/><ellipse cx="0" cy="${L(.38)}" rx="${L(.2)}" ry="${L(.28)}" fill="#fff" stroke="#000" stroke-width="2"/></g>`); }
@@ -180,7 +181,7 @@ plans.push({
 // C. Oblong box, two bays (the standard oil-company station, e.g. Teague's Texaco, 1937 on).
 plans.push({
   file: 'plan-c.svg', title: 'Box with two bays', sub: ['1930s–1960s, the most common. A flat-roofed box:', 'glass office at the corner, two garage bays.'],
-  ext: { x0: -1.0, x1: 18.8, y0: -4.4, y1: 10.6 }, bar: 1, barN: 10,
+  ext: { x0: -1.0, x1: 18.8, y0: -4.4, y1: 11.4 }, bar: 1, barN: 10,
   items: [
     ['wall', 0, 0, 17, 0], ['wall', 0, 8.5, 17, 8.5], ['wall', 0, 0, 0, 8.5], ['wall', 17, 0, 17, 8.5],
     ['wall', 11.5, 0, 11.5, 8.5, .2], ['part', 11.5, 5.0, 17, 5.0], ['part', 13.3, 5.0, 13.3, 8.5], ['part', 15.15, 5.0, 15.15, 8.5],
@@ -193,20 +194,20 @@ plans.push({
     ['lift', 2.9, 1.6, 6.4], ['label', 2.9, 7.05, 'lift', { fs: 22, bold: true }],
     ['drain', 8.7, 4.2], ['label', 8.7, 3.45, 'floor drain', { fs: 20 }], ['label', 8.7, 5.4, 'wash and\ngrease bay', { fs: 22, bold: true }],
     ['box', .15, 1.2, .7, 6.6, '', {}], ['label', 1.05, 7.6, 'bench', { fs: 18 }], ['lead', 1.0, 7.3, .45, 6.4],
-    ['box', 4.9, 7.2, 10.9, 7.9, 'oil drums, tyres', { fs: 20 }],
+    ['box', 4.9, 7.2, 10.9, 7.9, 'oil drums, tires', { fs: 20 }],
     ['light', 2.9, 4.0], ['light', 8.7, 6.6],
     ['room', 5.75, -1.0, 'TWO SERVICE BAYS', 28],
-    ['box', 11.9, 2.6, 14.4, 3.2, 'counter', { fs: 22 }], ['box', 15.3, 1.3, 16.75, 4.6, 'tyres,\nbatteries', { fs: 18 }],
+    ['box', 11.9, 2.6, 14.4, 3.2, 'counter', { fs: 22 }], ['box', 15.6, 1.0, 16.75, 4.7, '', {}], ['vlabel', 16.17, 2.85, 'tires, batteries', { fs: 17 }],
     ['box', 11.75, .25, 13.3, .75, '', {}], ['label', 12.5, 1.15, 'display', { fs: 18 }],
     ['light', 14.1, 1.7], ['room', 13.2, 4.15, 'OFFICE', 28],
-    ['label', 12.4, 6.5, 'STORE', { fs: 17, bold: true }], ['box', 12.55, 7.6, 13.15, 8.2, '', {}], ['label', 12.0, 7.9, 'air', { fs: 18 }],
+    ['label', 12.42, 6.4, 'store', { fs: 15, bold: true }], ['box', 12.55, 7.6, 13.15, 8.2, '', {}], ['label', 12.0, 7.9, 'air', { fs: 18 }],
     ['toilet', 14.22, 5.15, 180], ['toilet', 16.07, 5.15, 180],
     ['label', 14.22, 6.8, 'WOMEN', { fs: 16, bold: true }], ['label', 16.07, 6.8, 'MEN', { fs: 16, bold: true }],
-    ['label', 18.6, 9.45, 'rest room doors at the back', { fs: 21, italic: true, anchor: 'end' }],
+    ['label', 18.6, 10.05, 'rest room doors at the back', { fs: 21, italic: true, anchor: 'end' }],
     ['dash', 11.0, -3.8, 16.6, 0], ['box', 12.2, -2.6, 15.6, -1.8, '', {}], ['pump', 13.1, -2.2], ['pump', 14.7, -2.2],
     ['label', 13.8, -3.25, 'canopy (on some)', { fs: 20 }],
     ['arrow', [[18.6, -1.2], [14.15, -1.2], [14.15, .9]], [18.7, -2.1, 'way in', 'end']],
-    ['dimw', 0, 17, 10.3, 'about 17 m (56 ft)'], ['dimh', 0, 8.5, -.6, 'about 8.5 m (28 ft)'],
+    ['dimw', 0, 17, 10.9, 'about 17 m (56 ft)'], ['dimh', 0, 8.5, -.6, 'about 8.5 m (28 ft)'],
   ],
   notes: ['Our reconstruction of the type, not a copy of one building.', 'Some had one bay, busy roads three or more.'],
 });
@@ -253,7 +254,7 @@ plans.push({
     ['box', -10.52, 15.88, -6.68, 16.12, '', { fill: '#fff', sw: 2 }], ['label', -8.6, 17.2, 'garage door\n(painted on; no hole yet)', { fs: 20 }],
     ['win', 'h', -4.6, -2.0, 16], ['door', 'h', -.6, .6, 16, 1], ['win', 'h', 4.0, 6.2, 16],
     ['label', -3.3, 17.0, 'window', { fs: 20 }], ['label', 0, 17.75, 'door', { fs: 20 }], ['label', 5.1, 17.0, 'window,\nlow sill', { fs: 20 }],
-    ['box', 4.6, 23.88, 6.4, 24.12, '', { fill: '#fff', sw: 2 }], ['label', 1.3, 22.9, 'the concept\'s long aisle\nwould start here', { fs: 20 }], ['arrow', [[5.5, 23.0], [5.5, 25.4]], null],
+    
     ['room', -3.0, 20.4, 'ONE EMPTY BOX', 30], ['label', -3.0, 21.7, 'inside walls not decided', { fs: 22, italic: true }],
     ['dash', -11.6, 8.4, -2.2, 16], ['label', -6.9, 14.2, 'canopy (joined to the front)', { fs: 22 }],
     ['box', -9.9, 10.75, -3.7, 12.25, '', {}], ['pump', -8.4, 11.5], ['pump', -5.2, 11.5], ['label', -6.8, 9.6, 'pump island', { fs: 20 }],
