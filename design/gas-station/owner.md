@@ -452,6 +452,8 @@ Pictures (inspo 35–37, black and white): a film still of a tall stone laborato
 Asked which sign riff is closest, or what he'd take from each —
 "Not sure yet on sign let's keep pushing the creativity and hang some of the randomness principles even but also trying Adam Trabold"
 
+Then, on the unclear part: "I meant bring some of the... typo" — so it reads "bring some of the randomness principles even". The reading below is confirmed.
+
 (No pick. Keep pushing the creativity. Try the full name, "Adam Trabold", not only the surname. "hang some of the randomness principles even" is unclear as typed; read by the orchestrator, not confirmed by him, as: bring randomness into the sign too — as with the randomised clouds and the tower's random bolts — e.g. what lights, flickers or changes at random.)
 
 ## 55. Building riffs (verbatim)
