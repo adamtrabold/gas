@@ -24,6 +24,7 @@ import fenceOld from './fence-old.js';
 import boulders from './boulders.js';
 import poles from './poles.js';
 import fence from './fence.js';
+import distance from './distance.js';
 
 export const ELEMENTS = [
   desert, road, building, canopy, slab, pump,                    // in the owner's views, in the grain hand (the building is still a blank shell)
@@ -31,4 +32,5 @@ export const ELEMENTS = [
   frontRoom, aisle, groundMarks,                                 // earlier hand, only behind #team
   sky, scrub, fenceOld,                                          // the sky and far land; the scrub; the earlier fence (behind #team)
   boulders, poles, fence,                                        // the environment's first turn
+  distance,                                                      // three studies of the distance, only behind #…-dista / -distb / -distc (owner.md 50)
 ];

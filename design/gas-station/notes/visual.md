@@ -1,5 +1,15 @@
 # Notes — product designer (visual)
 
+## Sign (after owner.md 50: three options, not built)
+
+He asked to think about the neon sign next. Three options to react to before anything is built, in `concepts/sign/`: `options.md` (what each is, where each part comes from, period facts with sources, my pick, the one question), day and night elevations `sign-a|b|c-day|night.svg` and `.png` (rendered at iPhone 14 width, looked at), `builder-note.md` (how the picked one becomes `elements/sign.js` with its neon as real light, and where it stands), and `draw.js` / `shoot.js` (regenerate: `node draw.js`, then `NODE_PATH=/opt/node-tools/node_modules node shoot.js`).
+- **The Tower:** the list's sign drawn (element 5): one pole, seven letter boxes, a bulb arrow bolted on beside and hooked in at the foot, stone base. **My pick**: truest to the article's story, reads best at night, cheapest.
+- **The Wing:** a wide angled panel on two posts and a raked strut (Desert Hills), the name across it, a bulb arrow passing behind it (1963 patent), the blank board (PROPOSED) under it.
+- **The Big Arrow:** the whole sign is one bulb-bordered hooked arrow with the name painted down its shaft, leaning on a mast and a strut. Boldest shape; less true to the article; bulbs compete with the name at night.
+- Name is **TRABOLD** on all three, as element 5 records it (the brief said ADAM unless element 5 says otherwise; it does).
+- Drawings are concept pictures in a grain filter, not the station's look. The look decisions for the build: tubes as white geometry the printer leaves bare; the glow is the box face lit (emissive halo in the face's own stuff) plus one weak no-shadow light; the arrow is the one shadow-casting light.
+- Open: his pick (the question is at the end of `options.md`); facts 2–4 there came from search summaries (two trade sites blocked), recheck before a close-up; nothing in `elements.md` 5 "Drawing needs" filled yet, waiting for his pick.
+
 ## Latest turn: the grain on the surfaces (eighth visual designer, after owner.md 49)
 
 He saw the grain station on his iPhone: "Day has too much blinding highlights. Night is gorgeous. Grain is right but it should be per surface not on top. I'm not interacting with something on paper. The objects are made of it… This is maybe too coarse still also." This turn answers that. It overrules the call below ("Anchoring: the grain is fixed to the paper"), which is now history. Nothing is committed by me; nothing is published.
