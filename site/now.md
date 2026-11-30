@@ -3,7 +3,7 @@
 
 ## Latest
 
-- The building: three takes on the A shape cutting through the right end, each with a front view, a view from the right end and a view as you arrive. See "options", then "the building".
+- The building: you chose the angled shape moved back off the canopy, cutting the building, its edge stopping halfway down the back corner. It is being built into the station next. Drawings under "options", then "the building".
 - The sign, from first principles: one design, with the reasoning in six lines and a reason for each part. See "options", then "the sign".
 - Clouds with dimension are on the station now: piled domes on a flat base, lit by the sun or the moon, different on every visit. Pictures under "options", then "the distance". The flat ones come back with the "clouds" buttons at the bottom of the station page.
 - The radio tower is on the station now: a tapering lattice tower with a starburst at the tip, flat rings opening in levels, lightning in them, and the glow. About once every 75 seconds it fires. Pictures under "options", then "the radio tower".
@@ -12,3 +12,4 @@
 
 ## One thing to answer
 
+On the sign: does it make sense as your sign, and what's wrong with it?
