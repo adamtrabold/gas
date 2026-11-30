@@ -603,6 +603,27 @@ You: "And I think I want a radio tower out back for a pirate radio station. It s
 
 ---
 
+## 18. Streetlights — PROPOSED, behind #…-lights only
+
+You: "Also need streetlights appropriately placed with appropriate lighting effects"
+
+**Parts**
+- No lamps along the road: a lone highway then had none — real (sources in `concepts/streetlights/research.md`)
+- **The lamp post** (element 9): a steel post on a collar, a gooseneck, an enamel dome, a bare bulb, at the east end of the slab — [you] [Route 66]; placing PROPOSED
+- **A drive light** where the lot meets the road on the west: an 8 m wooden pole, a pipe arm with a brace, a radial-wave reflector — real period fixture; placing PROPOSED
+- **A yard light** on the power pole across the road, the one the station's wire leaves from: a bracket, a ballast box, a domed housing with a photocell, a mercury bulb — real (utilities hung these on their own poles from the 1950s); PROPOSED here
+
+**Abandoned means**
+- The yard light is failing: it drops out, stays dark, then warms up slowly, as a tired mercury lamp does — PROPOSED
+
+**Still works**
+- All on from dusk to dawn; the power never went off — [you]
+- Each lights what it really would; the drive light throws the pumps' shadows; you throw one under any of them — [you]
+
+**Drawing needs (visual designer):** filled. See `concepts/streetlights/research.md`
+
+---
+
 ## Questions only you can answer
 
 **1. What would you really have with you, living there?** We've guessed: a cup, a camp stove, a jacket, brushes and a bottle of ink, a notebook, a bedroll, an instrument case. Strike what's wrong and add what's missing. And say if "you're out, not hiding — the card on the door is yours" is the right idea.

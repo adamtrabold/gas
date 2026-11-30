@@ -76,6 +76,18 @@ He asked for "a radio tower out back for a pirate radio station… cartoon light
 
 ---
 
+## Streetlights (after owner.md 59; a separate visual designer, own file)
+
+He asked: "Also need streetlights appropriately placed with appropriate lighting effects". Built in `elements/streetlights.js`, only behind the word `lights` (`#place-night-lights`, `#place-day-lights`, `#view-streetlights-night`). Without the word it builds nothing; public routes checked pixel-identical (registry line removed vs present: place day/night, together-night, view-pump-night, place-night-tower, a stand on the slab). For him: `concepts/streetlights/options.md`. Detail, sources, cost: `concepts/streetlights/research.md`. Stills: `concepts/streetlights/sl-*.png`. Nothing committed by me.
+
+- **Placing, from the period:** the highway was never lit (99 % of rural two-lane road unlit as late as 1970), so no row of lamps on the road. Three lamps, PROPOSED: **A** the lamp post he said yes to (east end of the slab, gooseneck + enamel dome, weak, 16 cd); **B** a drive light at the road on the west (8 m wooden pole, pipe arm, radial-wave reflector, 80 cd), so a driver sees where to turn in; **C** the utility's mercury dusk-to-dawn lamp on the power pole across the road that feeds the station (80 cd), **failing**: flickers out, dark while it cools, warms up slowly (real restrike 3–5 min, compressed to ~1 min; random per visit via the wind seed, a still holds it on, `?yard=`). Mercury does not "cycle" (that is sodium); dropping out and slowly restriking is what it really does.
+- **Effects:** real spot lights, inverse-square, penumbra; told to the look with `k.lamp`, so your shadow comes from the nearest (under B it is long and clear). Bulbs are bare paper; reflector insides are white enamel glowing (emissive), outsides dark enamel. The glow is the shared `core/glow.js` helper (radius/strength per lamp in the `LAMPS` table); `?glow=0` for without. No cone in the air.
+- **Night stays dark:** arrival ink with/without the word: sky 91.8/91.8 %, near ground 73.7/73.7, road 90.8/90.3, wall 70.2/69.7; only the pools move (slab front left 64.4 → 45.1, slab east 67.0 → 57.3). Whole frame 83.5 → 82.8.
+- **Cost:** one new shadow caster (B, 1024², PCF), its map drawn once and then every 20 frames (`?shup=`); A and C cast no maps. Lights never toggle `visible` at night, so no shader rebuilds. Fixtures baked into 8 meshes. Calls: night 225 → 241 (235 with `glow=0`), day 175 → 183. By day no light is added.
+- **Open:** frame rate on his phone; the arrival shows the lamp post at its right edge and B only by its pool (kept true to the reasons rather than moving a lamp into frame); whether the failing light reads as failing; the tumbleweed's shadow in B's pool lags up to 20 frames; fixture sources are from dealer listings and search summaries, no catalogue read.
+
+---
+
 ## Earlier: the distance, three studies (after owner.md 50)
 
 **Director's fixes, done (`concepts/distance/judge.md`).**

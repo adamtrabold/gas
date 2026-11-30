@@ -83,6 +83,7 @@ export default {
 ```
 
 - **Lights it owns** are made in `build` and added to the scene like anything else. Tell the look about a fixed lamp with `k.lamp(light, reachInMetres)`: that is what lets you throw a shadow from it. Switch a light off with `light.visible = false`, not only intensity 0 (an invisible light costs nothing). A phone can afford two or three lights that cast shadows in all.
+- **The glow of electricity** (owner.md 60, 61: "noir glow"; "The glow is related to the electricity in general"). Any electric thing that is hot (a bulb, a spark, neon) asks for one: `const g = k.glow([x, n, u], radiusInMetres, strength)`, strength 0 to 1 (1: bare paper at the middle). Change it any time with `g.set(s)`, for a flicker or a blink; at 0 it costs nothing. `core/glow.js` does the rest: a soft disc of light in the air, square to you, at the source. It can only make things lighter (MAX blending), so what is behind keeps its own grain, thinning toward paper as you near the source. It shows over the sky too (one line in the printer, compiled in only once a glow exists). It lights nothing: pair it with a real light (above) for what the light does. Night only (by day nothing is built). One dial for all of them: `?glow=` (1; 0 for none). Each glow is two draw calls while it is on. Keep radii honest: about 1 to 2 m for a bulb, more for a spark. Example: `elements/radio-tower.js` (the beacon, the sparks), `elements/streetlights.js`.
 - **`view`**: `study` is the view whose light, hour and company it borrows (`'together'`, say). `hide` lists layers to put away so it stands alone. `orbit` is where the camera goes round: `[x, up, -n, distance, nearest, farthest, starting angle round, starting angle above]`, the angles in radians.
 - **Coordinates**: metres. `x` east, `n` north, `u` up. The sign is at 0, 0; the building's front is at n = 16. `k.v(x, n, u)` makes a three.js vector (three's own z is `-n`).
 
@@ -121,6 +122,7 @@ Then two lines in `elements/index.js`: `import lampPost from './lamp-post.js';` 
 | `Wm Wt Wd Wp Wk Wa`, `K`, `LIT` | stock materials: plaster, steel (two tones), a steel post, wood, plaster with no skylight; flat black paint; flat white |
 | `wire(instancedMesh, a, b, sag, i0, n)` | a sagging wire in n pieces |
 | `lamp(light, reach)` | tell the look about a fixed lamp |
+| `glow(at, radius, strength)` | the glow of electricity round a hot source (below). Returns `{ set(strength) }` |
 | `layer(name)` | tag what you have added so far with another layer name (rarely needed) |
 | `rng(seed)` | a random stream of your own, the same on every load. Never `Math.random()`: stills must repeat |
 | `parts` | things one element hands another by name: `parts.ground`, `parts.far`, `parts.inner` |

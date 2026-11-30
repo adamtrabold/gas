@@ -66,6 +66,16 @@ On from dusk to dawn whatever you do. None is yours to switch off. The power nev
 | Wall lamps; a lamp over the door | — | — | — | — | **None** — PROPOSED. Nothing of yours shows one | — |
 | Phone box, east of the slab | 12 m east, 6 m north | — | — | — | **Dark** — PROPOSED (the glass is gone; so is its light) | — |
 
+### Streetlights — PROPOSED, behind #…-lights only
+
+You: "Also need streetlights appropriately placed with appropriate lighting effects." The road itself was never lit then, so these are the station's own lamps and the power company's. If you say yes, A takes the place of the lamp post row above. Sources and cost: `concepts/streetlights/research.md`.
+
+| Light | Where (east, north, up) | What kind | Reach | Shadows | State | Your shadow |
+|---|---|---|---|---|---|---|
+| **A. Lamp post** — [you: "lamp post yes"] [Route 66]; placing PROPOSED | Foot at 9.6 m east, 9.8 m north; bulb 4 m up on a gooseneck | A bare bulb under an enamel dome: a spread downward | A small pool on the east forecourt, about 6 m across | None drawn (a cheap light) | On, weakly | A short one inside its pool |
+| **B. Drive light** — PROPOSED (period: yard reflectors on poles at the drive) | Pole at 16.4 m west, 2.8 m south, at the road; bulb 6.7 m up on an arm reaching into the lot | A big bulb in a radial-wave reflector: a wide spread | The slab's front, the canopy's front, both pumps; fades out by the wall. Strongest light on the lot | **Yes, hard:** the pumps, the canopy posts and the canopy throw long shadows toward the wall | On | Yes, long and clear, toward the pumps and the wall |
+| **C. Yard light** — PROPOSED (period: the utility's mercury "dusk to dawn" lamp on its own pole) | On the power pole across the road at 21.5 m west, 13.6 m south (the one the station's wire comes from); bulb 6.8 m up | A mercury lamp in an open housing with a photocell | The road and the shoulder you arrive on | None drawn (a cheap light) | **Failing:** now and then flickers out, stays dark while it cools, then warms up slowly from a dim glow (real: 3–5 minutes; here about a minute) | A faint long one on the road when it is the nearest lamp |
+
 ## Lights you switch on
 
 Off the first time you come. Each stays as you leave it, and is still on next visit — [concept]. You did not object to this when the lamp went.
