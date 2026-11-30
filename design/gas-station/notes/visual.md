@@ -81,7 +81,8 @@ Built in `elements/radio-tower.js`, only behind the word `tower` (`#place-night-
   - Even a false-branch line changed 7 pixels through compiler float noise. Hence alpha 0 plus `#ifdef`.
   - A glow disc that writes depth over the sky would leave a dark rim; MAX plus the mark avoids it.
 - **Cost:** day +24 calls, night quiet +38 (glows are two draws each), ripples +42, bolt +41 plus one shadow render per happening, and one spot light per lit pixel at night.
-- **Open:** whether the quiet night needs more of the tower; whether full-spread rings are too much for "subtly"; whether the hoops get letters; frame rate on his phone. The viewer is not in `look-notes.md` until he approves.
+- **After the director's "Rebuilt":** rings are capped at about 13 m (the station's width as you arrive) and fade by 2.3 s; the lightning lives in rings under 8 m. The viewer's day is fixed at the source: the plain ground takes `farday` in `core/printer.js`, and the dirt keeps its day matter in the viewer (`core/kit.js`). This changes every viewer route by day and nothing else.
+- **Open:** whether the quiet night needs more of the tower; whether the hoops get letters; frame rate on his phone. The viewer is not in `look-notes.md` until he approves.
 
 ---
 

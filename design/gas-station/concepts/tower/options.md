@@ -8,7 +8,7 @@ The tower now stands on four splayed legs, after the RKO tower but on its own fo
 
 ![At night, quiet: the lamp blinks and glows](tower-arrive-night.png)
 
-About every minute or so, at random, it goes. The rods light up and spark. Flat rings open out level by level, up and down from the middle hoop, wobbling and breaking up until they're huge and faint across the sky. Lightning runs through them while they're young. Sometimes it's a full burst of bolts. Everything electric glows.
+About every minute or so, at random, it goes. The rods light up and spark. Flat rings open out level by level, up and down from the middle hoop, wobbling and breaking up as they spread, about as wide as the station, then gone. Lightning runs through them while they're young. Sometimes it's a full burst of bolts. Everything electric glows.
 
 ![One emission, at night](tower-strip-arrival.png)
 

@@ -31,14 +31,14 @@ His words: owner.md 53 (the tower, bolts and waves, "subtly… randomly", Metrop
 | RKO card (38): bolts radiate from the tip | The rods are the conductors. While it is alive they light (paint), their tips throw short sparks, and at a bolt, zigzag bolts radiate from them outward |
 | 35: the spark down through the ring stack | A spark writhes from the hub down through the three hoops |
 | 58: flat ripples, levels spreading from a centre level, out and up and down | Real flat rings in the world, centred on the middle hoop. Each eases outward. Levels start in turn (centre, then ±1, then ±2) and drift apart vertically as they grow |
-| RKO card: rings huge and faint across the sky | They spread to about 30 m and thin away; by the end they pass over the forecourt, faint |
+| RKO card: rings spreading wide | Capped (director, "subtly"): they spread to about 13 m, about the station's width as you arrive, and thin away by 2.3 s. At 30 m they filled the sky |
 | 60: fluid, dynamic, alive | Rings wobble, thicken and thin along their length, warp up and down like water, and break into more pieces as they age. Sparks change shape 18 times a second |
 | 60: lightning in the ripples | In young rings: arcs jump between levels, an arc crawls round a ring, little forks fly off a rim |
 | 61: glow on electricity | The shared glow (below) round the hub lamp, round the sparks, round a bolt. Behind `tower` only, for now: also round the canopy lamp and the lit pump globe |
 | 30: real light | A spot light at the hub flickers with the sparks and flashes at a bolt. It lights the tower, hut, roof and back lot. Its shadow is worked out once per happening |
 
 - **Timing:** alive for about 2.4 s, with rings out to about 3.6 s. A quarter of happenings are bolts. The default is every 75 s on average, within the director's 60–90.
-- **Question for him:** at their biggest the rings cross most of the sky. Is that the RKO feeling he wants, or should they stay nearer the tower?
+- **Question for him (if he wants more):** the card's rings cross the whole sky; ours stop at about the station's width, for "subtly". `ripples()` holds the 13 m.
 
 ## The glow (shared, `core/glow.js`; contract in `sketches/place/README.md`)
 
@@ -68,7 +68,7 @@ His words: owner.md 53 (the tower, bolts and waves, "subtly… randomly", Metrop
 ## Open
 
 - At night, when it is quiet, the lattice is barely there. You see the lamp and its glow over the roof; the whole tower shows only when it fires.
-- Whether the rings at full spread are too much for "subtly".
+- **Viewer by day** (director: the close-ups kept coming back blinding). Fixed in the core, for every element. The viewer's plain ground behind a thing now takes the world's far day tone (`farday`, .22) instead of bare paper, in `core/printer.js`. The dirt in the viewer keeps its day matter by day, in `core/kit.js`. Bare 8×8 blocks: `view-pump` 38.6 → 1.5 %, `view-canopy` 47.5 → 0.1 %, `view-radio-tower` 43.6 → 0.1 %. Night viewers are unchanged (`view-pump-night` identical). Every viewer route by day changes by design; no other route does.
 - The strip of six stills shows the shape; only his phone shows the motion.
 - The hoops: empty, or with something in them?
 - Rechecks before a close-up: the period practice for insulated feet, and the blink rate.
