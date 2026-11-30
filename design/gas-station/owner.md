@@ -517,6 +517,15 @@ Asked whether the quiet building riffs were the right amount —
 
 (He likes the first roof point — the modest one. Ideas to take further: the point extends past the building so the triangle's right edge comes down on the far side of it; triangles that look as if they cut into the building, with some of the building visible behind the angled part; the angle being a kind of A shape. He suggests a new direction combining these. No word yet on the proportions of the base.)
 
+## 65. The tower, after RKO (verbatim)
+
+With three pictures:
+"What about a tower more inspired by rko"
+
+(The radio tower should take more from the RKO Radio Pictures tower.)
+
+Pictures (inspo 38–40): the film company's title card in black and white — a tapering four-legged lattice tower with cross-bracing standing on a globe among clouds, zigzag lightning bolts radiating from its tip like a starburst, large faint concentric rings spreading across the sky, glowing script lettering; a colour photo of the studio building's corner — a lattice tower on a globe on the roof, with big letters stacked down the tower each inside a ring, a pale streamlined wall with spaced letters, period cars, an old globe street lamp; a black-and-white photo of the same building — the tower on its globe with the stacked ringed letters and a starburst of bolts at its tip, a fluted corner pier, zigzag bolt panels between the posters.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

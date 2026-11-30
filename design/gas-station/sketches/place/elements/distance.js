@@ -38,7 +38,7 @@ const GLSL = `
         if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2+.15*(1.-lit),.8*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
         return t;}}
     return -1.;}
-  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;float cl=CL+.025*night+.07*smoothstep(.2,.05,dir.y);   // fewer low down (the far band of small clouds read as speckle) and a little fewer at night, so the dark sky stays most of it
+  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;float cl=CL+.045*night+.07*smoothstep(.2,.05,dir.y);   // fewer low down (the far band of small clouds read as speckle) and a little fewer at night, so the dark sky stays most of it
     float t=clayer(dir,.3,vec2(37.,11.),cl+.1,1.);if(t>=0.)return t;                                      // the near layer, sparser, in front
     return clayer(dir,.5,vec2(0.),cl+.035,1.);}
   // is the ground R cloud-heights away in direction dir in a cloud's shade? (the cloud between it and the light)

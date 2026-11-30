@@ -86,3 +86,9 @@ Sent with `owner.md` section 53 ("think metropolis or Frankenstein"; third-party
 - 35 film still: tall stone laboratory, a hanging column of stacked metal rings with a spark running through, chains, spoked wheel, dome insulators
 - 36 illustration: the monster in a chair under a lamp, forked lightning behind, coils, glass globes, cables
 - 37 film still: laboratory with a strapped body on a table, switchboard of dials and knife switches, ribbed insulator stack, caged lamp, glass bulbs
+
+Sent with `owner.md` section 65 ("a tower more inspired by rko"; third-party, never published; a film company's trademark — take the manner, do not reproduce the mark, its letters or the globe-and-tower logo as such):
+
+- 38 title card: lattice tower on a globe, radiating zigzag bolts at the tip, concentric rings across the sky, clouds, glowing script
+- 39 colour photo: studio building corner with a lattice tower on a globe on the roof, letters stacked down the tower in rings
+- 40 black-and-white photo: the same, with a starburst of bolts at the tip and zigzag bolt panels on the wall
