@@ -125,6 +125,7 @@ function note(x, u, tx, ty, text, night) {
   return `<line x1="${px(x)}" y1="${py(u)}" x2="${tx}" y2="${ty - 6}" stroke="${fg}" stroke-width="1.4"/>` +
     lines.map((t, i) => `<text x="${tx + (left ? -6 : 6)}" y="${ty + i * 22}" font-size="19" text-anchor="${left ? 'end' : 'start'}" fill="${fg}">${t}</text>`).join('');
 }
+const baseNote = (x, night) => note(x, .25, 240, 1036, 'stone base (proposed)', night);
 const footer = night => `<text x="22" y="1062" font-size="17" fill="${night ? '#fff' : '#111'}">A person and the station's pump stand beside it for size.</text>` + (night ? `<text x="22" y="1084" font-size="17" fill="#fff">Dashed letter: the one that stutters, a blink at a time.</text>` : '');
 
 // =====================================================================
@@ -157,20 +158,23 @@ function optionA(night) {
   const line = [[.62, 11.3], [.62, 3.25], [-.05, 2.55]], w = .5;
   const d = norm([line[2][0] - line[1][0], line[2][1] - line[1][1]]);
   const E = line[2], tri = headTri(E, d, .62, .95);
-  s += `<path d="${pathOf(line)}" fill="none" stroke="${night ? '#303030' : '#6c6c6c'}" stroke-width="${w * S}" stroke-linejoin="miter"/>`;
-  s += poly(tri, `fill="${night ? '#303030' : '#6c6c6c'}"`);
+  const st = night ? '#4a4a4a' : '#6c6c6c';
+  s += `<path d="${pathOf(line)}" fill="none" stroke="${st}" stroke-width="${w * S}" stroke-linejoin="miter"/>`;
+  s += poly(tri, `fill="${st}"`);
+  // the notched tail, as in the 1963 patent
+  s += poly([[.37, 11.25], [.87, 11.25], [1.05, 12.1], [.62, 11.72], [.19, 12.1]], `fill="${st}"`);
   s += `<path d="M${P(.62, 11.3)} L${P(.62 + .25, 11.3)}" stroke="${night ? '#111' : '#444'}" stroke-width="2"/>`;
   s += rect(.15, 9.3, .37, 9.38, `fill="${night ? '#111' : DAY.poleSh}"`) + rect(.15, 5.3, .37, 5.38, `fill="${night ? '#111' : DAY.poleSh}"`);
   const bl = [...sample(line, .34, .12, .15), ...sample(line, .34, -.12, .32)];
   const triIn = headTri([E[0] + d[0] * .12, E[1] + d[1] * .12], d, .42, .62);
-  bl.push(...sample([triIn[0], triIn[1], triIn[2], triIn[0]], .3));
-  s += bulbs(bl, night, .33);
+  const outl = [...sample([triIn[0], triIn[1], triIn[2], triIn[0]], .3), ...sample([[.3, 11.88], [.62, 11.55], [.94, 11.88]], .2)];
+  s += bulbs(bl, night, .33) + bulbs(outl, night, 0);   // dead bulbs on the shaft only: the head and the tail always read
   if (night) s += `<ellipse cx="${px(-.6)}" cy="${py(.15)}" rx="${2.6 * S}" ry="${.45 * S}" fill="url(#wash)" opacity=".7"/>`;
   s += person(2.4, night) + pump(3.35, night);
   const notes = night
-    ? note(-1.2, 10.1, 150, 300, 'stutters', true) + note(-1.2, 6.8, 150, 560, 'a dead stretch|of tube', true) + note(.9, 6.5, 440, 560, 'about a third|of the bulbs dead', true) + footer(true)
-    : note(-1.18, 11.0, 150, 250, 'paint, with|the tube over it', false) + note(.9, 8.0, 440, 420, 'bulb arrow,|bolted on later', false) + note(-1.3, .4, 150, 880, 'stone base', false) + footer(false);
-  return page({ title: 'The Tower', sub: night ? 'Lit at night' : 'By day, tubes off', night, body: s, notes });
+    ? note(-1.2, 10.1, 150, 300, 'stutters', true) + note(-1.2, 6.8, 150, 560, 'a dead stretch|of tube', true) + note(.9, 6.5, 440, 560, 'about a third|of the bulbs dead', true) + footer(true) + baseNote(-.9, true)
+    : note(-1.18, 11.0, 150, 250, 'paint, with|the tube over it', false) + note(.9, 8.0, 440, 420, 'bulb arrow,|bolted on later', false) + footer(false) + baseNote(-.9, false);
+  return page({ title: 'Name in boxes down a pole', sub: night ? 'Lit at night' : 'By day, tubes off', night, body: s, notes });
 }
 
 // =====================================================================
@@ -192,7 +196,7 @@ function optionB(night) {
   s += `<line x1="${px(.6)}" y1="${py(bu0 + .75)}" x2="${px(1.3)}" y2="${py(bu0 + .55)}" stroke="${night ? '#555' : '#888'}" stroke-width="2"/>`;
   // the arrow passes behind the panel: tail out above, head out below on the left
   const tail = [[2.15, 9.3], [3.0, 11.0]], down = [[-2.55, 6.4], [-3.25, 4.75]];
-  const aCol = night ? '#303030' : '#6c6c6c', aw = .5;
+  const aCol = night ? '#4a4a4a' : '#6c6c6c', aw = .5;
   s += `<path d="${pathOf(tail)}" stroke="${aCol}" stroke-width="${aw * S}" fill="none"/>`;
   const td = norm([tail[1][0] - tail[0][0], tail[1][1] - tail[0][1]]), tn = [-td[1], td[0]], T1 = tail[1];
   // the notched tail, as in the 1963 patent
@@ -217,13 +221,13 @@ function optionB(night) {
   });
   const bl = [...sample(tail, .3, .12, .1), ...sample(tail, .3, -.12, .25), ...sample(down, .3, .12, .1), ...sample(down, .3, -.12, .25)];
   const triIn = headTri([down[1][0] + dd[0] * .12, down[1][1] + dd[1] * .12], dd, .44, .66);
-  bl.push(...sample([triIn[0], triIn[1], triIn[2], triIn[0]], .3));
-  s += bulbs(bl, night, .33);
+  const outl = [...sample([triIn[0], triIn[1], triIn[2], triIn[0]], .3), ...sample(tail, .3, .12, 1.75)];
+  s += bulbs(bl, night, .33) + bulbs(outl, night, 0);
   s += person(3.35, night) + pump(-3.65, night);
   const notes = night
-    ? note(2.0, 7.4, 500, 640, 'stutters', true) + note(2.2, 4.4, 470, 700, 'the blank|board glows,|letters gone', true) + footer(true)
-    : note(-3.4, 9.2, 110, 200, 'paint, with|the tube over it', false) + note(3.1, 10.8, 380, 160, 'bulb arrow,|through the panel', false) + note(2.2, 4.4, 470, 700, 'blank board|(proposed)', false) + note(2.1, 2.2, 500, 860, 'raked strut', false) + footer(false);
-  return page({ title: 'The Wing', sub: night ? 'Lit at night' : 'By day, tubes off', night, body: s, notes });
+    ? note(2.0, 7.4, 500, 640, 'stutters', true) + note(2.2, 4.4, 470, 700, 'the blank|board glows,|letters gone', true) + footer(true) + baseNote(-1.5, true)
+    : note(-3.4, 9.2, 110, 200, 'paint, with|the tube over it', false) + note(3.1, 10.8, 380, 160, 'bulb arrow,|through the panel', false) + note(2.2, 4.4, 470, 700, 'blank board|(proposed)', false) + note(2.1, 2.2, 500, 860, 'raked strut', false) + footer(false) + baseNote(-1.5, false);
+  return page({ title: 'Slanted panel on legs', sub: night ? 'Lit at night' : 'By day, tubes off', night, body: s, notes });
 }
 
 // =====================================================================
@@ -255,19 +259,16 @@ function optionC(night) {
     }
   });
   // bulbs all the way round the outline
-  const ring = [[.53, 11.4], [.53, 3.6], ...[]];
   let bl = [...sample([[.53, 11.3], [.53, 3.95]], .3), ...sample([[-.53, 11.3], [-.53, 3.5]], .3)];
   const triIn = headTri([line[2][0] + d[0] * .15, line[2][1] + d[1] * .15], d, .75, .9);
-  bl.push(...sample([triIn[0], triIn[1], triIn[2]], .3));
-  bl.push(...sample([[.53, 3.95], [-.25, 3.1]], .3), ...sample([[-.53, 3.5], [-1.0, 3.05]], .3));
-  bl.push(...sample([[-.75, 12.25], [0, 11.75], [.75, 12.25]], .3));
-  g += bulbs(bl, night, .3);
+  const outl = [...sample([triIn[0], triIn[1], triIn[2]], .3), ...sample([[.53, 3.95], [-.25, 3.1]], .3), ...sample([[-.53, 3.5], [-1.0, 3.05]], .3), ...sample([[-.75, 12.25], [0, 11.75], [.75, 12.25]], .3)];
+  g += bulbs(bl, night, .3) + bulbs(outl, night, 0);   // dead bulbs on the shaft only: the head and the tail always read
   s += `<g transform="rotate(${-lean} ${px(0)} ${py(.6)})">${g}</g>`;
   s += person(3.2, night) + pump(-3.3, night);
   const notes = night
-    ? note(.5, 8.6, 200, 330, 'stutters', true) + note(.95, 6.0, 450, 560, 'a third of the|bulbs dead', true) + footer(true)
-    : note(.5, 9.4, 450, 330, 'paint, with|the tube over it;|one long can', false) + note(.9, 12.4, 420, 150, 'notched tail', false) + note(1.7, 3.0, 470, 820, 'raked strut', false) + footer(false);
-  return page({ title: 'The Big Arrow', sub: night ? 'Lit at night' : 'By day, tubes off', night, body: s, notes });
+    ? note(.5, 8.6, 200, 330, 'stutters', true) + note(.95, 6.0, 450, 560, 'a third of the|bulbs dead', true) + footer(true) + baseNote(-.8, true)
+    : note(.5, 9.4, 450, 330, 'paint, with|the tube over it;|one long can', false) + note(.9, 12.4, 420, 150, 'notched tail', false) + note(1.7, 3.0, 470, 820, 'raked strut', false) + footer(false) + baseNote(-.8, false);
+  return page({ title: 'One big arrow', sub: night ? 'Lit at night' : 'By day, tubes off', night, body: s, notes });
 }
 
 for (const [k, f] of [['a', optionA], ['b', optionB], ['c', optionC]]) {

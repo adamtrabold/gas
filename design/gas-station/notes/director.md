@@ -159,3 +159,10 @@ Read these before judging anything.
 - **Verdict: no, not yet; small fixes, then send.** The three drawings are good: different in kind (pole with boxed letters, slanted panel on legs, one big arrow), built honestly from his three photos and the article, readable at phone width by day, no "sheet", and the one question is right.
 - **Fixes:** (1) cut `options.md` from 1,700 words to what he reads; history, flicker mechanics and sources go to a team file, with the search-summary warning kept; (2) plain names, no "The Wing", "The Tower" or "the Diver"; (3) the arrow must read as an arrow at night (head and tail outline lit; on the pole and big-arrow options it is a column of dots); give the pole option's arrow the notched tail for Googie; (4) tag the stone base PROPOSED.
 - **Calibration:** he gets the pictures and one question, not our research. Long option files repeat "this is overwhelming".
+
+## Interior plans check, 2026-11-30 (`concepts/interior/judge.md`)
+
+- **Verdict: no, not yet.** The plans are good: four real common types and ours, honestly labelled as reconstructions with estimated sizes, legible and plan-like at 390 pt.
+- **Fixes:** cut `options.md` from 1,660 words to about 300, with sources and caveats in a team file; the team's thoughts cut to three PROPOSED lines; the question made open ("What would you like to do with the inside? Start from one of these, mix them, or tell me what goes where"), because he wants to be creative himself, not pick one of four; remove "the concept's long aisle would start here" from the as-it-stands plan; clear the label collisions in plan C; American spelling.
+- Once those are done it can go without another look.
+- **Calibration, again:** we keep writing research reports where he asked for pictures. Default for anything he reads: pictures, a sentence each, one question.
