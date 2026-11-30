@@ -511,6 +511,12 @@ Asked whether the quiet building riffs were the right amount —
 
 (Round four is rejected: the signs have stopped making sense. Start again from first principles. Four rounds have now missed.)
 
+## 64. The building's triangle (verbatim)
+
+"I like roof one but what if the point extended past the building so the right edge of the triangle resolved on the other side? Also I like when the triangles look like they're cutting into the building and you see some of the building behind the angled part and the angle is kind of an a shape...so maybe there's a new direction taking alll that into account"
+
+(He likes the first roof point — the modest one. Ideas to take further: the point extends past the building so the triangle's right edge comes down on the far side of it; triangles that look as if they cut into the building, with some of the building visible behind the angled part; the angle being a kind of A shape. He suggests a new direction combining these. No word yet on the proportions of the base.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

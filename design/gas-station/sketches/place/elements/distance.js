@@ -32,8 +32,8 @@ const GLSL = `
   // toward the real sun (or moon) and a tone darker away from it. So inside one shape there are three or four tone steps, all printed as grain. No outlines.
   float clayer(vec3 dir,float h,vec2 off,float cl,float sp){vec3 L=LT();vec2 ld=normalize(L.xz+vec2(1e-4))*.16*h/.5;
     for(int k=0;k<3;k++){float fk=float(k),hk=h*(1.+.13*fk),ck=cl+.045*fk;vec2 p=dir.xz/dir.y*hk/.5*sp+off;float c=cfield(p);
-      if(c>ck){float lit=step(cfield(p+ld),c+.012),deep=smoothstep(ck+.03,ck+.1,c);                    // lit: the field falls away toward the light here, so this face looks at it
-        if(night<.5){float w=skyA.w;return k==0?mix(.27+.06*w,.12,lit)+.06*deep*(1.-lit):k==1?mix(.22+.08*w,.05,lit):mix(.16+.06*w,0.,lit);}
+      if(c>ck){float lit=smoothstep(-.035,.03,c-cfield(p+ld)),deep=smoothstep(ck+.03,ck+.1,c);                    // lit: how much the field falls away toward the light here (a soft turn, so each billow is rounded)
+        if(night<.5){float w=skyA.w;return k==0?mix(.44+.04*w,.2,lit)+.08*deep:k==1?mix(.3+.04*w,.07,lit)+.04*deep*(1.-lit):mix(.18+.04*w,0.,lit);}   // base the darkest (a step under the sky), sides between, sunlit tops paper
         float t=k==0?mix(.84,.72,lit):k==1?mix(.8,.64,lit):mix(.76,.58,lit);
         if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2+.15*(1.-lit),.8*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
         return t;}}
