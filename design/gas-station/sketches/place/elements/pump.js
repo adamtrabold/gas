@@ -1,13 +1,15 @@
-// ELEMENT 1, THE PUMP, two of them (elements.md 1).
+// ELEMENT 1, THE PUMP, two of them (elements.md 1). They stand on the island in front of the office (core/plan.js: PUMPS, IN), under the canopy; `oldbuilding` puts them back at the west end.
+const OLD = /oldbuilding/i.test(location.hash + location.search);
+let globeAt = null, moved = false;
 // a pump you can walk up to: plinth, body with a round shoulder, a clock-face dial each side, a counter window, seams and rivets, a hose looped to its nozzle, a globe on a neck
 export default {
   name: 'pump',
   layer: 'pumps',
   shownIn: ['pump', 'slab', 'together', 'place'],
-  view: { study: 'pump', hide: [], orbit: [-8.2, 1.06, -11.5, 5.4, 1.7, 10, .55, .1] },
-  solid: k => k.VIEW === 'pump' ? [[k.PX, 11.5, .75]] : [[-8.2, 11.5, .75], [-5.4, 11.5, .75]],
+  view: { study: 'pump', hide: [], orbit: OLD ? [-8.2, 1.06, -11.5, 5.4, 1.7, 10, .55, .1] : [2.0, 1.06, -12, 5.4, 1.7, 10, .55, .1] },
+  solid: k => k.VIEW === 'pump' ? [[k.PX, k.IN, .75]] : k.PUMPS.map(x => [x, k.IN, .75]),
   build(k) {
-    const { T, Q, TEAM, TALL, SOLO, PICK, NN, CANLIT, GR, TAU, inkMat, v, K, things, box, plane, thing, mark, rod } = k;
+    const { T, Q, TEAM, TALL, SOLO, PICK, NN, CANLIT, GR, TAU, inkMat, v, K, things, box, plane, thing, mark, rod, IN, PUMPS } = k;
     // the pump's body is rounded in plan (a squared-off oval) so the light turns across it; dome: the shoulder that closes it
     const supG = (a, b, h, dome) => { const g = dome ? new T.SphereGeometry(1, 56, 14, 0, TAU, 0, Math.PI / 2) : new T.CylinderGeometry(1, 1, h, 72, 1, true), P = g.attributes.position, Nn = g.attributes.normal;
       for (let i = 0; i < P.count; i++) { const X = P.getX(i), Z = P.getZ(i), rho = Math.hypot(X, Z), th = Math.atan2(Z, X), c = Math.cos(th), s = Math.sin(th), x = a * Math.sign(c) * Math.sqrt(Math.abs(c)), z = b * Math.sign(s) * Math.sqrt(Math.abs(s));
@@ -37,8 +39,8 @@ export default {
     // two shapes, both from his photographs: the short round-shouldered one [Route 66] and the tall stepped one [1934]. which he wants is not answered, so both stand here
     // s: which side the hose hangs (1 east, -1 west). In his Route 66 photo the two are the same pump turned to face each other, hoses inward, one grade each
     // wr: how this one has worn [where its rust and stains fall (a shift of every pattern on it), how high the rust has climbed, how much the paint has faded (higher: paler), stained or not]
-    const pump = (name, x, tall, brand, grade, s = 1, cracked = false, wr = [[0, 0], 1, .56, 0]) => thing(name, x, 11.5, g => { const seed = wr[0];
-      const Wbase = inkMat('steel', { tone: .22, vert: true, round: [perim(.345, .25), .16], fine: .6, thing: 1, rust: wr[1], seed }), Wrim = inkMat('steel', { tone: .7, round: [1.7, .15], fine: .6, thing: 1, seed }), Wh = inkMat('rubber', { tone: .34, round: [2.6, .12], thing: 1, fine: .6, seed }), Wt2 = inkMat('steel', { tone: .35, thing: 1, fine: .6, seed }); const n = 11.5, a = tall ? .25 : .31, b = tall ? .2 : .215, H = tall ? 1.72 : 1.36, B = .16, per = perim(a, b), z0 = .14 + B;
+    const pump = (name, x, tall, brand, grade, s = 1, cracked = false, wr = [[0, 0], 1, .56, 0]) => thing(name, x, IN, g => { const seed = wr[0];
+      const Wbase = inkMat('steel', { tone: .22, vert: true, round: [perim(.345, .25), .16], fine: .6, thing: 1, rust: wr[1], seed }), Wrim = inkMat('steel', { tone: .7, round: [1.7, .15], fine: .6, thing: 1, seed }), Wh = inkMat('rubber', { tone: .34, round: [2.6, .12], thing: 1, fine: .6, seed }), Wt2 = inkMat('steel', { tone: .35, thing: 1, fine: .6, seed }); const n = IN, a = tall ? .25 : .31, b = tall ? .2 : .215, H = tall ? 1.72 : 1.36, B = .16, per = perim(a, b), z0 = .14 + B;
       const put = (m, px, pn, pu, ry = 0) => { m.position.copy(v(px, pn, pu)); m.rotation.y = ry; g.add(m); return m; }, ink = m => { m.castShadow = true; m.receiveShadow = !PICK || !!GR; return m; };
       const Wbody = inkMat('steel', { tone: wr[2], vert: true, round: [per, H], fine: .6, thing: 1, rust: wr[1], stain: wr[3], seed }), Wtop = inkMat('steel', { tone: wr[2], round: [per, .5], fine: .6, thing: 1, stain: wr[3], seed });
       ink(put(new T.Mesh(supG(a + .035, b + .035, B, 0), Wbase), x, n, .14 + B / 2)); ink(put(new T.Mesh(supG(a, b, H, 0), Wbody), x, n, z0 + H / 2)); let top = z0 + H;
@@ -58,11 +60,15 @@ export default {
       tube([[X(.14), nf, zb - .13], [X(.135), nf, zb - .03], [X(.105), nf, zb + .045], [X(.03), nf, zb + .03]], .016, Wt2, 16);                   // its spout, hooked into the boot
       tube([[X(.165), nf, zb - .32], [X(.235), nf, zb - .3], [X(.235), nf, zb - .17], [X(.15), nf, zb - .13]], .007, Wt2, 16);                    // the trigger guard
       ink(box(.07, .09, .1, X(.02), nf, zb - .03, Wt2, g));                                                                                       // the boot
-      mark(g, x - .31, 11.24, .9, .05, 1.3); mark(g, x + .1, 11.24, 1.72, .5, .05); mark(g, x + .2, 11.24, .5, .05, .7); });
+      mark(g, x - .31, IN - .26, .9, .05, 1.3); mark(g, x + .1, IN - .26, 1.72, .5, .05); mark(g, x + .2, IN - .26, .5, .05, .7); if (name === 'pumpW') globeAt = [x, n, gz]; });
     // two pumps. NOT ANSWERED whether they are the same or one of each. What is here: the same short pump twice, as in his Route 66 photo, turned to face each other, HI-TEST and REGULAR, one globe cracked.
     // LLANO is a stand-in name: he will supply the brands (owner.md 18)
-    pump('pumpW', -8.2, false, 'LLANO', 'HI-TEST', 1, true, [[3.7, 1.9], 1.45, .5, 1]); pump('pumpE', -5.4, TALL, TALL ? 'CALICHE' : 'LLANO', 'REGULAR', -1, false, [[11.3, 7.1], .7, .68, 0]);   // the same model, worn separately (owner.md 23): the west one rustier, stained, its globe cracked; the east one paler, its rust lower
+    pump('pumpW', PUMPS[0], false, 'LLANO', 'HI-TEST', 1, true, [[3.7, 1.9], 1.45, .5, 1]); pump('pumpE', PUMPS[1], TALL, TALL ? 'CALICHE' : 'LLANO', 'REGULAR', -1, false, [[11.3, 7.1], .7, .68, 0]);   // the same model, worn separately (owner.md 23): the west one rustier, stained, its globe cracked; the east one paler, its rust lower
     // the pump alone (#pump): the other one is put away
     if (!TEAM || SOLO) { if (SOLO) things[TALL ? 'pumpW' : 'pumpE'].visible = false; if (Q.has('one')) things.pumpE.visible = false; }
+    k.parts.pumpGlobe = globeAt;   // where the lit globe is, for anything that glows with it
   },
+  // radio-tower.js asks for the lit globe's glow where the west pump used to stand (x -8.2, n 11.5, 2.07 m). Move it to the globe, once. (A seam: the tower should read k.parts.pumpGlobe.)
+  frame(k) { if (moved || k.OLDB || !globeAt) return; moved = true; const from = k.v(-8.2, 11.5, 2.07), to = k.v(globeAt[0], globeAt[1], 2.07);
+    k.scene.traverse(o => { const a = o.material && o.material.uniforms && o.material.uniforms.at; if (a && a.value.distanceTo(from) < .01) a.value.copy(to); }); },
 };

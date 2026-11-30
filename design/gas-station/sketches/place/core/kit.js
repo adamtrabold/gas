@@ -3,7 +3,7 @@
 import * as T from './three.js';
 import { makeSheet } from '../strokes.js';
 import { Q, num, HASH, STILL, TEAM, TALL, OWN, PX, STUDY, VIEW, VIEWER, VOBJ, PLACE, TOG, SOLO, NEAR, LOOK, LOOKN, PICK, DOTS, NN, CANLIT, GR, DUSK, MODE, LINES } from './routes.js';
-import { BX0, BX1, FN, BN, BH, WT, AX0, AX1, ALEN, DZ, EDGE, LAT, RAD, TAU } from './plan.js';
+import { OLDB, BX0, BX1, FN, BN, BH, WT, RX0, AX0, AX1, ALEN, DZ, IX, IN, PUMPS, LDX, LDN, EDGE, LAT, RAD, TAU } from './plan.js';
 import { scene, v } from './stage.js';
 import { SU, inkMat } from './look.js';
 import { NIGHT, DAY, SUN, MOON, MOONI, FARL, HOUR } from './lights.js';
@@ -47,5 +47,5 @@ export const k = {
   // the hour
   NIGHT, DAY, SUN, MOON, MOONI, FARL, HOUR,
   // the plan
-  BX0, BX1, FN, BN, BH, WT, AX0, AX1, ALEN, DZ, EDGE, LAT, RAD, TAU,
+  OLDB, BX0, BX1, FN, BN, BH, WT, RX0, AX0, AX1, ALEN, DZ, IX, IN, PUMPS, LDX, LDN, EDGE, LAT, RAD, TAU,
 };

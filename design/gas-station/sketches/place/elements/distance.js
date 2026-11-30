@@ -227,12 +227,16 @@ ${CLOUDS ? '' : `  float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 
 // THE AIR AT NIGHT (owner.md 66, 71: the default; core/look.js DEPTH): a paler band of sky low down, behind the ranges, like a lit
 // backdrop behind a stage; the ranges stepped darker toward you, the near one almost black, so the land, the tower and the station stand against it as
 // silhouettes. Above the band (about 17 degrees up) the sky goes a little darker than before, so the far things the air has paled stand out against it. By day nothing here changes. #…-depth0 (or ?depth0): the sky as it was before
+// THE BAND'S LEVEL (owner.md 73: "The horizon behind the mountains might be too light?"), a temporary choice on the bottom bar: hz1 a thin band that hugs the ridge (about 6 degrees above the far mountains, not 17 above the horizon), hz2 thinner and a step darker, its ranges darker with it
+const HZ = H.includes('hz2') ? [.68, .09, .935, .975, .996, 1] : H.includes('hz1') ? [.62, .11, .87, .945, .99, 1] : [.6, .3, .87, .945, .99, 0];   // the last: 1, the band's height is measured up from the far ridge, so it hugs the mountains (else from the horizon, where the mountains hide its lower part)   // band at the horizon, its height (radians), far, middle, near range; the ranges go darker with the band so the ridge still shows
 const AIRW = !(H.includes('depth0') || Q.has('depth0')), qn = (k, d) => (Q.has(k) ? +Q.get(k) : d).toFixed(4);
 const SKYG = !AIRW ? GLSL : GLSL
-  .replace('float t=mix(.76,.95,smoothstep(0.,.75,el));', `float t=mix(${qn('airb', .6)},.95,smoothstep(0.,${qn('airh', .3)},el));`)
-  .replace('return N?.975-.09*l:.84-.26*l;', `return N?${qn('airr0', .99)}-.05*l:.84-.26*l;`)
-  .replace('return N?.915-.05*l:.62-.12*l;', `return N?${qn('airr1', .945)}-.04*l:.62-.12*l;`)
-  .replace('if(h<hF)return N?.83:', `if(h<hF)return N?${qn('airr2', .87)}:`);
+  .replace('float t=mix(.76,.95,smoothstep(0.,.75,el));', `float t=mix(${qn('airb', HZ[0])},.95,smoothstep(0.,${qn('airh', HZ[1])},${HZ[5] ? 'max(el-gR,0.)' : 'el'}));`)
+  .replace('return N?.975-.09*l:.84-.26*l;', `return N?${qn('airr0', HZ[4])}-.05*l:.84-.26*l;`)
+  .replace('return N?.915-.05*l:.62-.12*l;', `return N?${qn('airr1', HZ[3])}-.04*l:.62-.12*l;`)
+  .replace('float upper(vec3 dir,float el){', HZ[5] ? 'float gR=0.;float upper(vec3 dir,float el){' : 'float upper(vec3 dir,float el){')
+  .replace('return upper(dir,el);}', HZ[5] ? 'gR=atan(hF);return upper(dir,el);}' : 'return upper(dir,el);}')
+  .replace('if(h<hF)return N?.83:', `if(h<hF)return N?${qn('airr2', HZ[2])}:`);
 export default {
   name: 'distance',
   layer: 'sky',

@@ -37,7 +37,7 @@ export default {
         scene.add(im); }
       // scrub in the slab's joints [Abandoned]: small tufts along the joint lines, more of them toward the slab's edges
       { const N = 22, jm = new T.MeshBasicMaterial({ color: 0, map: tuft(), alphaTest: .5, side: T.DoubleSide }); swayed(jm, false); const im = new T.InstancedMesh(geo, jm, N * 2); im.frustumCulled = false; im.userData.layer = 'slab'; let i = 0, guard = 0;
-        while (i < N && guard++ < 4000) { const onX = dr() < .5, x = onX ? 3.2 * Math.round(-4 + dr() * 7) - .4 : -14.5 + dr() * 23, n = onX ? -1 + dr() * 16 : .2 + 4 * Math.floor(dr() * 4); if (Math.hypot((x + 3) / 12.5, (n - 7) / 9) < .35 + dr() * .75 || (Math.abs(x + 6.8) < 3.4 && Math.abs(n - 11.5) < 1)) continue; const sz = .12 + dr() * .22, a = dr() * 3.14;
+        while (i < N && guard++ < 4000) { const onX = dr() < .5, x = onX ? 3.2 * Math.round(-4 + dr() * 7) - .4 : -14.5 + dr() * 23, n = onX ? -1 + dr() * 16 : .2 + 4 * Math.floor(dr() * 4); if (Math.hypot((x + 3) / 12.5, (n - 7) / 9) < .35 + dr() * .75 || (Math.abs(x - k.IX) < (k.OLDB ? 3.4 : 2.4) && Math.abs(n - k.IN) < 1)) continue; const sz = .12 + dr() * .22, a = dr() * 3.14;
           for (let q = 0; q < 2; q++) { o.position.copy(v(x, n, 0)); o.rotation.set(0, a + q * 1.5708, 0); o.scale.setScalar(sz); o.updateMatrix(); im.setMatrixAt(i * 2 + q, o.matrix); } i++; }
         scene.add(im); } }
   },

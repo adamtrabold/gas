@@ -49,7 +49,12 @@ export const SG = HASH.includes('screen') || Q.has('screen') ? 1 : 0;
 // and every surface pulled toward the air's tone with distance, so far things go flatter and paler and near things keep their full dark and light. It lives
 // in core/printer.js (AIRG) and elements/distance.js (SKYG). #…-depth0 (or ?depth0) gives the look before it, for comparison only.
 // (Grain size by distance was tried and not picked: concepts/depth/research.md.)
-export const DEPTH = { air: !(HASH.includes('depth0') || Q.has('depth0')) };
+export const DEPTH = { air: !(HASH.includes('depth0') || Q.has('depth0')), dens: HASH.includes('dn') || Q.has('dn') };
+// DENSITY BY HOW THE GROUND LIES (owner.md 73: "We can play with grain density more I think throughout"), a temporary choice on the bottom bar (#…-dn): at
+// night a flat surface (the ground, the lot, the road) prints denser where you look down onto it and sparser where it lies flat toward the horizon, as moonlit
+// desert does (it catches more light at a grazing angle). So the ground at your feet is a darker plane than the lot and the far floor. Keyed on nothing an
+// element declares: only on the surface's own normal and the eye. Walls, posts and the tower are untouched; by day nothing changes (dnd 0).
+const DN = [num('dnk', .22), num('dnd', 0), num('dna0', .04), num('dna1', .35)].map(x => x.toFixed(4));
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
   for (let it = 0; it < 4; it++) { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += a[y * N + ((x + i + N) % N)] * k[i + KR]; tmp[y * N + x] = q / ks; } for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += tmp[((y + i + N) % N) * N + x] * k[i + KR]; bl[y * N + x] = q / ks; }
     for (let i = 0; i < M; i++) { bl[i] = a[i] - bl[i]; idx[i] = i; } idx.sort((p, q) => bl[p] - bl[q]); for (let i = 0; i < M; i++) a[idx[i]] = (i + .5) / M; }
@@ -239,6 +244,7 @@ export function inkMat(kind, { amb = 1, tone = 1, along = null, drift = false, v
           if(rustK>.5){float low=clamp(1.1-(vWp.y-.14)*1.6/rustK,0.,1.),pat=dn2(gM*vec2(5.,2.5))*.6+dn2(gM*13.)*.4;tm+=low*low*.3*smoothstep(.3,.5,pat)+smoothstep(.64-low*.2,.68-low*.2,pat)*step(.3,low)*.3;}   // rust: flat patches with a hard edge, coming up from the base
           }
           t=clamp(t+tm*grT.z*(.45+.55*t)+(.5-pg)*grT.w*smoothstep(0.,.2,t)*(1.-t*t),0.,1.);t=mix(t,t*.3,lt);t=max(t,ln*(.6+.35*t));
+          ${DEPTH.dens ? `if(nW.y>.7){float aq=abs(dot(nW,normalize(vWp-cameraPosition)));t=clamp(t+(nightU>.5?${DN[0]}:${DN[1]})*(smoothstep(${DN[2]},${DN[3]},aq)-.5)*smoothstep(0.,.15,t)*(1.-t*t),0.,1.);}` : ''}
           float gn=t;   // b: in the screen grain (#…-screen) the tone again; in the surface grain, this point's grain: the threshold the printer prints its tone against
           if(sgOn>.5){vec3 V=vWp-cameraPosition;float ds=length(V);vec3 vd=V/ds;float cs=max(abs(dot(nW,vd)),.02),m=ds*pxa,far=smoothstep(sgQ.x,sgQ.y,ds),wd=max(smoothstep(sgP.z,sgP.w,1./cs),far);   // m: metres a pixel covers here, square on; 1/cs: how foreshortened
             float u=wd<.998?sgU(gM,max(sgP.x*mix(gKm,1.,far)*m,sgP.y*m/cs),1.):0.;gn=wd>.002?sgMix(u,skyU(vd),wd):u;}

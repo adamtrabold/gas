@@ -2,7 +2,7 @@
 // THE NUMBERS HE TUNES BY HAND are one block, `CTL`, below: change them there and nowhere else.
 import * as T from './three.js';
 import { Q, num, HASH, SV, TEAM, TOG, VIEWER, STILL, inView } from './routes.js';
-import { BX1, FN, BN, AX0, AX1, ALEN, DZ, EDGE, RAD } from './plan.js';
+import { BX1, FN, BN, RX0, AX0, AX1, ALEN, DZ, EDGE, RAD } from './plan.js';
 import { R, scene, cam, EYE } from './stage.js';
 import { NIGHT } from './lights.js';
 import { k, parts } from './kit.js';
@@ -36,7 +36,7 @@ const CURVE = !REDUCED && Q.get('curve') !== 'off', TGAIN = CURVE ? CTL.trackGai
 const HASB = TEAM || TOG, DOORS = HASB ? [{ x: 0, n: FN }] : [];
 const SOLID = ELEMENTS.flatMap(e => e.solid && (e.solidWhenHidden || inView(e)) ? e.solid(k) : []), CIRC = SOLID.filter(s => s.length === 3), RECT = SOLID.filter(s => s.length === 4);
 function canStand(x, n) {
-  if (inside) { const room = x > -5.0 && x < BX1 - .4 && n > FN + .35 && n < BN - .4 && !(TEAM && n > 20.6 && n < 22.2 && x < 4.2) && !(TEAM && x < -3.6 && n > 18 && n < 19.2), al = x > AX0 + .45 && x < AX1 - .45 && n >= BN - .5 && n < BN + ALEN - .4, dr = Math.abs(x) < .45 && n > FN - .6 && n <= FN + .4; return room || al || dr; }
+  if (inside) { const room = x > RX0 && x < BX1 - .4 && n > FN + .35 && n < BN - .4 && !(TEAM && n > 20.6 && n < 22.2 && x < 4.2) && !(TEAM && x < -3.6 && n > 18 && n < 19.2), al = x > AX0 + .45 && x < AX1 - .45 && n >= BN - .5 && n < BN + ALEN - .4, dr = Math.abs(x) < .45 && n > FN - .6 && n <= FN + .4; return room || al || dr; }
   for (const [cx, cn, r] of CIRC) if (Math.hypot(x - cx, n - cn) < r) return false;
   for (const [x0, x1, n0, n1] of RECT) if (x > x0 && x < x1 && n > n0 && n < n1) return false;
   return true; }
