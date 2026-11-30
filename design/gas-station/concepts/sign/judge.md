@@ -93,3 +93,36 @@ Each is an object he could love with nothing moving: a leaning mast of mismatche
 ### Placing (private)
 
 The wind 9, the moon 8.5, the painted letters 8.5, never whole 8, static 8 (it ties to his tower), the flasher 6.5 (drop).
+
+---
+
+## Round four: one sign, four ways (2026-11-30)
+
+Drawings only (`stack-1.png` to `stack-4.png`, and `stack-1-day.png`), at phone width beside his miniatures (`inspo/31–34`) and his photos (`inspo/23–25`). His words (§57): "I don't like any of these signs the one heading most in the right direction was last round with the plastic box and Trabold in neon below". Three rounds have missed.
+
+### Verdict: no, not yet. The direction is right; the drawings aren't yet the ones to show. Two changes, then send without another look.
+
+**Heading where that riff was heading? Yes.** For the first time these are found objects, not ideas about signs: a lit plastic box added on top, TRABOLD in a chunky slab-serif with tube standing off painted letters, a bolted-on bulb arrow, a starburst, an old box with its word gone, a weedy curb island, a stone planter, a trestle. Each is assembled from his pictures, not invented past them:
+- the pinched tile panel and starburst are from Joe's;
+- the angled black panel with "Adam" in script is from the Pink Motel;
+- the trestle is from the Brown Derby;
+- the stone planter, angled top panel and band are from Desert Hills.
+
+Each is a believable real sign. The designer's reading of why earlier rounds missed (`research.md`) is right, and this round acts on it.
+
+**`stack-1-day` is the best sign drawing in four rounds.** It shows paint, rust, tiles, the dead bulbs, and a cabinet with depth. It is the one he would react to as a sign.
+
+**What would make him react to the drawing instead:**
+
+1. **Show every option by day first, night second.** At night the objects dissolve. The panels go black, and the lit letter faces become grey static (the noisy dark mid-tones the designer flags), so options 2–4 read as glowing word-slabs, all much alike. His models and photos are objects you read by their paint and build. Only option 1 has a day drawing. Draw 2, 3 and 4 by day in the same hand as `stack-1-day`, lead with the day picture for each, and keep the night one beside it.
+2. **Crop tighter and let the sign fill the frame.** His miniatures are fat, heavy panels filling the picture. Ours stand small on a tall pole in a lot of empty sky. Frame each from the ground to just above the topper, so the sign takes most of the width. That is the same sign, and the chunkiness he sees in his references comes through.
+
+While redrawing by day, where the night drawings stay: make the lit letter faces a flatter, cleaner glow so they don't read as static.
+
+**Drop none.** Four variations on one sign are the right size for "which one", and all four are believable. The weakest is the stone planter (4): its box wedged between the arrow panel and the name reads as more composed than accreted. Keep it; he can strike it.
+
+The page (241 words) is plain, PROPOSED, and has the right question ("Is this closer, and which one?").
+
+### Placing (private)
+
+Leaning pipe (by day) 9. Tapered post with angled panel 8.5. Trestle 8. Stone planter 7.5. These are placings for the drawings as they would be after the two changes. As they stand, only option 1 by day would I defend.

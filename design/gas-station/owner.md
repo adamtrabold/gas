@@ -499,6 +499,12 @@ Asked whether the quiet building riffs were the right amount —
 
 (The "noir glow" of §60 is not only for the tower's ripples: it belongs to the electricity in general — taken to mean every electric thing in the place: bolts and sparks, and by extension neon, lamps and streetlights.)
 
+## 62. Clouds (verbatim)
+
+"The clouds should have dimension to them"
+
+(The clouds read flat. They should have volume.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

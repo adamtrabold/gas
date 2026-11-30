@@ -220,3 +220,9 @@ Read these before judging anything.
 - **Verdict: no, not yet; small changes, then send without another look.** The base is sound: one roof line, 0.9 m edge, heads at 3 m, stout ringed posts, Richfield-like. Moving the canopy and pumps over the office is justified (the canopy over the bays was the fault) and stated plainly.
 - **Changes:** drop the angled panel and wedge pylon (sign shapes that compete with the sign); redraw the raked blade as the roof's own solid jut, as in the DKNG poster and his pointed-roof station, not a wedge on top; note that the fin reads as a stick end on from the road.
 - **Calibration:** "like I showed in the inspo" means read the inspo for which element he means (here, the roof jut), not draw a triangle from every picture.
+
+## Sign round four, 2026-11-30 ("Round four" in `concepts/sign/judge.md`)
+
+- **Verdict: no, not yet; the direction is right.** For the first time these are found objects assembled from his pictures (Joe's tiles and starburst, the Pink Motel panel, the Brown Derby trestle, the Desert Hills planter). `stack-1-day` is the best sign drawing in four rounds.
+- **Changes:** (1) a day drawing for every option, leading, with night second (at night the objects dissolve into glowing slabs and static); (2) crop tight so each sign fills the frame like his chunky models. Drop none.
+- **Calibration:** he judges signs as objects by their paint and build. Night-only drawings hid that in rounds two and three too.
