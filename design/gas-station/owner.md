@@ -532,6 +532,12 @@ Pictures (inspo 38–40): the film company's title card in black and white — a
 
 (The radio tower is approved. He wants things near you and things far away to read apart more clearly, most of all at night. His suggestion, offered as a maybe: grain that gets coarser or finer with distance.)
 
+## 67. No address words for things he asked for (verbatim)
+
+"Also things don't need to be behind weird dashes especially things I asked for. It's cool for the cloud options"
+
+(Things he asked for go straight onto the station, not behind a word in the address. A word in the address is fine for choosing between options, as with the clouds.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
