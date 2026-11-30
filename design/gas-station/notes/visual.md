@@ -6,15 +6,13 @@
 - **Drawn (after the director's fixes):** `b-2` right edge runs down the back right corner and stops halfway down the wall, off the ground, with its edge inside the building dashed (end and arrival views). This is the pick. `b-1` stops on top of the corner: a sail on the roof, the quiet option. The ground version was dropped (he said not the ground). Same base and views as round four, by `b3d.js`. Detail and faults in `concepts/building/research.md`, top. Round four kept as `round-4.md`.
 - **Open with him:** "Which one, or should it stop higher or lower on the corner?" Nothing committed.
 
-## Near and far (after owner.md 66), behind `depth1`, `depth2`, `depth3`
+## Near and far (after owner.md 66; picked, owner.md 71: "2 on grain beautiful")
 
-- **State:** three candidates, each behind its own word. Without one, every shader is the same text (proved pixel-identical against a tree without my files). Files: `core/look.js` (`DEPTH`, `dszF`), `core/printer.js` (`AIRG`), `elements/distance.js` (`SKYG`; cloud gating untouched). The foot links do not carry the words: the orchestrator would add them in `core/routes.js`. Nothing committed.
-- **depth1, his idea:** grain size follows distance (x2 near, x0.85 far, sky too). It restores the texture-gradient cue, but at true size the near ground is clumpy, close to the old "too coarse". The far end can't get finer than about 1 px. It does not swim more when moving (flips 6.9 % against 8.3 % per 7 cm step).
-- **depth2, my pick:** the air. A pale night band at the horizon (a lit backdrop), ranges stepped darker toward you, and surfaces pulled toward the air's tone with distance (night from 15 m, day only past 65 m so the tower keeps its day drawing). The tower now reads at night as a pale lattice. Night is slightly darker overall (arrival 83.7 → 84.8 %; top 98.4 → 99.0, middle 87.4 → 91.2, near ground 73.6 unchanged).
-- **depth3:** depth2 plus the size change at x1.4.
-- **Page for him:** `concepts/depth/options.md`. Detail, sources, dials, ink and motion tables: `concepts/depth/research.md`. Stills: `concepts/depth/depth-*.png`.
-- **Short of it:** low clouds lose contrast in the band. Lit things at 30–40 m are a little greyer. Near ground against the lot is still close from the arrival. Frame rate on his phone is not measured.
-- **Next:** his answer. If it's 2, consider a small near/middle step (the lot against the near ground) next.
+- **State:** the air (was `depth2`) is now the station's default. `#…-depth0` (or `?depth0`) gives the look before it, for comparison only; the builder is carrying `depth0` in the foot links. The grain-size code (`depth1`, `depth3`) and the `depth2` word are removed. Nothing committed by me.
+- **Checked:** the new default is pixel-identical to the old `#…-depth2`, and `depth0` to the old default. Day and night, arrival and the lot stand (`?x=13&n=11&head=28&pitch=7`), `?still`: 8 of 8 identical.
+- **What it is:** a pale night band at the horizon (a lit backdrop), the ranges stepped darker toward you, and surfaces pulled toward the air's tone with distance (at night from 15 m; by day only past 65 m, so the tower keeps its day drawing). The tower reads at night as a pale lattice. Night is slightly darker (arrival 83.7 → 84.8 % whole frame). Code: `core/look.js` (`DEPTH.air`), `core/printer.js` (`AIRG`), `elements/distance.js` (`SKYG`). Dials are in `concepts/depth/research.md`.
+- **Short of it:** low clouds lose contrast in the band. Lit things at 30–40 m are a little greyer. From the arrival the near ground and the lot are still close in tone. Frame rate on his phone is not measured.
+- **Next:** perhaps a small near/middle step (the lot against the near ground), if he asks for more.
 
 ## Clouds, fourth try: built, not thresholded (behind `#…-clouds`; judge.md third look)
 

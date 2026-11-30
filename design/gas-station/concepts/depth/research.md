@@ -1,5 +1,7 @@
 # Near and far — research, routes, numbers (after owner.md 66)
 
+**Decision (owner.md 71): "2 on grain beautiful".** The paler air (option 2) is the station's default. `#…-depth0` gives the look before it, for comparison. Grain size by distance (options 1 and 3) was not picked, and its code has been removed. The routes table below is history: `depth1`, `depth2` and `depth3` no longer exist. The new default was checked pixel-identical to the old `depth2`, and `depth0` to the old default (day, night, arrival, lot).
+
 His words: "Tower looks great but I need more visual separation from foreground and background, especially at night. Maybe grain size should be coarse or finer as you go front or back"
 
 ## Routes (none are in the foot links yet: the orchestrator adds them in `core/routes.js` if wanted)
