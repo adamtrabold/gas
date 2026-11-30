@@ -172,3 +172,24 @@ The page (237 words, one design, plain, all PROPOSED) and the question ("Does th
 ### Placing (private)
 
 As a design 9: the first sign I would defend on reasons. As drawn 7, held back by the lettering.
+
+### Second look, lettering only (2026-11-30)
+
+`first-principles/lettering-day.png`, `lettering-night.png` (large crops) and the updated `sign-day`, `sign-night`, `variant-day`, `variant-night`, at phone width and true size, beside the Palms (`inspo/24`), Desert Hills (`25`), Green Mill (`31`), Pink Motel (`33`) and the RKO card (`38`).
+
+**Verdict: yes. It goes to him.** The lettering is now a painted brush script with real thick-thin contrast. Downstrokes are heavy, hairlines and entries thin, with a drop shade. It reads "Trabold" at a glance at phone width, by day and at night.
+
+All five fixes are done:
+- the r has a shoulder and no longer reads as "Tabold";
+- the a-to-b join is one smooth exit;
+- b-o-l-d breathe;
+- the d's swash is the heaviest stroke, carried out into the arrow;
+- ADAM sits clear inside the T's arm, touching nothing.
+
+At night the single tube line per stroke is clean and clearly legible, the best night lettering we have drawn. Beside Desert Hills and the Pink Motel it is the same kind of lettering, a little stiffer. Since he will redraw it himself, that is the right amount of finish: he will react to the sign, not wince at the script.
+
+**Not blocking (for him to take or redraw):**
+- By day the tube shows as two thin dark lines along each stroke, so it reads a little like an inline stripe (the designer's own doubt). In his photos the tube by day is one line on a wider painted letter. If touched again, draw one tube line with its small shadow.
+- The script is fairly upright and its baseline dead level. His references slant more and bounce slightly (Desert Hills, Pink Motel). A touch more slant would make it livelier, but it is his to redraw.
+
+**Placing (private):** as a design 9, as drawn now 8.5 to 9. I would defend it to him.

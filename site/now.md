@@ -4,9 +4,9 @@
 ## Latest
 
 - The building: three takes on the A shape cutting through the right end, each with a front view, a view from the right end and a view as you arrive. See "options", then "the building".
-- The sign is being redone from first principles: one design, with a reason for each part. Coming next.
+- The sign, from first principles: one design, with the reasoning in six lines and a reason for each part. See "options", then "the sign".
 - In progress: clouds with dimension; the radio tower after the RKO pictures, with flat ripples, lightning and glow; streetlights.
 
 ## One thing to answer
 
-On the building: is this the direction, and which is closest?
+On the sign: does this make sense as your sign, and what's wrong with it?
