@@ -187,3 +187,11 @@ Read these before judging anything.
 - **Changes:** (1) remove "HIS NAME" from the office glass in riff 1 (his name goes on the sign only); (2) one line on the page saying the pumps and canopy move and some roofs get taller in all four.
 - The black tile and porthole door are sourced to his bar miniature, and the aisle exists in the build. Both are fine.
 - **Calibration:** his own pictures can carry things his rules forbid (the name on the Richfield glass). The rule wins.
+
+## The distance as default, 2026-11-30 (`concepts/distance/judge.md`, "The default")
+
+- **Verdict: yes in part.** Mountains all round, clouds and wind in the brush ship as default now.
+- **Night measured unchanged:** 79.5 % against 79.7 % ink overall, with sky and ground identical. Moonlit clouds read as cloud, not saucers. The day arrival is better than the approved one.
+- **Behind a word until fixed:** (1) the boulders, which by day are smooth, near-bare-paper blobs and at night faceted low-poly blocks, so give them surface grain and day tone like the slab; (2) the tumbleweed's shadow, which floats away from the ball and reads as a hole. Once both are re-shot they join without another look.
+- Don't show him the clouds-overhead or tumbleweed stills until then; adjust the two lines in `options.md`.
+- **Private placing:** day 9, night 9, middle ground 6.5.

@@ -28,3 +28,35 @@ The names are plain ("Nothing out there", "Mountains all the way round", "One bi
 ## After the fixes
 
 Send it with no further look from me, if the fixes are only these. Placing (private): A 8, B 8.5 once fixed, C 7.5 (one strong picture, but the saucer risk and the fixed "mountain side").
+
+---
+
+## The default (2026-11-30)
+
+Stills only, at true pixels: `dist-final-day`, `-night`, `-road`, `-clouds`, `-clouds-night`, `-tumbleweed`, compared with the approved night (`surf-pair-night-after`). His words: "mountains all around with randomized clouds moving throughout the day and night"; "some environmental natural movement from wind… on the cactuses and brush. Maybe an occasional tumbleweed."
+
+### Verdict: yes in part. The mountains, the clouds and the wind in the brush become the default now. The middle-ground boulders and the tumbleweed stay behind a word until two fixes.
+
+**Ship as default:**
+- **Night is still his night.** I measured the arrival frame at night: overall ink 79.5 % against 79.7 % before; sky at the top 90.6 % against 90.6 %; ground 70.7 % against 70.7 %. Moonlit clouds come in as soft pale bands made of grain, low over the ranges. They read as cloud, not saucers. The ranges are dark against a slightly paler sky. The steps between ranges are close in tone, which is right for "just darker".
+- **Day:** the ranges sit behind the station in clean tone steps, and the white wall now stands against grey mountains. The vertical slab cuts from the study are gone (down-the-road view checked). The clouds are flat, hard-edged white shapes with grain round them, the DKNG way. The arrival frame is better than the one he approved.
+- **Wind in the brush:** it can't be judged from a still, it changes nothing in a still, and he asked for it.
+
+**Behind a word until fixed:**
+1. **Boulders and middle-ground brush.** The near boulder in `dist-final-clouds` (bottom left) is a smooth, almost grainless pale blob: a big bare-paper highlight by day ("blinding") and a smooth grey shape (dead end). At night (`-clouds-night`) the near boulder is a faceted low-poly block with one hard pale face, which reads as a computer model, not a drawing. Give the boulders the surface grain, matter and day tone the slab and walls have (sunlit about 10–20 % ink, never bare paper), and break up the facets. Then re-shoot both stills.
+2. **The tumbleweed's shadow.** It floats a body's width away from the ball, as a flat black blob (`-tumbleweed`), and reads as a hole in the dirt. The shadow must touch the ground under the tumbleweed when it is on the ground, and only leave it during a bounce. The ball itself reads well.
+
+When both are fixed and re-shot, they join the default without another look from me.
+
+**`options.md`** is short (171 words), plain, and the question is right ("Are the mountains and clouds right, or what would you change?"). Change its two lines on boulders and the tumbleweed to say they are coming, or show them only behind the word. Do not show him `dist-final-clouds` or `-tumbleweed` until they are re-shot. Send the day, night and road stills.
+
+### Not blocking
+
+- The brush is flat black paint, with no grain and no shadow. He has never objected; it is the next thing when the cactus is drawn.
+- Clouds shade the mountains but not the lot. Real cloud shadow drifting over the station would be the strongest version of "moving clouds"; next.
+- Straight overhead the day sky is still one flat field.
+- Only his phone can show: cloud drift speed, gusts, the tumbleweed's roll, and frame rate (draw calls +4–6, about 30k triangles).
+
+### Placing (private)
+
+Arrival by day 9, arrival at night 9 (kept, and richer). Middle ground 6.5 until fixed.

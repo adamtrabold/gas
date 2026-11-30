@@ -22,7 +22,7 @@ export default {
   layer: 'tower',
   shownIn: ['place'],
   solid: k => k.PLACE && k.HASH.includes('tower') ? [[TX, TN, 1.1], [HUT[0] - 1.35, HUT[0] + 1.35, HUT[1] - 1.1, HUT[1] + 1.1], ...GAZ.map(a => [TX + Math.sin(a) * GR, TN + Math.cos(a) * GR, .7])] : [],
-  view: { study: 'place', hide: ['shell', 'detail', 'canopy', 'slab', 'pumps', 'road', 'env'], orbit: [TX, 12, -TN, 46, 8, 80, .35, .12] },
+  view: { study: 'place', hide: ['shell', 'detail', 'canopy', 'slab', 'pumps', 'road', 'env'], orbit: [TX, 12, -TN, 46, 8, 80, -.6, .12] },
   build(k) {
     if (!k.HASH.includes('tower')) return;
     const { T, scene, v, num, inkMat, box, rod, wire, lamp, rng, K, LIT, Wc, NIGHT, STILL, VIEWER, RAD, BN } = k;
@@ -62,7 +62,7 @@ export default {
     // the tuning hut, and the power line to it from the station's back wall
     box(2.6, 2.1, 2.2, HUT[0], HUT[1], 0, Whut); box(2.9, 2.5, .1, HUT[0], HUT[1], 2.2, Wtin);
     { const dr = new T.Mesh(new T.PlaneGeometry(.8, 1.85), K); dr.position.copy(v(HUT[0] - .3, HUT[1] - 1.06, .95)); dr.rotation.y = Math.PI; scene.add(dr); }
-    { const pw = new T.InstancedMesh(new T.BoxGeometry(1, .02, .02), K, 10); wire(pw, v(TX + 1.2, BN + .05, 3.3), v(HUT[0] - .6, HUT[1] - 1.05, 2.05), .5, 0, 10); add(pw); }
+    { const pw = new T.InstancedMesh(new T.BoxGeometry(1, .02, .02), K, 10); wire(pw, v(TX + 1.2, BN + .05, 3.3), v(HUT[0] - .6, HUT[1] - 1.05, 2.05), .5, 0, 10); add(pw).userData.layer = 'shell'; }   // (tagged with the building, so the viewer, which puts the building away, puts this away too)
 
     // ---- THE BOLTS AND WAVES. Made once; shown only while one happens
     const fx = new T.Group(); fx.position.copy(v(TX, TN, H + 1.1)); scene.add(fx); fx.visible = false;
@@ -79,13 +79,13 @@ export default {
     // the bolt's light: only at night; on all night at nothing, so that a bolt never makes the phone build its shaders again (switching a light in and out does). its shadow is worked out only when a bolt fires
     let L = null; if (NIGHT && num('boltlight', 1)) { L = new T.SpotLight(0xffffff, 0, 0, 1.25, .35, 2); L.position.copy(v(TX, TN, H + 1)); L.target.position.copy(v(TX - 1, TN - 26, 0)); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = 2; L.shadow.camera.far = 140; L.shadow.bias = -.002; L.shadow.radius = 2; L.shadow.autoUpdate = !!num('boltauto', 0); L.shadow.needsUpdate = true; scene.add(L, L.target); lamp(L, 6); }
     const PEAK = num('boltl', 1500), EVERY = Math.max(5, num('every', 40)), t0 = performance.now() / 1000;
-    Object.assign(st, { fx, bolts, waves, BG, globe, globeOff, L, PEAK, r, kind: null, at: t0 + 15 + Math.max(0, -Math.log(1 - r() * .999) * EVERY * .5), gap: () => Math.max(12, -Math.log(1 - r() * .999) * EVERY), NIGHT, STILL, VIEWER, LIT });
-    const hold = num('tfire', 0); if (hold) { st.hold = hold; this.fire(st, hold === 2 ? 'waves' : 'bolt', t0, VIEWER ? [TX + 46 * Math.sin(num('az', .35)), -TN + 46 * Math.cos(num('az', .35))] : [num('x', 0), num('n', -21) * -1]); }
+    Object.assign(st, { mid: new T.Vector3(), fx, bolts, waves, BG, globe, globeOff, L, PEAK, r, kind: null, at: t0 + 15 + Math.max(0, -Math.log(1 - r() * .999) * EVERY * .5), gap: () => Math.max(12, -Math.log(1 - r() * .999) * EVERY), NIGHT, STILL, VIEWER, LIT });
+    const hold = num('tfire', 0); if (hold) { st.hold = hold; this.fire(st, hold === 2 ? 'waves' : 'bolt', t0, VIEWER ? [TX + 46 * Math.sin(num('az', -.6)), -TN + 46 * Math.cos(num('az', -.6))] : [num('x', 0), num('n', -21) * -1]); }
   },
   // start a happening: face it toward you, pick its shapes
   fire(st, kind, now, eye) { st.kind = kind; st.start = now; const { fx, bolts, BG, r } = st; fx.rotation.set(0, Math.atan2(eye[0] - fx.position.x, eye[1] - fx.position.z), 0); fx.visible = true;
     bolts.forEach((b, i) => { b.visible = false; b.geometry = BG[Math.floor(r() * BG.length)]; const right = (r() < .5) !== (i === 1), tilt = r() < .25 ? r() * .5 : -(.1 + r() * .85); b.rotation.set(0, 0, right ? tilt : Math.PI - tilt); b.userData.on = kind === 'bolt' && (i === 0 || r() < .4); });
-    if (kind === 'bolt' && st.L) st.L.shadow.needsUpdate = true; },
+    if (kind === 'bolt' && st.L) { fx.updateMatrixWorld(true); st.L.position.copy(st.mid.set(3.5, 0, 0).applyMatrix4(bolts[0].matrixWorld)); st.L.shadow.needsUpdate = true; } },   // the light is where the bolt is, out beside the tip, not at its middle (from there the top hat threw a perfect ring of shadow on the ground)
   frame(k, you) {
     const st = this.st; if (!st || !st.fx) return; const now = performance.now() / 1000;
     if (st.NIGHT) { const b = st.hold || st.STILL || st.VIEWER ? true : (now % 3) < .9; st.globe.material = b ? st.LIT : st.globeOff; }
