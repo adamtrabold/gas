@@ -4,7 +4,7 @@
 // Run: node riffs.js && node render.js
 const fs = require('fs');
 const OUT = '/home/user/gas/design/gas-station/concepts/building/';
-const VW = 800, M = 40, S = 30, X0 = -14.5, FONT = 'Inter, Helvetica, Arial, sans-serif';
+let S = 30, X0 = -14.5, OUTF = null; const VW = 800, M = 40, FONT = 'Inter, Helvetica, Arial, sans-serif';
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const f1 = v => +v.toFixed(1);
 
@@ -64,7 +64,7 @@ function picture(r) {
 <rect width="100%" height="100%" fill="#fff"/>
 ${out.join('\n')}${north}${foot.join('')}
 </svg>`;
-  fs.writeFileSync(OUT + r.file, svg);
+  fs.writeFileSync((OUTF || OUT) + r.file, svg);
   return r.file;
 }
 
@@ -108,7 +108,7 @@ function kit(P, kind) {
     dimw(a, b, v, t) { const [x1, y1] = P(a, v), [x2] = P(b, v); L.top.push(`<g stroke="#000" stroke-width="1.5"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y1}"/><line x1="${x1}" y1="${y1 - 10}" x2="${x1}" y2="${y1 + 10}"/><line x1="${x2}" y1="${y1 - 10}" x2="${x2}" y2="${y1 + 10}"/></g>`); if (t) { L.text.push(`<text x="${f1((x1 + x2) / 2)}" y="${y1 - 12}" font-size="21" text-anchor="middle" class="t">${esc(t)}</text>`); } },
     dimv(h, a, b, t, side = 1) { const [x, y1] = P(h, a), [, y2] = P(h, b); L.top.push(`<g stroke="#000" stroke-width="1.5"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/><line x1="${x - 8}" y1="${y1}" x2="${x + 8}" y2="${y1}"/><line x1="${x - 8}" y1="${y2}" x2="${x + 8}" y2="${y2}"/></g>`); if (t) L.text.push(`<text x="${x + side * 10}" y="${f1((y1 + y2) / 2 + 7)}" font-size="20" text-anchor="${side > 0 ? 'start' : 'end'}" class="t">${esc(t)}</text>`); },
     // ---- front view and section
-    ground(a = -14.5, b = 9.6) { k.line([[a, 0], [b, 0]], { sw: 4, layer: 'mid' }); },
+    ground(a = X0, b = X0 + (VW - 2 * M) / S) { k.line([[a, 0], [b, 0]], { sw: 4, layer: 'mid' }); },
     glass(a, b, c, d, n = 1, o = {}) { // a pane field from (a,b) to (c,d), split into n panes, with two reflection strokes in each
       k.rect(a, b, c, d, { sw: 2, layer: o.layer || 'back' }); const w = (c - a) / n;
       for (let i = 0; i < n; i++) { const x = a + i * w; if (i) k.line([[x, b], [x, d]], { sw: 2.5, layer: o.layer || 'back' });
@@ -432,4 +432,5 @@ riffs.push({
   ],
 });
 
-for (const r of riffs) console.log(picture(r));
+if (require.main === module) for (const r of riffs) console.log(picture(r));
+module.exports = { picture, setScale: (s, x0) => { S = s; X0 = x0; } };

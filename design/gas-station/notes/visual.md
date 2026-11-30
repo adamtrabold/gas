@@ -1,6 +1,37 @@
 # Notes — product designer (visual)
 
-## Latest turn: the distance, three studies (after owner.md 50)
+## Latest turn: mountains all round made the default, with clouds, wind, a tumbleweed and a middle ground (after owner.md 52, 53)
+
+He picked "mountains all around with randomized clouds moving throughout the day and night", then asked for wind in the brush and "maybe an occasional tumbleweed". All of it is built and is now the default on every grain route. The old far land is kept behind `-olddist`. `concepts/distance/research.md` has the full detail: dials, cost, files and what isn't good. The page for him is `concepts/distance/options.md`. Nothing is committed or published by me.
+
+**Changes:**
+- **`elements/distance.js`:** now one study only, active unless `olddist`. It holds the clouds (random per live visit, drifting, lit by the real sun or moon, shading the ranges) and publishes the wind as `globalThis.GAS_WIND`.
+- **`core/printer.js`:** new `sunV` and `tm` uniforms. The ranges now take the real sun from any view.
+- **`elements/scrub.js`:** gusty sway in the vertex stage. The day/night scrub-position bug is fixed (night skips the mesas' 60 draws).
+- **New:** `elements/tumbleweed.js` and `elements/middle.js`.
+- **`elements/index.js`:** two lines added. I stayed out of `radio-tower.js` and its registry line.
+- **`core/routes.js`:** the foot links keep `olddist`.
+
+**Checked:**
+- `-olddist`, before the scrub sway was added, matched the old arrival stills pixel for pixel. It no longer does, because the scrub now bends in the wind.
+- `together`, `pump`, `slab`, `view-pump`, `team` and `-screen` all load.
+- The finals were looked at at true size.
+
+**Not good yet:**
+- At night the range steps are still close in tone.
+- In some seeds a cloud overhead reads as a flat ellipse.
+- The brush clumps read as mounds.
+- Black-paint things (scrub, the tumbleweed's own tangle) cast no shadow in this look. The tumbleweed's shadow comes from a hidden body.
+- Cloud shade does not fall on the lot.
+- Frame rate on his phone is still unmeasured.
+
+**Next:**
+- His answer to: "Are the mountains and clouds right, or what would you change?"
+- Then cloud shade on the lot (in `look.js`), real brush shapes for the middle ground, and cactus if he wants it.
+
+---
+
+## Earlier: the distance, three studies (after owner.md 50)
 
 **Director's fixes, done (`concepts/distance/judge.md`).**
 1. **Mountains all the way round:** the shade edge follows the ridges. The azimuth used for the slope is shifted with depth below the crest (`face(... h, rim ...)`), so the edges run down and across, not straight down. `dist-b-day` and `dist-b-road` are re-shot.
