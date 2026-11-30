@@ -34,12 +34,14 @@ const FLATC = `
   // squashed every bank near the horizon into long flat streaks with straight-looking edges, which was the other cause of the straight cuts. Now they stay heaped.
   float puff(vec2 p){vec2 g=floor(p);float b=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 c=g+vec2(float(i),float(j)),q=c+.5+(vec2(hsh(c+1.7),hsh(c+9.2))-.5)*.7;
       b=max(b,1.-length(p-q)/(.5+.3*hsh(c+4.4)));}return b;}                                                   // round domes, one in each cell, every neighbour checked (so no dome is ever cut off at a cell's edge)
-  float cbank(vec2 u){vec2 a=u+CS+CW*tm;a+=(vec2(vn(a*.4+5.),vn(a*.4+11.))-.5)*1.2;                            // a slow warp: value noise's grid makes straight ridges, and a threshold of it straight cuts (the shards and wedges); warped, no edge runs straight
-    return vn(a*.7+3.)*.72+.28*puff((a+CM*tm)*2.3);}                                                           // the big octave is the bank; the domes are its billows: every edge of a bank is a run of rounded bumps, as in the RKO card
-  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=normalize(dir.xz)*pow(length(dir.xz)/dir.y,.6)*.75;float cl=.575+.3*(CL-.58)+.075*night+.1*smoothstep(.17,.036,dir.y);   // about a third of the sky by day (the field's 65th percentile), a sixth at night; thinning right on the horizon   // fewer, larger banks; fewer at night; few right on the horizon (no streaks)
-    vec2 a=u*2.;float c=cbank(a);if(c<=cl)return -1.;vec3 L=LT();vec2 sd=normalize(L.xz+vec2(1e-4))*.12;
-    float cb=cbank(a*1.06),ct=cbank(a*.95+sd);   // seen from below, the far side of a bank is its bottom on the screen (the flat base) and the near side its top
-    float base=step(cb,cl+.01),top=step(ct,cl+.02)*(1.-base),body=step(cl+.08,c);
+  vec2 cwarp(vec2 u){vec2 a=u+CS+CW*tm;return a+(vec2(vn(a*.4+5.),vn(a*.4+11.))-.5)*1.2;}
+  float cbig(vec2 u){return vn(cwarp(u)*.7+3.);}                                                   // the bank alone, smooth: the tone steps inside a bank follow this, so they nest in it
+  float cbank(vec2 u){vec2 a=cwarp(u);                            // a slow warp: value noise's grid makes straight ridges, and a threshold of it straight cuts (the shards and wedges); warped, no edge runs straight
+    return vn(a*.7+3.)*.86+.12*puff((a+CM*tm)*3.2)+.01;}   // small weight: the domes only scallop the bank's edge, never stand alone (alone they read as saucers)                                                           // the big octave is the bank; the domes are its billows: every edge of a bank is a run of rounded bumps, as in the RKO card
+  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=normalize(dir.xz)*pow(length(dir.xz)/dir.y,.6)*.75;float cl=.575+.3*(CL-.58)+.09*night+.1*smoothstep(.17,.036,dir.y);   // about a third of the sky by day (the field's 65th percentile), a sixth at night; thinning right on the horizon   // fewer, larger banks; fewer at night; few right on the horizon (no streaks)
+    vec2 a=u*2.;float g=cbig(a)*.86+.07;if(g<cl-.012)return -1.;float c=cbank(a);if(c<=cl)return -1.;vec3 L=LT();vec2 sd=normalize(L.xz+vec2(1e-4))*.12;   // (g: the bank without its billows, on the same scale; no billow stands apart from a bank)
+    float cb=cbig(a*1.07)*.86+.07,ct=cbig(a*.94+sd)*.86+.07;   // seen from below, the far side of a bank is its bottom on the screen (the flat base) and the near side its top
+    float base=step(cb,cl+.02),top=step(ct,cl+.03)*(1.-base),body=step(cl+.1,g);
     if(night<.5){float w=skyA.w;return base>.5?.42+.04*w:top>.5?0.:mix(.16,.24,body)+.04*w;}                       // base a step under the sky, lit tops paper, the body light grey (deeper inside)
     float t=base>.5?.9:top>.5?.7:mix(.8,.84,body);if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.3+.2*base,.8*exp(-max(an-moonR,0.)/(moonR*.9)));}
     return t;}
