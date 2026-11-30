@@ -231,3 +231,14 @@ Read these before judging anything.
 
 - **Verdict: no, not yet; one fix.** The far clouds over the ranges are right by day and night: billows on flat bases, lit tops, darker undersides, in the hand. Night is kept (sky middle 91.5 % to 88.9 %, ground unchanged).
 - **The near overhead layer is wrong:** smooth airbrushed lozenges by day, and floating discs at night that read as saucers. Give it lobed tops, stepped tones and a cap on length against height so no seed makes a lozenge, then re-shoot the overhead stills. Send without another look after that.
+
+## Building round four, the A, 2026-11-30 ("Round four" in `concepts/building/judge.md`)
+
+- **Verdict: yes, with one change.** Three distinct takes, each meeting most of his five points. Take 1 is closest to the DKNG poster, take 3 to "cutting into". Black with white dashes is legible, and the A at about 1.7 times the building's height is in proportion.
+- **Change:** take 2's cross-bar makes a literal letter A, Adam's initial as a monogram on the building, against the name-on-the-sign-only rule. Make the bar the canopy edge so it reads as a structural Λ.
+
+## Sign from first principles, 2026-11-30 ("From first principles" in `concepts/sign/judge.md`)
+
+- **My part in four misses:** I gated sign rounds on difference, sources, legibility and gimmicks, and passed rounds of four to six options. I never asked whether every part had a reason and whether the whole made sense as one object a shop would build. **New bar for the sign:** one sentence of reason per part; one design per page.
+- **Verdict: no, not yet; the design is right.** The signature becomes the arrow; the emptied brand box with its lamps on; one pipe in a curb island. Every part has a reason, and the night glow holds.
+- **Fix the lettering first:** monoline (needs brush thick-thin with one tube line on it), a weak r, a kinked a-b join, crowded b-o-l-d, ADAM colliding with the T. Then I look once more at the lettering only.

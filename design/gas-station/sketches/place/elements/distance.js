@@ -42,14 +42,15 @@ const GLSL = `
   // THE NEAR LAYER (overhead, lower and larger): each cloud is its own heap in a cell of the sky, so none can be longer than about twice its width (no lozenge, no disc,
   // judge.md "Clouds"). Its edge is pushed in and out by a ridged noise, so every cloud has several billows along it; it stands on a flat base (the lower plane) with a
   // smaller billowed top above it (the upper plane). Shading in three flat steps by which way each part of the heap faces the light, not airbrushed. One noise read a plane.
-  float heap(vec2 p,float sz,out vec2 nq){vec2 g=floor(p),f=fract(p);float best=-1.;nq=vec2(0.);
-    for(int j=0;j<2;j++)for(int i=0;i<2;i++){vec2 c=g+vec2(float(i),float(j))-step(.5,1.-f)*0.;vec2 cc=floor(p-.5)+vec2(float(i),float(j));float hs=hsh(cc*1.31+7.);if(hs>.3)continue;
-      vec2 ce=cc+.5+(vec2(hsh(cc+3.1),hsh(cc+8.7))-.5)*.3;float an=hsh(cc+5.3)*3.14,rx=(.26+.12*hsh(cc+1.9))*sz,ry=rx*(.5+.3*hsh(cc+4.4));vec2 d=p-ce;d=vec2(cos(an)*d.x+sin(an)*d.y,-sin(an)*d.x+cos(an)*d.y);
-      vec2 q=d/vec2(rx,ry);float e=1.-length(q);if(e>best){best=e;nq=q;}}
+  float heap(vec2 p,float sz,out vec2 nq){float best=-1.;nq=vec2(0.);
+    for(int j=0;j<2;j++)for(int i=0;i<2;i++){vec2 cc=floor(p-.5)+vec2(float(i),float(j));float hs=hsh(cc*1.31+7.);if(hs>.3)continue;
+      vec2 ce=cc+.5+(vec2(hsh(cc+3.1),hsh(cc+8.7))-.5)*.25;float an=hsh(cc+5.3)*3.14,R=(.13+.05*hsh(cc+1.9))*sz;vec2 d=p-ce;d=vec2(cos(an)*d.x+sin(an)*d.y,-sin(an)*d.x+cos(an)*d.y);
+      for(int m=0;m<4;m++){float fm=float(m),rr=R*(.6+.5*hsh(cc+fm*2.7+.3));vec2 c=vec2((fm-1.5)*R*.75,(hsh(cc+fm*4.1)-.5)*R*.5);float e=1.-length(d-c)/rr;   // a heap is four billows in a row, of different sizes: never longer than about twice its width
+        if(e>best){best=e;nq=(d-c)/rr;}}}
     return best;}
   float nearT(vec3 dir,float h){vec3 L=LT();vec2 ld=normalize(L.xz+vec2(1e-4));
     for(int k=0;k<2;k++){float fk=float(1-k),hk=h*(1.+.4*fk);vec2 p=(dir.xz/dir.y*hk/.5+CS+CW*tm)*.62+vec2(37.,11.);vec2 q;float e=heap(p,1.-.25*fk,q);if(e<-.6)continue;
-      float b=rdg(p*7.3+fk*3.)*.55+vn(p*15.+9.)*.45;e+=.42*(b-.55);                                       // billows: the edge in and out, several bumps round every heap
+      float b=rdg(p*7.3+fk*3.)*.55+vn(p*15.+9.)*.45;e+=.3*(b-.55);                                       // billows: the edge in and out, several bumps round every heap
       if(e>.0){float f=dot(normalize(q+vec2(1e-4)),ld)*.7+(b-.55)*1.2+.25*(e>.35?1.:0.);float lit=f>.35?1.:f>-.2?.5:0.;   // three steps: lit, half, shade
         if(night<.5){float w=skyA.w;return fk<.5?(lit>.75?.1:lit>.25?.27:.4+.04*w):(lit>.75?0.:lit>.25?.12:.26+.04*w);}
         return nightT(dir,fk,lit);}}

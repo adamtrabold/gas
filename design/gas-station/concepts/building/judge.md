@@ -74,3 +74,36 @@ Drawings only (`base.png`, `tri-1.png` to `tri-4.png`) at phone width, beside th
 ### Placing (private)
 
 Base 8.5. Raked blade, once redrawn as the roof's jut, about 9 (closest to his pictures). Fin 7.5 (an end-on stick from the road). Panel and pylon 6 (drop).
+
+---
+
+## Round four: the A (2026-11-30)
+
+Drawings only (`a-1.png` to `a-3.png`: front, right end, arriving) at phone width, beside the DKNG poster (`inspo/30`) and the Googie photos (`inspo/12`). His words (§64): point "extended past the building so the right edge of the triangle resolved on the other side"; "cutting into the building and you see some of the building behind the angled part"; "the angle is kind of an a shape".
+
+### Verdict: yes, with one change to take 2. Then send without another look.
+
+**Against his words:**
+
+| | Point past the building | Right edge resolves beyond | Cuts into the building | Building seen behind | An A shape |
+|---|---|---|---|---|---|
+| 1. Roof point carried down | yes | yes, to a foot on the ground | yes | yes (dashes) | a half-A, one slope |
+| 2. Open A-frame | yes | yes, the right leg lands past the corner | passes through rather than cuts | yes, through the frame | yes, too literally (below) |
+| 3. Solid A through the corner | barely, its point is at the corner | partly | yes, most clearly | yes, both sides | yes |
+
+Three distinct takes, each answering most of what he said in a different way. Take 1 is closest to the DKNG poster (one raked plane rising past the corner). Take 3 is closest to "cutting into the building". Take 2 is the most open.
+
+**Legible:** black for the A with white dashes for the building behind reads clearly in the front and end views. In the arriving perspective it is busier, but you can still follow it. Fine.
+
+**Proportion:** 7.2–7.8 m on a 4.4 m building, about 1.7 times its height. That is in the range of the poster and his Googie photos, and the building stays the base, unchanged. None is "doing too much" in count: one gesture each. Take 1 is the heaviest mass (a big black sail by the arrival). That is a fair consequence of what he asked, and he can see it.
+
+**Change (take 2):** with its cross-bar it reads as the letter A, Adam's initial, as a giant monogram on the building. That breaks "your name on the sign and nowhere else", and it turns a Googie gesture into a logo. His "kind of an a shape" means the angle (two raked sides meeting), not the letter. Make the cross-bar the canopy edge itself running into the legs (no separate bar spanning between them at fascia height), so it reads as structure, a Λ the building passes through. Re-draw the three views. The designer's pick is this one, so it must not carry the letter.
+
+**Not blocking:**
+- Take 3's point could move a little past the corner to answer "past the building" as well as the others.
+- The question is two parts but simple ("Is this the direction, and which is closest?"). Fine.
+- The page is 233 words, plain, PROPOSED marked.
+
+### Placing (private)
+
+Take 1 8.5, take 3 8.5, take 2 8 once it stops reading as a letter (7 as drawn).

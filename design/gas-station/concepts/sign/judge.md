@@ -126,3 +126,49 @@ The page (241 words) is plain, PROPOSED, and has the right question ("Is this cl
 ### Placing (private)
 
 Leaning pipe (by day) 9. Tapered post with angled panel 8.5. Trestle 8. Stone planter 7.5. These are placings for the drawings as they would be after the two changes. As they stand, only option 1 by day would I defend.
+
+---
+
+## From first principles (2026-11-30)
+
+Drawings only (`first-principles/sign-day`, `sign-night`, `sign-night-stutter`, `variant-day`, `variant-night`) at phone width and true size, beside his photos (`inspo/23–25`) and miniatures (`31–34`), with `options.md` and `first-principles/reasoning.md`. His words (§63): "Signs are becoming nonsensical go fr first principles".
+
+### My part in four misses
+
+I cleared rounds two, three and four with small fixes. Each time I judged whether the options were different, sourced, readable and not funny, and fixed parts: lettering variety, a gimmick, day drawings. I never asked the question he has now asked: does each part have a reason, and does the whole make sense as one sign a shop would build? I also let each round show four to six options, which multiplied parts. That is our standing fault (calibration 10), and I repeated it as the gate. From here, a sign passes only if I can say why every part is there in one sentence each, and the page carries one design.
+
+### Verdict: no, not yet. The design is right; the lettering is not good enough for him. Fix it, then I look once more at the lettering only.
+
+**Every part has a reason, and he would say it makes sense.**
+- The name is the whole sign, because there is no product ("Gas is unnecessary").
+- A name alone on a sign is a signature, which is why it is in script, as in every sign picture he sent.
+- The arrow has one job, pointing at the drive, and it is the signature's closing swash running off the panel. A script with a swash tail is ordinary 1950s practice, so the idea is period-true, not a logo trick.
+- The box on top is the station's old brand box with its face taken out and the lamps still on. That gives the box from round two (the one he liked) a reason: it says abandoned and "the power never went off" in one object.
+- One pipe in a pier, a curb island, the cabinet braced to the column: a shop of 1955 would have built this, as drawn.
+
+**Is the one idea strong enough?** It is a quiet idea, and it is right after "nonsensical": one composition, one gesture. It stands beside Desert Hills and the Pink Motel as the same kind of object. It is less Googie than he once asked for; the slanted trapezoid cabinet is the Googie in it. Say nothing defensive about that. His answer to "does this make sense" will tell us.
+
+**Night:** holds. The noir glow of the script and the bulb run reads at phone width. The emptied box glowing with its bare tubes tells its story better at night than by day.
+
+**The lettering is what he will wince at.** At true size:
+- **No weight contrast.** It is monoline: the painted letter is just the tube drawn with a double outline. That reads as a stock monoline script font, not a sign-painter's brush script. Every script in his pictures (Palms, Desert Hills, Pink Motel, Green Mill, Brown Derby) is a painted brush letter with thick downstrokes and thin upstrokes, with the tube as a single line laid on it.
+- **The r** is a loop that barely reads as an r ("Tabold" at a glance).
+- **The a-to-b join** dips and kinks.
+- **b, o, l, d** crowd: the counters of b and o nearly touch, and the spacing is uneven.
+- **ADAM** sits on the T's stem and under its crossbar, touching both, so it reads as a collision, not a tucked-in second line.
+
+**Fix before he sees it:**
+1. Draw Trabold as a painted brush script with real thick-thin contrast (downstrokes about 2.5–3 times the upstrokes), on a consistent slant and baseline. Lay one centred tube line on it, so the painted letter shows round the tube by day.
+2. Make the r unambiguous (a clear shoulder), redraw the a-b join as one smooth exit stroke, and even out the spacing of b-o-l-d. The swash leaving the d must be the thickest, most confident stroke, since it becomes the arrow.
+3. Give ADAM its own clear space inside the T's arm (no stroke touching it), as "THE" sits over "Palms".
+
+The page (237 words, one design, plain, all PROPOSED) and the question ("Does this make sense as your sign, and what's wrong with it?") are right. Keep both.
+
+### Not blocking
+
+- The drawings use smooth grey and an airbrushed glow, not the grain hand. Fine for showing the object. When it is built, it goes into grain like everything else.
+- The variant without ADAM is a fair second picture. Keep it secondary.
+
+### Placing (private)
+
+As a design 9: the first sign I would defend on reasons. As drawn 7, held back by the lettering.
