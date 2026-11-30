@@ -259,3 +259,4 @@ Read these before judging anything.
 - **Rule from now on:** anything moving across the sky, and any viewer close-up, gets a second look after fixes.
 - **Streetlights, second look:** no, one change. The drive pole now slices through the canopy and pumps in the arrival frame; move it west past the canopy post to the lot entrance, re-shoot, then send.
 - **Tower second look:** yes, it goes to him. The rings are a compact, brief cluster with lightning; the day close-up is in world tone (19 % ink, 0.8 % bare), and the viewer is fixed at the source.
+- **Clouds, third look:** not yet; keep flat as default. Shards gone, but the banks are too small to carry dimension, a small oval with a dark rim reads as a saucer (day and night), and the seed list shows edge cases. Fix: big piled banks, no closed ovals, kill the seed cases at the source, show four or five seeds.

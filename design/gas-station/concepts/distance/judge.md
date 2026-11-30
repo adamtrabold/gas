@@ -100,3 +100,24 @@ Arrival by day 9, at night 9. Looking up 6 until the near layer is fixed.
 5. At night, fewer still, so the sky stays mostly dark (top ink back near 98 %).
 
 Then re-shoot the arrival by day and night, and I look once more.
+
+### Clouds, third look (2026-11-30)
+
+`clouds-arrive-day` against `-flat`, `clouds-arrive-night`, `clouds-up-day` against `-flat`, `clouds-up-night` (seed 3), at true size beside the RKO card (`inspo/38`) and the DKNG night (`inspo/26`).
+
+**Verdict: not yet. Keep the flat clouds as default.** The shards are gone and night's sky top is back at 98.7 %, but what is left does not have the dimension he asked for, and it would read as a different defect.
+
+- **Arrival by day:** the sky is now almost empty. The one bank left of the station is a small flat oval with a lit top and a dark rim running round its lower edge, which reads as a hovering disc, the saucer again. The bank on the right is a thin flat streak. The flat clouds beside it carry more. Nothing here is piled up like the RKO cumulus.
+- **Arrival at night:** one small dark lens over the canopy. At phone size it is a saucer.
+- **Looking up by day:** one long flat white band along the horizon, with no domes visible. Less than the flat version.
+- **Looking up at night:** quiet and good.
+
+The domes and nested steps exist only at a size where they don't read. And the designer's own seed list (loose ovals, a straight edge, a vertical edge, slivers, a crescent at night) means random seeds aren't safe either.
+
+**What to change (exact list):**
+1. **Make the banks big enough to carry dimension.** In the arrival frame, three to five banks, the largest about a third of the frame wide and tall enough to show two or three domes stacked, as in the RKO card: piled cumulus, not lenses.
+2. **No disc read, ever:** no bank whose outline is a closed oval. Width-to-height at most about 3 to 1 for the arrival layer. The dark underside must be a flat base under domes, never a rim round an oval.
+3. **Kill the seed cases at the source,** not by picking seed 3: minimum bank size (no loose ovals or crescents), cull pieces cut by the frame (no slivers), and a check that rejects any edge segment straighter than a set curvature. Show four or five random seeds, arrival by day and night, not one.
+4. Keep what is right: no shards, night top near 98 %, ground unchanged, looking up at night.
+
+Then I look again at the seed set, arrival day and night.
