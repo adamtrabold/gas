@@ -487,6 +487,12 @@ Asked whether the quiet building riffs were the right amount —
 
 (New: streetlights, placed where they belong, lighting the place as real lights would.)
 
+## 60. The tower's ripples, again (verbatim)
+
+"I want the roles to look more fluid and dynamic like the inspo and to also have lightning y bolts and stuff. They should have noir glow"
+
+("roles" is a typo; read by the orchestrator, not confirmed, as "ripples" — the tower's rings. They should look more fluid and dynamic, like his Frankenstein pictures; have lightning-like bolts and the like in them; and glow the way light glows in black-and-white film — "noir glow".)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
