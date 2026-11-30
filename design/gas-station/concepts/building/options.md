@@ -1,25 +1,37 @@
-# The building: three quieter riffs
+# The building: number two, set right, and four triangles
 
-You said: "Buildings are doing too much now." Before that, you asked for "more glass and definitely at least one bay … something more vibey ceiling wise. Canopy needs to be connected, and maybe an angled googie triangle thing on the right side? Idk."
+You said: "I think I want like number two but more proportionally sound. Also I want a googie triangle explored like I showed in the inspo... it doesn't need glass in the angled jut out."
 
-Pulled back: each one is now the box that stands, with one change. Same height (only the raised corner in the third goes up, to 5.2 m), pumps and canopy where they are, and the painted garage door becomes a real bay. Anything not from you is PROPOSED.
+**What was off:** the canopy sat over the bay doors instead of the office. The doors and windows had their tops at three different heights. The posts were thin and the roof edge was shallow for such a long, low box.
 
-## 1. Bigger windows
+**What changed (PROPOSED):** the canopy and pumps move over to the office. Every door and window tops out at 3 m. The roof edge is deeper, the posts are stout with rings, as on the Richfield, and the box is 2 m shorter and a little taller.
 
-![Bigger windows](quiet-1.png)
+![Number two, set right](base.png)
 
-The office windows grow and wrap the right corner. The ceiling is just the bare joists, with bulbs on cords left burning (PROPOSED).
+## 1. Raked blade
 
-## 2. Roof carried on
+![Raked blade](tri-1.png)
 
-![Roof carried on](quiet-2.png)
+From the long blade rising to a point in the DKNG gas station poster (PROPOSED).
 
-The canopy and the roof become one roof with one edge, as on the 1934 Richfield, on posts with rings. The same steel joists show inside and out (PROPOSED).
+## 2. Roof fin
 
-## 3. Raised corner
+![Roof fin](tri-2.png)
 
-![Raised corner](quiet-3.png)
+From the Bob's sign rising out of the roof in your Googie photos (PROPOSED).
 
-The only triangle: over the right end of the office, the roof tips up a little, with glass under it. One light hangs long in the high corner (PROPOSED).
+## 3. Angled panel
 
-**Is this the right amount, or still too much?**
+![Angled panel](tri-3.png)
+
+From the Desert Hills sign's dark angled panel and slanted post. It's left blank (PROPOSED).
+
+## 4. Wedge pylon
+
+![Wedge pylon](tri-4.png)
+
+From the rusted motel miniature's post that narrows to the ground (PROPOSED).
+
+My pick is the roof fin. It stays on the building and reads best from down the road.
+
+**Are the proportions right now, and which triangle is closest?**

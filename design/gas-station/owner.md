@@ -481,6 +481,12 @@ Asked whether the quiet building riffs were the right amount —
 
 (The tower should look older. The rings should lie flat — horizontal, like ripples on water round the mast — not stand upright facing the viewer. There should be several levels of them, spreading from a centre level: each ring growing outward, and the levels spreading up and down from the centre one.)
 
+## 59. Streetlights (verbatim)
+
+"Also need streetlights appropriately placed with appropriate lighting effects"
+
+(New: streetlights, placed where they belong, lighting the place as real lights would.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
