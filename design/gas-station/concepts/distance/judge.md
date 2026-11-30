@@ -121,3 +121,26 @@ The domes and nested steps exist only at a size where they don't read. And the d
 4. Keep what is right: no shards, night top near 98 %, ground unchanged, looking up at night.
 
 Then I look again at the seed set, arrival day and night.
+
+### Clouds, fourth look: built by construction (2026-11-30)
+
+Stills only, each at true size (1170 × 1992), with crops of the cloud band: `clouds2-arrive-day-s1/3/5/9/13`, `clouds2-arrive-night-s1/3/5/9/13`, `clouds2-up-day-s3/s9`, `clouds2-up-night-s3/s9`, `clouds2-compare-day`, beside the RKO card (`inspo/38–40`) and the designer's side-by-side. His words: "mountains all around with randomized clouds moving throughout the day and night"; "The clouds should have dimension to them".
+
+**Verdict: pass with named fixes. The build is right; the stills do not go to him yet. I look again (default, and needed: it crosses the sky and the arrival view).**
+
+**What is right, and new.** For the first time the clouds are cumulus. Three banks per frame, domes piled on a flat base, lit top lightest, shaded side a step down, base darkest, all in the hand (flat hard shapes, tone in grain, no outlines). No shards, no lozenges, no closed ovals. The best are s1 (middle bank), s5 (left and middle) and s9 (right bank): real piled volume, the RKO cumulus in our hand, with less build-up than the card but enough. Night is kept, measured: sky top 98.7 % on every seed (98.7 before), whole frame 84.4–84.6 % against 84.8, ground unchanged. Night banks are quiet, moonlit mounds. Looking up at night is good. Looking up by day carries the banks along the horizon, which is fine.
+
+**What stops it.** The flat base is now drawn as its own thing, and on some seeds it reads as the saucer for the fourth time.
+
+1. **The base must never be wider than the domes on it.** In `clouds2-arrive-day-s13` all three banks are a dome sitting on a separate grey plank that runs well past it at both ends. That is the classic flying-saucer silhouette (cupola on a disc), and the middle bank is a pyramid on a plank. `-s9` left bank and `-s3` (the long base under the left and middle banks) show the same thing more mildly. This is the designer's "a little past the domes at bank ends", but at phone size it is not a little: it is the defect I rejected three times. Fix in the generator: clip each base to the span of its domes, and round its ends up into the end domes so the bank outline at each end is a curve, not a plank tip.
+2. **The bases stack into stripes over the ranges.** Under the banks in `-s3`, `-s9` and `-s13` the grey bases and the band of sky beneath them form two or three horizontal stripes between the clouds and the mountains. They cut the clean range-against-sky step of the approved arrival. A base should sit on its domes and read as their shadow side, not as a layer of its own. Once fix 1 is in, check that no two bases ever overlap in the frame (and say how the drift prevents it after arrival, since the designer named it).
+3. **No straight edges, no stray marks.** `-s5`: a squared block with vertical sides at the right end of the middle bank (about x 700–760), and dark vertical ticks beside it and beside the left bank. `-s3`: a straight vertical cut at the right end of the left bank (about x 415), and small dark crescents floating clear of the domes (about x 305, y 700; x 600, y 770). `clouds2-up-day-s3`: a vertical cut on the left bank's right side, a dark fleck at the right edge. `-up-day-s9`: dark flecks beside two bank tops. The dark shade-side pieces must stay inside their dome's outline, and every outer edge must be a curve. This is my standing rule ("an edge straighter than a set curvature is rejected") applied to what the generator still lets through.
+4. **Leave night as it is.** Less depth than day is acceptable, because night must stay "just darker", and the softened base is why the night banks don't print as planks. Do not darken it to match day.
+
+**Not blocking (later, or for his reaction):** every seed puts three banks of similar size in one row at one height, evenly spaced: a little like a parade. Some variety in size and height, and one bank overlapping another in depth as on the RKO card, would make it a sky. Cloud shade on the ranges is off behind the word; turn it on before he sees it if it does not cost night. Drift speed and overlap after arrival: only motion or his phone shows them.
+
+**What has changed since the third look:** the construction itself. Big piled banks, no closed ovals, real light direction, five seeds shown. All four of my last requirements are met except the disc read, which moved from the outline into the base.
+
+**Re-shoot after the fixes:** the same five seeds, arrival by day and night, plus `up-day-s3` and `-s9`. If the bases sit inside the domes and no edge is straight, it goes to him as the candidate.
+
+**Placing (private):** arrival by day 8 now (9 once the planks go), at night 9, looking up 8.5.

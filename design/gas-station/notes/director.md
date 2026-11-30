@@ -260,3 +260,11 @@ Read these before judging anything.
 - **Streetlights, second look:** no, one change. The drive pole now slices through the canopy and pumps in the arrival frame; move it west past the canopy post to the lot entrance, re-shoot, then send.
 - **Tower second look:** yes, it goes to him. The rings are a compact, brief cluster with lightning; the day close-up is in world tone (19 % ink, 0.8 % bare), and the viewer is fixed at the source.
 - **Clouds, third look:** not yet; keep flat as default. Shards gone, but the banks are too small to carry dimension, a small oval with a dark rim reads as a saucer (day and night), and the seed list shows edge cases. Fix: big piled banks, no closed ovals, kill the seed cases at the source, show four or five seeds.
+
+## Clouds, fourth look: built by construction, 2026-11-30 ("Clouds, fourth look" in `concepts/distance/judge.md`)
+
+- **Verdict: pass with named fixes; not to him until my second look.** For the first time they are cumulus in the hand: domes piled on a flat base, three tone steps following the light, three banks a frame, no shards, no closed ovals. Night kept (top 98.7 %, frame 84.4–84.6 % against 84.8).
+- **Fixes:** (1) the base never wider than its domes, ends rounded up into them (s13 is a dome on a plank: the saucer for the fourth time); (2) bases must not stack into stripes over the ranges, and must not overlap after drift; (3) no straight edges or floating dark flecks (s5 block, s3 cut and crescents, up-day flecks); (4) leave night soft.
+- **Calibration:** the saucer keeps coming back in a new place (rim, oval, now the base plank). Check each seed for a dome on a disc before anything else. A base is the shadow side of the domes, not a separate layer.
+- **Not blocking:** three equal banks in one row on every seed; vary size, height and overlap later. Cloud shade on ranges off behind the word.
+- **Placing:** arrival day 8 (9 once fixed), night 9, looking up 8.5.
