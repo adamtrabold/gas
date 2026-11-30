@@ -3,13 +3,13 @@
 // about 70 m upwind of where you stand, passes you a few metres to thirty metres off to one side, rolls and hops a little, and goes on 70 m downwind, then is gone.
 // It never rolls through the station or the canopy (a path that would is not taken). Flat black paint like the scrub, a tangle of twigs you can see through,
 // and it throws a real shadow from the sun or the moon (the shadow is cut out of the same tangle).
-// ?tumble=0 switches it off. In a still it never appears, unless ?tumble=2: then one sits 6 m in front of you, for the record.
+// Off by default for now: #…-tumble or ?tumble=1 switches it on; ?tumble=0 off. In a still it never appears, unless ?tumble=2: then one sits 6 m in front of you, for the record.
 let tw = null, rnd = null, next = 0, cur = null, on = 1;
 export default {
   name: 'tumbleweed',
   shownIn: ['place'],
   build(k) {
-    const { T, scene, paintTex, num, rng } = k; on = num('tumble', 1); if (!on) return;
+    const { T, scene, paintTex, num, rng } = k; on = num('tumble', k.HASH.includes('tumble') ? 1 : 0); if (!on) return;   // OFF by default until the director's fixes are in (judge.md): #…-tumble or ?tumble=1
     const W = globalThis.GAS_WIND || { x: 1, z: 0, seed: 1 }; rnd = rng(9000 + (W.seed % 1000));
     // the tangle: many thin curved twigs inside a circle, denser toward the rim, as a dry tumbleweed is
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.strokeStyle = '#000'; g.lineCap = 'round'; const tr = rng(77);

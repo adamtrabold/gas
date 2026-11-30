@@ -1,6 +1,19 @@
 # Building riffs: sources and notes (team file)
 
-For the team, not the owner. Backs `options.md` and `riff-1..4`. Drawn by `riffs.js` (same conventions, line weights and scale bar as `../interior/plans.js`); rendered at phone width by `render.js` (390 css px, 3x). Run: `node riffs.js && NODE_PATH=/opt/node-tools/node_modules node render.js`.
+## Round two: three quiet riffs (after owner.md §55, "Buildings are doing too much now")
+
+- **Files:** `quiet-1..3.svg/.png`, drawn by `quiet.js` (uses the kit in `riffs.js`; 34 px a metre so the front view is bigger). Render: `node quiet.js && NODE_PATH=/opt/node-tools/node_modules node render.js`. His page is `options.md`; round one moved to `round-1.md`.
+- **Rules followed (coordinator's brief):** start from the standing box and the Richfield. One gesture per riff. No added materials. Height as now, except riff 3's corner. Pumps and canopy where they stand. More glass from bigger office windows. Simplest canopy join. The ceiling gets its character from one thing. The triangle is in one riff only.
+- **Same in all three (what changes from the prototype):** the painted garage door (x -10.52..-6.68) becomes a real overhead door into the bay; the partition stays at x -5.2; the office windows get bigger. Kept: footprint, 3.8 m height, door at x 0, the bench, the aisle opening, canopy x -11.6..-2.2 / n 8.4..16 with its two posts, pumps at x -8.4 and -5.2, and the three canopy lamps (dead, on, gone). Art hangs on the partition (location PROPOSED).
+- **1 Bigger windows:** the windows go from sill 0.6 to 2.85 m, wrap the east corner 4.4 m, and there's a transom over the door. Canopy as it stands, resting on the front wall. Ceiling: bare timber joists to a beam down the middle, bulbs on cords. All PROPOSED except the glass wish.
+- **2 Roof carried on:** canopy and roof are one plane at the same height, with one edge band all along the front and round the canopy, after the Richfield (inspo 01). Its posts have rings near the top, which roadarch.com describes as Richfield practice (via search summary). Ceiling: open-web steel joists, inside and under the canopy alike, with enamel shades. Open-web (bar) joists date from the 1920s onward: general knowledge, **not checked this session**.
+- **3 Raised corner:** a shed roof over x 1.4..7 rises from 3.8 m to about 5.2 m at the east wall, with a glazed triangle on the front. It's the only triangle, and small, for his "maybe… Idk". Ceiling: flat plaster, then bare rafters under the raised part, and one long pendant in the high corner. A one-sided shed roof on a box is ordinary, not a Googie showpiece; that reading is ours.
+- **Light (for lights.md):** 1: bulbs between joists give striped light and bars of shadow. 2: shades under the joists cast web shadows. 3: one high light gives the longest shadows in the room.
+
+## Round one (four riffs, judged "too much")
+
+
+For the team, not the owner. Backs `round-1.md` and `riff-1..4`. Drawn by `riffs.js` (same conventions, line weights and scale bar as `../interior/plans.js`); rendered at phone width by `render.js` (390 css px, 3x). Run: `node riffs.js && NODE_PATH=/opt/node-tools/node_modules node render.js`.
 
 ## What is his, what is ours
 

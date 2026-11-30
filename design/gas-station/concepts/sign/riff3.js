@@ -229,7 +229,7 @@ function scriptWord(pieces, units, letterOf, x0, u, width, o = {}) {
   if (keep) pts.forEach(pc => { s += `<path d="${curveOf(pc)}" fill="none" stroke="${keep}" stroke-width="${w * 6}" stroke-linecap="round" stroke-linejoin="round"/>`; });
   pts.forEach((pc, i) => {
     const L = letterOf[i];
-    if (dead.includes(L)) s += `<path d="${curveOf(pc)}" fill="none" stroke="#3a3a3a" stroke-width="${w}" stroke-linecap="round"/>`;
+    if (dead.includes(L)) s += `<path d="${curveOf(pc)}" fill="none" stroke="#555" stroke-width="${w}" stroke-linecap="round"/>`;
     else if (L === flick) s += `<g opacity=".5">` + neon(pc, { curve: true, w, dash: '5 4', halo: 12 }) + `</g>`;
     else s += neon(pc, { curve: true, w, halo: 13, op: .6 });
   });
@@ -242,7 +242,7 @@ function blockWord(list, bg, o = {}) {
   const { dead = [], flick = -1, gl = null } = o; let s = '';
   list.forEach((L, i) => {
     const tr = letterT(L.ch, L.cx, L.top, L.w, L.h) + (L.rot ? ` rotate(${L.rot} 5 6.5)` : '');
-    if (dead.includes(i)) { s += tube(L.ch, tr, { gl, outer: gl ? 2.6 : 1.9, inner: gl ? 1.2 : .9, col: '#3a3a3a', bg }); return; }
+    if (dead.includes(i)) { s += tube(L.ch, tr, { gl, outer: gl ? 2.6 : 1.9, inner: gl ? 1.2 : .9, col: '#555', bg }); return; }
     s += `<g opacity="${i === flick ? .35 : .8}">` + tube(L.ch, tr, { gl, outer: gl ? 6 : 4.8, inner: 0, col: '#fff', bg: '#fff', extra: 'filter="url(#blur)"' }) + `</g>`;
     s += tube(L.ch, tr, { gl, outer: gl ? 2.6 : 1.9, inner: gl ? 1.2 : .9, col: i === flick ? '#aaa' : '#fff', bg, dash: i === flick ? '3 2.6' : null });
   });
@@ -264,21 +264,21 @@ const tline = (x, u, tx, ty) => `<line x1="${px(x)}" y1="${py(u)}" x2="${tx}" y2
 
 // the page: a lit drawing on top, a strip of four states below it
 function compose(title, sub, main, notes, states, foot) {
-  const H3 = 1240, k = .76, kx = (600 - 600 * k) / 2, ky = 86, ts = .225, ty = 940;
+  const H3 = 1262, k = .76, kx = (600 - 600 * k) / 2, ky = 86, ts = .225, ty = 940;
   const grain = page({ title: '', sub: '', night: true, body: '', notes: '' }).match(/<defs>[\s\S]*?<\/defs>/)[0];
-  const box = (b, tx, tyy, kk) => `<g transform="translate(${tx},${tyy}) scale(${kk})"><rect width="600" height="1040" fill="#000"/>${b}<rect x="0" y="${GY}" width="600" height="40" fill="#070707"/></g>`;
+  const box = (b, tx, tyy, kk) => `<g transform="translate(${tx},${tyy}) scale(${kk})" clip-path="url(#cb)"><rect width="600" height="1040" fill="#000"/><rect x="0" y="${GY}" width="600" height="40" fill="#070707"/>${b}</g>`;
   let g = box(main, kx, ky, k);
   states.forEach((st, i) => { g += box(st.body, 12 + i * 147, ty, ts); });
   let lab = `<g transform="translate(${kx},${ky}) scale(${k})">${notes}</g>`;
   states.forEach((st, i) => { lab += `<rect x="${12 + i * 147}" y="${ty}" width="${600 * ts}" height="${1040 * ts}" fill="none" stroke="#555" stroke-width="1"/>` + st.cap.split('|').map((l, j) => `<text x="${12 + i * 147 + 67}" y="${ty + 1040 * ts + 20 + j * 17}" font-size="15" text-anchor="middle" fill="#fff">${l}</text>`).join(''); });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 ${H3}" width="600" height="${H3}">${grain}
-<rect width="600" height="${H3}" fill="#000"/>
+<clipPath id="cb"><rect width="600" height="1040"/></clipPath><rect width="600" height="${H3}" fill="#000"/>
 <g filter="url(#grain)">${g}</g>
 <g font-family="Helvetica, Arial, sans-serif" fill="#fff">
 <text x="22" y="44" font-size="30" font-weight="700">${title}</text><text x="22" y="72" font-size="19">${sub}</text>
 ${lab}
 <text x="22" y="${ty - 14}" font-size="17" font-weight="700">How it changes:</text>
-<text x="22" y="${H3 - 12}" font-size="15">${foot}</text>
+${foot.split('|').map((l, j) => `<text x="22" y="${H3 - 30 + j * 19}" font-size="15">${l}</text>`).join('')}
 </g></svg>`;
 }
 
@@ -313,7 +313,6 @@ function r1(st) {
 function r2(st) {
   const { p = 1, bolt = false, seed = 3 } = st;
   let s = wash(0, 4.4, bolt ? 1.6 : 1);
-  if (bolt) s += `<ellipse cx="${px(0)}" cy="${py(6)}" rx="${4.6 * S}" ry="${5.5 * S}" fill="#fff" opacity=".12" filter="url(#blur2)"/>`;
   // two raked legs, a stone base
   s += stoneBase(-2.4, 2.4, .7, true);
   s += poly([[-1.9, .7], [-1.6, .7], [-.5, 5.4], [-.8, 5.4]], `fill="${MOONLIT}"`) + poly([[1.6, .7], [1.9, .7], [1.0, 5.4], [.7, 5.4]], `fill="${MOONLIT}"`);
@@ -447,29 +446,29 @@ function r6(st) {
 
 const RIFFS = [
   ['Never whole the same way twice', r1, { adamDead: [1, 3], trabDead: [4] },
-    tline(-1.6, 11.4, 120, 230) + ttag(116, 228, 'Adam: some|letters out', 'end') + tline(.9, 8.3, 470, 470) + ttag(474, 470, 'tonight|the O is out') + ttag(30, 1010, 'Which letters are dark is drawn fresh each night.', 'start', 23),
+    tline(-1.6, 11.4, 120, 230) + ttag(116, 228, 'Adam: some|letters out', 'end') + tline(-1.25, 4.75, 130, 640) + ttag(126, 640, 'tonight|the O is out', 'end') + '',
     [{ cap: 'one night|ADAM nearly dark', s: { adamDead: [1, 2, 3], trabDead: [] } }, { cap: 'next|A and O out', s: { adamDead: [], trabDead: [2, 4] } }, { cap: 'next|ad am, TRAB LD', s: { adamDead: [1], trabDead: [4] } }, { cap: 'now and then|all of it', s: {} }],
-    'Random: which letters are dark, drawn each night. Fixed: never the T, never two side by side.'],
+    'Random: which letters are dark, drawn each night.|Fixed: never the T, never two side by side.'],
   ['Static in the bulbs', r2, { p: .55, seed: 3 },
     ttag(30, 140, 'the bulbs crackle at random, like static,|and flash all at once when the tower out back|throws a bolt; ADAM shows when they settle', 'start', 23),
     [{ cap: 'settled|ADAM reads', s: { p: 1 } }, { cap: 'static', s: { p: .5, seed: 5 } }, { cap: 'a bolt out back|all flash', s: { p: 1, bolt: true } }, { cap: 'after', s: { p: .18, seed: 8 } }],
-    'Random: which bulbs are lit, moment to moment. Fixed: TRABOLD in neon, always steady.'],
+    'Random: which bulbs are lit, moment to moment.|Fixed: TRABOLD in neon, always steady.'],
   ['Turns in the wind', r3, { turn: .8, swing: 9 },
     ttag(30, 140, 'the arrow turns in the same wind as the brush;|it points at the door only when the air is still', 'start', 23) + tline(1.4, 3.4, 470, 760) + ttag(474, 760, 'Adam swings|on chains'),
     [{ cap: 'still: points|at the door', s: { turn: 0, swing: 0 } }, { cap: 'a breeze', s: { turn: -.55, swing: -5 } }, { cap: 'a gust', s: { turn: 1, swing: 14 } }, { cap: 'dying down', s: { turn: .3, swing: 4 } }],
-    'Random: the wind, so where the arrow points and how Adam swings. Fixed: the name.'],
+    'Random: the wind, so where the arrow points and how Adam swings.|Fixed: the name.'],
   ['A flasher that has lost its order', r4, { on: [1, 0, 1, 1, 0, 1] },
     ttag(30, 140, 'every piece has its own timer; the order never|repeats, and all of it is lit only now and then', 'start', 23),
     [{ cap: 'the tiles|and the arrow', s: { on: [0, 0, 1, 1, 0, 0] } }, { cap: 'the disc|and the burst', s: { on: [1, 1, 0, 0, 1, 0] } }, { cap: 'the arrow alone', s: { on: [0, 0, 0, 1, 0, 0] } }, { cap: 'all of it', s: { on: [1, 1, 1, 1, 1, 1] } }],
-    'Random: which piece lights when. Fixed: each piece looks the same every time it lights.'],
+    'Random: which piece lights when.|Fixed: each piece looks the same every time it lights.'],
   ['Painted letters under lamps', r5, { lamps: [1, 1, 0, 1, 1, 0, 1] },
     ttag(30, 140, 'TRABOLD is painted, lit by its own lamps;|a lamp fails one night and is back the next.|Adam is small, in neon, always on', 'start', 23),
     [{ cap: 'all lamps', s: {} }, { cap: 'two out', s: { lamps: [1, 0, 1, 1, 1, 1, 0] } }, { cap: 'half out', s: { lamps: [0, 1, 0, 1, 0, 1, 1] } }, { cap: 'one left', s: { lamps: [0, 0, 0, 0, 1, 0, 0] } }],
-    'Random: which lamps work tonight. Fixed: Adam in neon; the arrow runs.'],
+    'Random: which lamps work tonight.|Fixed: Adam in neon; the arrow runs.'],
   ['The real moon', r6, { phase: .2 },
-    ttag(30, 140, 'the neon moon lights as much as tonight’s real moon;|the shooting star, which is the arrow, fires at random', 'start', 23),
+    ttag(30, 1018, 'the neon moon lights as much as tonight’s real moon;|the shooting star, which is the arrow, fires at random', 'start', 22),
     [{ cap: 'new moon', s: { phase: 0, star: false } }, { cap: 'crescent', s: { phase: .15, star: false } }, { cap: 'half', s: { phase: .25, star: true } }, { cap: 'full', s: { phase: .5, star: false } }],
-    'Random: when the shooting star fires. Real: the moon’s shape. Fixed: Adam Trabold.'],
+    'Random: when the shooting star fires. Real: the moon’s shape.|Fixed: Adam Trabold.'],
 ];
 RIFFS.forEach(([title, f, mainSt, notes, states, foot], i) => {
   fs.writeFileSync(OUT + `riff3-${i + 1}.svg`, compose(title, 'Lit at night', f(mainSt), notes, states.map(x => ({ cap: x.cap, body: f(x.s) })), foot));

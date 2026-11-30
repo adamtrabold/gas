@@ -75,7 +75,6 @@ quiet.push({
       g.text(3.95, 5.4, 'office windows, bigger,', { fs: 22, bold: true }); g.text(3.95, 4.75, 'and round the corner', { fs: 22, bold: true }); g.lead(3.95, 4.4, 3.95, 2.4);
       g.text(-8.6, 5.6, 'canopy rests on the front wall, as now', { fs: 20 }); g.lead(-8.6, 5.25, -8.6, 4.36);
       g.text(-12.0, -.4, 'bay door, real now', { fs: 19, anchor: 'start' });
-      g.dimv(7.35, 0, 3.8, '3.8 m', 1);
     } },
     { head: 'FLOOR PLAN', kind: 'p', h0: -13.6, v0: 7.4, v1: 25.6, draw(g) {
       planBase(g, { win: { w: [-4.9, -.9], e: [.9, 7.0] }, corner: 20.4 });
@@ -83,7 +82,7 @@ quiet.push({
       g.light(-10.6, 20); g.light(-6.6, 20);
       g.line([[-5.2, 20], [7, 20]], { sw: 1.5, dash: '3 6' }); g.text(6.8, 19.45, 'beam over', { fs: 16, italic: true, anchor: 'end' });
     } },
-    { head: 'CEILING: CUT THROUGH THE OFFICE', note: ['Front to back, looking toward the bay. Road on the left.'], kind: 's', h0: 13.4, v0: -.7, v1: 5.2, draw(g) {
+    { head: 'CEILING: CUT THROUGH THE OFFICE', note: ['Front to back, looking toward the bay. Road on the left.', 'Each bulb lights a stripe of ceiling; the joists throw bars of shadow.'], kind: 's', h0: 13.4, v0: -.7, v1: 5.2, draw(g) {
       g.ground(13.4, 25.0);
       g.solid(15.9, 3.8, 24.1, 4.05); g.solid(23.78, 0, 24, 3.8); g.solid(15.9, 0, 16.1, .6); g.solid(15.9, 2.85, 16.1, 3.8);
       g.glass(15.94, .6, 16.06, 2.85, 1, { layer: 'mid' });
@@ -91,9 +90,8 @@ quiet.push({
       g.solid(19.85, 3.3, 20.15, 3.8);                                                       // the beam, cut
       [17.4, 18.6, 21.4, 22.6].forEach((n, i) => g.pendant(n, 3.5, i % 2 ? 2.7 : 2.9, 'bulb'));
       g.text(15.0, 4.6, 'joists left bare, bulbs on cords between them', { fs: 20, anchor: 'start' }); g.lead(18.0, 4.3, 18.0, 3.65);
-      g.text(20.0, 1.5, 'each bulb lights a stripe of ceiling;', { fs: 19, italic: true }); g.text(20.0, .95, 'the joists throw bars of shadow', { fs: 19, italic: true });
       g.text(14.6, -.4, 'road side', { fs: 18 }); g.text(20.0, -.4, 'office', { fs: 18 });
-      g.dimv(24.6, 0, 3.5, '3.5 m', -1);
+      g.dimv(24.5, 0, 3.5, '3.5 m', 1);
     } },
   ],
 });
@@ -108,16 +106,14 @@ quiet.push({
       canopyFront(g, { flush: true, rings: true });
       g.text(-3.0, 5.6, 'one roof edge: building and canopy', { fs: 22, bold: true }); g.lead(-3.0, 5.25, -3.0, 4.05);
       g.text(-12.9, 4.75 + .15, 'posts with rings', { fs: 19, anchor: 'start' }); g.lead(-11.6, 4.6, -11.2, 3.0);
-      g.text(4.1, 3.05, 'windows a little bigger', { fs: 19 });
       g.text(-12.0, -.4, 'bay door, real now', { fs: 19, anchor: 'start' });
-      g.dimv(7.35, 0, 3.8, '3.8 m', 1);
     } },
     { head: 'FLOOR PLAN', kind: 'p', h0: -13.6, v0: 7.4, v1: 25.6, draw(g) {
       planBase(g, { win: { w: [-4.8, -1.0], e: [1.6, 6.6] }, canopyLabel: 'canopy: the roof, carried on' });
-      [-3.0, .5, 4.0].forEach(x => { g.light(x, 18.0 + (x > 0 ? 0 : 2.6)); });
+      g.light(-2.5, 20.4); g.light(2.2, 19.3); g.light(5.4, 19.3);
       g.light(-10.6, 19.5); g.light(-6.6, 19.5);
     } },
-    { head: 'CEILING: CUT THROUGH THE BAY AND CANOPY', note: ['Front to back, looking toward the office. Road on the left.'], kind: 's', h0: 7.0, v0: -.7, v1: 5.2, draw(g) {
+    { head: 'CEILING: CUT THROUGH THE BAY AND CANOPY', note: ['Front to back, looking toward the office. Road on the left.', 'Enamel shades: the steel webs throw a zigzag of shadow overhead.'], kind: 's', h0: 7.0, v0: -.7, v1: 5.2, draw(g) {
       g.ground(7.0, 25.2);
       g.solid(8.25, 3.8, 24.1, 4.05); g.solid(8.25, 3.45, 8.4, 4.05);
       g.solid(23.78, 0, 24, 3.8); g.solid(15.9, 3.0, 16.1, 3.8);
@@ -127,8 +123,7 @@ quiet.push({
       [8.8].forEach(n => { g.rect(n - .09, 0, n + .09, 3.45, { sw: 2 }); [2.9, 3.1].forEach(z => g.rect(n - .2, z - .06, n + .2, z + .06, { sw: 2, layer: 'top' })); });
       g.pendant(12.0, 3.45, 3.0); g.pendant(18.5, 3.45, 2.9); g.pendant(21.5, 3.45, 2.9);
       g.text(16.0, 4.65, 'the same open steel joists inside and out', { fs: 20 }); g.lead(19.6, 4.35, 19.6, 3.6);
-      g.text(19.9, 1.3, 'enamel shades: the webs throw', { fs: 19, italic: true }); g.text(19.9, .75, 'a zigzag of shadow on the roof', { fs: 19, italic: true });
-      g.text(12.0, -.4, 'canopy', { fs: 18 }); g.text(19.9, -.4, 'bay', { fs: 18 }); g.text(16.0, 2.6, 'bay\ndoor', { fs: 16, anchor: 'start' });
+      g.text(12.0, -.4, 'canopy', { fs: 18 }); g.text(19.9, -.4, 'bay', { fs: 18 });
     } },
   ],
 });
@@ -146,18 +141,17 @@ quiet.push({
       g.line([[5.6, 3.95], [5.95, 4.3]], { sw: 1.5, layer: 'back' }); g.line([[6.0, 3.95], [6.5, 4.45]], { sw: 1.5, layer: 'back' });
       g.poly([[1.2, zr(1.2)], [7.25, zr(7.25)], [7.25, zr(7.25) + .25], [1.2, zr(1.2) + .25]], { layer: 'mid', sw: 3 });
       canopyFront(g);
-      g.text(4.2, 6.15, 'the one move: a raised corner', { fs: 22, bold: true }); g.lead(4.2, 5.8, 5.2, 4.5);
+      g.text(7.4, 6.05, 'the one move: a raised corner', { fs: 22, bold: true, anchor: 'end' }); g.lead(4.2, 5.8, 5.2, 4.5);
       g.text(-8.6, 5.6, 'canopy rests on the front wall, as now', { fs: 20 }); g.lead(-8.6, 5.25, -8.6, 4.36);
       g.text(-12.0, -.4, 'bay door, real now', { fs: 19, anchor: 'start' });
-      g.dimv(7.6, 0, zr(7) + .25, '5.2 m', -1);
     } },
     { head: 'FLOOR PLAN', kind: 'p', h0: -13.6, v0: 7.4, v1: 25.6, draw(g) {
       planBase(g, { win: { w: [-4.8, -1.0], e: [1.6, 6.6] } });
       g.over([[1.4, 16], [7, 16], [7, 24], [1.4, 24]], { dash: '4 6' }); g.text(4.2, 23.0, 'roof raised over here', { fs: 17, italic: true });
-      g.light(-3.0, 20.4); g.light(-.6, 18.4); g.light(5.6, 19.6);
+      g.light(-2.6, 20.4); g.light(-.2, 20.4); g.light(5.6, 19.6);
       g.light(-10.6, 19.5); g.light(-6.6, 19.5);
     } },
-    { head: 'CEILING: CUT ALONG THE OFFICE', note: ['End to end, looking at the back wall.'], kind: 's', h0: -6.4, v0: -.7, v1: 6.0, draw(g) {
+    { head: 'CEILING: CUT ALONG THE OFFICE', note: ['End to end, looking at the back wall.', 'The one high light reaches furthest: the longest shadows.'], kind: 's', h0: -6.4, v0: -.7, v1: 6.0, draw(g) {
       g.ground(-6.4, 7.9);
       g.solid(-5.3, 3.8, 1.4, 4.05); g.poly([[1.4, 3.8], [7.2, zr(7.2)], [7.2, zr(7.2) + .25], [1.4, 4.05]], { fill: '#000', sw: 0, layer: 'mid' });
       g.solid(-5.3, 0, -5.1, 3.8); g.solid(6.9, 0, 7.1, zr(7));
@@ -167,7 +161,6 @@ quiet.push({
       g.pendant(-3.0, 3.55, 2.8, 'bulb'); g.pendant(-.6, 3.55, 2.8, 'bulb'); g.pendant(5.6, zr(5.6) - .25, 2.6);
       g.text(-2.0, 5.0, 'flat and plain, then it lifts', { fs: 20 });
       g.text(5.0, 5.75, 'bare rafters, one long light', { fs: 20, anchor: 'middle' }); g.lead(4.2, 5.4, 4.2, zr(4.2) - .1);
-      g.text(-1.8, 1.4, 'the one high light reaches', { fs: 19, italic: true }); g.text(-1.8, .85, 'furthest: the longest shadows', { fs: 19, italic: true });
       g.text(-4.1, -.4, 'bay wall', { fs: 18 }); g.text(6.5, -.4, 'end wall', { fs: 18, anchor: 'end' });
     } },
   ],
