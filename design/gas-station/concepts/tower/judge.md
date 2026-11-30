@@ -57,3 +57,13 @@ Stills and strips (`tower-arrive-day`, `-arrive-night`, `-night-ripples`, `-nigh
 ### Placing (private)
 
 Arrival by day 9, quiet night 9, emission young 9, at full spread 7 (cap it). Day close-up 5 (re-shoot).
+
+### Second look, the two re-shots (2026-11-30)
+
+**Verdict: yes. The tower goes to him.**
+
+**The emission is now subtle and still alive.** In `tower-strip-arrival` the rings stay a compact cluster round the top, about a tower's width each side. They open in flat levels with lightning in the young ones, wobble and break, and are gone in a few seconds. They never cross the sky, and the station and night below stay untouched. `tower-night-ripples` is the same.
+
+**The day close-up is right.** `tower-view-day` has 19 % ink and 0.8 % bare blocks, the world's day tone. The lattice, hoops and starburst read in grain, and the hut and footings are no longer blank. The viewer fix is at the source, so it holds for every element's day view.
+
+Not blocking: by day the sky behind the close-up is a flat mid grey with a faint horizontal band near the horizon. Fine.
