@@ -18,12 +18,12 @@ Measured from the foot of the sign: x east, n north, up.
 | | Where | What | Why it is there | Light | Shadow |
 |---|---|---|---|---|---|
 | **A. Lamp post** | East end of the slab, foot at 9.6 E, 9.8 N; bulb 4.0 m up | Tapered steel post on a collar, a gooseneck to the west, an RLM-type enamel dome, a bare incandescent bulb | He said yes to it ("lamp post yes", §16); it is the one already on the lists (`lights.md`, `elements.md` 9), placed where lights.md put it | Weak: 16 cd, cone 64°, reach 13 m. A small pool on the east forecourt | None (no map). Your own shadow, yes |
-| **B. Drive light** | At the road in front of the pump island, pole foot at 5.7 W, 2.8 S (inside the arrival frame, between the canopy's west post and the first pump); bulb 6.7 m up on a 1.6 m pipe arm reaching north over the lot | 8 m wooden pole, pipe arm and brace, radial-wave reflector, 300 W-class incandescent | On an unlit road, a driver has to see where to turn in. The one strong light at the road | 80 cd, cone 50°, reach 15 m (steep falloff), aimed at the island. A pool on the slab front that fades to dark before the pumps | **Yes: the one shadow caster.** Pumps, canopy posts and the canopy throw long shadows toward the wall (the hard triangle under the canopy in the arrival is the canopy's shadow from it) |
+| **B. Drive light** | At the road in front of the pump island, pole foot at 5.7 W, 2.8 S (inside the arrival frame, between the canopy's west post and the first pump); bulb 6.7 m up on a 1.6 m pipe arm reaching north over the lot | 8 m wooden pole, pipe arm and brace, radial-wave reflector, 300 W-class incandescent | On an unlit road, a driver has to see where to turn in. The one strong light at the road | 45 cd, cone 46°, reach 12 m (steep falloff), aimed at the island. A pool on the slab front that fades to dark before the pumps | **Yes: the one shadow caster.** Pumps, canopy posts and the canopy throw long shadows toward the wall (the hard triangle under the canopy in the arrival is the canopy's shadow from it) |
 | **C. Yard light** (failing) | On the utility pole across the road at 21.5 W (poles.js), the pole the service wire to the station leaves from; bulb 6.8 m up on a 1.3 m bracket | Bracket, ballast box, domed open-bottom housing, photocell on top, long mercury bulb | Utilities hung dusk-to-dawn lights on their own poles; this is the pole that feeds the station. It lights the road and the shoulder you arrive on | 80 cd, cone 76°, reach 30 m. **Failing:** on for 70–180 s, flickers out (about a second), dark 18–34 s, warms up over 40–60 s from a dim glow. Random per visit; a still holds it on; `?yard=0..1` fixes its level | None (no map) |
 
 Not used, and why: a row of lamps along the road (false: the road was unlit); a cobra head (wrong place and late); a lamp over the door or wall lamps (`lights.md` says none, PROPOSED there); a light out back (the tower has its own beacon).
 
-**Your shadow** (concept, Left on). The look draws your shadow from the nearest lit lamp, analytically, at no shadow-map cost. So where these stand decides it: under B you throw a long clear shadow toward the pumps and the wall (`sl-under-night.png`); by the lamp post a short one; arriving, the nearest is C across the road and it is too far to show; out on the open ground only the moon's. When C drops out, the nearest lamp changes and your shadow swings to another one.
+**Your shadow** (concept, Left on). The look draws your shadow from the nearest lit lamp, analytically, at no shadow-map cost. So where these stand decides it: under B you throw a clear shadow away from it; in `sl-under-night.png` you have two, a short dark one from the lamp and a long one from the moon, as you really would; by the lamp post a short one; arriving, the nearest is C across the road and it is too far to show; out on the open ground only the moon's. When C drops out, the nearest lamp changes and your shadow swings to another one.
 
 **By day** no light is in the scene at all. The fixtures are things in the sun and throw sun shadows like the poles.
 
@@ -41,13 +41,15 @@ Arrival at night (`sl-arrive-night.png` against `sl-arrive-night-without.png`, s
 
 | Region | Without | With | |
 |---|---|---|---|
-| Sky (rows 0–900) | 91.8 % | 91.8 % | 0.0 |
+| Sky (rows 0–900) | 93.8 % | 93.6 % | −0.2 (the drive light's head and glow) |
 | Near ground (rows 1400–2532) | 73.7 % | 73.7 % | 0.0 |
-| Road | 90.8 % | 90.3 % | −0.5 |
-| Station wall, east | 70.2 % | 69.7 % | −0.5 |
-| Slab front, left (B's pool) | 64.4 % | 45.1 % | −19.3 |
-| Slab, east (lamp post's pool) | 67.0 % | 57.3 % | −9.7 |
-| Whole frame | 83.5 % | 82.8 % | −0.7 |
+| Road | 90.8 % | 90.6 % | −0.2 |
+| Station wall, east | 70.2 % | 70.2 % | 0.0 |
+| Slab front, left (B's pool) | 64.4 % | 53.1 % | −11.3 |
+| Slab, east (lamp post's pool) | 67.0 % | 58.3 % | −8.7 |
+| Whole frame | 84.3 % | 83.9 % | −0.4 |
+
+(Re-measured after the drive light moved into frame and was dimmed. Standing under it, `sl-under-night`, is now 60 % ink, against 25 % for the day arrival.)
 
 Away from the pools the night is unchanged to the tenth of a percent; the light is only where the lamps are.
 
@@ -55,7 +57,7 @@ Away from the pools the night is unchanged to the tenth of a percent; the light 
 
 - **Shadow casters:** one new (B), 1024 × 1024, PCF (three's 9-tap PCF: 9 hardware depth compares in every lit pixel). Its map is not redrawn every frame: once at load, then every 20 frames (`?shup=`, 0 = never again), to catch the tumbleweed and the wind in the scrub. That is about one extra shadow pass (~200 calls) per 20 frames, ~10 calls a frame amortised. Night now has three shadow casters in the place: the moon (2048), the canopy lamp (1024, every frame), B. With the word `tower` the bolt light is a fourth, but it updates only when a bolt fires.
 - **Per pixel, at night:** three more spot lights in every lit pixel (each a few dozen ALU for direction, cone and falloff), plus B's 9 shadow taps. Day: nothing (no lights added).
-- **Draw calls** (window.cost, arrival): night **225 → 241** (+16: 8 fixture meshes, 6 for the three glows at two calls each, 2 not traced); without glow 235 (+10). Day **175 → 183** (+8). The fixtures were first 23 meshes; every part of one stuff is now baked into one geometry (8 meshes).
+- **Draw calls** (window.cost, arrival): night **225 → 242** (+17: 8 fixture meshes, 6 for the three glows at two calls each, the rest not traced); without glow 236. Day **175 → 184**. The fixtures were first 23 meshes; every part of one stuff is now baked into one geometry (8 meshes).
 - **Not measured:** frame rate on his phone. `#place-night-lights-fps` shows it. `?lightsoff=a,b,c` leaves lamps out, to find what costs.
 
 ## Checked
@@ -66,11 +68,11 @@ Away from the pools the night is unchanged to the tenth of a percent; the light 
 
 ## Stills (`concepts/streetlights/`, emulated iPhone 14, true density)
 
-`sl-arrive-night` / `sl-arrive-night-without` (the pair), `sl-arrive-night-noglow`, `sl-road-night` (down the road from the east, both lit poles), `sl-road-failing` (the same with the yard light warming, `yard=.25`), `sl-under-night` (standing under the drive light, your shadow), `sl-arrive-day`, `sl-fixture-night` / `sl-fixture-day` (the drive light's head in the viewer).
+`sl-arrive-night` / `sl-arrive-night-without` (the pair), `sl-arrive-night-noglow`, `sl-road-night` (down the road from the east, both lit poles), `sl-road-failing` (the same with the yard light warming, `yard=.25`), `sl-under-night` (standing under the drive light, your shadow), `sl-arrive-day`, `sl-fixture-night` (the drive light's head in the viewer), `sl-fixture-day` (the same head by day, shot in the world with the eye at 6.3 m, because the viewer's day is still the old blinding one; it is not on his page).
 
 ## Open
 
-- After the director (judge.md): the drive light moved from the lot's far west corner into the arrival frame, at the road in front of the island, and its cone was tightened (72° → 50°, reach 30 → 15 m) so standing under it is a pool in the dark, not day. The fixture close-up by day is now shot in the world (eye at 6.3 m), not the viewer, which has the old blinding day.
+- After the director (judge.md): the drive light moved from the lot's far west corner into the arrival frame, at the road in front of the island, and its cone was tightened and dimmed (80 → 45 cd, 72° → 46°, reach 30 → 12 m) so standing under it is a pool in the dark, not day. The fixture close-up by day is now shot in the world (eye at 6.3 m), not the viewer, which has the old blinding day.
 - Whether the failing yard light reads as failing, or as broken code, only shows on his phone over a few minutes.
 - The tumbleweed's shadow in B's pool is up to 20 frames late.
 - The lamp post's own element (9 in `elements.md`) is this lamp A; if he approves, the lamp post line in `lights.md` should point here.

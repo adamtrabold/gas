@@ -17,7 +17,7 @@
 // - The starburst's rods light (they are the conductors): their tips throw short sparks, and at a bolt, zigzag bolts radiate from them outward like the title card's (inspo 38).
 // - A spark runs down from the hub through the hoops (inspo 35: the spark down through the stack of rings).
 // - FLAT RINGS lie level round the tower and spread from a centre level (the middle hoop): each grows outward, eased, and the levels open up and down from the centre in turn, drifting apart (owner.md 58).
-//   As in the title card they go on spreading until they are huge and faint across the sky (to about 30 m), thinning and breaking as they go; they wobble and warp like water, never clean circles (owner.md 60).
+//   They spread to about 13 m (about the station's width as you arrive; at 30 m they filled the sky, not subtle), thinning and breaking as they go; they wobble and warp like water, never clean circles (owner.md 60).
 // - Lightning lives in them while they are young: arcs jump between ring levels, crawl round a ring, little forks are thrown off a rim (owner.md 60).
 // - The glow of electricity (core/glow.js, owner.md 61) round the hub, the sparks and a bolt, and the real light: a spot light that flickers with the sparks and flashes with a bolt, lighting the tower, the hut,
 //   the roof and the back lot for real (its shadow worked out once as each happening starts). By day the rings are dark grain against the sky, the sparks still paper, and nothing glows.
@@ -105,7 +105,7 @@ export default {
     if (st.hold) { this.show(st, st.tt, you.eye); return; }
     if (st.STILL || st.VIEWER) return;
     if (!st.kind && now >= st.at) this.fire(st, st.r() < .25 ? 'bolt' : 'waves', now);
-    if (st.kind) { const t = now - st.start; if (t > 4.4) { st.kind = null; st.rip.visible = st.spark.visible = false; st.rods.material = st.Wst; st.gSpark.set(0); st.gBolt.set(0); if (st.L) st.L.intensity = 0; st.at = now + st.gap(); return; } this.show(st, t, you.eye); }
+    if (st.kind) { const t = now - st.start; if (t > 3.6) { st.kind = null; st.rip.visible = st.spark.visible = false; st.rods.material = st.Wst; st.gSpark.set(0); st.gBolt.set(0); if (st.L) st.L.intensity = 0; st.at = now + st.gap(); return; } this.show(st, t, you.eye); }
   },
   // everything that shows t seconds into a happening, seen from E
   show(st, t, E) {
@@ -121,9 +121,9 @@ export default {
     if (fl > 0) st.rodTips.forEach(([tip, dir]) => { if (R() < .55) zig(tip, tip.clone().addScaledVector(dir, 3.5 + R() * 4).add(V(0, -R() * 1.2, 0)), 4, 1.0, .32, true); });
     else if (life > 0) st.rodTips.forEach(([tip, dir]) => { if (R() < .22 * life) zig(tip, tip.clone().addScaledVector(dir, .6 + R() * 1.4), 3, .45, .1, false); });
     if (life > 0 && R() < .3 + .7 * life) zig(V(TX, HUB - .3, -TN), V(TX + (R() - .5) * .3, HOOPS[2] - 1.6, -TN), 7, .8, .17, true);   // the spark running down through the hoops, writhing (inspo 35)
-    const live = rings.map((g, q) => g && g.rad < 12 ? q : -1).filter(q => q >= 0);   // lightning lives in the young rings
+    const live = rings.map((g, q) => g && g.rad < 8 ? q : -1).filter(q => q >= 0);   // lightning lives in the young rings
     if (live.length && life > 0) {
-      for (let i = 0, na = Math.floor(R() * 3 * life + life); i < na; i++) { const q = live[Math.floor(R() * live.length)], g = rings[q], q2 = rings.findIndex((h, w) => h && w !== q && h.rad < 12 && Math.abs(h.lev - g.lev) === 1); if (q2 < 0) continue; const a = R() * 6.283; zig(onRing(q, a), onRing(q2, a + (R() - .5) * .4), 4, .5, .1, false); }   // arcs jumping between levels
+      for (let i = 0, na = Math.floor(R() * 3 * life + life); i < na; i++) { const q = live[Math.floor(R() * live.length)], g = rings[q], q2 = rings.findIndex((h, w) => h && w !== q && h.rad < 8 && Math.abs(h.lev - g.lev) === 1); if (q2 < 0) continue; const a = R() * 6.283; zig(onRing(q, a), onRing(q2, a + (R() - .5) * .4), 4, .5, .1, false); }   // arcs jumping between levels
       for (let i = 0, nc = Math.floor(R() * 2 * life + .5); i < nc; i++) { const q = live[Math.floor(R() * live.length)], a0 = R() * 6.283, len = .4 + R() * .6; let prev = onRing(q, a0); for (let j = 1; j <= 7; j++) { const p = onRing(q, a0 + len * j / 7, (R() - .5) * .35); seg(prev, p, .09); prev = p; } }   // an arc crawling round a ring
       for (let i = 0, nf = Math.floor(R() * 5 * life); i < nf; i++) { const q = live[Math.floor(R() * live.length)], a = R() * 6.283, p = onRing(q, a), out = V(Math.cos(a), (R() - .3) * .8, Math.sin(a)); zig(p, p.clone().addScaledVector(out, .6 + R() * 1.1), 2, .35, .07, false); }   // little forks thrown off a rim
     }
@@ -132,11 +132,11 @@ export default {
     st.gSpark.set(life * fk * .7); st.gBolt.set(fl * .95);
     if (st.L) st.L.intensity = st.PEAK * fl + st.PEAK * .12 * life * fk;
   },
-  // the ripples at time t. each level starts in turn (the centre, then one above and one below, then the next two) and sends PER rings outward. a ring eases out from 1 m to about 30 m in 3 s, huge and faint
-  // across the sky by the end; it wobbles, thickens and thins along its length, breaks into pieces as it goes, warps up and down like water, and thins away; its level drifts away from the centre
-  ripples(st, t) { const P = st.pos, D = 3.0, out = [];
-    LEV.forEach((j, li) => { for (let q = 0; q < PER; q++) { const n = li * PER + q, s = Math.abs(j) * .28 + q * .55, p = (t - s) / D, on = p > 0 && p < 1, e = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 2.2), rad = 1 + 29 * e,
-        w = on ? .55 * Math.pow(1 - p, 1.7) * (1 - Math.abs(j) * .12) * (1 + .5 * e) : 0, u = UC + j * LGAP * (1 + 2.2 * e), base = n * (RSEG + 1) * 6, ph = n * 1.7 + 3.1, brk = .05 + .5 * p * p;
+  // the ripples at time t. each level starts in turn (the centre, then one above and one below, then the next two) and sends PER rings outward. a ring eases out from 1 m to about 13 m in 2.3 s (capped at about
+  // the station's width in the arrival frame: the director, "subtly"; it was 30 m, across the whole sky); it wobbles, thickens and thins along its length, breaks into pieces as it goes, warps up and down like water, and thins away; its level drifts away from the centre
+  ripples(st, t) { const P = st.pos, D = 2.3, out = [];
+    LEV.forEach((j, li) => { for (let q = 0; q < PER; q++) { const n = li * PER + q, s = Math.abs(j) * .28 + q * .55, p = (t - s) / D, on = p > 0 && p < 1, e = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 2.2), rad = 1 + 12 * e,
+        w = on ? .55 * Math.pow(1 - p, 2.2) * (1 - Math.abs(j) * .12) : 0, u = UC + j * LGAP * (1 + 1.2 * e), base = n * (RSEG + 1) * 6, ph = n * 1.7 + 3.1, brk = .05 + .5 * p * p;
         out.push(on ? { rad, u, lev: j } : null);
         for (let sg = 0; sg <= RSEG; sg++) { const a = sg / RSEG * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), o = base + sg * 6;
           const wob = 1 + .035 * Math.sin(3 * a + ph + 5 * t) + .02 * Math.sin(7 * a - ph * 2 - 7 * t), thick = .5 + .5 * Math.sin(3 * a + ph * 3 + 4 * t) * Math.sin(2 * a - ph + 2.5 * t), gap = .5 + .5 * Math.sin(4 * a + ph * 5 - 3 * t + Math.sin(9 * a + ph) * .8);

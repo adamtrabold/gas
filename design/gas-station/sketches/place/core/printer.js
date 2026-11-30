@@ -49,7 +49,7 @@ ${SKY}
       float far=lost+(n3(p*.06)-.5)*30.;if(dist>far&&dist<330.)ink=night;if(farG>.5&&dist>240.)ink=1.;                               // far things are lost
     }
     if(grOn>.5){vec4 wf=inv*vec4(v*2.-1.,1.,1.);vec3 dir=normalize(wf.xyz/wf.w-eye);float tn=-1.;
-      if(d>=.99999)tn=skyA.z>.5?(night>.5?.93:0.):skyT(dir);
+      if(d>=.99999)tn=skyA.z>.5?(night>.5?.93:skyA.x):skyT(dir);   /* the viewer's plain ground behind a thing: by day the world's own far tone (skyA.x, farday), not bare paper (director: the close-ups had slipped back to the blinding day) */
 #ifdef GLOW
       if(d>=.99999&&c.a<.09)tn=min(tn,1.-c.r);   // a glow in the sky (core/glow.js): it marks alpha 0, which no surface (.18 and up), the cleared sky (1) or any mix of them has; its light is in red. Compiled in only once a glow exists, so routes with none run the very same shader as before
 #endif

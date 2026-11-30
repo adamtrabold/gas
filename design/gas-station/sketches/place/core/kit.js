@@ -10,7 +10,7 @@ import { NIGHT, DAY, SUN, MOON, MOONI, FARL, HOUR } from './lights.js';
 import { glow } from './glow.js';
 
 // ---- the stock materials. (made here, in this order, before anything is built: the order things are drawn in follows it)
-const Wm = inkMat('plaster', { bare: VIEW ? 1 : 0 }), Wg = inkMat('dirt', { drift: true, bare: VIEWER ? 1 : 0, tone: GR ? .62 : 1 }), Wt = inkMat('steel', { tone: .62 }), Wd = inkMat('steel', { tone: .6 }), Wp = inkMat('steel', { vert: true, round: [.7, 4] }), Wl = inkMat('steel', { round: [TAU * .27, Math.PI * .27], fine: .7 }), Wa = inkMat('plaster', { amb: 0 }), Wr = inkMat('blacktop', { tone: GR ? .2 : .42, along: new T.Vector2(1, 0) }),
+const Wm = inkMat('plaster', { bare: VIEW ? 1 : 0 }), Wg = inkMat('dirt', { drift: true, bare: VIEWER && NIGHT ? 1 : 0, tone: GR ? .62 : 1 }), Wt = inkMat('steel', { tone: .62 }), Wd = inkMat('steel', { tone: .6 }), Wp = inkMat('steel', { vert: true, round: [.7, 4] }), Wl = inkMat('steel', { round: [TAU * .27, Math.PI * .27], fine: .7 }), Wa = inkMat('plaster', { amb: 0 }), Wr = inkMat('blacktop', { tone: GR ? .2 : .42, along: new T.Vector2(1, 0) }),
   Wc = inkMat('concrete'), Wk = inkMat('wood', { tone: .7 }), Wn = inkMat('tin', { tone: .8 }), Wgl = inkMat('glass', { tone: .5 }), K = new T.MeshBasicMaterial({ color: 0 }), LIT = new T.MeshBasicMaterial({ color: 0xffffff });
 export const things = {};
 // which element a piece of the scene belongs to, so that an element (or a small group of them) can be shown by itself. called at the end of each section
