@@ -67,3 +67,17 @@ Arrival by day 9, quiet night 9, emission young 9, at full spread 7 (cap it). Da
 **The day close-up is right.** `tower-view-day` has 19 % ink and 0.8 % bare blocks, the world's day tone. The lattice, hoops and starburst read in grain, and the hut and footings are no longer blank. The viewer fix is at the source, so it holds for every element's day view.
 
 Not blocking: by day the sky behind the close-up is a flat mid grey with a faint horizontal band near the horizon. Fine.
+
+## Moved back and right (2026-12-01)
+
+`moved-arrival-day`, `-night`, `-night-emission`, `-lot-night`, old beside new. His words (§77): "a bit further back from the station and over to the right a bit".
+
+**Verdict: pass with one fix, then a quick look at the arrival pair.**
+
+- **Further back:** right. The tower is smaller and sits behind the station, not on it.
+- **Over to the right:** not delivered. On screen it moved about 25 px, and he would not see it. He asked for it, so it must show.
+- **Night:** it reads, and the emission rings are inside the frame (`moved-arrival-night-emission-new`).
+
+**Fix:** move it right until, from the arrival spot, it stands over the angled roof shape, about over the middle of the black wedge. Its feet go behind the wedge (correct for something further back), and the lattice rises above the wedge's top edge into the sky. Keep the starburst and the emission rings inside the frame at the right edge. Don't stop short to keep the legs clear: a tower standing behind a building is the real thing.
+
+Re-shoot `moved-arrival-day` and `-night-emission`.
