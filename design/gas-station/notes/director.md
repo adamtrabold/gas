@@ -315,3 +315,8 @@ Read these before judging anything.
 - **Verdict: pass, onto the station, no further look.** Band 92.6 → 95.4 % ink above the ridge, clouds a step down, moonlit wall 29 → 60 % (below the lamp slab at 54 %, above the ground at 73 %). Order: lamps, then moonlit faces, then ground, then the band, then dark. Mountains, tower and the angled shape still read, and day is identical.
 - **Watch:** moonlit wall may read dull (lift the ceiling to about 50 % if he says so); the flat cloud at night in the arrival is a pale oval.
 - **Calibration:** "wonky values" was a value-order problem (unlit things brighter than lamps), not a brightness problem. Check the order of planes, not just the totals.
+
+## Grain subtler (§77), 2026-12-01 (`concepts/grain/judge.md`)
+
+- **Verdict: pass with fixes; quick look at softer.** Finer is honest but small. Softer at 55 % contrast is plainly subtler but grey, against his "two values… a black and white painting" (§10). Rework softer to about 80 % contrast, no pick until then, page under 300 words, question allows finer and softer together.
+- **Calibration:** "subtler" must not cost the two-value hand. Check every grain option against §10 first.
