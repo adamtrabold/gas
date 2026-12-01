@@ -2,10 +2,10 @@
 
 ## Subtler grain, a row on the bar (after owner.md 77: "I think the grain could be subtler generally")
 
-- **State:** new row `grain: as now · finer · softer` (words '', `finegrain`, `softgrain`; both together work in the address only) in `index.html` `#opts` and `core/routes.js`. "As now" is the default and pixel-identical (5 stands checked). Code: `core/look.js` (`GFINE GSOFT`, dials `gfk` .72, `gsa` .55), `core/printer.js` (`printN`, `size()`). Nothing committed by me. Page for him: `concepts/grain/options.md`; measures and sources: `research.md`.
+- **State:** new row `grain: as now · finer · softer · both` (words '', `finegrain`, `softgrain`, `finegrain-softgrain`) in `index.html` `#opts` and `core/routes.js`. "As now" is the default and pixel-identical (5 stands checked). Code: `core/look.js` (`GFINE GSOFT`, dials `gfk` .72, `gsa` .8), `core/printer.js` (`printN`, `size()`). Nothing committed by me. Page for him: `concepts/grain/options.md`; measures and sources: `research.md`.
 - **Found:** loud = full-contrast specks (94 % of pixels pure ink or paper; DKNG on his phone has a tenth of our contrast) and clumps at 8–16 px (as much as white noise, ~1.7x an ideal blue noise; the octave blend in `sgZ`). Not speck size; a softer threshold edge (`gsoft`) barely helps.
 - **Finer:** speck 1.25 → .9 px, clumps -10 to -35 %, contrast unchanged, moves 15–30 % more (fizz risk). **Softer:** speck at 55 % contrast, the rest smooth: contrast -45 %, clumps -25 to -45 %, moves half as much; mid-tones go light grey and the tone's own blotches show more. Ink per plane within 0.6 points for both.
-- **My pick:** softer. **Next:** his answer (softer alone, or with finer); then make it the default and remove the row.
+- **After the director (judge.md):** softer reworked to 80 % contrast (near two values, still a faint grey cast at night, said on the page); fourth button `both`; page cut, no pick until the director looks again. Clump fix at its cause not done (why: research.md). **Next:** director's look; then his answer.
 - Stills were made from a copy of the tree with `elements/radio-tower.js` as committed (another designer mid-edit).
 
 ## The tower moved further back and to the right (after owner.md 77: "I want the tower to be a but further back from the station and over to the right a bit")

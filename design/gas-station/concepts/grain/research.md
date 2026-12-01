@@ -115,6 +115,25 @@ Finer: none. The shader text is the same as now; only the speck size handed to i
 - Neither touches what the tone itself does (the dirt's patches, the cloud steps). That would be a values change.
 - His phone is the only test for how either moves and for frame rate.
 
+## Rework after the director (judge.md): softer at 80 %, and both
+
+- **Softer is now 80 % contrast** (`gsa` .8; was .55). Paper stays near paper and ink near black (lit wall: lightest 1 % of pixels 211 against paper 236, darkest 19 against ink 20). It still uses some real grey: the ground between specks takes 20 % of the tone, so dark middle tones at night have a faint grey cast. The page says so.
+- **New button `both`** (`finegrain-softgrain`): row `grain: as now · finer · softer · both`, fits 390 px on one line.
+- **Not done: the clumping fixed at its cause** (the three-size blend in `sgZ`). The clumps come from the crossfade with the next larger size, which is what keeps the speck the same size on screen as you walk. Narrowing it brings back visible size steps as you walk; high-passing the larger size costs extra noise reads a pixel and breaks the table that holds the ink even. Finer is the cheap form of that fix: it moves the blend toward the smaller sizes.
+- **Default:** pixel-identical, arrival day and night, against the code before this pass on the same tree (tower as now committed).
+
+| Plane, ink % | as now | finer | softer (80 %) | both |
+|---|---|---|---|---|
+| day whole / sky top / sky low | 30.0 / 41.2 / 16.6 | 29.9 / 41.1 / 16.5 | 30.1 / 41.3 / 16.7 | 30.0 / 41.2 / 16.6 |
+| day wall sunlit / canopy shade / road / near ground | 10.1 / 75.0 / 62.7 / 23.7 | 10.2 / 75.2 / 62.9 / 23.7 | 10.2 / 75.1 / 62.8 / 23.8 | 10.2 / 75.2 / 62.9 / 23.8 |
+| night whole / band / far floor / lot / lit pool | 86.4 / 90.6 / 76.1 / 69.7 / 58.5 | 86.4 / 90.8 / 75.9 / 70.0 / 58.6 | 86.5 / 90.7 / 76.0 / 69.8 / 58.6 | 86.5 / 90.8 / 75.9 / 70.1 / 58.7 |
+| night near ground / wall moonlit / fascia | 74.2 / 72.6 / 56.6 | 74.2 / 73.0 / 56.6 | 74.2 / 72.6 / 56.6 | 74.3 / 72.9 / 56.6 |
+| wall close by day: lit wall / slab | 63.9 / 34.4 | 63.9 / 34.4 | 64.0 / 34.4 | 64.0 / 34.5 |
+
+Loudness (hf, 8–16 px band): lit wall close by day .41,.084 / .40,.059 / .33,.068 / .32,.048; night near ground .39,.093 / .39,.078 / .32,.075 / .32,.063. Softer at 80 % is a smaller step than at 55 % (contrast -20 % instead of -45 %); both together is the quietest that stays near two values. Moving was measured at 55 %; at 80 % softer should move about 80 % as much as now (the change scales with contrast), not re-measured.
+
+Stills on the page now: `grain-<now|finer|softer|both>-arrival-<day|night>.png`, `-wall-day.png`, and the strip `grain-true-size-wall-day.png` (four bands). The close-ups at the feet and under the canopy were dropped from the page and the folder; `grain-shots.js` remakes them.
+
 ## Files
 
 Stills `grain-<now|finer|softer>-<arrival-day|arrival-night|wall-day|feet-day|canopy-night>.png` (`grain-shots.js`, ?still, ?cseed=3, iPhone 14; the script names them by route word, `grain-finegrain-…`, and they were renamed to the button names). True-size strip `grain-true-size-wall-day.png`: 1170 px wide, so on his phone at full width it shows at its own pixels; three bands from the same place (as now, finer, softer). Measures: `grain-measure.py`, `grain-bands.py`, `grain-ink.py` (`python3 -I grain-ink.py . now,finer,softer`), `grain-move.js`. The stills were made from a copy of the tree with `elements/radio-tower.js` as committed, because another designer was mid-edit on it.
