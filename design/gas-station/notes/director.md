@@ -309,3 +309,9 @@ Read these before judging anything.
 - **Verdict: pass with fixes; not default yet; another look at the arrival pair.** It is b-2 from the road and the end, but from the arrival spot the point is a sliver by day and invisible at night. Fix: clad it in wall tone so its lit face reads (sun and moon), and turn or raise it so the corner shows from arrival. Drive light back on the pumps. Remove the open door and broken pane (inventions; "glass kept, filthy and cracked").
 - **Calibration:** judge a chosen feature first from his arrival frame. A thing that reads only from views he has to walk to is not yet what he chose.
 - **Built, second look:** not yet. The pale wall finish (my own fix, from the drawing's caption) turned the black point into a grey tent by day and a pale ramp at night. Make it dark painted metal: lit face mid-dark, shaded face near black. 9.2 m and the eastward move are fine. Lesson: follow the drawing's picture over its caption, because what he chose is what he saw.
+
+## Night values (§76), 2026-12-01 (`concepts/night-values/judge.md`)
+
+- **Verdict: pass, onto the station, no further look.** Band 92.6 → 95.4 % ink above the ridge, clouds a step down, moonlit wall 29 → 60 % (below the lamp slab at 54 %, above the ground at 73 %). Order: lamps, then moonlit faces, then ground, then the band, then dark. Mountains, tower and the angled shape still read, and day is identical.
+- **Watch:** moonlit wall may read dull (lift the ceiling to about 50 % if he says so); the flat cloud at night in the arrival is a pale oval.
+- **Calibration:** "wonky values" was a value-order problem (unlit things brighter than lamps), not a brightness problem. Check the order of planes, not just the totals.
