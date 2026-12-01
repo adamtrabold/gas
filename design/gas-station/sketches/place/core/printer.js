@@ -6,7 +6,7 @@ import * as T from './three.js';
 import { Q, num, VIEWER, NN, GR, LOOK, PICK, DOTS, STILL } from './routes.js';
 import { RAD } from './plan.js';
 import { R, cam, FOV } from './stage.js';
-import { SU, SG, SGL, DEPTH } from './look.js';
+import { SU, SG, SGL, DEPTH, NV } from './look.js';
 import { NIGHT, MOONI, MOON, SUN } from './lights.js';
 import { ELEMENTS } from '../elements/index.js';
 
@@ -16,7 +16,7 @@ const SKY = ELEMENTS.find(e => e.skyOver)?.skyOver || (SKYS.length ? SKYS[0].sky
 // THE AIR (owner.md 66, 71; core/look.js DEPTH): every surface's tone is pulled toward the air's with distance: at night from air0 to air1 metres, at most
 // airk of the way, toward airn (the low night sky's tone); by day only from aird0 to aird1 metres, past the tower, so the tower keeps its day drawing, at most
 // airkd toward the day's far tone. Far things go flatter and paler; near things keep their full dark and light. #…-depth0: empty, the look before it
-const f4 = x => (+x).toFixed(4), AIRG = !DEPTH.air ? '' : `tn=mix(tn,night>.5?${f4(num('airn', .62))}:skyA.x,(night>.5?smoothstep(${f4(num('air0', 15))},${f4(num('air1', 90))},dist)*${f4(num('airk', .65))}:smoothstep(${f4(num('aird0', 65))},${f4(num('aird1', 125))},dist)*${f4(num('airkd', .45))}));`;
+const f4 = x => (+x).toFixed(4), AIRG = !DEPTH.air ? '' : `tn=mix(tn,night>.5?${f4(num('airn', NV ? .66 : .62))}:skyA.x,(night>.5?smoothstep(${f4(num('air0', 15))},${f4(num('air1', 90))},dist)*${f4(num('airk', .65))}:smoothstep(${f4(num('aird0', 65))},${f4(num('aird1', 125))},dist)*${f4(num('airkd', .45))}));`;
 export const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
   uniforms: { sunV: { value: SUN.clone() }, tm: { value: 0 }, /* sunV: the real sun, tm: seconds since load (?ctime in a still), for the sky (elements/distance.js: the ranges' light, the clouds' drift) */ t: { value: null }, td: { value: null }, res: { value: new T.Vector2() }, inv: { value: new T.Matrix4() }, eye: { value: new T.Vector3() }, night: { value: NIGHT ? 1 : 0 }, f: { value: 0 }, lost: { value: num('lost', NN || GR ? 1e5 : 105) }, grOn: { value: GR }, gpx: { value: 2 }, gsoft: { value: num('gsoft', .05) }, gcomp: { value: num('gcomp', .62) }, bn: { value: null }, moonD: { value: new T.Vector3(0, 1, 0) }, moonR: { value: 0 }, skyA: { value: new T.Vector4(.07, num('cloud', .6), VIEWER ? 1 : 0, 0) }, /* skyA.z: the object viewer shows a thing alone, with no sky or far land behind it */ pxa: SU.pxa, pxs: SU.pxs, bnT: SU.bnT, bnZt: SU.bnZt, ect: SU.ect, sgP: SU.sgP, sgQ: SU.sgQ, sgOn: SU.sgOn, lineOn: { value: num('line', GR ? 0 : 1) }, lw: { value: new T.Vector2(...[[1.25, 1], [1.7, .35], [.8, .5], [1.25, 1]][LOOK]) }, grey: { value: num('grey', LOOK === 3 || PICK ? 1 : 0) }, dbg: { value: num('dbg', 0) }, halo: { value: DOTS && !NN && !GR ? num('halo', 2.1) : num('halo', 0) }, farG: { value: NN && MOONI && !GR ? 1 : 0 } },
   vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',

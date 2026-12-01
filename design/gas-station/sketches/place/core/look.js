@@ -49,12 +49,15 @@ export const SG = HASH.includes('screen') || Q.has('screen') ? 1 : 0;
 // and every surface pulled toward the air's tone with distance, so far things go flatter and paler and near things keep their full dark and light. It lives
 // in core/printer.js (AIRG) and elements/distance.js (SKYG). #…-depth0 (or ?depth0) gives the look before it, for comparison only.
 // (Grain size by distance was tried and not picked: concepts/depth/research.md.)
-export const DEPTH = { air: !(HASH.includes('depth0') || Q.has('depth0')), dens: HASH.includes('dn') || Q.has('dn') };
-// DENSITY BY HOW THE GROUND LIES (owner.md 73: "We can play with grain density more I think throughout"), a temporary choice on the bottom bar (#…-dn): at
-// night a flat surface (the ground, the lot, the road) prints denser where you look down onto it and sparser where it lies flat toward the horizon, as moonlit
-// desert does (it catches more light at a grazing angle). So the ground at your feet is a darker plane than the lot and the far floor. Keyed on nothing an
-// element declares: only on the surface's own normal and the eye. Walls, posts and the tower are untouched; by day nothing changes (dnd 0).
-const DN = [num('dnk', .22), num('dnd', 0), num('dna0', .04), num('dna1', .35)].map(x => x.toFixed(4));
+export const DEPTH = { air: !(HASH.includes('depth0') || Q.has('depth0')) };
+// NIGHT VALUES (owner.md 76: "the values of everything are a bit wonky in the night view especially. The glow behind the mountains is too bright, as are the clouds").
+// The night is keyed like a noir night: only the lamps, the glows and what they light reach paper; moonlight is capped below them, so a moonlit wall is a mid
+// grey and never competes with the lit pool (MOONF, below: a soft shoulder on the moon's light, square-on faces are held down, grazing ground keeps its tone);
+// the band behind the mountains, the far range and the clouds are a step darker (elements/distance.js). #…-oldnight (or ?oldnight) gives the night before it,
+// for before/after stills only: then every shader is the same text as before. concepts/night-values/research.md has the ladder and the numbers.
+export const NV = !(HASH.includes('oldnight') || Q.has('oldnight'));
+const MS = [num('mk0', .10), num('mkc', .07)].map(x => x.toFixed(4));   // the moon's shoulder: light (as three sums it) under mk0 is left alone; above, it bends over toward mk0 + mkc
+const MOONF = NV ? `float moonF(float e){return e<${MS[0]}?e:${MS[0]}+${MS[1]}*(1.-exp(-(e-${MS[0]})/${MS[1]}));}` : 'float moonF(float e){return e;}';
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
   for (let it = 0; it < 4; it++) { for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += a[y * N + ((x + i + N) % N)] * k[i + KR]; tmp[y * N + x] = q / ks; } for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let q = 0; for (let i = -KR; i <= KR; i++) q += tmp[((y + i + N) % N) * N + x] * k[i + KR]; bl[y * N + x] = q / ks; }
     for (let i = 0; i < M; i++) { bl[i] = a[i] - bl[i]; idx[i] = i; } idx.sort((p, q) => bl[p] - bl[q]); for (let i = 0; i < M; i++) a[idx[i]] = (i + .5) / M; }
@@ -165,10 +168,14 @@ export function inkMat(kind, { amb = 1, tone = 1, along = null, drift = false, v
   m.onBeforeCompile = sh => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', T.ShaderChunk.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', 'float dotNL = pick>.5&&isT>.5&&grainU<.5 ? .8 : saturate( dot( geometryNormal, directLight.direction ) );'));   // (one program serves every inkMat, so this is switched by uniform, not by text)   // a thing is drawn once: at night a lamp shows that drawing whichever way the face is turned; it does not shade it again
     Object.assign(sh.uniforms, SU, { mk: { value: mk }, gk: { value: fine }, isT: { value: thing }, rustK: { value: rust }, seedK: { value: new T.Vector2(...(seed || [0, 0])) }, mt: { value: tone }, slabR: { value: new T.Vector4(...(slab || [0, 0, 0, 0])) }, slabOn: { value: slab ? 1 : 0 }, kerbR: { value: new T.Vector4(...(kerb || [0, 0, 0, 0])) }, kerbOn: { value: kerb ? 1 : 0 }, stainK: { value: stain }, gKm: { value: KIND[kind].grainK ?? (COARSE.includes(kind) ? num('gco', 1.4) : 1) }, bareK: { value: bare }, flatK: { value: flat }, underK: { value: under }, pkk: { value: new T.Vector2(PICK ? pk : 1, PICK ? ps : 0) }, grain: { value: papT }, gsz: { value: gsz }, amb: { value: amb }, drift: { value: drift ? 1 : 0 }, vert: { value: vert ? 1 : 0 }, along: { value: along || new T.Vector2(0, 0) }, uvS: { value: new T.Vector2(...(round || [0, 0])) } });
+    if (NV) {   // the moon's shoulder (NIGHT VALUES, above), on the one directional light (the moon at night), after its shadow, before it is summed
+      const LB = T.ShaderChunk.lights_fragment_begin, at = LB.indexOf('RE_Direct(', LB.indexOf('NUM_DIR_LIGHTS > 0'));
+      sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', LB.slice(0, at) + 'if(nightU>.5&&grainU>.5){float me=saturate(dot(geometryNormal,directLight.direction))*directLight.color.r*mt*.3183099;directLight.color*=moonF(me)/max(me,1e-6);}\n\t\t' + LB.slice(at));
+    }
     sh.vertexShader = 'varying vec3 vWp;varying vec3 vWn;varying vec2 vUv2;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n\n#ifdef USE_INSTANCING\nvWp=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*objectNormal);\n#else\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(modelMatrix)*objectNormal);\n#endif\nvUv2=uv;');
     sh.fragmentShader = `varying vec3 vWp;varying vec3 vWn;varying vec2 vUv2;uniform sampler2D grain;uniform vec3 sunA;uniform mat4 smat;uniform vec4 lampP[4],LK,LK2,LK3;uniform int nl,mk;uniform float amb,drift,youOn,vert,pxs,gsz,texOn,grainOn,TEXP,gk,stip,wear,own,nightU,isT,rustK,mt,pick,veil,veilYou,shadeDots,oldStip,stG,structOn,slabOn,kerbOn,stainK,bareK,flatK;uniform vec2 along,youR,uvS,cbTop,pkk,stP;uniform float dayK,dotsU,nnK,underK,moonK,grainU,gKm,sgOn,pxa;uniform sampler2D bnT,bnZt;uniform vec4 sgP,sgQ,sgD;uniform vec4 grT;uniform vec4 scr,scrB,shT,nightT,nightB,nightC;uniform vec2 seedK;uniform vec3 sunD,youF;uniform vec4 cRect,bRect,slabR,kerbR;
       vec3 gDir,gA,gB;float gYou=1.,gFlat=0.;vec2 gP,gM;void where0();float spots0(vec2 p,float gap,float dens,float rad,float seed);
-      ` + SGL + `
+      ` + SGL + (NV ? MOONF : '') + `
       float h1(float n){return fract(sin(n*127.1+.7)*43758.5453);}
       float n1(float x,float s){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i+s*57.3),h1(i+1.+s*57.3),f);}
       float dh2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float dn2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(dh2(i),dh2(i+vec2(1.,0.)),f.x),mix(dh2(i+vec2(0.,1.)),dh2(i+vec2(1.,1.)),f.x),f.y);}
@@ -234,7 +241,7 @@ export function inkMat(kind, { amb = 1, tone = 1, along = null, drift = false, v
         if(grainU>.5){   // ---- GRAIN (owner.md 46). No dots, no screens, no lines: this pass hands on a TONE (0 paper, 1 black) and the last pass prints it as fine grain. The tone is real light (sun, sky, moon, lamps, every shadow, yours too)
           // times MATTER, which is fixed to the thing and never reads the light: mottle, stains, rust, joints, cracks, sand, and the surface's own paper (the scan in paper/, his "paper on each part").
           float pg=texture2D(grain,gM/gsz).r*.65+texture2D(grain,gM/(gsz*.31)+.37).r*.35,fwm=max(max(fwidth(gM.x),fwidth(gM.y)),1e-6),L=lO,t,ys=youOn>.5?youSh(vWp):1.;
-          if(nightU>.5){float m3=moonK*mt*dK*clamp(dot(nW,sunD),0.,1.);L=max(L-m3*(1.-ys),0.);if(nl>0&&youD(vWp,normalize(lampP[0].xyz-vWp))<0.)L=min(L,m3*ys);t=mix(nightB.x,nightT.x,nDark(L));}
+          if(nightU>.5){float m3=${NV ? 'moonF(moonK*mt*clamp(dot(nW,sunD),0.,1.))*dK' : 'moonK*mt*dK*clamp(dot(nW,sunD),0.,1.)'};L=max(L-m3*(1.-ys),0.);if(nl>0&&youD(vWp,normalize(lampP[0].xyz-vWp))<0.)L=min(L,m3*ys);t=mix(nightB.x,nightT.x,nDark(L));}
           else{L=mix(min(L,.17*mt),L,ys);t=pow(1.-clamp((L-.012)/grT.x,0.,1.),grT.y);
             if(sgOn>.5)t=mix(sgD.x,1.,pow(1.-clamp((L-.012)/sgD.y,0.,1.),sgQ.z))*(1.-smoothstep(sgD.z,sgD.w,L));}   // the day, after owner.md 49 ("too much blinding highlights"): sunlit stuff keeps a floor of tone (sgD.x) and the light is spread over a longer reach (sgD.y), so only light past sgD.z to sgD.w, the few brightest faces, is bare paper
           float tm=0.,ln=0.,lt=0.,f31=clamp(.5/(31.*fwm)-1.,0.,1.),f9=clamp(.5/(9.*fwm)-1.,0.,1.),mo=(dn2(gM*31.)-.5)*f31*.6+(dn2(gM*9.)-.5)*f9*.4,lotF=1.-smoothstep(85.,105.,max(abs(vWp.x),abs(vWp.z)));vec2 w=vWp.xz;   // mottle: a material's own coarser grain, let go before it is finer than the screen can hold (so it never sparkles)
@@ -244,7 +251,6 @@ export function inkMat(kind, { amb = 1, tone = 1, along = null, drift = false, v
           if(rustK>.5){float low=clamp(1.1-(vWp.y-.14)*1.6/rustK,0.,1.),pat=dn2(gM*vec2(5.,2.5))*.6+dn2(gM*13.)*.4;tm+=low*low*.3*smoothstep(.3,.5,pat)+smoothstep(.64-low*.2,.68-low*.2,pat)*step(.3,low)*.3;}   // rust: flat patches with a hard edge, coming up from the base
           }
           t=clamp(t+tm*grT.z*(.45+.55*t)+(.5-pg)*grT.w*smoothstep(0.,.2,t)*(1.-t*t),0.,1.);t=mix(t,t*.3,lt);t=max(t,ln*(.6+.35*t));
-          ${DEPTH.dens ? `if(nW.y>.7){float aq=abs(dot(nW,normalize(vWp-cameraPosition)));t=clamp(t+(nightU>.5?${DN[0]}:${DN[1]})*(smoothstep(${DN[2]},${DN[3]},aq)-.5)*smoothstep(0.,.15,t)*(1.-t*t),0.,1.);}` : ''}
           float gn=t;   // b: in the screen grain (#…-screen) the tone again; in the surface grain, this point's grain: the threshold the printer prints its tone against
           if(sgOn>.5){vec3 V=vWp-cameraPosition;float ds=length(V);vec3 vd=V/ds;float cs=max(abs(dot(nW,vd)),.02),m=ds*pxa,far=smoothstep(sgQ.x,sgQ.y,ds),wd=max(smoothstep(sgP.z,sgP.w,1./cs),far);   // m: metres a pixel covers here, square on; 1/cs: how foreshortened
             float u=wd<.998?sgU(gM,max(sgP.x*mix(gKm,1.,far)*m,sgP.y*m/cs),1.):0.;gn=wd>.002?sgMix(u,skyU(vd),wd):u;}

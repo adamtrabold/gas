@@ -16,12 +16,13 @@ const wa = r() * 6.2832, ws = .008 + .008 * r(), ma = wa + (r() - .5) * 1.5;    
 globalThis.GAS_WIND = { x: -Math.cos(wa), z: -Math.sin(wa), seed: SEED };   // ONE WEATHER: the way the wind blows across the ground (three's x and z), the way the clouds drift (the field is read at u + CW t, so they go toward -CW); read by the scrub's sway and the tumbleweed. Set here, at load, before anything is built
 const f = x => x.toFixed(5), CS = [r() * 200 - 100, r() * 200 - 100], CW = [Math.cos(wa) * ws, Math.sin(wa) * ws], CM = [Math.cos(ma) * ws * .6, Math.sin(ma) * ws * .6], CL = .55 + .06 * r();   // where in the noise; the wind; the second layer's extra slide; how few (higher, fewer)
 
+const NV0 = !(H.includes('oldnight') || Q.has('oldnight')), NC = (NV0 ? [Q.has('ncl') ? +Q.get('ncl') : .72, Q.has('ncs') ? +Q.get('ncs') : .8, .5, .8] : [.6, .74, .2, .85]).map(x => x.toFixed(2).replace(/0$/, '').replace(/^0/, ''));   // the flat clouds at night: lit side, shade side, the tone near the moon, how far toward it
 const FLATC = `
   // THE FLAT CLOUDS (the default, as published): a cloud in the direction dir: its tone, or -1 for none. the side toward the light is lit, the far side a tone darker
   float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=dir.xz/dir.y*.5;float cl=CL+.025*night,c=cfield(u);if(c<=cl)return -1.;vec3 L=LT();   // a little fewer at night, so the dark sky stays most of it
     bool sh=cfield(u+normalize(L.xz+vec2(1e-4))*.18)>cl+.045;
     if(night<.5)return sh?.2+.1*skyA.w:0.;
-    float t=sh?.74:.6;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,.2,.85*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon
+    float t=sh?${NC[1]}:${NC[0]};if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,${NC[2]},${NC[3]}*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon. (owner.md 76: "as are the clouds": NC, a step darker, so they sit in the sky, never glowing)
     return t;}
 `;
 // ---- CLOUDS WITH DIMENSION, behind the word "clouds" (owner.md 62: "The clouds should have dimension to them"; judge.md "Clouds", third and fourth looks).
@@ -227,15 +228,15 @@ ${CLOUDS ? '' : `  float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 
 // THE AIR AT NIGHT (owner.md 66, 71: the default; core/look.js DEPTH): a paler band of sky low down, behind the ranges, like a lit
 // backdrop behind a stage; the ranges stepped darker toward you, the near one almost black, so the land, the tower and the station stand against it as
 // silhouettes. Above the band (about 17 degrees up) the sky goes a little darker than before, so the far things the air has paled stand out against it. By day nothing here changes. #…-depth0 (or ?depth0): the sky as it was before
-// THE BAND'S LEVEL (owner.md 73: "The horizon behind the mountains might be too light?"), a temporary choice on the bottom bar: hz1 a thin band that hugs the ridge (about 6 degrees above the far mountains, not 17 above the horizon), hz2 thinner and a step darker, its ranges darker with it
-const HZ = H.includes('hz2') ? [.68, .09, .935, .975, .996, 1] : H.includes('hz1') ? [.62, .11, .87, .945, .99, 1] : [.6, .3, .87, .945, .99, 0];   // the last: 1, the band's height is measured up from the far ridge, so it hugs the mountains (else from the horizon, where the mountains hide its lower part)   // band at the horizon, its height (radians), far, middle, near range; the ranges go darker with the band so the ridge still shows
+// THE NIGHT'S VALUES (owner.md 76: "The glow behind the mountains is too bright, as are the clouds"): the band keeps its shape (he chose "as now", owner.md 76) and
+// comes down a step (just over the ridge about a quarter less paper); the ranges keep their tones, so the ridge still reads, a little softer. #…-oldnight: the values before it.
+// [band at the horizon, its height (radians), far, middle, near range]
+const HZ = NV0 ? [.68, .3, .87, .945, .99] : [.6, .3, .87, .945, .99];
 const AIRW = !(H.includes('depth0') || Q.has('depth0')), qn = (k, d) => (Q.has(k) ? +Q.get(k) : d).toFixed(4);
 const SKYG = !AIRW ? GLSL : GLSL
-  .replace('float t=mix(.76,.95,smoothstep(0.,.75,el));', `float t=mix(${qn('airb', HZ[0])},.95,smoothstep(0.,${qn('airh', HZ[1])},${HZ[5] ? 'max(el-gR,0.)' : 'el'}));`)
+  .replace('float t=mix(.76,.95,smoothstep(0.,.75,el));', `float t=mix(${qn('airb', HZ[0])},.95,smoothstep(0.,${qn('airh', HZ[1])},el));`)
   .replace('return N?.975-.09*l:.84-.26*l;', `return N?${qn('airr0', HZ[4])}-.05*l:.84-.26*l;`)
   .replace('return N?.915-.05*l:.62-.12*l;', `return N?${qn('airr1', HZ[3])}-.04*l:.62-.12*l;`)
-  .replace('float upper(vec3 dir,float el){', HZ[5] ? 'float gR=0.;float upper(vec3 dir,float el){' : 'float upper(vec3 dir,float el){')
-  .replace('return upper(dir,el);}', HZ[5] ? 'gR=atan(hF);return upper(dir,el);}' : 'return upper(dir,el);}')
   .replace('if(h<hF)return N?.83:', `if(h<hF)return N?${qn('airr2', HZ[2])}:`);
 export default {
   name: 'distance',

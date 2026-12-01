@@ -36,6 +36,7 @@ You: "Yes there's a moon and it's always epic (though it could also be cool to m
 **"Exaggerated", as rules** — PROPOSED
 - **Size:** about fifteen times its real width in the sky. On a phone that is roughly a quarter of the screen's width. (The real moon would be six pixels.)
 - **Brightness:** enough to see the ground by and throw a shadow you can make out. A real full moon does both, barely; ours does both plainly.
+- **Its ceiling** (after your "values… wonky in the night view", owner.md 76): moonlight never comes near the lamps. Ground it lights at a slant keeps its tone; a face turned square to it (a wall, the tower's hut) is held to a middle grey, where before it was nearly as light as the lamp-lit slab. The lamps, the neon and the glows are unchanged and are the only things near white. `oldnight` shows it as before. Numbers: `concepts/night-values/research.md`.
 - **Always up at night.** It never sets before dawn and there is never a night without it.
 - **Where it is when you arrive:** behind you or to your right, never over the station. You see its light on the station first, and your own shadow; you turn round and it's there. Hanging it over the station would put it in the first picture, and would break "as in the real world": a moon is never in the north there. Your call; we'd keep it real.
 

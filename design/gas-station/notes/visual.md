@@ -1,5 +1,13 @@
 # Notes — product designer (visual)
 
+## Night values (after owner.md 76: "values… wonky in the night view… The glow behind the mountains is too bright, as are the clouds")
+
+- **State:** built as the station's default night. `oldnight` gives exactly the night before (pixel-identical, six stands, no button). The horizon row (`hz1`, `hz2`, `hz2-dn`) and its code are removed from `index.html`, `core/routes.js`, `core/look.js`, `elements/distance.js`. Nothing committed by me. Page for him: `concepts/night-values/options.md`; ladder, sources, numbers, dials: `research.md`; stills `nv-<view>-<new|old>.png` by `nv-shots.js`, measured by `nv-measure.py`.
+- **Ladder:** only lamps, glows, bolts and what they light near paper; moonlit faces 55–65 % ink; moonlit ground 65–80; the sky's pale parts (band, clouds' lit sides) 80–92; the rest dark.
+- **Changed:** a soft ceiling on the moon's light (`core/look.js` `MOONF`, dials `mk0` `mkc`): the moonlit wall from the lot 34 → 63 % ink, ground unchanged. Band foot .60 → .68 (same shape): just over the ridge 85 → 91 %. Flat clouds at night .6/.74 → .72/.80, near the moon toward .5: 68–76 → 81–87 %. Air at night .62 → .66. Day untouched (checked, nothing out of order).
+- **Short of it:** the ridge against the band is softer (90.6 vs 95.6); near ranges still clear. The near ground is now the biggest light plane. Moonlit wall may read dull.
+- **Next:** the director's look; then his phone.
+
 ## The chosen building, built into the station (after owner.md 72: "1"; director: pass with named fixes, judge.md "Built into the station")
 
 - **State:** the default station has the b-2 building (`elements/building.js`, `canopy.js`), canopy and pumps at the office end. `oldbuilding` brings back the box before; pixel-identical to the station before (arrival day and night, checked after the fixes too). Nothing committed by me. `elements.md` 3 and 4, PROPOSED until the director passes it.
