@@ -15,3 +15,14 @@ About every minute or so, at random, it goes. The rods light up and spark. Flat 
 ![A bolt](tower-night-bolt.png)
 
 Is this the tower now, and are the ripples right?
+
+## Moved, as you asked: further back and a little to the right
+
+The tower now stands further back behind the station and a little to the right. It couldn't go further right without its legs running into the dark angled roof as you arrive, so it stops just short of it.
+
+![Before, as you arrive](moved-arrival-day-old.png)
+
+![After, as you arrive](moved-arrival-day-new.png)
+
+Is that far enough back, or do you want it further right even if it overlaps the angled roof?
+

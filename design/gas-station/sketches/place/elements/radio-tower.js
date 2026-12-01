@@ -11,7 +11,7 @@
 // - Three hoops stacked down the upper tower, facing the road, as on the studio's tower (inspo 39, 40), where each frames a letter. Ours are EMPTY: PROPOSED, and whether they want letters is his question.
 // - At the top, a fixed starburst of zigzag rods, real metal, always there (inspo 39, 40), round a glass globe lamp that blinks all night (the caged lamp of inspo 37 is now the hub). By day, this is what says "his tower".
 // - Old and patched (a squatter's pirate station): some members rusted, a few braces gone. A tuning hut (real) with a feed to the nearest leg; a wire from the station's back wall to the hut (PROPOSED).
-// - Where: out back, behind the east half of the station, 12 m behind its back wall (PROPOSED), so it stands over the roof as you arrive.
+// - Where: out back, behind the east half of the station, 24 m behind its back wall (owner.md 77; was 12 m), so it stands over the roof as you arrive, just left of the angled roof.
 //
 // WHEN IT GOES ("subtly… randomly": one dial, ?every=, the mean seconds between happenings, 75 by default; never sooner than 20 s apart, never in your first 15 s). How his three asks and the title card are one thing:
 // - The starburst's rods light (they are the conductors): their tips throw short sparks, and at a bolt, zigzag bolts radiate from them outward like the title card's (inspo 38).
@@ -22,7 +22,11 @@
 // - The glow of electricity (core/glow.js, owner.md 61) round the hub, the sparks and a bolt, and the real light: a spot light that flickers with the sparks and flashes with a bolt, lighting the tower, the hut,
 //   the roof and the back lot for real (its shadow worked out once as each happening starts). By day the rings are dark grain against the sky, the sparks still paper, and nothing glows.
 // Stills: ?tfire=1 holds a bolt (?tt= seconds in, default .03), ?tfire=2 the ripples alone at ?tt= seconds (default 1.0).
-const TX = 2, TN = 36, HG = 18, HS = 29.5;    // the tower's middle (x, n); the deck's height; the top of the upper tower
+// WHERE (owner.md 77: "I want the tower to be a but further back from the station and over to the right a bit"): moved from x 2, n 36 to x 3.5, n 48 (concepts/tower/options.md, the end). Further right and its legs ran into the angled roof as you arrive. Everything that is the tower's
+// is placed from TX, TN, so it all moved with it: the feet, the hut, the feed, the lamp, the glows, the rings and sparks, the spot light, what is solid. The word `oldtower`
+// (#place-night-oldtower) puts it back where it stood, for before/after stills only; no button. It goes once he has seen it.
+const OLDT = /oldtower/i.test(location.hash + location.search);
+const TX = OLDT ? 2 : 3.5, TN = OLDT ? 36 : 48, HG = 18, HS = 29.5;    // the tower's middle (x, n); the deck's height; the top of the upper tower
 const W0 = 3.7, WG = .55, U0 = 1.25;          // half its width at the foot and at the deck; where the legs leave their insulators
 const hw = u => WG + (W0 - WG) * Math.pow(Math.max(0, 1 - (u - U0) / (HG - U0)), 1.45);   // the legs: splayed at the foot, a steep taper
 const HUB = HS + .65, HOOPS = [HS - 1.7, HS - 3.6, HS - 5.5], HOOPR = .95;
@@ -75,7 +79,7 @@ export default {
     // the tuning hut, and the power line to it from the station's back wall
     box(2.6, 2.1, 2.2, HUT[0], HUT[1], 0, Whut); box(2.9, 2.5, .1, HUT[0], HUT[1], 2.2, Wtin);
     { const dr = new T.Mesh(new T.PlaneGeometry(.8, 1.85), K); dr.position.copy(v(HUT[0] - .3, HUT[1] - 1.06, .95)); dr.rotation.y = Math.PI; scene.add(dr); }
-    { const pw = new T.InstancedMesh(new T.BoxGeometry(1, .02, .02), K, 10); wire(pw, v(TX + 1.2, BN + .05, 3.3), v(HUT[0] - .9, HUT[1] - 1.05, 2.05), .5, 0, 10); add(pw).userData.layer = 'shell'; }   // (tagged with the building, so the viewer, which puts the building away, puts this away too)
+    { const pw = new T.InstancedMesh(new T.BoxGeometry(1, .02, .02), K, 10); wire(pw, v(Math.min(TX + 1.2, 4.6), BN + .05, 3.3), v(HUT[0] - .9, HUT[1] - 1.05, 2.05), .5, 0, 10); add(pw).userData.layer = 'shell'; }   // (tagged with the building, so the viewer, which puts the building away, puts this away too)
 
     // ---- THE RIPPLES. One mesh, every ring in it: its points are rewritten each frame while ripples are out (radius, width, level and wobble all change along a ring, which a scale can't do). Both faces, so they show from below
     const NR = LEV.length * PER, VR = (RSEG + 1) * 2, pos = new Float32Array(NR * VR * 3), nor = new Float32Array(NR * VR * 3), idx = [];
@@ -93,7 +97,7 @@ export default {
     const gLamp = glow([TX, TN, HUB], 2.4, .8), gSpark = glow([TX, TN, UC], 7, 0), gBolt = glow([TX, TN, HUB], 9, 0);
     if (NIGHT && TOG) { const cl = k.parts.canopyLamp, pg = k.parts.pumpGlobe; glow(cl || [-6.8, 12, 3.44], 1.6, .75); glow(pg ? [pg[0], pg[1], 2.07] : [-8.2, 11.5, 2.07], .9, .55); }   // where canopy.js and pump.js say the lamp and the lit globe are
     // the light the electricity gives, for real: only at night; in the scene all night at nothing, so it never makes the phone build its shaders again (putting a light in or out does). its shadow is worked out once as each happening starts
-    let L = null; if (NIGHT && num('boltlight', 1)) { L = new T.SpotLight(0xffffff, 0, 0, 1.25, .35, 2); L.position.copy(v(TX + 1.4, TN - 1.4, HUB - .3)); L.target.position.copy(v(TX - 1, TN - 26, 0)); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = 1; L.shadow.camera.far = 140; L.shadow.bias = -.002; L.shadow.radius = 2; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; scene.add(L, L.target); lamp(L, 6); }
+    let L = null; if (NIGHT && num('boltlight', 1)) { L = new T.SpotLight(0xffffff, 0, 0, 1.25, .35, 2); L.position.copy(v(TX + 1.4, TN - 1.4, HUB - .3)); L.target.position.copy(v(1, 10, 0));   /* aimed where it always was, the roof and the back lot (x 1, n 10), wherever the tower stands */ L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = 1; L.shadow.camera.far = 140; L.shadow.bias = -.002; L.shadow.radius = 2; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; scene.add(L, L.target); lamp(L, 6); }
     const PEAK = num('boltl', 1500), EVERY = Math.max(5, num('every', 75)), t0 = performance.now() / 1000, r = rng(53);
     Object.assign(st, { T, rip, pos, rg, spark, spos, sg, rods, rodTips, Wst, gLamp, gSpark, gBolt, globe, globeOff, L, PEAK, r, kind: null, at: t0 + 15 + Math.max(0, -Math.log(1 - r() * .999) * EVERY * .5), gap: () => Math.max(20, -Math.log(1 - r() * .999) * EVERY), NIGHT, STILL, VIEWER, LIT });
     const hold = num('tfire', 0); if (hold) { st.hold = hold; st.tt = num('tt', hold === 2 ? 1.0 : .03); this.fire(st, hold === 2 ? 'waves' : 'bolt', t0); }

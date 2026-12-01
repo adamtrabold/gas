@@ -77,6 +77,15 @@ You: "Also need streetlights appropriately placed with appropriate lighting effe
 | **B. Drive light** — PROPOSED (period: yard reflectors on poles at the drive) | Pole at 7.7 m west, 2.8 m south, at the road edge at the lot entrance, west of the canopy (you see it as you arrive, against the sky); bulb 6.7 m up on an arm reaching into the lot | A big bulb in a radial-wave reflector: a wide spread | A pool on the slab's front, fading to dark before the pumps. Strongest light on the lot | **Yes, hard:** the pumps, the canopy posts and the canopy throw long shadows toward the wall | On | Yes, long and clear, toward the pumps and the wall |
 | **C. Yard light** — PROPOSED (period: the utility's mercury "dusk to dawn" lamp on its own pole) | On the power pole across the road at 21.5 m west, 13.6 m south (the one the station's wire comes from); bulb 6.8 m up | A mercury lamp in an open housing with a photocell | The road and the shoulder you arrive on | None drawn (a cheap light) | **Failing:** now and then flickers out, stays dark while it cools, then warms up slowly from a dim glow (real: 3–5 minutes; here about a minute) | A faint long one on the road when it is the nearest lamp |
 
+### The radio tower's lights — on the station (you: "Tower looks great"); moved further back and a little right (owner.md 77)
+
+The tower stands out back at 3.5 m east, 48 m north (it was 2 m east, 36 m north; `oldtower` puts it back, for comparison only). Its lights moved with it.
+
+| Light | Where (east, north, up) | What kind | Reach | Shadows | State | Your shadow |
+|---|---|---|---|---|---|---|
+| **The globe lamp at the top** — [inspo 37] [you: "abandoned can still have power"] | At the hub of the starburst: 3.5 m east, 48 m north, about 30 m up | A glass globe with a glow round it | Lights nothing: a beacon you see | None | Blinks all night, about 20 a minute | — |
+| **The electricity's light** (sparks and bolts) — [you: "The glow is related to the electricity in general"] | Just under the top, aimed down toward the roof and the back lot (at about 1 m east, 10 m north, where it always aimed) | A spot light, wide; the glows round the sparks and the bolt go with it | The tower, its hut, the roof, the back lot; at a bolt, the lot as you arrive | **Yes**, worked out once as each happening starts | Dark, then now and then at random: flickers with the sparks, flashes with a bolt | A faint one, only in the flash |
+
 ## Lights you switch on
 
 Off the first time you come. Each stays as you leave it, and is still on next visit — [concept]. You did not object to this when the lamp went.

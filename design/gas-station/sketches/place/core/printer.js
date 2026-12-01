@@ -6,7 +6,7 @@ import * as T from './three.js';
 import { Q, num, VIEWER, NN, GR, LOOK, PICK, DOTS, STILL } from './routes.js';
 import { RAD } from './plan.js';
 import { R, cam, FOV } from './stage.js';
-import { SU, SG, SGL, DEPTH, NV } from './look.js';
+import { SU, SG, SGL, DEPTH, NV, GFINE, GSOFT, GFK, GSA } from './look.js';
 import { NIGHT, MOONI, MOON, SUN } from './lights.js';
 import { ELEMENTS } from '../elements/index.js';
 
@@ -27,7 +27,7 @@ export const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
   float grainInk(float t){if(t<=.012)return 0.;if(t>=.988)return 1.;float n=.03+.94*texture2D(bn,gl_FragCoord.xy/(gpx*128.)).r;t=mix(.5+(t-.5)*gcomp,t,pow(abs(2.*t-1.),3.));return smoothstep(n-gsoft,n+gsoft,t);}   // (gcomp: the pattern is read between its points, which crowds its values toward the middle; the tone is squeezed the same way first, so a 40% tone prints 40% ink)
 ${SGL}
   // the surface grain (the default): the material has handed on each point's grain (c.b); the sky and far land get the directions' grain. a tone over its threshold is ink
-  float printN(float t,float n){if(t<=.012)return 0.;if(t>=.988)return 1.;t=texture2D(ect,vec2(t*.996+.002,.5)).r;return smoothstep(n-gsoft,n+gsoft,t);}   // (ect: the screen grain's own curve, so a tone prints the same share of ink as it did)
+  float printN(float t,float n){if(t<=.012)return 0.;if(t>=.988)return 1.;t=texture2D(ect,vec2(t*.996+.002,.5)).r;return ${GSOFT ? `mix(t,smoothstep(n-gsoft,n+gsoft,t),${f4(GSA)})` : 'smoothstep(n-gsoft,n+gsoft,t)'};}   // (ect: the screen grain's own curve, so a tone prints the same share of ink as it did)   (softgrain, core/look.js: the speck is GSA of the way from the tone's own grey to ink or paper: the same ink on average, less contrast)
 ${SKY}
 
   float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -77,5 +77,5 @@ export const ps = new T.Scene(), pc = new T.Camera(); ps.add(quad); export let r
 const STEPS = () => { const m = Math.min(num('dpr', 3), devicePixelRatio || 1); return m >= 3 ? [m, m * 2 / 3] : m >= 2 ? [m, m * .75] : [m]; }, FLOOR = () => STEPS().length - 1; let RES = num('res', 1), STEP = 0;
 export const stepDown = () => { if (STEP >= FLOOR() || Q.has('res')) return false; STEP++; size(); return true; };   // one clean step down in density, if there is one left. the frame loop asks for it when frames run long
 export function size() { const w = innerWidth, h = innerHeight, st = STEPS(); let d = st[Math.min(STEP, st.length - 1)]; while (d * d * w * h > num('maxpx', 5.2e6) && d > 1.01) d = d > 2.01 ? 2 : d > 1.51 ? 1.5 : 1; d *= RES; DPX = d; quad.material.uniforms.gpx.value = SG ? num('gpx', d >= 2.5 ? 2 : d >= 1.4 ? 1.5 : 1) : 2; R.setPixelRatio(d); R.setSize(w, h); cam.aspect = w / h; cam.fov = FOV(); cam.updateProjectionMatrix(); rt?.dispose();
-  const W = R.domElement.width, H = R.domElement.height; rt = new T.WebGLRenderTarget(W, H, { samples: num('msaa', 4), minFilter: T.NearestFilter, magFilter: T.NearestFilter }); rt.depthTexture = new T.DepthTexture(W, H); const u = quad.material.uniforms; u.res.value.set(W, H); SU.pxa.value = 2 * Math.tan(FOV() / 2 * RAD) / H; SU.sgP.value.x = num('gpx', d >= 2.5 ? 1.25 : d >= 1.4 ? 1.1 : 1); SU.pxs.value = d; }
+  const W = R.domElement.width, H = R.domElement.height; rt = new T.WebGLRenderTarget(W, H, { samples: num('msaa', 4), minFilter: T.NearestFilter, magFilter: T.NearestFilter }); rt.depthTexture = new T.DepthTexture(W, H); const u = quad.material.uniforms; u.res.value.set(W, H); SU.pxa.value = 2 * Math.tan(FOV() / 2 * RAD) / H; SU.sgP.value.x = num('gpx', d >= 2.5 ? 1.25 : d >= 1.4 ? 1.1 : 1); if (GFINE && !Q.has('gpx')) SU.sgP.value.x = Math.max(.9, SU.sgP.value.x * GFK); SU.pxs.value = d; }   // (finegrain, core/look.js: smaller specks, never under .9 px, where they would alias)
 addEventListener('resize', size); size();

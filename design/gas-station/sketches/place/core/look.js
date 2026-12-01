@@ -56,6 +56,11 @@ export const DEPTH = { air: !(HASH.includes('depth0') || Q.has('depth0')) };
 // the band behind the mountains, the far range and the clouds are a step darker (elements/distance.js). #…-oldnight (or ?oldnight) gives the night before it,
 // for before/after stills only: then every shader is the same text as before. concepts/night-values/research.md has the ladder and the numbers.
 export const NV = !(HASH.includes('oldnight') || Q.has('oldnight'));
+// SUBTLER GRAIN (owner.md 77: "I think the grain could be subtler generally"), two ways, on a row of buttons (concepts/grain/options.md); no word: the grain as it is.
+// finegrain: the same black-and-white specks, smaller (GFK of the size, never under .9 px: core/printer.js size()), so the grain clumps less into worms.
+// softgrain: the same specks, printed at GSA of their contrast, the rest of the tone carried smooth (core/printer.js printN), as his DKNG pictures look on a phone.
+// Both keep each plane's ink: the shares of ink are measured before and after in concepts/grain/research.md. Dials: ?gfk= ?gsa=
+export const GFINE = HASH.includes('finegrain') || Q.has('finegrain'), GSOFT = HASH.includes('softgrain') || Q.has('softgrain'), GFK = num('gfk', .72), GSA = num('gsa', .55);
 const MS = [num('mk0', .10), num('mkc', .07)].map(x => x.toFixed(4));   // the moon's shoulder: light (as three sums it) under mk0 is left alone; above, it bends over toward mk0 + mkc
 const MOONF = NV ? `float moonF(float e){return e<${MS[0]}?e:${MS[0]}+${MS[1]}*(1.-exp(-(e-${MS[0]})/${MS[1]}));}` : 'float moonF(float e){return e;}';
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
