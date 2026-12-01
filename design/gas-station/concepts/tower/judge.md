@@ -81,3 +81,7 @@ Not blocking: by day the sky behind the close-up is a flat mid grey with a faint
 **Fix:** move it right until, from the arrival spot, it stands over the angled roof shape, about over the middle of the black wedge. Its feet go behind the wedge (correct for something further back), and the lattice rises above the wedge's top edge into the sky. Keep the starburst and the emission rings inside the frame at the right edge. Don't stop short to keep the legs clear: a tower standing behind a building is the real thing.
 
 Re-shoot `moved-arrival-day` and `-night-emission`.
+
+### Quick look (2026-12-01)
+
+**Pass: it goes onto the station.** In `moved-arrival-day-new` the tower now sits visibly right (about 175 px on screen), smaller and further back. That is "a bit", not too much. It rises cleanly from behind the black wedge, its lattice against the sky with no tangle. At night (`moved-arrival-night-emission-new`) the rings stay inside the frame. They are close to the edge, but acceptable. The brush between the legs is hidden behind the wedge from the arrival spot. Clear it later from the lot side; it does not block.
