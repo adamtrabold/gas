@@ -138,7 +138,8 @@ OPTION_PAGES = [("interior", "concepts/interior", "interior plans"), ("distance"
                 ("building", "concepts/building", "the building"), ("tower", "concepts/tower", "the radio tower"),
                 ("streetlights", "concepts/streetlights", "streetlights"),
                 ("depth", "concepts/depth", "near and far"),
-                ("night-values", "concepts/night-values", "the night")]
+                ("night-values", "concepts/night-values", "the night"),
+                ("grain", "concepts/grain", "the grain")]
 PIC_EXT = (".png", ".svg", ".jpg", ".jpeg")
 options = []
 for key, folder, title in OPTION_PAGES:

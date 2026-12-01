@@ -15,3 +15,7 @@
 4. **Question:** "Which grain feels right: as now, finer, softer, or finer and softer together?"
 
 The button words are plain.
+
+### Quick look (2026-12-01)
+
+**Pass: it goes to him as buttons.** At 80 % contrast, softer (the third band of `grain-true-size-wall-day`, and `grain-softer-arrival-night`) reads as black ink on paper again. The grey cast is faint, and the page names it. "Both" (the bottom band) is the quietest and still reads as print, so it is worth offering. The page is 224 words, has no pick, and asks the question that allows mixing. Clumping not fixed at its cause: accepted, with the reason given. Let him judge it on his phone.

@@ -10,7 +10,8 @@
 - Streetlights are on the station now: three lamps, each with a reason — the lamp post on the slab, a drive light at the lot entrance, and the power company's failing lamp across the road. Pictures under "options", then "streetlights".
 - Near and far: the paler air far off, with the band as it was (your pick). The horizon buttons are gone.
 - The night: the glow behind the mountains and the clouds are turned down, and moonlit walls no longer come out as bright as lamp light. Before and after under "options", then "the night".
+- The grain: a new row of buttons at the bottom of the station page — as now · finer · softer · both — to try a subtler grain. Pictures under "options", then "the grain".
 
 ## One thing to answer
 
-Is the tower in the right place now?
+Which grain feels right: as now, finer, softer, or finer and softer together?
