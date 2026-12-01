@@ -577,6 +577,13 @@ After the paler air went on the station:
 
 (The pale band behind the mountains may be too light. He wants grain density — how many specks — explored more across the whole picture.)
 
+## 74. The built building: yes; flat clouds liked too (verbatim)
+
+Asked "Is this the building you picked, now that you can walk round it?":
+"Yes I think I like the flat clouds too"
+
+(The built building is approved. He likes the flat clouds as well as the piled ones; not yet clear whether he wants both in the sky, or one of them.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
