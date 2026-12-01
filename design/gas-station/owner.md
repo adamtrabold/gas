@@ -591,6 +591,13 @@ Asked whether he wants both kinds of cloud at once or one at random:
 
 (The flat clouds are the station's clouds. The piled ones go.)
 
+## 76. Horizon as now; night values wonky (verbatim)
+
+Asked which horizon band and whether he wants the darker ground:
+"I like as now. But I think the values of everything are a bit wonky in the night view especially. The glow behind the mountains is too bright, as are the clouds."
+
+(He keeps the band's present shape — not the thin ones, not the darker ground. But the light-and-dark values across the picture are off, most of all at night: the glow behind the mountains is too bright and so are the clouds.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
