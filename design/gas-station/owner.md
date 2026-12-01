@@ -584,6 +584,13 @@ Asked "Is this the building you picked, now that you can walk round it?":
 
 (The built building is approved. He likes the flat clouds as well as the piled ones; not yet clear whether he wants both in the sky, or one of them.)
 
+## 75. Clouds: flat only (verbatim)
+
+Asked whether he wants both kinds of cloud at once or one at random:
+"No I just want flat"
+
+(The flat clouds are the station's clouds. The piled ones go.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

@@ -13,3 +13,5 @@ Each cloud is now a pile of uneven domes on a flat base, after the clouds on the
 These are on the station now. The flat ones are still there: use the "clouds" buttons at the bottom of the station page.
 
 Do the clouds have enough dimension now?
+
+**Decided:** you chose the flat clouds ("No I just want flat"). They are the station's clouds; the piled ones are off.
