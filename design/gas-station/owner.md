@@ -598,6 +598,13 @@ Asked which horizon band and whether he wants the darker ground:
 
 (He keeps the band's present shape — not the thin ones, not the darker ground. But the light-and-dark values across the picture are off, most of all at night: the glow behind the mountains is too bright and so are the clouds.)
 
+## 77. Values better; grain subtler; tower further back and right (verbatim)
+
+After the night values pass:
+"Much better value wise I think the grain could be subtler generally. Also I want the tower to be a but further back from the station and over to the right a bit"
+
+(The night values are much better. The grain could be subtler everywhere. The radio tower should stand a bit further back from the station and a bit to the right.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
