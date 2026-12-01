@@ -1,5 +1,13 @@
 # Notes — product designer (visual)
 
+## Subtler grain, a row on the bar (after owner.md 77: "I think the grain could be subtler generally")
+
+- **State:** new row `grain: as now · finer · softer` (words '', `finegrain`, `softgrain`; both together work in the address only) in `index.html` `#opts` and `core/routes.js`. "As now" is the default and pixel-identical (5 stands checked). Code: `core/look.js` (`GFINE GSOFT`, dials `gfk` .72, `gsa` .55), `core/printer.js` (`printN`, `size()`). Nothing committed by me. Page for him: `concepts/grain/options.md`; measures and sources: `research.md`.
+- **Found:** loud = full-contrast specks (94 % of pixels pure ink or paper; DKNG on his phone has a tenth of our contrast) and clumps at 8–16 px (as much as white noise, ~1.7x an ideal blue noise; the octave blend in `sgZ`). Not speck size; a softer threshold edge (`gsoft`) barely helps.
+- **Finer:** speck 1.25 → .9 px, clumps -10 to -35 %, contrast unchanged, moves 15–30 % more (fizz risk). **Softer:** speck at 55 % contrast, the rest smooth: contrast -45 %, clumps -25 to -45 %, moves half as much; mid-tones go light grey and the tone's own blotches show more. Ink per plane within 0.6 points for both.
+- **My pick:** softer. **Next:** his answer (softer alone, or with finer); then make it the default and remove the row.
+- Stills were made from a copy of the tree with `elements/radio-tower.js` as committed (another designer mid-edit).
+
 ## The tower moved further back and a little right (after owner.md 77: "I want the tower to be a but further back from the station and over to the right a bit")
 
 - **State:** on the default station at x 3.5, n 48 (was x 2, n 36): 1.5 m right, 12 m back, 24 m behind the back wall. `oldtower` puts it back, for before/after stills only (no button). Only `elements/radio-tower.js` changed in code (`OLDT`, `TX`, `TN`); everything that is the tower's was already placed from TX, TN (feet, lattice, hut, feed, hoops, starburst, lamp, glows, rings, sparks, solid, viewer orbit). Two fixes so nothing else moved by accident: the spot light still aims at x 1, n 10 (the roof and back lot) and the power wire leaves the back wall at x 4.6 at most, clear of the corner the angled roof comes down to. With `oldtower` both are exactly as before. Nothing committed.
