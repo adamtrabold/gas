@@ -320,3 +320,10 @@ Read these before judging anything.
 
 - **Verdict: pass with fixes; quick look at softer.** Finer is honest but small. Softer at 55 % contrast is plainly subtler but grey, against his "two values… a black and white painting" (§10). Rework softer to about 80 % contrast, no pick until then, page under 300 words, question allows finer and softer together.
 - **Calibration:** "subtler" must not cost the two-value hand. Check every grain option against §10 first.
+
+## Dials on the station (§78–81), 2026-12-02 (`concepts/controls/judge.md`)
+
+- **Verdict: FIX, 8.** The base is right: the bar's own dark ground and Courier, quiet, plain words, no "sheet". Grain goes by distance with ink held fixed. The tool is modular, with dials declared by elements. Gestures are separated (checked by CDP touch). Untouched it is pixel-identical to 551afc9 day and night (checked myself with `?still&cseed=45000`).
+- **Fixes, in order:** (1) the names past "tower firing" are off-screen with no hint, so wrap them to two lines; (2) near grain is under the strip from arrival (2.4 % change above against 17.6 % below), so put far first and add a note on where near is; (3) cloud dial pairs swap day and night (night sky paler than land, day sky near black), so narrow the ranges by checking the worst corners; (4) the tower plan's label collides, the plan is near empty and the nudges are below the fold; (5) six labels still in our words; (6) options.md: "paler air far off", the not-yet-dials line, and a grain picture that shows far.
+- Then one brief look at four stills.
+- **Calibration:** with a panel over the bottom third, ask what is under it from his arrival frame. A dial whose effect lands under its own panel fails "against the ui". Test dial pairs at their corners, not one dial at a time.
