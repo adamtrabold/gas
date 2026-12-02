@@ -34,7 +34,7 @@ export function startTuning() {
         case 'toggle': G.toggle(d.id, o); break;
         case 'choice': G.choice(d.id, o); break;
         case 'counter': G.counter(d.id, o); break;
-        case 'text': if (typeof d.text === 'function') { const t = G.text(d.id, { text: d.text() }); panel.on('open', () => t.text(d.text())); } else G.text(d.id, { text: d.text }); break;   // a function: worked out again each time the panel opens
+        case 'text': if (typeof d.text === 'function') { const t = G.text(d.id, { text: d.text() }), re = () => t.text(d.text()); panel.on('open', re); addEventListener('drawdensity', re); } else G.text(d.id, { text: d.text }); break;   // a function: worked out again each time the panel opens and whenever the drawing's density changes (core/printer.js size())
         case 'buttons': G.buttons(d.id, { label: d.label, buttons: d.buttons.map(b => ({ label: b.label, onClick: () => b.run(api) })) }); break;
         default: G.slider(d.id, o); } } }
   panel.on('open', () => { document.body.classList.add('dials-open'); trigger?.setAttribute('aria-expanded', 'true'); });

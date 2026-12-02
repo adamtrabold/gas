@@ -137,3 +137,24 @@ Stills on the page now: `grain-<now|finer|softer|both>-arrival-<day|night>.png`,
 ## Files
 
 Stills `grain-<now|finer|softer>-<arrival-day|arrival-night|wall-day|feet-day|canopy-night>.png` (`grain-shots.js`, ?still, ?cseed=3, iPhone 14; the script names them by route word, `grain-finegrain-…`, and they were renamed to the button names). True-size strip `grain-true-size-wall-day.png`: 1170 px wide, so on his phone at full width it shows at its own pixels; three bands from the same place (as now, finer, softer). Measures: `grain-measure.py`, `grain-bands.py`, `grain-ink.py` (`python3 -I grain-ink.py . now,finer,softer`), `grain-move.js`. The stills were made from a copy of the tree with `elements/radio-tower.js` as committed, because another designer was mid-edit on it.
+
+## Why "even super fine looks big" on his phone (owner.md 83, 2026-12-02)
+
+**Mainly because his phone is drawing at 2 dots a point, not 3.** `core/main.js` steps the drawing down from 3x to 2x when frames run over 36 ms twice. The canvas is then stretched by 1.5 onto his screen. Every speck and clump is half again as big and smeared across pixels, and the speck-size floor rises from 72 % to 82 %. That is why "85 %" did nothing he could see.
+
+**How sure: very.** His screenshot (`concepts/controls/owner-phone-1.png`, real Safari, 1320 px) was set against his view drawn here at a 440 x 956 viewport, at 3x and at a forced 2x (`stepDown()`), with his settings. The crop is the ground below the tufts, 600 x 300 px, and both statistics are shape statistics. Share of mid-grey pixels: a crisp grain has almost none; a stretched one has many. Autocorrelation is how alike a pixel is to its neighbour 1, 2… px away.
+
+| | mid-grey | alike at 1 / 2 px across | alike at 1 px down | 8–16 px band |
+|---|---|---|---|---|
+| his phone | .63 | .68 / .21 | .52 | .047 |
+| here, 2x | .56 | .67 / .20 | .49 | .046 |
+| here, 3x | .06 | .29 / −.01 | −.06 | .036 |
+
+2x matches on every column; 3x matches on none.
+
+**What else makes clumps, with no dial before today:**
+1. **The three-size blend.** A speck's coarser neighbour size runs specks together into horizontal worms on the ground. Turning it to none takes "alike at 1 px across" from .29 to .07 at 3x. New dial: **specks running together**, as now to none.
+2. **The materials' mottle** (`mo` in `core/look.js`). Blotches under the grain, a small part of the effect on this ground. New dial: **blotches in the ground and walls**, as now to none.
+3. **The speck-size floor** of 0.9 device px. A finer speck than that aliases, so it isn't a dial. It is reached only by drawing sharper. New choice: **sharpness**, automatic (as now) or always sharp. A live line in the grain group says which density it is drawing at, and the floor that goes with it.
+
+**What holding 3x costs:** 2.25 times the pixels of 2x in the scene pass and in the grain pass, which are the costly ones. His phone fell to 2x because 3x ran over 36 ms a frame. Held at 3x, nights will probably run at 20–28 frames a second instead of a steady 30 or more; this was not measured on his phone. The cheaper alternative is to make a frame cheaper so 3x holds, for example by redrawing shadows less often or cutting the grain pass's noise reads. That is frame-rate work, not a dial.

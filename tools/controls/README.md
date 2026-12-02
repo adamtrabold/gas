@@ -52,6 +52,8 @@ Controls. Each takes an id and `{ label, value, onChange }`, plus:
 
 Every value has a key, `group.control` (for example `sun.size`).
 
+Any control also takes **`write(value) -> text`** and **`read(text) -> value`**: its own wording for the copied text, so a person reads it the way the panel shows it (`tower.at = 25 left, 25 back` rather than `-14, 73`). `read` turns that wording back into a value when it is pasted; return `undefined` if it can't. Plain numbers and lists are still read as before, so text copied before a control had a wording still loads. The link (`?tune=`) and the device's memory always keep plain numbers.
+
 | | |
 |---|---|
 | `panel.get()` | Every value, `{ key: value }`. |

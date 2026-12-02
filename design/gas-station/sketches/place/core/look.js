@@ -61,7 +61,7 @@ export const NV = !(HASH.includes('oldnight') || Q.has('oldnight'));
 // and where far begins. Uniforms only, so dragging never rebuilds a shader. At the defaults (size 1, softness 0) every pixel is as it was (the old "finer" is size .72, "softer" softness .2).
 // gT: x near size, y far size (x the speck size, never under .9 px), z near softness, w far softness (0 as now: pure two values; .2: the speck at 80 % of its contrast). gD: where far begins, metres (near
 // is under half of it, far over twice it, eased between). The sky and the land past the ground count as far.
-export const GT = { gT: { value: new T.Vector4(1, 1, 0, 0) }, gD: { value: 25 } };
+export const GT = { gT: { value: new T.Vector4(1, 1, 0, 0) }, gD: { value: 25 }, gK: { value: new T.Vector2(1, 1) } };   // gK (owner.md 83): x how much of the next coarser size goes into the grain (the clumps), y how strong the materials' mottle is; 1, 1 as built
 // the grain's dials, for the panel (core/tuning.js). Two properties are worth a dial, size and softness, at two distances, plus where far begins: five in all. The tone (how much ink) is not a dial:
 // it is what keeps the approved lights and darks in their order, so every dial here keeps each tone's share of ink (concepts/controls/research.md)
 export const controls = () => { const u = GT.gT.value, sz = v => v === 1 ? 'as now' : Math.round(v * 100) + ' %', so = v => v === 0 ? 'as now (crisp)' : Math.round(v * 100) + (v > .3 ? ' %, grey' : ' %');
@@ -75,10 +75,13 @@ export const controls = () => { const u = GT.gT.value, sz = v => v === 1 ? 'as n
     { id: 'near-soft', label: 'near: softness', min: 0, max: .4, step: .01, value: 0, format: so, set: v => { u.z = v; } },
     // SUBTLER STILL (owner.md 82: "I wish the grain got even subtler... finer and fade options? Or reverse?"). Finer is already at its end: under 72 % a speck would be smaller than one of his
     // phone's pixels (the .9 px floor in sgU's callers), so nothing changes past it. Fade is softness, open to 40 % (judge.md second look: past that it is a grey render, not a painting); past
-    // about 30 % the specks start to fade toward grey, and the line says so. The "finer than one pixel" line shows only while it draws at 3x (core/main.js may drop to 2x, where finer is real). Reverse is the swap: near takes far's grain and far takes near's. Existing values keep their meaning; only the ends moved
-    { id: 'finest', kind: 'text', text: () => Math.abs((globalThis.stat?.().drawnAt ?? 0) - 3) < .01 ? 'Speck size stops at 72 %: finer would be smaller than one pixel of your phone.' : '' },
-    { id: 'limits', kind: 'text', text: 'Softness stops at 40 %. Past about 30 % the specks start to fade toward grey.' },
-    { id: 'swap', kind: 'buttons', label: 'near and far', buttons: [{ label: 'swap them', run: api => { const g = k => api.get('grain.' + k), a = [g('near-size'), g('near-soft'), g('far-size'), g('far-soft')]; api.set('grain.near-size', a[2]); api.set('grain.near-soft', a[3]); api.set('grain.far-size', a[0]); api.set('grain.far-soft', a[1]); } }] } ] }]; };
+    // about 30 % the specks start to fade toward grey, and the line says so. How sharply it is drawing, and the floor that goes with it, is the line under these, from core/printer.js. ("Reverse", a swap of near and far, was withdrawn: owner.md 83.) Existing values keep their meaning; only the ends moved
+    // OWNER.MD 83 ("is there some grain I can't edit? Because even super fine looks big"): two things in the grain that had no dial. The clumps: each speck is a blend of three sizes, and
+    // the coarser one is what runs specks together into worms (concepts/grain/research.md); this turns that size down, to none. The mottle: a material's own coarser blotches under the grain.
+    // Both 1 as built. With less of the coarser size the speck can step in size as you walk (the blend is what hid it): that is the cost, not yet seen on his phone
+    { id: 'clumps', label: 'specks running together', min: 0, max: 1, step: .01, value: 1, format: v => v === 1 ? 'as now' : v === 0 ? 'none' : Math.round(v * 100) + ' %', set: v => { GT.gK.value.x = v; } },
+    { id: 'mottle', label: 'blotches in the ground and walls', min: 0, max: 1, step: .01, value: 1, format: v => v === 1 ? 'as now' : v === 0 ? 'none' : Math.round(v * 100) + ' %', set: v => { GT.gK.value.y = v; } },
+    { id: 'limits', kind: 'text', text: 'Softness stops at 40 %. Past about 30 % the specks start to fade toward grey.' } ] }]; };
 const MS = [num('mk0', .10), num('mkc', .07)].map(x => x.toFixed(4));   // the moon's shoulder: light (as three sums it) under mk0 is left alone; above, it bends over toward mk0 + mkc
 const MOONF = NV ? `float moonF(float e){return e<${MS[0]}?e:${MS[0]}+${MS[1]}*(1.-exp(-(e-${MS[0]})/${MS[1]}));}` : 'float moonF(float e){return e;}';
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
@@ -103,11 +106,11 @@ Object.assign(SU, GT, { bnT: { value: BNZ.tex }, bnZt: { value: BNZ.lut }, ect: 
   sgQ: { value: new T.Vector4(num('gd0', 45), num('gd1', 75), num('dgam', 2.6), BNZ.sig) } });   // z: the day's curve (look-judge-4: a steep curve, so lit faces go light and sparse and shade stays deep, instead of one mid-grey)   // x, y: metres from you over which the grain goes over to the directions' grain (all of it by 75 m, before the printer's own far blend at 80 m); w: the spread of the noise read between its points
 // the GLSL of the surface grain, shared by the material (here) and the printer (core/printer.js)
 export const SGL = `
-  uniform vec4 gT;uniform float gD;
+  uniform vec4 gT;uniform float gD;uniform vec2 gK;
   float gzF(float ds){return gT.x+(gT.y-gT.x)*smoothstep(gD*.5,gD*2.,ds);}   // the speck size at this distance, as a share of the size it was (core/tuning.js: grain)
   float bnZ1(vec2 q,float j,float B){float S=B*exp2(j),a=j*2.3999632;vec2 u=q/(S*128.);return texture2D(bnT,fract(vec2(u.x*cos(a)-u.y*sin(a),u.x*sin(a)+u.y*cos(a))+vec2(.618034,.381966)*j)).r-.5;}   // each octave turned by the golden angle from the last, so the noise's own grid never lines up from one octave to the next (lined up, it made a lattice)
   // the grain's value at q, as a number spread round 0. q: a place in some map, F: how big a speck should be there, in the map's units; B: the map's base step (octaves are B times a power of 2)
-  float sgZ(vec2 q,float F,float B){float u=log2(F/B),o=floor(u-.5),z=0.,ww=0.;for(int i=0;i<3;i++){float j=o+float(i),x=j-u,w=abs(x)<1.5?cos(1.0471976*x):0.;w*=w;z+=w*bnZ1(q,j,B);ww+=w*w;}return z/(sgQ.w*sqrt(max(ww,1e-6)));}
+  float sgZ(vec2 q,float F,float B){float u=log2(F/B),o=floor(u-.5),z=0.,ww=0.;for(int i=0;i<3;i++){float j=o+float(i),x=j-u,w=abs(x)<1.5?cos(1.0471976*x):0.;w*=w*(x>0.?gK.x:1.);z+=w*bnZ1(q,j,B);ww+=w*w;}return z/(sgQ.w*sqrt(max(ww,1e-6)));}
   float sgN(float z){return texture2D(bnZt,vec2(clamp(z*.125+.5,0.,1.)*.998047+.000977,.5)).r;}         // back to an even spread, 0 to 1: the threshold a tone is printed against
   float sgU(vec2 q,float F,float B){return sgN(sgZ(q,F,B));}
   // two grains joined where one map hands over to another: each is an even 0-1 spread; their weighted sum is put back to an even spread exactly (the sum of two even spreads
@@ -270,7 +273,7 @@ export function inkMat(kind, { amb = 1, tone = 1, along = null, drift = false, v
           if(nightU>.5){float m3=${NV ? 'moonF(moonK*mt*clamp(dot(nW,sunD),0.,1.))*dK' : 'moonK*mt*dK*clamp(dot(nW,sunD),0.,1.)'};L=max(L-m3*(1.-ys),0.);if(nl>0&&youD(vWp,normalize(lampP[0].xyz-vWp))<0.)L=min(L,m3*ys);t=mix(nightB.x,nightT.x,nDark(L));}
           else{L=mix(min(L,.17*mt),L,ys);t=pow(1.-clamp((L-.012)/grT.x,0.,1.),grT.y);
             if(sgOn>.5)t=mix(sgD.x,1.,pow(1.-clamp((L-.012)/sgD.y,0.,1.),sgQ.z))*(1.-smoothstep(sgD.z,sgD.w,L));}   // the day, after owner.md 49 ("too much blinding highlights"): sunlit stuff keeps a floor of tone (sgD.x) and the light is spread over a longer reach (sgD.y), so only light past sgD.z to sgD.w, the few brightest faces, is bare paper
-          float tm=0.,ln=0.,lt=0.,f31=clamp(.5/(31.*fwm)-1.,0.,1.),f9=clamp(.5/(9.*fwm)-1.,0.,1.),mo=(dn2(gM*31.)-.5)*f31*.6+(dn2(gM*9.)-.5)*f9*.4,lotF=1.-smoothstep(85.,105.,max(abs(vWp.x),abs(vWp.z)));vec2 w=vWp.xz;   // mottle: a material's own coarser grain, let go before it is finer than the screen can hold (so it never sparkles)
+          float tm=0.,ln=0.,lt=0.,f31=clamp(.5/(31.*fwm)-1.,0.,1.),f9=clamp(.5/(9.*fwm)-1.,0.,1.),mo=((dn2(gM*31.)-.5)*f31*.6+(dn2(gM*9.)-.5)*f9*.4)*gK.y,lotF=1.-smoothstep(85.,105.,max(abs(vWp.x),abs(vWp.z)));vec2 w=vWp.xz;   // mottle: a material's own coarser grain, let go before it is finer than the screen can hold (so it never sparkles)
           if(bareK<.5){
           ${GRAIN}
           if(stainK>.5){float sp=dn2(gM*.55+3.)*.65+dn2(gM*2.4)*.35;tm+=smoothstep(.5,.72,sp)*.22;}

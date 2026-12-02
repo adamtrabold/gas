@@ -119,9 +119,10 @@ export default {
       const [, ry] = P(0, RN); g.beginPath(); g.moveTo(0, ry); g.lineTo(w, ry); g.stroke(); g.globalAlpha = .35; g.fillRect(0, ry, w, h - ry); g.globalAlpha = 1;
       g.font = '10px "Courier New", monospace'; g.textBaseline = 'middle'; g.textAlign = 'right'; const [sx, sy] = P(BX0 - 1, (FN + BN) / 2); g.fillText('station', sx, sy);
       g.textAlign = 'left'; g.textBaseline = 'bottom'; const [rx] = P(-19.5, 0); g.fillText('road this way', rx, ry - 2); };
+    const rel = ([x, n]) => (x === TX && n === TN ? 'as now' : `${+Math.abs(x - TX).toFixed(1)} ${x >= TX ? 'right' : 'left'}, ${+Math.abs(n - TN).toFixed(1)} ${n >= TN ? 'back' : 'nearer'}`);
     return [
       { group: 'tower', label: 'tower', order: 1, dials: [
-        { id: 'at', kind: 'pad', label: 'drag the dot to move it', x: [-20, 40], y: [-6, 85], step: .5, value: [TX, TN], height: 90, draw: plan, format: ([x, n]) => (x === TX && n === TN ? 'as now' : `${+Math.abs(x - TX).toFixed(1)} ${x >= TX ? 'right' : 'left'}, ${+Math.abs(n - TN).toFixed(1)} ${n >= TN ? 'back' : 'nearer'}`), set: ([x, n]) => st.moveTo(x, n) },
+        { id: 'at', kind: 'pad', label: 'drag the dot to move it', x: [-20, 40], y: [-6, 85], step: .5, value: [TX, TN], height: 90, draw: plan, format: rel, write: rel, read: t => { if (/as now/.test(t)) return [TX, TN]; const a = t.match(/([\d.]+)\s*(left|right)/), b = t.match(/([\d.]+)\s*(back|nearer)/); if (!a && !b) return undefined; return [TX + (a ? (a[2] === 'left' ? -1 : 1) * +a[1] : 0), TN + (b ? (b[2] === 'nearer' ? -1 : 1) * +b[1] : 0)]; }, set: ([x, n]) => st.moveTo(x, n) },   // copied as the panel says it, "25 left, 25 back" (owner.md 83); the old "-14, 73" still loads
         { id: 'nudge', kind: 'buttons', label: 'nudge half a metre', buttons: [['left', [-.5, 0]], ['right', [.5, 0]], ['back', [0, .5]], ['nearer', [0, -.5]]].map(([l, d]) => ({ label: l, run: api => { const v = api.get('tower.at'); api.set('tower.at', [v[0] + d[0], v[1] + d[1]]); } })) },
         { id: 'fire', kind: 'buttons', label: 'make it go now', buttons: [{ label: 'rings', run: () => go('waves') }, { label: 'a bolt', run: () => go('bolt') }] } ] },
       { group: 'tower-firing', label: 'tower firing', order: 10, note: NIGHT ? '' : 'The light and the glow only show at night.', dials: [

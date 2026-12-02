@@ -61,8 +61,8 @@ const same = (a, b) => Array.isArray(a) ? Array.isArray(b) && a.length === b.len
 const decimals = s => { const t = String(s); return t.includes('.') ? t.split('.')[1].length : 0; };
 const roundTo = (v, step, min = 0) => { if (!step) return v; const r = Math.round((v - min) / step) * step + min; return +r.toFixed(Math.min(6, decimals(step) + decimals(min))); };
 
-// ---- the settings as text: one line per value, `group.control = value`. Arrays are "a, b". Lines without "=" are ignored, so a heading or a link can sit in it.
-function writeLines(vals) { return Object.entries(vals).map(([k, v]) => `${k} = ${Array.isArray(v) ? v.join(', ') : v}`).join('\n'); }
+// ---- the settings as text: one line per value, `group.control = value`. Arrays are "a, b". A control may give its own wording (`write`) and read it back (`read`). Lines without "=" are ignored, so a heading or a link can sit in it.
+function writeLines(vals, words) { return Object.entries(vals).map(([k, v]) => `${k} = ${(words && words(k, v)) ?? (Array.isArray(v) ? v.join(', ') : v)}`).join('\n'); }   // words(key, value): a control's own wording, if it has one
 function parseValue(s) { s = s.trim(); if (s === 'true' || s === 'on') return true; if (s === 'false' || s === 'off') return false; if (/^-?[\d.]+(\s*,\s*-?[\d.]+)+$/.test(s)) return s.split(',').map(Number); if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return +s; return s; }
 export function parseText(text) {   // -> { id: value }. Reads the lines this panel writes, and also the compact form a link carries (`a.b:1;c.d:2,3`)
   const out = {}; if (!text) return out; let t = String(text);
@@ -113,11 +113,11 @@ export function createPanel(opt = {}) {
     const key = g.id + '.' + id; if (ctls.has(key)) throw new Error('two controls are called ' + key);
     const c = { key, id, kind, group: g, def: o.value, value: o.value, o, row: null };
     c.changed = () => !same(c.value, c.def);
-    c.set = (v, silent) => { v = norm(v); if (v === undefined || same(v, c.value)) return; c.value = v; if (isOpen && g === active) paint(c); markTabs(); if (!silent) { if (o.onChange) { try { o.onChange(v, c); } catch (e) { console.error(e); } } emit('change', key, v); saveSoon(); } };
+    c.set = (v, silent) => { if (typeof v === 'string' && o.read) { try { v = o.read(v); } catch (_) { v = undefined; } } v = norm(v); if (v === undefined || same(v, c.value)) return; c.value = v; if (isOpen && g === active) paint(c); markTabs(); if (!silent) { if (o.onChange) { try { o.onChange(v, c); } catch (e) { console.error(e); } } emit('change', key, v); saveSoon(); } };
     c.reset = () => c.set(c.def);
     c.paint = () => paint(c);
     c.row = draw(c); g.box.appendChild(c.row); g.controls.push(c); ctls.set(key, c);
-    if (key in start) { const v = norm(start[key]); if (v !== undefined && !same(v, c.def)) { c.value = v; if (o.onChange) { try { o.onChange(v, c); } catch (e) { console.error(e); } } } }   // a remembered or linked value: given to the page at once
+    if (key in start) { let v = start[key]; if (typeof v === 'string' && o.read) { try { v = o.read(v); } catch (_) { v = undefined; } } v = norm(v); if (v !== undefined && !same(v, c.def)) { c.value = v; if (o.onChange) { try { o.onChange(v, c); } catch (e) { console.error(e); } } } }   // a remembered or linked value: given to the page at once
     markTabs(); return c;
   }
   const head = (c, valueText) => { const h = el('div', 'ctl-head'), l = el('span', 'ctl-label', c.o.label || c.id), v = el('button', 'ctl-value'); v.type = 'button'; v.title = 'tap to put it back'; v.addEventListener('click', () => c.reset()); h.append(l, v); c.labelEl = l; c.valueEl = v; return h; };
@@ -208,7 +208,7 @@ export function createPanel(opt = {}) {
     // set({ id: value }): values for those ids (others are left alone). With reset: true, everything else goes back to its default first
     set(vals, { reset = false } = {}) { let n = 0; for (const [k, c] of ctls) { if (k in vals) { c.set(vals[k]); n++; } else if (reset) c.reset(); } return n; },
     reset() { for (const c of ctls.values()) c.reset(); say('back to the defaults'); },
-    toText() { const c = panel.changed(), lines = [opt.title || 'settings']; if (!Object.keys(c).length) lines.push('(nothing changed)'); else lines.push(writeLines(c)); const l = panel.link(); if (l && Object.keys(c).length) lines.push('', 'link: ' + l); const x = opt.extra ? opt.extra() : ''; if (x) lines.push('', x); return lines.join('\n'); },
+    toText() { const c = panel.changed(), lines = [opt.title || 'settings']; if (!Object.keys(c).length) lines.push('(nothing changed)'); else lines.push(writeLines(c, (k, v) => { const x = ctls.get(k); return x && x.o.write ? x.o.write(v) : undefined; })); const l = panel.link(); if (l && Object.keys(c).length) lines.push('', 'link: ' + l); const x = opt.extra ? opt.extra() : ''; if (x) lines.push('', x); return lines.join('\n'); },
     fromText(text) { const vals = parseText(text), known = Object.keys(vals).filter(k => ctls.has(k)); if (!known.length) return 0; panel.set(vals, { reset: true }); return known.length; },
     link() { if (!opt.urlParam || typeof location === 'undefined') return ''; const u = new URL(location.href), c = panel.changed(); if (Object.keys(c).length) u.searchParams.set(opt.urlParam, writeCompact(c)); else u.searchParams.delete(opt.urlParam); return u.href; },
     async copy() { const t = panel.toText(); let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (_) { }
