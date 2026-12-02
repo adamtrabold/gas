@@ -651,6 +651,10 @@ Settings: `concepts/controls/owner-settings-2.txt`. Screenshot: `concepts/contro
 
 Asked what he expected the pale dials to do: "It looks like things are disappearing . They become translucent. Also I want 60fps so let's make that top priority after we make these tweaks and hand off"
 
+## 86. The working assumption on frame rate (verbatim)
+
+"Let's assume it is possible and that the implementation is what's causing it to be low"
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

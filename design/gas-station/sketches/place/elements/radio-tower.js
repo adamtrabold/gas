@@ -112,7 +112,7 @@ export default {
   // Not here: height and turning. Height would mean rebuilding the lattice (a stretched tower stretches its hut and footings too), and it is approved as it stands; it is square, so turning it shows almost nothing.
   controls(k) {
     const st = this.st; if (!st || !st.moveTo) return [];
-    const { BX0, BX1, FN, BN, NIGHT } = k, now = () => performance.now() / 1000, go = kind => { if (!st.kind && !st.hold && !st.STILL) this.fire(st, kind, now()); };
+    const { BX0, BX1, FN, BN, NIGHT } = k, now = () => performance.now() / 1000, go = kind => { if (NIGHT && !st.kind && !st.hold && !st.STILL) this.fire(st, kind, now()); };
     // the plan under the dot: the building, the canopy (dashed) and the road's near edge, so he can place the tower against things. Squashed north to south to stay short (judge.md, fix 4)
     const RN = -3.4, plan = (g, w, h, P) => { const r = (x0, x1, n0, n1) => { const [a, b] = P(x0, n1), [c, d] = P(x1, n0); g.strokeRect(a, b, c - a, d - b); };
       r(BX0, BX1, FN, BN); g.setLineDash([2, 2]); r(-2, 7.15, 9, 15.85); g.setLineDash([]);
@@ -124,12 +124,14 @@ export default {
       { group: 'tower', label: 'tower', order: 1, dials: [
         { id: 'at', kind: 'pad', label: 'drag the dot to move it', x: [-20, 40], y: [-6, 85], step: .5, value: [TX, TN], height: 90, draw: plan, format: rel, write: rel, read: t => { if (/as now/.test(t)) return [TX, TN]; const a = t.match(/([\d.]+)\s*(left|right)/), b = t.match(/([\d.]+)\s*(back|nearer)/); if (!a && !b) return undefined; return [TX + (a ? (a[2] === 'left' ? -1 : 1) * +a[1] : 0), TN + (b ? (b[2] === 'nearer' ? -1 : 1) * +b[1] : 0)]; }, set: ([x, n]) => st.moveTo(x, n) },   // copied as the panel says it, "25 left, 25 back" (owner.md 83); the old "-14, 73" still loads
         { id: 'nudge', kind: 'buttons', label: 'nudge half a metre', buttons: [['left', [-.5, 0]], ['right', [.5, 0]], ['back', [0, .5]], ['nearer', [0, -.5]]].map(([l, d]) => ({ label: l, run: api => { const v = api.get('tower.at'); api.set('tower.at', [v[0] + d[0], v[1] + d[1]]); } })) },
-        { id: 'fire', kind: 'buttons', label: 'make it go now', buttons: [{ label: 'rings', run: () => go('waves') }, { label: 'a bolt', run: () => go('bolt') }] } ] },
-      { group: 'tower-firing', label: 'tower firing', order: 10, note: NIGHT ? '' : 'The light and the glow only show at night.', dials: [
+        ...(NIGHT ? [] : [{ id: 'day-line', kind: 'text', text: 'It only fires at night.' }]),
+        ...(!NIGHT ? [] : [{ id: 'fire', kind: 'buttons', label: 'make it go now', buttons: [{ label: 'rings', run: () => go('waves') }, { label: 'a bolt', run: () => go('bolt') }] }]) ] },
+      // by day the firing group is left out: nothing fires in daylight (owner.md 84), so its dials would change nothing
+      ...(!NIGHT ? [] : [{ group: 'tower-firing', label: 'tower firing', order: 10, note: '', dials: [
         { id: 'every', label: 'how often, on average', min: 20, max: 300, step: 5, value: st.every, format: v => 'every ' + v + ' s', set: v => { st.every = v; if (!st.kind) st.at = Math.min(st.at, now() + st.gap()); } },
         { id: 'rings', label: 'how wide the rings spread', min: 4, max: 30, step: .5, value: st.ring, format: v => v + ' m', set: v => { st.ring = v; } },
         { id: 'ringtone', label: 'how pale the rings are', min: 0, max: 1, step: .01, value: +st.waveM.emissive.r.toFixed(2), format: v => Math.round(v * 100) + ' %', set: v => st.waveM.emissive.setScalar(v) },
-        ...(st.L ? [{ id: 'boltlight', label: 'how much a bolt lights', min: 0, max: 5000, step: 50, value: st.PEAK, format: v => v === 0 ? 'none' : String(v), set: v => { st.PEAK = v; } }] : []) ] } ];
+        ...(st.L ? [{ id: 'boltlight', label: 'how much a bolt lights', min: 0, max: 5000, step: 50, value: st.PEAK, format: v => v === 0 ? 'none' : String(v), set: v => { st.PEAK = v; } }] : []) ] }]) ];
   },
   fire(st, kind, now) { st.kind = kind; st.start = now; st.seed = 1 + Math.floor(st.r() * 1e6); if (st.L) st.L.shadow.needsUpdate = true; },
   frame(k, you) {
@@ -137,6 +139,7 @@ export default {
     if (st.NIGHT) { const b = st.hold || st.STILL || st.VIEWER ? true : (now % 3) < .9; st.globe.material = b ? st.LIT : st.globeOff; st.gLamp.set(b ? .8 : 0); }
     if (st.hold) { this.show(st, st.tt, you.eye); return; }
     if (st.STILL || st.VIEWER) return;
+    if (!st.NIGHT) return;   // owner.md 84: "I also don't want the tower bolts and stuff to fire during the day": by day nothing fires, on its own or from the panel
     if (!st.kind && now >= st.at) this.fire(st, st.r() < .25 ? 'bolt' : 'waves', now);
     if (st.kind) { const t = now - st.start; if (t > 3.6) { st.kind = null; st.rip.visible = st.spark.visible = false; st.rods.material = st.Wst; st.gSpark.set(0); st.gBolt.set(0); if (st.L) st.L.intensity = 0; st.at = now + st.gap(); return; } this.show(st, t, you.eye); }
   },
