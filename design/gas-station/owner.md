@@ -627,6 +627,12 @@ After the night values pass:
 
 (Every adjustable thing on the station gets a control in the panel, not only the tower, grain, glow and clouds.)
 
+## 82. First settings from the controls; grain subtler still (verbatim)
+
+"Been messing with the settings and here's where I am. I wish the grain got even subtler... finer and fade options? Or reverse?"
+
+His settings, seen at night from the lot, are kept in `concepts/controls/owner-settings-1.txt`. Not final: "here's where I am".
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

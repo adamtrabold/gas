@@ -1,0 +1,24 @@
+gas station settings
+tower.at = -14, 73
+grain.near-size = 0.86
+grain.near-soft = 0.04
+grain.far-size = 0.7
+grain.far-soft = 0.37
+grain.far-from = 29
+horizon.height = 0.22
+clouds.night = -0.07
+lamps.canopy-strength = 0.25
+lamps.canopy-reach = 6.5
+building.blade = 0.33
+building.cap = 0.8
+mountains.far = 1
+mountains.middle = 0.935
+mountains.near = 0.89
+air.from = 24
+air.full = 166
+air.how = 0.73
+air.tone = 0.79
+moon.height = 36.5
+moon.size = 7.5
+
+seen: night, standing at x 5.94, n 6.34, facing -238.3, looking -21, clouds 82170
