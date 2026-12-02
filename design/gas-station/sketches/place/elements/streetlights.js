@@ -73,11 +73,23 @@ export default {
       if (d.shadow) { L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = .3; L.shadow.camera.far = d.reach + 4; L.shadow.bias = -.0015; L.shadow.normalBias = .03; L.shadow.radius = 3; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; }
       lamp(L, d.reach * .5);
       const P = parts[id]; P.inner.emissive.setScalar(.55); P.bulb.material = LIT;
-      st.L[id] = { L, cd, P, g: glow(d.bulb, d.glow[0], d.glow[1]), gs: d.glow[1], dim: id === 'c' ? MAT.bulbC : null };
+      st.L[id] = { L, cd, cd0: cd, P, g: glow(d.bulb, d.glow[0], d.glow[1]), gs: d.glow[1], gs0: d.glow[1], dim: id === 'c' ? MAT.bulbC : null, name: d.name };
     }
     // the failing mercury lamp (C): a random life per visit (the visit's own seed, so a still repeats)
     if (st.L.c) { const W = globalThis.GAS_WIND || { seed: 1 }; st.r = rng(7100 + (W.seed % 1000)); st.hold = Q.has('yard') ? Math.max(0, Math.min(1, num('yard', 1))) : (STILL || VIEWER ? 1 : null);
-      st.c = { phase: 'on', until: st.t0 + 25 + 60 * st.r() }; st.L.c.dim.emissive.setScalar(0); }
+      st.on = 1; st.dark = 1; st.c = { phase: 'on', until: st.t0 + 25 + 60 * st.r() }; st.L.c.dim.emissive.setScalar(0); }
+  },
+  // THE DIALS (README.md, "Controls"): each lamp's strength, reach and glow; the failing yard light's timing. Night only (by day there is no light in the scene)
+  controls(k) {
+    const st = this.st; if (!st) return []; const dials = [], x = v => v === 1 ? 'as now' : 'x' + v.toFixed(2);
+    for (const [id, c] of Object.entries(st.L)) { const R0 = c.L.distance, live = id === 'c';
+      dials.push({ id: id + '-strength', label: c.name + ': strength', min: 0, max: 4, step: .05, value: 1, format: x, set: v => { c.cd = c.cd0 * v; if (!live) c.L.intensity = c.cd; } },
+        { id: id + '-reach', label: c.name + ': how far it reaches', min: 2, max: 60, step: .5, value: R0, format: v => v + ' m', set: v => { c.L.distance = v; if (c.L.shadow && c.L.castShadow) c.L.shadow.needsUpdate = true; } },
+        { id: id + '-glow', label: c.name + ': glow', min: 0, max: 1, step: .01, value: c.gs0, format: v => Math.round(v * 100) + ' %', set: v => { c.gs = v; if (!live) c.g.set(v); } }); }
+    if (st.L.c) dials.push({ id: 'c-on', label: 'yard light: how long it stays on', min: .1, max: 4, step: .05, value: 1, format: x, set: v => { st.on = v; } },
+      { id: 'c-dark', label: 'yard light: how long it stays dark', min: .1, max: 4, step: .05, value: 1, format: x, set: v => { st.dark = v; } },
+      { id: 'c-fail', kind: 'buttons', label: 'yard light', buttons: [{ label: 'make it fail now', run: () => { if (st.hold == null && st.c.phase === 'on') st.c.until = performance.now() / 1000; } }] });
+    return [{ group: 'lamps', label: 'lamps', order: 11, dials }];
   },
   frame(k) {
     const st = this.st; if (!st) return;
@@ -86,7 +98,7 @@ export default {
     let lv = 1;
     if (st.hold != null) lv = st.hold;
     else { const now = performance.now() / 1000, s = st.c, r = st.r;
-      if (now > s.until) { s.from = s.until; if (s.phase === 'on') { s.phase = 'drop'; s.until = s.from + .7 + .5 * r(); } else if (s.phase === 'drop') { s.phase = 'cool'; s.until = s.from + 18 + 16 * r(); } else if (s.phase === 'cool') { s.phase = 'warm'; s.until = s.from + 40 + 20 * r(); } else { s.phase = 'on'; s.until = s.from + 70 + 110 * r(); } }
+      if (now > s.until) { s.from = s.until; if (s.phase === 'on') { s.phase = 'drop'; s.until = s.from + .7 + .5 * r(); } else if (s.phase === 'drop') { s.phase = 'cool'; s.until = s.from + (18 + 16 * r()) * st.dark; } else if (s.phase === 'cool') { s.phase = 'warm'; s.until = s.from + 40 + 20 * r(); } else { s.phase = 'on'; s.until = s.from + (70 + 110 * r()) * st.on; } }
       const f = Math.min(1, (now - s.from) / (s.until - s.from));
       lv = s.phase === 'on' ? 1 : s.phase === 'drop' ? ((now * 23) % 1 < .45 ? .9 * (1 - f) : .1) : s.phase === 'cool' ? 0 : .04 + .96 * f * f * (3 - 2 * f); }   // warm: a dim glow first, then up
     c.L.intensity = c.cd * lv; c.g.set(c.gs * lv); c.P.inner.emissive.setScalar(.55 * lv);

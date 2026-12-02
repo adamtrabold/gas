@@ -19,6 +19,8 @@ export default {
   name: 'scrub',
   layer: 'env',                          // (the tufts in the slab's joints are tagged 'slab' below, so they come and go with the slab)
   shownIn: ['place'],
+  // THE DIALS (README.md, "Controls"): how hard the wind blows the brush (it is one number in the vertex stage)
+  controls(k) { if (!k.PLACE) return []; return [{ group: 'wind', label: 'wind', order: 13, dials: [{ id: 'brush', label: 'how hard it moves the brush', min: 0, max: 4, step: .05, value: WA.value, format: v => v === 0 ? 'still' : 'x' + v.toFixed(2), set: v => { WA.value = v; } }] }]; },
   build(k) {
     const { T, GR, scene, v, paintTex, dr, NIGHT, num } = k; if (NIGHT) for (let i = 0; i < 60; i++) dr();   // the mesas' draws by day (sky.js), so the scrub stands in the same places day and night
     const W = globalThis.GAS_WIND; if (W) WD.value = [W.x, W.z]; WA.value = num('wind', 1);

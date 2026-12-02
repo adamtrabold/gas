@@ -2,6 +2,13 @@
 
 Handover. Rewritten 2026-11-29 by the third systems designer (the second retired at heavy context after controls, lights, the sign and the squatter proposal; the first after the concept). Read `owner.md` first, all of it; his words win. He wants **one question per message**, short, plain. Never say "sheet" to him (37): it was our export format, not a thing he thinks in.
 
+## Dials on the station, 2026-12-02 (owner.md 78–81)
+
+- **Built:** a reusable panel tool at `tools/controls/` (repo root; no imports from the station; README, `example.html`). The station's side is `sketches/place/core/tuning.js`, which gathers every part's `controls(k)` (new, optional, in the element contract) into groups. 12 groups at night, 10 by day. Settings are kept on the phone (`gas-station-dials`), and **copy** gives changed values plus a `?tune=` link and a "seen from" link. **paste**, **reset all** and **reset this** work. Default and reset are pixel-identical (`?still`, day and night).
+- **Decisions:** grain by distance, not object (`concepts/controls/research.md`). The tower is placed on a plan with half-metre nudges, plus "make it go". No height or turning. Nothing may rebuild a shader: lights that start off stay off, and there is no continuous hour.
+- **Gestures:** `core/controls.js` ignores touches and Safari pinches that start on the panel (`inPanel`), and lets the panel's list scroll. Walking is unchanged with the panel closed or open (CDP touch, emulated iPhone 14).
+- **Open:** real-phone check (Safari pointer capture, clipboard prompt, list scroll); `site/build.py` must copy `tools/controls/controls.js` and rewrite the import in `core/tuning.js`; boulder and brush density needs shuffled instances; the angled roof's height and point need a rebuildable building.
+
 ## Where things stand
 
 One concept: **Left on** (`concepts/05-left-on.md`, how-it-works half is ours; `concepts/00-shared.md` for the place). Scored 9 by the director in round 3, sent back by the owner **on the look**, never on the idea. Work is now organised by `BACKLOG.md` (orchestrator's): the look is moving from dots to fine grain (visual, in the prototype); the controls are settled and confirmed on his phone on the test page; lights and elements are lists he reacts to.

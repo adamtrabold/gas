@@ -19,10 +19,10 @@ const f = x => x.toFixed(5), CS = [r() * 200 - 100, r() * 200 - 100], CW = [Math
 const NV0 = !(H.includes('oldnight') || Q.has('oldnight')), NC = (NV0 ? [Q.has('ncl') ? +Q.get('ncl') : .72, Q.has('ncs') ? +Q.get('ncs') : .8, .5, .8] : [.6, .74, .2, .85]).map(x => x.toFixed(2).replace(/0$/, '').replace(/^0/, ''));   // the flat clouds at night: lit side, shade side, the tone near the moon, how far toward it
 const FLATC = `
   // THE FLAT CLOUDS (the default, as published): a cloud in the direction dir: its tone, or -1 for none. the side toward the light is lit, the far side a tone darker
-  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=dir.xz/dir.y*.5;float cl=CL+.025*night,c=cfield(u);if(c<=cl)return -1.;vec3 L=LT();   // a little fewer at night, so the dark sky stays most of it
+  float cloudT(vec3 dir){if(dir.y<=.035)return -1.;vec2 u=dir.xz/dir.y*.5;float cl=CL+cA+.025*night,c=cfield(u);if(c<=cl)return -1.;vec3 L=LT();   // a little fewer at night, so the dark sky stays most of it
     bool sh=cfield(u+normalize(L.xz+vec2(1e-4))*.18)>cl+.045;
-    if(night<.5)return sh?.2+.1*skyA.w:0.;
-    float t=sh?${NC[1]}:${NC[0]};if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,${NC[2]},${NC[3]}*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon. (owner.md 76: "as are the clouds": NC, a step darker, so they sit in the sky, never glowing)
+    if(night<.5)return sh?.2+.1*skyA.w+cDy:cDy;
+    float t=(sh?${NC[1]}:${NC[0]})+cN;if(moonR>0.){float an=acos(clamp(dot(dir,moonD),-1.,1.));t=mix(t,${NC[2]},${NC[3]}*exp(-max(an-moonR,0.)/(moonR*.9)));}   // moonlit; brightest near the moon. (owner.md 76: "as are the clouds": NC, a step darker, so they sit in the sky, never glowing)
     return t;}
 `;
 // ---- CLOUDS WITH DIMENSION, behind the word "clouds" (owner.md 62: "The clouds should have dimension to them"; judge.md "Clouds", third and fourth looks).
@@ -192,10 +192,11 @@ const GLSL = `
   vec3 LT(){return night>.5?moonD:sunV;}                                                                      // the one light out here now: the real sun by day, the real moon at night (core/printer.js)
   // THE CLOUD FIELD on a plane overhead, one unit up: drifts with the wind (tm: seconds), its middle layer sliding a little faster so the shapes change as they go
   const vec2 CS=vec2(${f(CS[0])},${f(CS[1])}),CW=vec2(${f(CW[0])},${f(CW[1])}),CM=vec2(${f(CM[0])},${f(CM[1])});const float CL=${f(CL)};
-  float cfield(vec2 u){vec2 a=u+CS+CW*tm;return vn(a*.75+3.)*.55+vn((a+CM*tm)*1.9+9.)*.3+vn(a*4.6)*.15;}
+  uniform float hzB,hzH,cA,cN,cDy,ctm,stK;uniform vec2 cOff;uniform vec3 hzR;   // the panel's dials (core/tuning.js; this file's controls()): the band's tone and height, the ranges' tones; the clouds' amount, darkness at night and by day, pattern, and their own clock (ctm: tm, sped up or slowed)
+  float cfield(vec2 u){vec2 a=u+CS+cOff+CW*ctm;return vn(a*.75+3.)*.55+vn((a+CM*ctm)*1.9+9.)*.3+vn(a*4.6)*.15;}
 ${CLOUDS ? DIMC : FLATC}
   // is the ground R cloud-heights away in direction dir in a cloud's shade? (the cloud between it and the light)
-${CLOUDS ? '' : `  float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 0.;vec2 p=normalize(dir.xz)*R+L.xz/L.y;return smoothstep(CL-.01,CL+.03,cfield(p*.5));}`}
+${CLOUDS ? '' : `  float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 0.;vec2 p=normalize(dir.xz)*R+L.xz/L.y;return smoothstep(CL+cA-.01,CL+cA+.03,cfield(p*.5));}`}
   // the sky above the land: by day elements/sky.js's gradient; at night its dark sky, moon and stars (unchanged); the clouds over both
   float upper(vec3 dir,float el){float cl=cloudT(dir);if(cl>=0.)return cl;
     if(night>.5){float t=mix(.76,.95,smoothstep(0.,.75,el));
@@ -203,7 +204,7 @@ ${CLOUDS ? '' : `  float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 
       if(moonR>0.){if(an<moonR){vec3 mu=normalize(cross(moonD,vec3(0.,1.,0.))),mv=cross(mu,moonD);vec2 q=vec2(dot(dir,mu),dot(dir,mv))/sin(moonR);float rr=length(q),sea=vn(q*1.9+4.)*.6+vn(q*4.7+1.)*.4;
           return (.02+.16*pow(rr,5.))*(1.-skyA.w)+.22*smoothstep(.48,.6,sea)+.1*smoothstep(.56,.75,sea)*step(q.y,.5);}
         t=mix(t,.4,.8*exp(-(an-moonR)/(moonR*.75)));}
-      vec3 sp=dir*70.,ci=floor(sp);float hh=hsh(ci.xy+ci.z*17.3);if(hh>.972&&dir.y>.03){vec3 sc=normalize(ci+.5+(vec3(hsh(ci.yz+3.),hsh(ci.zx+5.),hsh(ci.xy+7.))-.5)*.6);float sz=(.45+.9*pow(fract(hh*77.),3.))*pxa*pxs;if(length(cross(dir,sc))<sz&&t>.6)return 0.;}
+      vec3 sp=dir*70.,ci=floor(sp);float hh=hsh(ci.xy+ci.z*17.3);if(hh>stK&&dir.y>.03){vec3 sc=normalize(ci+.5+(vec3(hsh(ci.yz+3.),hsh(ci.zx+5.),hsh(ci.xy+7.))-.5)*.6);float sz=(.45+.9*pow(fract(hh*77.),3.))*pxa*pxs;if(length(cross(dir,sc))<sz&&t>.6)return 0.;}
       return t;}
     return .035+.11*skyA.w+(.3+.12*skyA.w)*pow(clamp(el/(1.25-.4*skyA.w),0.,1.),1.15);}
 
@@ -234,14 +235,42 @@ ${CLOUDS ? '' : `  float cshade(vec3 dir,float R){vec3 L=LT();if(L.y<.02)return 
 const HZ = NV0 ? [.68, .3, .87, .945, .99] : [.6, .3, .87, .945, .99];
 const AIRW = !(H.includes('depth0') || Q.has('depth0')), qn = (k, d) => (Q.has(k) ? +Q.get(k) : d).toFixed(4);
 const SKYG = !AIRW ? GLSL : GLSL
-  .replace('float t=mix(.76,.95,smoothstep(0.,.75,el));', `float t=mix(${qn('airb', HZ[0])},.95,smoothstep(0.,${qn('airh', HZ[1])},el));`)
-  .replace('return N?.975-.09*l:.84-.26*l;', `return N?${qn('airr0', HZ[4])}-.05*l:.84-.26*l;`)
-  .replace('return N?.915-.05*l:.62-.12*l;', `return N?${qn('airr1', HZ[3])}-.04*l:.62-.12*l;`)
-  .replace('if(h<hF)return N?.83:', `if(h<hF)return N?${qn('airr2', HZ[2])}:`);
+  .replace('float t=mix(.76,.95,smoothstep(0.,.75,el));', 'float t=mix(hzB,.95,smoothstep(0.,hzH,el));')
+  .replace('return N?.975-.09*l:.84-.26*l;', 'return N?hzR.z-.05*l:.84-.26*l;')
+  .replace('return N?.915-.05*l:.62-.12*l;', 'return N?hzR.y-.04*l:.62-.12*l;')
+  .replace('if(h<hF)return N?.83:', 'if(h<hF)return N?hzR.x:');
+// THE PANEL'S DIALS for the sky (owner.md 79: "Add controls for the horizon glow and clouds too"). Uniforms on the last pass (core/printer.js merges them), so a drag never rebuilds the shader.
+// Their starting values are exactly the numbers that were written into the GLSL before, so with nothing touched the picture is the same, pixel for pixel.
+const U = { hzB: { value: +qn('airb', HZ[0]) }, hzH: { value: +qn('airh', HZ[1]) }, hzR: { value: [+qn('airr2', HZ[2]), +qn('airr1', HZ[3]), +qn('airr0', HZ[4])] }, cA: { value: 0 }, cN: { value: 0 }, cDy: { value: 0 }, cOff: { value: [0, 0] }, ctm: { value: 0 }, cSpd: { value: 1 }, cT0: { value: 0 }, stK: { value: .972 } };
 export default {
   name: 'distance',
   layer: 'sky',
   shownIn: [],
   skyOver: OLD ? undefined : SKYG,
+  skyUniforms: U,
   build() {},
+  // THE DIALS (README.md, "Controls"): the horizon glow and the clouds, and the mountains. Each `set` only changes a number on the GPU.
+  controls(k) {
+    if (OLD) return [];
+    const HZ0 = U.hzB.value, pc = v => Math.round(v * 100) + ' %', sgn = v => (v > 0 ? '+' : '') + Math.round(v * 100);
+    const vec = (o, i) => v => { const a = o.value.slice(); a[i] = v; o.value = a; };
+    const hz = [
+      { id: 'bright', label: 'brightness', min: .05, max: .6, step: .01, value: +(1 - U.hzB.value).toFixed(2), format: v => Math.round(v * 100), set: v => { U.hzB.value = v === +(1 - HZ0).toFixed(2) ? HZ0 : 1 - v; } },
+      { id: 'height', label: 'how high it climbs', min: .03, max: .9, step: .01, value: U.hzH.value, format: v => Math.round(v * 57.3) + '°', set: v => { U.hzH.value = v; } } ];
+    const cl = [
+      { id: 'amount', label: 'how many', min: -.25, max: .25, step: .01, value: 0, format: v => v === 0 ? 'as now' : (v > 0 ? 'more ' : 'fewer ') + Math.round(Math.abs(v) * 100), set: v => { U.cA.value = -v; } },
+      { id: 'night', label: 'brightness at night', min: -.25, max: .3, step: .01, value: 0, format: v => v === 0 ? 'as now' : sgn(v), set: v => { U.cN.value = -v; } },
+      { id: 'day', label: 'darkness by day', min: 0, max: .6, step: .01, value: 0, format: v => v === 0 ? 'as now' : sgn(v), set: v => { U.cDy.value = v; } },
+      { id: 'speed', label: 'how fast they drift', min: 0, max: 8, step: .1, value: 1, format: v => v === 1 ? 'as now' : 'x' + v, set: v => { const t = k.printerTime(); U.cT0.value += t * (U.cSpd.value - v); U.cSpd.value = v; } },
+      { id: 'pattern', kind: 'counter', label: 'pattern', button: 'new pattern', value: 0, zero: 'new each visit', set: v => { if (!v) { U.cOff.value = [0, 0]; return; } let s = (v * 2654435761) % 2147483647 || 1; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; U.cOff.value = [r() * 200 - 100 - CS[0], r() * 200 - 100 - CS[1]]; } } ];
+    const mt = [
+      { id: 'far', label: 'far range, darkness at night', min: .5, max: 1, step: .005, value: U.hzR.value[0], format: pc, set: vec(U.hzR, 0) },
+      { id: 'middle', label: 'middle range, darkness at night', min: .5, max: 1, step: .005, value: U.hzR.value[1], format: pc, set: vec(U.hzR, 1) },
+      { id: 'near', label: 'near range, darkness at night', min: .5, max: 1, step: .005, value: U.hzR.value[2], format: pc, set: vec(U.hzR, 2) } ];
+    return [
+      { group: 'horizon', label: 'horizon glow', order: 3, note: k.NIGHT ? '' : 'The glow is only there at night: switch to night to see these change.', dials: hz },
+      { group: 'clouds', label: 'clouds', order: 4, note: CLOUDS ? 'These dials are for the flat clouds; the piled ones are on.' : '', dials: cl },
+      ...(k.NIGHT ? [{ group: 'moon', label: 'moon', order: 22, dials: [{ id: 'stars', label: 'how many stars', min: 0, max: .1, step: .001, value: .028, format: v => v === .028 ? 'as now' : (v * 1000 / 28).toFixed(1) + ' x', set: v => { U.stK.value = v === .028 ? .972 : 1 - v; } }] }] : []),
+      { group: 'mountains', label: 'mountains', order: 20, note: k.NIGHT ? '' : 'These are the night tones: switch to night to see them change.', dials: mt } ];
+  },
 };

@@ -13,19 +13,21 @@ import { num } from './routes.js';
 import { scene, v } from './stage.js';
 import { NIGHT } from './lights.js';
 
-const K = num('glow', 1), ON = NIGHT && K > 0, GEO = new T.PlaneGeometry(2, 2);
+const K = num('glow', 1), ON = NIGHT && K > 0, GEO = new T.PlaneGeometry(2, 2), GK = { value: 1 };   // GK: every glow at once, from the panel (controls, below); 1 as built
 const VS = `uniform vec3 at;uniform float size,push;varying vec2 q;void main(){q=position.xy;vec4 m=viewMatrix*vec4(at,1.);m.xy+=position.xy*size;m.z+=push;gl_Position=projectionMatrix*m;}`;
 const VSK = `uniform vec3 at;uniform float size;varying vec2 q;void main(){q=position.xy;vec4 m=viewMatrix*vec4(at,1.);m.xy+=position.xy*size;gl_Position=projectionMatrix*m;gl_Position.z=.99999*gl_Position.w;}`;   // the sky mark: only where nothing nearer stands
 // the falloff: a hot core, then a long soft shoulder (film halation is mostly shoulder). g: how much lighter (0 nothing, 1 bare paper)
-const FS = `uniform float str;varying vec2 q;void main(){float r=length(q);if(r>=1.)discard;float g=str*(.55*pow(1.-r,3.)+.45*pow(1.-r,1.4)*exp(-2.*r));gl_FragColor=vec4(g,0.,0.,0.);}`;
+const FS = `uniform float str,gk;varying vec2 q;void main(){float r=length(q);if(r>=1.)discard;float g=str*gk*(.55*pow(1.-r,3.)+.45*pow(1.-r,1.4)*exp(-2.*r));gl_FragColor=vec4(g,0.,0.,0.);}`;
 const FSK = `varying vec2 q;void main(){if(length(q)>=1.)discard;gl_FragColor=vec4(0.);}`;
 const MAXB = { transparent: true, depthWrite: false, depthTest: true, blending: T.CustomBlending, blendEquation: T.MaxEquation };
 // glow(at, size, strength): at is [x, n, u] or a three.js vector (it is kept: move it and the glow moves); size is its radius in metres; strength 0 to 1 (bare paper at the very middle at 1).
 // Returns { set(strength), at, mesh }. Change strength every frame if you like (a flicker): it is one number on the GPU. A glow costs two draw calls while its strength is over 0, none at 0.
 export function glow(at, size = 1, strength = 1) {
-  const p = Array.isArray(at) ? v(...at) : at, u = { at: { value: p }, size: { value: size }, str: { value: strength * K }, push: { value: Math.min(size * .3, 1) } };
+  const p = Array.isArray(at) ? v(...at) : at, u = { at: { value: p }, size: { value: size }, str: { value: strength * K }, push: { value: Math.min(size * .3, 1) }, gk: GK };
   const m = new T.Mesh(GEO, new T.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, ...MAXB, blendEquationAlpha: T.MaxEquation }));   // its light: red up, alpha untouched
   const s = new T.Mesh(GEO, new T.ShaderMaterial({ uniforms: u, vertexShader: VSK, fragmentShader: FSK, ...MAXB, blendEquationAlpha: T.MinEquation }));   // its mark on the sky: colour untouched, alpha to 0
   const g = new T.Group(), all = [m, s]; all.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = 10 + i; o.castShadow = o.receiveShadow = false; o.visible = strength > 0; g.add(o); }); if (ON) { scene.add(g); globalThis.GAS_GLOW = true; }   // (the group is what the views show and put away with the element that asked; the glow itself goes out when its strength is 0)
   return { mesh: m, at: p, set(t) { u.str.value = t * K; all.forEach(o => { o.visible = t > 0; }); } };
 }
+// the dials (core/tuning.js): every glow at once, stronger or weaker. One number shared by all of them
+export const controls = () => ON ? [{ group: 'lamps', label: 'lamps', order: 11, dials: [{ id: 'glow', label: 'every glow (the noir glow round lit things)', min: 0, max: 2, step: .05, value: 1, format: v => v === 1 ? 'as now' : 'x' + v.toFixed(2), set: v => { GK.value = v; } }] }] : [];

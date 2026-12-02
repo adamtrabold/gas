@@ -34,7 +34,7 @@ const CURVE = !REDUCED && Q.get('curve') !== 'off', TGAIN = CURVE ? CTL.trackGai
 // What is solid comes from the elements: each says what of it you cannot walk through (`solid`, in elements/*.js), as circles [x, n, radius] and
 // rectangles [x0, x1, n0, n1]. An element is only asked while it is part of the view that is open.
 const HASB = TEAM || TOG, DOORS = HASB ? [{ x: 0, n: FN }] : [];
-const SOLID = ELEMENTS.flatMap(e => e.solid && (e.solidWhenHidden || inView(e)) ? e.solid(k) : []), CIRC = SOLID.filter(s => s.length === 3), RECT = SOLID.filter(s => s.length === 4);
+let SOLID, CIRC, RECT; const refreshSolid = () => { SOLID = ELEMENTS.flatMap(e => e.solid && (e.solidWhenHidden || inView(e)) ? e.solid(k) : []); CIRC = SOLID.filter(s => s.length === 3); RECT = SOLID.filter(s => s.length === 4); }; refreshSolid(); k.refreshSolid = refreshSolid;   // (asked again when something solid moves: the tower, from the panel)
 function canStand(x, n) {
   if (inside) { const room = x > RX0 && x < BX1 - .4 && n > FN + .35 && n < BN - .4 && !(TEAM && n > 20.6 && n < 22.2 && x < 4.2) && !(TEAM && x < -3.6 && n > 18 && n < 19.2), al = x > AX0 + .45 && x < AX1 - .45 && n >= BN - .5 && n < BN + ALEN - .4, dr = Math.abs(x) < .45 && n > FN - .6 && n <= FN + .4; return room || al || dr; }
   for (const [cx, cn, r] of CIRC) if (Math.hypot(x - cx, n - cn) < r) return false;
@@ -113,10 +113,11 @@ if (!VIEWER) {
   // The page, not only the picture, refuses the browser's own pinch-zoom, double-tap zoom, long-press and Safari's gesture events.
   ['contextmenu', 'selectstart', 'dragstart', 'gesturestart', 'gesturechange', 'gestureend', 'dblclick'].forEach(t => addEventListener(t, e => { log(t); e.preventDefault(); }, { capture: true }));
   // Safari's own pinch events carry the spread as e.scale. A second way in for the same pinch, used only if the touch list is not showing two fingers.
-  addEventListener('gesturestart', e => { if (nT >= 2 || mode === 'pinch' || mode === 'edge') return; startPinch({ x: e.clientX, y: e.clientY }, { x: e.clientX, y: e.clientY }); pin.base = 1; pin.safari = true; pin.kind = 'pinch'; }, { capture: true });
+  const inPanel = e => !!e.target?.closest?.('[data-ctl-panel]');   // a finger on the panel of dials (core/tuning.js) is the panel's: it never moves you
+  addEventListener('gesturestart', e => { if (inPanel(e) || nT >= 2 || mode === 'pinch' || mode === 'edge') return; startPinch({ x: e.clientX, y: e.clientY }, { x: e.clientX, y: e.clientY }); pin.base = 1; pin.safari = true; pin.kind = 'pinch'; }, { capture: true });
   addEventListener('gesturechange', e => { if (mode === 'pinch' && pin?.safari) pinchTo(e.scale); }, { capture: true });
   addEventListener('gestureend', e => { if (mode === 'pinch' && pin?.safari) { endPinch(); mode = nT ? 'after' : null; } }, { capture: true });
-  document.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false, capture: true });
+  document.addEventListener('touchmove', e => { if (e.cancelable && !inPanel(e)) e.preventDefault(); }, { passive: false, capture: true });
   document.addEventListener('touchstart', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false, capture: true });
   // fingers, straight from touch events: the gesture is worked out from the whole list each time. If the browser swallows the second finger's "start", the very next "move" still shows two fingers and the pinch begins there.
   const onTouch = e => { log(e.type); if (e.cancelable) e.preventDefault(); const L = e.touches, was = nT; nT = L.length;

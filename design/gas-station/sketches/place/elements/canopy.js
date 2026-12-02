@@ -22,6 +22,11 @@ export default {
             float left=step(.6,dn2(gM*vec2(1.7,9.))*.55+dn2(gM*vec2(7.,31.))*.45);tx=spots(gM,1.9,bnd*left*.95,.36,47.);                                             // what is left of a stripe is a band of packed dots, not a slab of black
             float pe=dn2(gM*1.6)*.7+dn2(gM*6.)*.3;tx=max(tx,spots(gM,2.6,smoothstep(.56,.7,pe)*.75,.3,44.));tx=max(tx,spots(gM,6.,.14,.12,2.));   // peeling: where the paint has gone, the bare stuff shows as close dots` },
   },
+  // THE DIALS (README.md, "Controls"): the canopy lamp, the one that works. Night only. Its light is in the scene only if it is on at load, so a lamp that starts off stays off (turning a light on rebuilds every shader)
+  controls(k) { const L = this.light; if (!L || !L.visible || !k.NIGHT) return []; const I0 = L.intensity, D0 = L.distance;
+    return [{ group: 'lamps', label: 'lamps', order: 11, dials: [
+      { id: 'canopy-strength', label: 'canopy lamp: strength', min: 0, max: 4, step: .05, value: 1, format: v => v === 1 ? 'as now' : 'x' + v.toFixed(2), set: v => { L.intensity = I0 * v; } },
+      { id: 'canopy-reach', label: 'canopy lamp: how far it reaches', min: 2, max: 40, step: .5, value: D0, format: v => v + ' m', set: v => { L.distance = v; } } ] }]; },
   build(k) {
     if (k.OLDB) return buildOld(k);
     const { T, num, TEAM, TOG, NIGHT, RAD, SU, inkMat, scene, v, K, LIT, lamp } = k;
@@ -47,7 +52,7 @@ export default {
     const canLamp = new T.SpotLight(0xffffff, 0, num('lampreach', 11), num('lampcone', 64) * RAD, num('lamppen', .45), 2); canLamp.position.copy(v(...lampAt)); canLamp.target.position.copy(v(lampAt[0], lampAt[1], 0)); canLamp.castShadow = true; canLamp.shadow.mapSize.set(1024, 1024); canLamp.shadow.camera.near = .08; canLamp.shadow.bias = -.002; canLamp.shadow.radius = 4; scene.add(canLamp, canLamp.target);   // lights.md: a bulb under an enamel shade, a spread downward
     const CANOPY = NIGHT && num('canopy', 1) && (TEAM || TOG); if (NIGHT) canLamp.intensity = CANOPY ? num('lampi', 55 * (lampAt[2] / 3.44) ** 2) : 0; bulb.material = CANOPY ? LIT : inkMat('glass', { tone: .9, thing: 2, round: [.44, .22], fine: .6 });
     canLamp.visible = canLamp.intensity > 0;   // a light that is off is taken out of the list
-    lamp(canLamp, 16);
+    lamp(canLamp, 16); this.light = canLamp;
     k.parts.canopyLamp = lampAt;   // where the working bulb hangs, for anything that glows with it
   }
 };

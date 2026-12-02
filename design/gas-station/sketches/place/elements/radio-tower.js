@@ -31,17 +31,18 @@ const W0 = 3.7, WG = .55, U0 = 1.25;          // half its width at the foot and 
 const hw = u => WG + (W0 - WG) * Math.pow(Math.max(0, 1 - (u - U0) / (HG - U0)), 1.45);   // the legs: splayed at the foot, a steep taper
 const HUB = HS + .65, HOOPS = [HS - 1.7, HS - 3.6, HS - 5.5], HOOPR = .95;
 const HUT = [TX + 5.2, TN - 5.4];
+let OX = 0, ON = 0;   // how far the panel has moved it from TX, TN (core/tuning.js; this file's controls()). 0, 0: where it stands
 const UC = HS - 3.6, LEV = [0, 1, -1, 2, -2], LGAP = 1.3, PER = 2, RSEG = 128;   // the ripples: centre level (the middle hoop), the levels in the order they start, their spacing, rings per level, segments round a ring
 export default {
   name: 'radio-tower',
   layer: 'tower',
   shownIn: ['place'],
-  solid: k => k.PLACE && !k.HASH.includes('notower') ? [...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [TX + a * W0, TN + b * W0, .75]), [HUT[0] - 1.35, HUT[0] + 1.35, HUT[1] - 1.1, HUT[1] + 1.1]] : [],
+  solid: k => k.PLACE && !k.HASH.includes('notower') ? [...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [TX + OX + a * W0, TN + ON + b * W0, .75]), [HUT[0] + OX - 1.35, HUT[0] + OX + 1.35, HUT[1] + ON - 1.1, HUT[1] + ON + 1.1]] : [],
   view: { study: 'place', hide: ['shell', 'detail', 'canopy', 'slab', 'pumps', 'road', 'env'], orbit: [TX, 14, -TN, 50, 8, 85, -.35, .1] },
   build(k) {
     if (k.HASH.includes('notower')) return;
     const { T, scene, v, num, inkMat, box, wire, lamp, glow, rng, K, LIT, Wc, NIGHT, STILL, VIEWER, BN, TOG } = k;
-    const st = this.st = {};
+    const st = this.st = {}, c0 = scene.children.length;   // (c0: everything added from here to the glows round the canopy lamp is the tower's, and moves with it)
     const Wst = inkMat('steel', { tone: .3 }), Wru = inkMat('steel', { tone: .42, rust: 1.6, seed: [4, 9] }), Wpor = inkMat('plaster', { tone: .95, round: [2, 1] }), Whut = inkMat('plaster', { tone: .8, stain: 1 }), Wtin = inkMat('tin', { tone: .7, rust: 1 });
     const add = (m, shadow = true) => { m.castShadow = shadow; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; };
     const ribbed = (n, r0, r1, step) => { const pr = [new T.Vector2(0, 0)]; for (let i = 0; i <= n; i++) pr.push(new T.Vector2(i % 2 ? r1 : r0, i * step)); pr.push(new T.Vector2(0, n * step)); return new T.LatheGeometry(pr, 18); };   // ribbed porcelain
@@ -79,7 +80,7 @@ export default {
     // the tuning hut, and the power line to it from the station's back wall
     box(2.6, 2.1, 2.2, HUT[0], HUT[1], 0, Whut); box(2.9, 2.5, .1, HUT[0], HUT[1], 2.2, Wtin);
     { const dr = new T.Mesh(new T.PlaneGeometry(.8, 1.85), K); dr.position.copy(v(HUT[0] - .3, HUT[1] - 1.06, .95)); dr.rotation.y = Math.PI; scene.add(dr); }
-    { const pw = new T.InstancedMesh(new T.BoxGeometry(1, .02, .02), K, 10); wire(pw, v(Math.min(TX + 1.2, 4.6), BN + .05, 3.3), v(HUT[0] - .9, HUT[1] - 1.05, 2.05), .5, 0, 10); add(pw).userData.layer = 'shell'; }   // (tagged with the building, so the viewer, which puts the building away, puts this away too)
+    const pw = new T.InstancedMesh(new T.BoxGeometry(1, .02, .02), K, 10), pwire = (x, n) => { wire(pw, v(Math.min(x + 1.2, 4.6), BN + .05, 3.3), v(HUT[0] - TX + x - .9, HUT[1] - TN + n - 1.05, 2.05), .5, 0, 10); pw.instanceMatrix.needsUpdate = true; }; pwire(TX, TN); add(pw).userData.layer = 'shell';   // (tagged with the building, so the viewer, which puts the building away, puts this away too)
 
     // ---- THE RIPPLES. One mesh, every ring in it: its points are rewritten each frame while ripples are out (radius, width, level and wobble all change along a ring, which a scale can't do). Both faces, so they show from below
     const NR = LEV.length * PER, VR = (RSEG + 1) * 2, pos = new Float32Array(NR * VR * 3), nor = new Float32Array(NR * VR * 3), idx = [];
@@ -95,12 +96,35 @@ export default {
     const spark = new T.Mesh(sg, LIT); spark.frustumCulled = false; spark.castShadow = false; spark.visible = false; scene.add(spark);
     // ---- THE GLOW (core/glow.js): round the hub lamp (always at night, as it blinks), round the sparks, round a bolt. Hidden by `notower` along with the tower: round the canopy lamp and the lit pump globe too (owner.md 61)
     const gLamp = glow([TX, TN, HUB], 2.4, .8), gSpark = glow([TX, TN, UC], 7, 0), gBolt = glow([TX, TN, HUB], 9, 0);
+    const mine = scene.children.slice(c0).filter(o => o !== pw), base = mine.map(o => o.position.clone()), glows = [gLamp, gSpark, gBolt], gbase = glows.map(g => g.at.clone());
     if (NIGHT && TOG) { const cl = k.parts.canopyLamp, pg = k.parts.pumpGlobe; glow(cl || [-6.8, 12, 3.44], 1.6, .75); glow(pg ? [pg[0], pg[1], 2.07] : [-8.2, 11.5, 2.07], .9, .55); }   // where canopy.js and pump.js say the lamp and the lit globe are
     // the light the electricity gives, for real: only at night; in the scene all night at nothing, so it never makes the phone build its shaders again (putting a light in or out does). its shadow is worked out once as each happening starts
     let L = null; if (NIGHT && num('boltlight', 1)) { L = new T.SpotLight(0xffffff, 0, 0, 1.25, .35, 2); L.position.copy(v(TX + 1.4, TN - 1.4, HUB - .3)); L.target.position.copy(v(1, 10, 0));   /* aimed where it always was, the roof and the back lot (x 1, n 10), wherever the tower stands */ L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = 1; L.shadow.camera.far = 140; L.shadow.bias = -.002; L.shadow.radius = 2; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; scene.add(L, L.target); lamp(L, 6); }
+    const lbase = L ? L.position.clone() : null;
+    // move it, live: x and n are where its middle stands. Everything that is the tower's goes with it: the feet, the lattice, the hut, the lamp, the glows, the rings and sparks (their mesh), the light (it keeps its aim), the power wire's end, what is solid
+    st.moveTo = (x, n) => { OX = x - TX; ON = n - TN; const d = new T.Vector3(OX, 0, -ON); mine.forEach((o, i) => o.position.copy(base[i]).add(d)); glows.forEach((g, i) => g.at.copy(gbase[i]).add(d)); if (L) { L.position.copy(lbase).add(d); L.shadow.needsUpdate = true; } pwire(x, n); k.refreshSolid?.(); };
     const PEAK = num('boltl', 1500), EVERY = Math.max(5, num('every', 75)), t0 = performance.now() / 1000, r = rng(53);
-    Object.assign(st, { T, rip, pos, rg, spark, spos, sg, rods, rodTips, Wst, gLamp, gSpark, gBolt, globe, globeOff, L, PEAK, r, kind: null, at: t0 + 15 + Math.max(0, -Math.log(1 - r() * .999) * EVERY * .5), gap: () => Math.max(20, -Math.log(1 - r() * .999) * EVERY), NIGHT, STILL, VIEWER, LIT });
+    Object.assign(st, { waveM, T, rip, pos, rg, spark, spos, sg, rods, rodTips, Wst, gLamp, gSpark, gBolt, globe, globeOff, L, PEAK, r, kind: null, at: t0 + 15 + Math.max(0, -Math.log(1 - r() * .999) * EVERY * .5), every: EVERY, ring: 12, gap: () => Math.max(20, -Math.log(1 - r() * .999) * st.every), NIGHT, STILL, VIEWER, LIT });
     const hold = num('tfire', 0); if (hold) { st.hold = hold; st.tt = num('tt', hold === 2 ? 1.0 : .03); this.fire(st, hold === 2 ? 'waves' : 'bolt', t0); }
+  },
+  // THE DIALS (README.md, "Controls"; owner.md 78: "controls to edit tower placement… right there against the ui"). Where it stands is a point on a plan of the lot, dragged with a thumb,
+  // with half-metre nudges for the last bit; it can be made to go at once, to check its rings stay in the frame. How often, how wide, how bright are a second group.
+  // Not here: height and turning. Height would mean rebuilding the lattice (a stretched tower stretches its hut and footings too), and it is approved as it stands; it is square, so turning it shows almost nothing.
+  controls(k) {
+    const st = this.st; if (!st || !st.moveTo) return [];
+    const { BX0, BX1, FN, BN, NIGHT } = k, now = () => performance.now() / 1000, go = kind => { if (!st.kind && !st.hold && !st.STILL) this.fire(st, kind, now()); };
+    const plan = (g, w, h, P) => { const r = (x0, x1, n0, n1) => { const [a, b] = P(x0, n1), [c, d] = P(x1, n0); g.strokeRect(a, b, c - a, d - b); };
+      r(BX0, BX1, FN, BN); g.font = '11px "Courier New", monospace'; const [bx, by] = P((BX0 + BX1) / 2 - 4, (FN + BN) / 2 - 1.5); g.fillText('station', bx, by); const [rx, ry] = P(-19, 13); g.textBaseline = 'bottom'; g.fillText('road this way', rx, ry - 2); };
+    return [
+      { group: 'tower', label: 'tower', order: 1, dials: [
+        { id: 'at', kind: 'pad', label: 'drag the dot to move it', x: [-20, 40], y: [13, 73], step: .5, value: [TX, TN], height: 118, draw: plan, format: ([x, n]) => (x === TX && n === TN ? 'as now' : `${+Math.abs(x - TX).toFixed(1)} ${x >= TX ? 'right' : 'left'}, ${+Math.abs(n - TN).toFixed(1)} ${n >= TN ? 'back' : 'nearer'}`), set: ([x, n]) => st.moveTo(x, n) },
+        { id: 'nudge', kind: 'buttons', label: 'nudge half a metre', buttons: [['left', [-.5, 0]], ['right', [.5, 0]], ['back', [0, .5]], ['nearer', [0, -.5]]].map(([l, d]) => ({ label: l, run: api => { const v = api.get('tower.at'); api.set('tower.at', [v[0] + d[0], v[1] + d[1]]); } })) },
+        { id: 'fire', kind: 'buttons', label: 'make it go now', buttons: [{ label: 'rings', run: () => go('waves') }, { label: 'a bolt', run: () => go('bolt') }] } ] },
+      { group: 'tower-firing', label: 'tower firing', order: 10, note: NIGHT ? '' : 'The light and the glow only show at night.', dials: [
+        { id: 'every', label: 'how often, on average', min: 20, max: 300, step: 5, value: st.every, format: v => 'every ' + v + ' s', set: v => { st.every = v; if (!st.kind) st.at = Math.min(st.at, now() + st.gap()); } },
+        { id: 'rings', label: 'how wide the rings spread', min: 4, max: 30, step: .5, value: st.ring, format: v => v + ' m', set: v => { st.ring = v; } },
+        { id: 'ringtone', label: 'how pale the rings are', min: 0, max: 1, step: .01, value: +st.waveM.emissive.r.toFixed(2), format: v => Math.round(v * 100) + ' %', set: v => st.waveM.emissive.setScalar(v) },
+        ...(st.L ? [{ id: 'boltlight', label: 'how much a bolt lights', min: 0, max: 5000, step: 50, value: st.PEAK, format: v => v === 0 ? 'none' : String(v), set: v => { st.PEAK = v; } }] : []) ] } ];
   },
   fire(st, kind, now) { st.kind = kind; st.start = now; st.seed = 1 + Math.floor(st.r() * 1e6); if (st.L) st.L.shadow.needsUpdate = true; },
   frame(k, you) {
@@ -139,7 +163,7 @@ export default {
   // the ripples at time t. each level starts in turn (the centre, then one above and one below, then the next two) and sends PER rings outward. a ring eases out from 1 m to about 13 m in 2.3 s (capped at about
   // the station's width in the arrival frame: the director, "subtly"; it was 30 m, across the whole sky); it wobbles, thickens and thins along its length, breaks into pieces as it goes, warps up and down like water, and thins away; its level drifts away from the centre
   ripples(st, t) { const P = st.pos, D = 2.3, out = [];
-    LEV.forEach((j, li) => { for (let q = 0; q < PER; q++) { const n = li * PER + q, s = Math.abs(j) * .28 + q * .55, p = (t - s) / D, on = p > 0 && p < 1, e = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 2.2), rad = 1 + 12 * e,
+    LEV.forEach((j, li) => { for (let q = 0; q < PER; q++) { const n = li * PER + q, s = Math.abs(j) * .28 + q * .55, p = (t - s) / D, on = p > 0 && p < 1, e = 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 2.2), rad = 1 + st.ring * e,
         w = on ? .55 * Math.pow(1 - p, 2.2) * (1 - Math.abs(j) * .12) : 0, u = UC + j * LGAP * (1 + 1.2 * e), base = n * (RSEG + 1) * 6, ph = n * 1.7 + 3.1, brk = .05 + .5 * p * p;
         out.push(on ? { rad, u, lev: j } : null);
         for (let sg = 0; sg <= RSEG; sg++) { const a = sg / RSEG * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), o = base + sg * 6;

@@ -1,5 +1,12 @@
 # Notes — product designer (visual)
 
+## Dials on the station (owner.md 78–81: "controls… right there against the ui"; horizon glow and clouds; "a modular tool"; "everything controllable")
+
+- **State:** a strip of dials over the bottom 36 % of the screen, opened by **adjust** on the bar (dark ground, Courier, the bar's own colours; theme from `index.html` `body .ctl-root`). One group shows at a time, the names along its top: tower, grain, horizon glow, clouds first, then tower firing, lamps, building, wind, mountains, paler air, moon / day light. Changed dials and groups carry a dot. A tick on each track marks today's value. Page for him: `concepts/controls/options.md`; reasoning: `research.md`; stills `controls-closed/-tower/-grain.png`. Nothing committed.
+- **Grain answer: by distance.** Near and far speck size and softness, plus where far begins. The tone is never a dial, so the grain can't break the approved order. The grain row (`finegrain`, `softgrain`) is gone; "finer" is size 72 %, "softer" softness 20 %.
+- **Look decisions:** the strip is a bottom drawer, so the upper two thirds (the tower, the band, the sky) stay clear. The bar's words hide while it is open. Plain labels ("how high it climbs", "brightness at night").
+- **Open:** the frame rate on his phone with a dial moving; whether 36 % is too tall (`--ctl-height`).
+
 ## Subtler grain, a row on the bar (after owner.md 77: "I think the grain could be subtler generally")
 
 - **State:** new row `grain: as now · finer · softer · both` (words '', `finegrain`, `softgrain`, `finegrain-softgrain`) in `index.html` `#opts` and `core/routes.js`. "As now" is the default and pixel-identical (5 stands checked). Code: `core/look.js` (`GFINE GSOFT`, dials `gfk` .72, `gsa` .8), `core/printer.js` (`printN`, `size()`). Nothing committed by me. Page for him: `concepts/grain/options.md`; measures and sources: `research.md`.

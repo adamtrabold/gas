@@ -7,8 +7,10 @@ import { step } from './frame.js';
 import './probes.js';
 import { startViewer } from './viewer.js';
 import { fpsBegin, fpsEnd } from './fps.js';
+import { startTuning } from './tuning.js';
 
 buildPlace();
+startTuning();   // the panel of dials (core/tuning.js): settings he changed are put back before the first frame
 if (VIEWER) startViewer();
 else if (STILL) { const go = () => { if (!window.papersLoaded) return setTimeout(go, 50); step(performance.now()); step(performance.now()); document.title = 'done'; }; go(); }
 else { let n = -90, t0 = 0, slow = 0; const loop = now => { requestAnimationFrame(loop); fpsBegin(); step(now); fpsEnd(now); if (n === 0) t0 = now;

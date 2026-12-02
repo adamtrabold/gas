@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>controls: example</title>
+<style>
+  html,body{margin:0;height:100%;background:#efece6;font:14px system-ui,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0}
+  .shape{position:absolute;transform:translate(-50%,-50%)}
+  #sun{border-radius:50%}
+  #adjust{all:unset;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:10px 16px;background:#fff;border:1px solid #0003;cursor:pointer}
+</style>
+<div id="stage"><div id="hill" class="shape"></div><div id="sun" class="shape"></div></div>
+<button id="adjust">adjust</button>
+<script type="module">
+  // A page with no three.js and nothing of the gas station: two shapes the panel moves, sizes and shades. Settings are kept on this device and can be copied and pasted.
+  import { createPanel } from './controls.js';
+  const sun = document.getElementById('sun'), hill = document.getElementById('hill');
+  const grey = v => `hsl(0 0% ${100 - v}%)`;
+  const panel = createPanel({ storageKey: 'controls-example', urlParam: 'tune', trigger: document.getElementById('adjust'), title: 'example settings' });
+
+  const s = panel.group('sun', { label: 'sun' });
+  s.pad('at', { label: 'where', x: [0, 100], y: [0, 100], value: [70, 75], step: 1, format: v => v.join(' / '),
+    draw: (g, w, h) => { g.beginPath(); g.moveTo(0, h * .75); g.lineTo(w, h * .75); g.stroke(); },
+    onChange: ([x, y]) => { sun.style.left = x + '%'; sun.style.top = (100 - y) + '%'; } });
+  s.slider('size', { label: 'size', min: 10, max: 200, step: 1, value: 60, format: v => v + ' px', onChange: v => { sun.style.width = sun.style.height = v + 'px'; } });
+  s.slider('ink', { label: 'darkness', min: 0, max: 100, step: 1, value: 20, format: v => v + ' %', onChange: v => { sun.style.background = grey(v); } });
+
+  const h = panel.group('hill', { label: 'hill' });
+  h.slider('height', { label: 'height', min: 5, max: 80, step: 1, value: 30, format: v => v + ' %', onChange: v => { hill.style.height = v + 'vh'; } });
+  h.choice('shape', { label: 'shape', options: [{ value: 'round', label: 'round' }, { value: 'flat', label: 'flat' }], value: 'round', onChange: v => { hill.style.borderRadius = v === 'round' ? '50% 50% 0 0' : '0'; } });
+  h.toggle('show', { label: 'shown', value: true, onChange: v => { hill.style.display = v ? '' : 'none'; } });
+  h.counter('seed', { label: 'pattern', button: 'new', value: 0, zero: 'first', onChange: v => { hill.style.background = grey(40 + (v * 37) % 50); } });
+
+  // draw everything once from the panel's values (remembered or linked values have already been handed to onChange; this paints the defaults)
+  const v = panel.get();
+  Object.assign(sun.style, { left: v['sun.at'][0] + '%', top: (100 - v['sun.at'][1]) + '%', width: v['sun.size'] + 'px', height: v['sun.size'] + 'px', background: grey(v['sun.ink']) });
+  Object.assign(hill.style, { left: '50%', top: '100%', width: '140vw', height: v['hill.height'] + 'vh', transform: 'translate(-50%,-100%)', borderRadius: v['hill.shape'] === 'round' ? '50% 50% 0 0' : '0', display: v['hill.show'] ? '' : 'none', background: grey(40 + (v['hill.seed'] * 37) % 50) });
+  window.panel = panel;   // for checking from the console
+</script>

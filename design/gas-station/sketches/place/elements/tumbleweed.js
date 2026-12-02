@@ -4,10 +4,14 @@
 // It never rolls through the station or the canopy (a path that would is not taken). Flat black paint like the scrub, a tangle of twigs you can see through,
 // and it throws a real shadow from the sun or the moon (the shadow is cut out of the same tangle).
 // ?tumble=0 switches it off. In a still it never appears, unless ?tumble=2: then one sits 6 m in front of you, for the record.
-let tw = null, rnd = null, next = 0, cur = null, on = 1;
+let tw = null, rnd = null, next = 0, cur = null, on = 1, often = 1;   // often: the panel's dial, more than 1 is more often
 export default {
   name: 'tumbleweed',
   shownIn: ['place'],
+  // THE DIALS (README.md, "Controls"): how often one comes, and one now
+  controls(k) { if (!tw) return []; return [{ group: 'wind', label: 'wind', order: 13, dials: [
+    { id: 'tumble', label: 'tumbleweeds: how often', min: .25, max: 8, step: .25, value: 1, format: v => v === 1 ? 'one every 1 to 3 minutes' : 'x' + v, set: v => { const t = performance.now() / 1000; if (!cur) next = t + (next - t) * often / v; often = v; } },
+    { id: 'tumble-now', kind: 'buttons', label: 'tumbleweed', buttons: [{ label: 'send one now', run: () => { if (!cur) next = 0; } }] } ] }]; },
   build(k) {
     const { T, scene, paintTex, num, rng } = k; on = num('tumble', 1); if (!on) return;   // on by default (the director's fixes are in, judge.md); ?tumble=0 switches it off
     const W = globalThis.GAS_WIND || { x: 1, z: 0, seed: 1 }; rnd = rng(9000 + (W.seed % 1000));
@@ -40,7 +44,7 @@ export default {
         if (!hit) cur = { sx, sz, t0: t, v: 2.5 + 2 * rnd(), r: .32 + .16 * rnd(), hop: 1.4 + 1.2 * rnd() }; }
       if (!cur) { next = t + 20; return; } tw.scale.setScalar(cur.r * 2); tw.visible = true; }
     const s = (t - cur.t0) * cur.v * (1 + .25 * Math.sin((t - cur.t0) * .7));   // it goes faster and slower with the gusts
-    if (s > 140) { cur = null; tw.visible = false; next = t + 60 + 120 * rnd(); return; }
+    if (s > 140) { cur = null; tw.visible = false; next = t + (60 + 120 * rnd()) / often; return; }
     const hop = Math.abs(Math.sin(s / cur.hop * Math.PI)) * .22 * (.5 + .5 * Math.sin(s * .37));
     tw.position.set(cur.sx + W.x * s, cur.r * .9 + hop, cur.sz + W.z * s);   // it sits a little into the dirt (a tumbleweed is not a true ball), so its shadow starts under it
     tw.rotation.set(0, 0, 0); tw.rotateOnWorldAxis(new k.T.Vector3(W.z, 0, -W.x).normalize(), s / cur.r); tw.rotateY(cur.t0);   // it rolls about the line across the wind

@@ -24,6 +24,12 @@ export default {
           float yb=vWp.y-3.5,fy=max(fwidth(yb),1e-6),bnd=max(smoothstep(.26-fy,.26,yb)*smoothstep(.34+fy,.34,yb),smoothstep(.51-fy,.51,yb)*smoothstep(.59+fy,.59,yb)),left=smoothstep(.5,.62,dn2(gM*vec2(1.7,9.))*.55+dn2(gM*vec2(7.,31.))*.45),pe=dn2(gM*1.6)*.7+dn2(gM*6.)*.3;
             tm=mo*.08+bnd*left*.45+smoothstep(.56,.6,pe)*.16;` },
   },
+  // THE DIALS (README.md, "Controls"): how pale the angled shape is, and its edge (the pale cap the moon catches). Its height and where its point sits are not dials: the shape is cut into
+  // the building's own walls and roof when it is built, so moving it means building the building again (concepts/controls/research.md)
+  controls() { const bm = this.blade; if (!bm) return []; const pc = v => Math.round(v * 100) + ' % pale';
+    return [{ group: 'building', label: 'building', order: 12, dials: [
+      { id: 'blade', label: 'the angled shape: how pale', min: 0, max: 1, step: .01, value: bm[0].tone(), format: pc, set: v => bm[0].setTone(v) },
+      { id: 'cap', label: 'its edge: how pale', min: 0, max: 1, step: .01, value: bm[1].tone(), format: pc, set: v => bm[1].setTone(v) } ] }]; },
   build(k) {
     if (k.OLDB) return buildOld(k);
     const { T, TEAM, WT, AX0, AX1, SU, inkMat, scene, v, Wm, parts } = k;
@@ -68,7 +74,7 @@ export default {
       const sh = new T.Shape(P.map(p => { const d = p.clone().sub(P[0]); return new T.Vector2(d.dot(u), d.dot(w)); })), g = new T.ExtrudeGeometry(sh, { depth: BLADE.th, bevelEnabled: false });
       g.translate(0, 0, -BLADE.th / 2); g.applyMatrix4(new T.Matrix4().makeBasis(u, w, nv).setPosition(P[0]));
       // its two faces dark paint; round its edges a pale metal cap (flashing, PROPOSED), 0.2 m: the edge the moon catches at night
-      const m = new T.Mesh(g, [inkMat('steel', { tone: k.num('bladetone', .4), rust: .4, fine: .7 }), inkMat('steel', { tone: k.num('captone', 1), rust: .3, fine: .7 })]); m.castShadow = m.receiveShadow = true; scene.add(m); }
+      const bm = [inkMat('steel', { tone: k.num('bladetone', .4), rust: .4, fine: .7 }), inkMat('steel', { tone: k.num('captone', 1), rust: .3, fine: .7 })]; this.blade = bm; const m = new T.Mesh(g, bm); m.castShadow = m.receiveShadow = true; scene.add(m); }
     const inner = new T.Group(); scene.add(inner); parts.inner = inner; if (!TEAM) inner.visible = false;   // (the old front room is built onto this, behind #team only; the inside is not designed)
     SU.bRect.value.set(x0, x1, -n1, -n0); SU.cbTop.value.setY(top);                                                        // the roof, for the earlier looks' worked-out shade
   },

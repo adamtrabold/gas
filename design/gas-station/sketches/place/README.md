@@ -11,7 +11,7 @@ cd design/gas-station/sketches
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/place/`. Serve the `sketches/` folder, not `place/`: three.js is shared from the folder beside it. The project site copies this folder as it is (`python3 site/build.py`, from the repo root).
+Open `http://localhost:8000/design/gas-station/sketches/place/` after `python3 -m http.server 8000` **from the repository root** (the panel of dials is a tool at `tools/controls/`, outside `sketches/`; three.js is shared from `sketches/ink-is-shadow/`). The project site copies this folder as it is (`python3 site/build.py`, from the repo root).
 
 ## What is where
 
@@ -29,6 +29,7 @@ place/
     lights.js         the hour, the sun and moon, the sky's light
     controls.js       the settled controls. His numbers are the one block `CTL`
     kit.js            the helpers and stock materials elements are built with: `k`
+    tuning.js         the panel of dials: gathers every part's `controls(k)` and hands them to tools/controls/
     build.js          builds every element, then puts away what the open view doesn't show
     frame.js          one frame
     viewer.js         the object viewer (#view-…)
@@ -76,6 +77,7 @@ export default {
   layer: 'lamp-post',         // the name it is shown and hidden by (?hide=lamp-post). Default: its name
   solid: k => [[x, n, r]],    // what can't be walked through: circles [x, n, radius], rectangles [x0, x1, n0, n1]. Asked only in views it is shown in
   view: { study, hide, orbit },   // how it appears alone in the object viewer, as #view-<name> (see below)
+  controls(k) { … },          // dials for the panel (see "Controls"): what in it can be changed live
   frame(k, you) { … },        // anything it needs every frame. you: { x, n, eye, heading, pitch, inside } (where you are and look)
   materials: { name: { … } }, // a kind of stuff that is this element's own (see "Materials")
   sky: `glsl`,                // only sky.js: the sky and far land for the last pass
@@ -135,6 +137,31 @@ Then two lines in `elements/index.js`: `import lampPost from './lamp-post.js';` 
 ### Materials
 
 The look is one material with many stuffs. A stuff is a number, a paper and a few lines of GLSL saying what its **matter** is (mottle, joints, cracks, stripes: fixed to the thing, never the light). Shared stuffs are in `core/materials.js`, where the variables a piece of GLSL may use are listed. A stuff that belongs to one element is declared in that element's file, so two people never edit the same shader: see `road.js` (blacktop: the road's lines and cracks), `slab.js` (concrete), `canopy.js` (fascia), `desert.js` (dirt). Leave `mk` out of a new one and it is numbered for you.
+
+## Controls: the panel of dials
+
+The word **adjust** on the bottom bar opens a strip of dials over the lower third of the screen (owner.md 78 to 81). The tool that draws it lives at `tools/controls/` at the repository root (README there). It knows nothing of the station. `core/tuning.js` is the station's side: it collects the dials each part declares and hands them to the tool.
+
+**Declaring dials.** An element (or a core module) may export `controls(k)`. It returns groups of dials bound to its own values:
+
+```js
+controls(k) {
+  const st = this.st; if (!st) return [];          // nothing built (another view, notower): no dials
+  return [{ group: 'tower', label: 'tower', order: 1, note: '', dials: [
+    { id: 'rings', label: 'how wide the rings spread', min: 4, max: 30, step: .5, value: st.ring, format: v => v + ' m', set: v => { st.ring = v; } },
+  ] }];
+},
+```
+
+- `value` is today's number, read from the thing. `set(v)` changes the thing at once: a uniform, a position, a light's intensity. Never something that rebuilds a shader or the geometry.
+- Kinds: `slider` (the default: `min max step format`), `pad` (a point on a plan: `x y step draw`), `toggle`, `choice`, `counter` (a whole number stepped by a button, e.g. a new pattern), `buttons` (actions: `buttons: [{ label, run(api) }]`; `api.get(key)` and `api.set(key, v)` reach any dial).
+- Groups with the same id are joined, so several elements can add to `lamps`. `order` sorts them. The four he asked for by name come first (tower 1, grain 2, horizon glow 3, clouds 4), the rest after (10 and up).
+- Labels are plain words. Each dial's key is `group.id` (`tower.at`, `grain.near-size`). Keys are what the copied text and the `?tune=` link carry, so don't rename one lightly.
+- If a dial's starting number is rounded or worked out (an angle, a 1 − tone), make `set` put back the exact original when it is given the starting value. Reset has to give the approved picture, pixel for pixel.
+
+**What it costs.** Declaring dials costs nothing per frame. With nothing changed no `set` runs, and the station draws the same pixels as without the panel (checked: day and night stills). The panel draws only while open.
+
+**Settings.** Kept on his phone (localStorage `gas-station-dials`). They are carried through day and night and the views, because those are reloads of the same page. **copy** puts a short text on the clipboard: the changed values, a `?tune=` link, and where he stood (place, view, hour, the visit's cloud pattern) with a link that opens exactly that. **paste** reads such a text back. **reset all**, or **reset this** for one group, puts back today's picture. Opening a `?tune=…` link sets those values (they then become his phone's own).
 
 ## The dials
 
