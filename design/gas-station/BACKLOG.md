@@ -6,9 +6,10 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 ## Now (owner §85–87, 2026-12-02)
 
 - 60 frames a second on his iPhone at full sharpness, picture unchanged. Audit of every pass (concepts/fps/audit.md) — builder, NOW. On-phone measuring button in the grain group — builder, NOW. Then fixes in order of measured cost — NEXT.
-- Edge let-go still shows what is behind (director judge-2, change 1 fail 6/10): near any world edge the station is mixed into the sky; seen glassy at n -118, and from n 120 at 65–105 m. Never show what is behind on any route; must cover the tower wherever he puts it; nothing jumps when crossing the edge. Proof stills n -118, n 120, x 120, day and night. — builder, NEXT (core/printer.js; after the button lands)
+- Edge let-go still shows what is behind (director judge-2, change 1 fail 6/10): near any world edge the station is mixed into the sky; seen glassy at n -118, and from n 120 at 65–105 m. Never show what is behind on any route; must cover the tower wherever he puts it; nothing jumps when crossing the edge. Proof stills n -118, n 120, x 120, day and night. First try failed (judge-3, 5/10: his tower went translucent; backed out). Second try NOW: draw station/tower/fence at the nearest copy like road and poles, nothing let go near the edge.
 - Default day air pulls the angled shape to the mountains' grey from his spot (reads as faded outline). Changes the default picture → visual designer, then director. — NEXT
-- Label: paler air note → "Far things settle into the far ground's grey; bright walls dim a little too" (director ruling 2). Group names need their own gap (ruling 3). — builder, NEXT
+- DONE: group-name gaps; paler air note reworded. Speed test row passed (director asks: show "stop" only while running; drop "about 30 s" from the button) — LATER, after his results.
+- (was) Label: paler air note → "Far things settle into the far ground's grey; bright walls dim a little too" (director ruling 2). Group names need their own gap (ruling 3). — builder, NEXT
 - Tower quiet by day passed (9/10); one live check that it still fires at night. — NEXT, with the edge fix
 - Rulings held: mountains stay out of paler air; clumps/blotches defaults wait for his final numbers; sharpest default only if >30 fps slowest stretch turning, day and night.
 
