@@ -95,6 +95,7 @@ body .ctl-root {
   --ctl-line: rgba(201,195,182,.16); --ctl-track: rgba(201,195,182,.28);
   --ctl-font: "Courier New", monospace; --ctl-size: 12px; --ctl-height: 36vh; --ctl-pad: 16px;
   --ctl-tab-gap: 5px;   /* space each side of a group name; make it smaller to fit more names on a line */
+  --ctl-tab-space: 12px; /* a clear gap between one group name and the next, apart from the changed-dot */
   --ctl-tab-size: 11px; /* the group names' type size (the panel's own size if not set) */
 }
 ```

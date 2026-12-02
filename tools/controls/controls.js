@@ -17,7 +17,7 @@ const CSS = `
 .ctl-root *{box-sizing:border-box}
 :where(.ctl-root) button{all:unset;cursor:pointer;touch-action:manipulation;color:inherit;font:inherit}   
 :where(.ctl-root) button:focus-visible,.ctl-track:focus-visible,.ctl-pad:focus-visible{outline:1px dashed var(--ctl-accent);outline-offset:2px}
-.ctl-tabs{display:flex;flex-wrap:wrap;gap:0;flex:none;padding:3px calc(var(--ctl-pad) - var(--ctl-tab-gap,5px)) 3px;border-bottom:1px solid var(--ctl-line)}
+.ctl-tabs{display:flex;flex-wrap:wrap;gap:0 var(--ctl-tab-space,12px);flex:none;padding:3px calc(var(--ctl-pad) - var(--ctl-tab-gap,5px)) 3px;border-bottom:1px solid var(--ctl-line)}
 .ctl-tab{flex:none;padding:6px var(--ctl-tab-gap,5px) 6px;color:var(--ctl-dim);white-space:nowrap;font-size:var(--ctl-tab-size,inherit)}
 .ctl-tab.on{color:var(--ctl-fg);text-decoration:underline;text-underline-offset:4px}
 .ctl-tab.changed::after,.ctl-label.changed::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ctl-accent);vertical-align:middle}
