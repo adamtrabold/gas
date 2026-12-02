@@ -655,6 +655,12 @@ Asked what he expected the pale dials to do: "It looks like things are disappear
 
 "Let's assume it is possible and that the implementation is what's causing it to be low"
 
+## 87. Handoff to a new orchestrator: 60 frames a second first (verbatim)
+
+"The next job is 60 frames a second on my iPhone at full sharpness. Assume it is possible and that the way the page is built is what makes it slow. Lowering sharpness or making the grain coarser is not a fix. Start by measuring where the time in each frame goes. The only real number so far is about 25 frames a second by day on the sharpest setting. Nothing has been measured at night or while turning. The picture must not change: with no dial touched, it should match what is live now, day and night."
+
+Still open with him, to raise one at a time after the frame-rate work: "Whether the station now stays solid from far out, and whether the pale dials do what I expect." / "My latest control settings are in design/gas-station/concepts/controls/owner-settings-2.txt. They are not the defaults yet and I have not called them final." / "I still want subtler grain. I am at the stops on softness and speck size."
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
