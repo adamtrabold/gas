@@ -621,6 +621,12 @@ After the night values pass:
 
 (The control panel is to be built as a self-contained tool he can drop into other projects, not something wired into the gas station.)
 
+## 81. Controls for everything controllable (verbatim)
+
+"Add controls for everything congrollable"
+
+(Every adjustable thing on the station gets a control in the panel, not only the tower, grain, glow and clouds.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
