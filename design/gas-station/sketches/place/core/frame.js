@@ -9,11 +9,13 @@ import { k, things, lamps } from './kit.js';
 import { quad, ps, pc, rt } from './printer.js';
 import { controlsStep, you } from './controls.js';
 import { ELEMENTS } from '../elements/index.js';
+import { BENCH, benchPre, renderFrame } from './bench.js';
 
 let last = performance.now();
 export function step(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (!STILL && !VIEWER) controlsStep(dt, now);
+  if (BENCH.on) benchPre(dt);                                   // the speed test's steady turn (core/bench.js); nothing otherwise
   const { heading, pitch, lean, lamp, inside } = you;
   for (const e of ELEMENTS) if (e.frame) e.frame(k, you);                 // each element's own business, every frame
   cam.position.set(EYE.x - Math.sin(heading) * lean, EYE.y, EYE.z - Math.cos(heading) * lean); cam.rotation.set(pitch, heading, 0, 'YXZ'); cam.updateMatrixWorld();   // (lean: at the end of a pinch the view leans in a little past the stop and comes back)
@@ -31,5 +33,5 @@ export function step(now) {
   L.sort((a, b) => a[2] - b[2]); SU.nl.value = Math.min(4, L.length); L.slice(0, 4).forEach(([p, r], i) => SU.lampP.value[i].set(p.x, p.y, p.z, r));
   SU.smat.value.copy(sun.shadow.matrix); SU.nightU.value = NIGHT ? 1 : 0;
   u.f.value = STILL ? -1 : 0;
-  R.setRenderTarget(rt); R.render(scene, cam); R.setRenderTarget(null); R.render(ps, pc);
+  renderFrame(scene);   // draw the scene into tones, then print it (core/bench.js: the same two lines, with the speed test's switches)
 }

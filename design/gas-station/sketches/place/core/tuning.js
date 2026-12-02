@@ -16,6 +16,7 @@ import { printerTime, drawing, holdSharp } from './printer.js';
 import { controls as grainControls } from './look.js';
 import { controls as airControls } from './printer.js';
 import { controls as glowControls } from './glow.js';
+import { benchStart, benchStop, benchLine, benchText } from './bench.js';
 import { ELEMENTS } from '../elements/index.js';
 
 export function startTuning() {
@@ -23,11 +24,11 @@ export function startTuning() {
   k.printerTime = printerTime;
   // the drawing's sharpness and the frame rate, for the grain group's first line and the copied text (owner.md 83; judge.md third look). Frames are counted only while the panel is open:
   // the average over the last two seconds, refreshed every two seconds, so the number holds still
-  let mode = 'auto'; k.drawing = drawing; k.holdSharp = v => { mode = v; holdSharp(v); }; k.sharpness = () => mode; k.fps = () => FPS;
+  let mode = 'auto'; k.drawing = drawing; k.holdSharp = v => { mode = v; holdSharp(v); }; k.sharpness = () => mode; k.fps = () => FPS; k.bench = { start: benchStart, stop: benchStop, line: benchLine };   // the speed test (core/bench.js): one button and its live line, in the grain group (core/look.js)
   const specs = [grainControls(k), airControls(k), glowControls(k), ...ELEMENTS.filter(e => e.controls && (inView(e) || e.layer === 'sky')).map(e => e.controls(k))].flat().filter(Boolean);
   const groups = new Map(); for (const g of specs) { if (!g.dials?.length) continue; const have = groups.get(g.group); if (have) { have.dials.push(...g.dials); have.note ||= g.note; have.order = Math.min(have.order, g.order ?? 50); } else groups.set(g.group, { ...g, dials: g.dials.slice(), order: g.order ?? 50 }); }
   const trigger = document.getElementById('adjust');
-  const panel = createPanel({ storageKey: 'gas-station-dials', urlParam: 'tune', trigger, title: 'gas station settings', extra: seenAt });
+  const panel = createPanel({ storageKey: 'gas-station-dials', urlParam: 'tune', trigger, title: 'gas station settings', extra: () => [seenAt(), benchText()].filter(Boolean).join('\n') });
   const api = { get: key => panel.control(key)?.value, set: (key, v) => panel.control(key)?.set(v) };
   for (const g of [...groups.values()].sort((a, b) => a.order - b.order)) {
     const G = panel.group(g.group, { label: g.label, note: g.note });
@@ -37,7 +38,7 @@ export function startTuning() {
         case 'toggle': G.toggle(d.id, o); break;
         case 'choice': G.choice(d.id, o); break;
         case 'counter': G.counter(d.id, o); break;
-        case 'text': if (typeof d.text === 'function') { const t = G.text(d.id, { text: d.text() }), re = () => t.text(d.text()); panel.on('open', re); addEventListener('drawdensity', re); addEventListener('dialsfps', re); } else G.text(d.id, { text: d.text }); break;   // a function: worked out again each time the panel opens and whenever the drawing's density changes (core/printer.js size())
+        case 'text': if (typeof d.text === 'function') { const t = G.text(d.id, { text: d.text() }), re = () => t.text(d.text()); panel.on('open', re); addEventListener('drawdensity', re); addEventListener('dialsfps', re); addEventListener('benchstate', re); } else G.text(d.id, { text: d.text }); break;   // a function: worked out again each time the panel opens and whenever the drawing's density changes (core/printer.js size())
         case 'buttons': G.buttons(d.id, { label: d.label, buttons: d.buttons.map(b => ({ label: b.label, onClick: () => b.run(api) })) }); break;
         default: G.slider(d.id, o); } } }
   panel.on('open', () => { startFps(); document.body.classList.add('dials-open'); trigger?.setAttribute('aria-expanded', 'true'); });
