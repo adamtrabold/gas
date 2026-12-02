@@ -1,6 +1,6 @@
 # Dials on the station
 
-Tap **adjust** on the bar at the bottom. A strip opens over the lowest third, and the station stays in view above it. Tap a name along the top of the strip for its dials. You can still swipe and pinch on the picture while the strip is open.
+Tap **adjust** on the bar at the bottom. A strip opens over the lowest third, and the station stays in view above it. Tap a name along its top for its dials. You can still swipe and pinch on the picture.
 
 ![Closed](controls-closed.png) ![Tower](controls-tower.png) ![Grain](controls-grain.png)
 
@@ -8,7 +8,7 @@ Tap **adjust** on the bar at the bottom. A strip opens over the lowest third, an
 - **grain:** speck size and softness, separately for near you and far off, plus where far begins. Grain follows distance, not things, so it stays one hand all over.
 - **horizon glow:** brightness, and how high it climbs (night only).
 - **clouds:** how many, brightness at night, darkness by day, drift speed, new pattern.
-- After those come the lamps, tower firing, building, wind, mountains, the far air, the moon and day light.
+- Then: lamps, tower firing, building, wind, mountains, far air, moon, day light.
 
 A dot marks anything you've changed. Your settings stay on your phone, by day and at night.
 

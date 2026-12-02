@@ -53,7 +53,7 @@ The panel's list comes from the parts: an element's optional `controls(k)` (READ
 | moon (night) | how high, how much it lights, how big it looks, how many stars | core/printer.js, distance.js |
 | day light (day) | tone left in full sun, how far sunlight spreads, light and shade apart, light in the shade, tone of the far floor and sky | core/printer.js |
 
-Counts on the arrival view: night 12 groups, day 10 (the moon and horizon groups are night only, day light is day only; lamps and glows exist only at night).
+Counts on the arrival view: night 11 groups (46 dials plus action buttons), day 10 (the moon and horizon groups are night only, day light is day only; lamps and glows exist only at night).
 
 **Ranges** are clamped so no end can break the page. Every slider was driven to both ends (the pad to its corners) with no page error. Tones run 0 to 1 or narrower; distances stay positive and "starts at" is held under "fully pale by"; multipliers run 0 to 4.
 
@@ -76,7 +76,7 @@ Counts on the arrival view: night 12 groups, day 10 (the moon and horizon groups
 
 - Closed: nothing per frame. Declaring dials is a few objects at load. With nothing changed no `set` runs, and the picture is pixel-identical to before (arrival day and night, `?still`, compared byte for byte).
 - The shaders now read some numbers from uniforms instead of having them written in (grain: one smoothstep and a few multiplies a pixel; the air, the band, the clouds: the same arithmetic as before). Not measurable in software rendering. **Not measured on his phone.**
-- Open: the panel draws only when a value changes (DOM, a canvas for the plan). Each drag event sets one or two uniforms; the next frame draws as usual. No shader is rebuilt by any dial. In software rendering at 1× density frames were about 585 ms open, against the same order closed (software rendering is no guide to his phone).
+- Open: the panel draws only when a value changes (DOM, a canvas for the plan). Each drag event sets one or two uniforms; the next frame draws as usual. No shader is rebuilt by any dial. In software rendering at 1× density frames were about 585 ms with the panel open; open against closed was not compared, and software rendering is no guide to his phone.
 
 ## The tool and the site build
 
