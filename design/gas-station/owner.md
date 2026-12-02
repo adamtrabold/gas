@@ -633,6 +633,14 @@ After the night values pass:
 
 His settings, seen at night from the lot, are kept in `concepts/controls/owner-settings-1.txt`. Not final: "here's where I am".
 
+## 83. Tower numbers, "reverse", and grain that will not go fine (verbatim, with a screenshot from his phone)
+
+"That tower value is wrong I had it 25 left 25 back in the number on the view. Swap meant dark dots on light but that wouldny make sense in night mode so nvm. The grain fineness - is there some grain I can't edit? Because even super fine looks big -- see screenshot"
+
+Screenshot: `concepts/controls/owner-phone-1.png` (night, grain group open, near speck size 85 %, near softness 4 %; the ground still reads in large clumps).
+
+Orchestrator's note, not his words: the copied `tower.at = -14, 73` and his "25 left 25 back" are the same place (the tower starts at x 11, n 48); the copied text and the panel use different numbers.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
