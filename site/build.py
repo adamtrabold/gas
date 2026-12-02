@@ -178,17 +178,22 @@ if os.path.isfile(G(PROTO, "index.html")):
     assert srcs.get("core/three.js", "").count(PROTO_THREE) == 1 and sum(s.count("three.module.min.js") for s in srcs.values()) == 1, \
         "the station prototype's three.js import has changed: it should be the one line in core/three.js (fix PROTO_THREE in site/build.py)"
     srcs["core/three.js"] = srcs["core/three.js"].replace(PROTO_THREE, "'../vendor/three.module.min.js'")
+    # the panel of dials is a separate tool, tools/controls/ at the root of the repository: imported in one place, core/tuning.js
+    PROTO_TOOL = "'../../../../../tools/controls/controls.js'"
+    assert srcs.get("core/tuning.js", "").count(PROTO_TOOL) == 1, "the station prototype's import of the control tool has changed (fix PROTO_TOOL in site/build.py)"
+    srcs["core/tuning.js"] = srcs["core/tuning.js"].replace(PROTO_TOOL, "'../tools/controls.js'")
     for f, s in srcs.items():   # the build stops if the prototype starts loading a file that isn't copied
         refs = re.findall(r"""^\s*(?:(?:import|export)\b[^'"\n;]*?\bfrom|import)\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]""", s, flags=re.M) if f.endswith(".js") else re.findall(r"""(?:src|href)=["'](?!#|https?:)([^"']+)["']""", s)
         for r in refs:
             if isinstance(r, tuple): r = r[0] or r[1]
             want = os.path.normpath(os.path.join(os.path.dirname(f), r)).replace(os.sep, "/")
-            assert want in srcs or want == "vendor/three.module.min.js", f"the station prototype's {f} loads {r}, which site/build.py doesn't copy"
+            assert want in srcs or want in ("vendor/three.module.min.js", "tools/controls.js"), f"the station prototype's {f} loads {r}, which site/build.py doesn't copy"
     for f, s in srcs.items():
         os.makedirs(os.path.dirname(os.path.join(WALK, f)), exist_ok=True)
         open(os.path.join(WALK, f), "w", encoding="utf-8").write(s)
     page = srcs["core/routes.js"]   # where the page routes its plain #names (the views and hours below are read from it)
     shutil.copyfile(G("sketches/ink-is-shadow/vendor/three.module.min.js"), os.path.join(WALK, "vendor", "three.module.min.js"))
+    os.makedirs(os.path.join(WALK, "tools")); shutil.copyfile(os.path.join(ROOT, "tools", "controls", "controls.js"), os.path.join(WALK, "tools", "controls.js"))
     for f in sorted(os.listdir(G(PROTO, "paper"))):
         if f.endswith(".png"): shutil.copyfile(G(PROTO, "paper", f), os.path.join(WALK, "paper", f))
     # the folder used to be walk/: old links still work, name after the # included
