@@ -611,6 +611,10 @@ After the night values pass:
 
 (He wants to adjust things himself, live, on the station page: where the tower stands, and the grain — per object, or by distance; he leaves the best way to us. No more option buttons and separate pages of test pictures for this kind of thing.)
 
+## 79. Controls for the horizon glow and clouds too (verbatim)
+
+"Add controls for the horizon glow and clouds too"
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
