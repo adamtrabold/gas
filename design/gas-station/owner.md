@@ -605,6 +605,12 @@ After the night values pass:
 
 (The night values are much better. The grain could be subtler everywhere. The radio tower should stand a bit further back from the station and a bit to the right.)
 
+## 78. Controls on the page, not buttons and test screens (verbatim)
+
+"Instead of buttons and test screens build me some controls to edit tower placement and grain by object (or distance? Idk what the best way to do it is) right there against the ui"
+
+(He wants to adjust things himself, live, on the station page: where the tower stands, and the grain — per object, or by distance; he leaves the best way to us. No more option buttons and separate pages of test pictures for this kind of thing.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

@@ -55,3 +55,4 @@ He gets pictures (ordinary markdown image syntax), a sentence or two each, PROPO
 
 - Standing rule (owner.md 67): what the owner asked for goes on the default station once the director passes it — no address word. Address words are only for choosing between options (e.g. flat clouds) or for candidates he has not seen.
 - Standing rule (owner.md 70): never ask the owner to type a word into the address. Options to try get buttons on the page, like the existing ones.
+- Standing rule (owner.md 78): for matters of degree he can judge himself (placement, grain, amounts), give him live controls on the station page, not option buttons or pages of test stills. His settings come back to us by a copy button.
