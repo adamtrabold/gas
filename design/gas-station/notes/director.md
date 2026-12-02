@@ -327,3 +327,13 @@ Read these before judging anything.
 - **Fixes, in order:** (1) the names past "tower firing" are off-screen with no hint, so wrap them to two lines; (2) near grain is under the strip from arrival (2.4 % change above against 17.6 % below), so put far first and add a note on where near is; (3) cloud dial pairs swap day and night (night sky paler than land, day sky near black), so narrow the ranges by checking the worst corners; (4) the tower plan's label collides, the plan is near empty and the nudges are below the fold; (5) six labels still in our words; (6) options.md: "paler air far off", the not-yet-dials line, and a grain picture that shows far.
 - Then one brief look at four stills.
 - **Calibration:** with a panel over the bottom third, ask what is under it from his arrival frame. A dial whose effect lands under its own panel fails "against the ui". Test dial pairs at their corners, not one dial at a time.
+
+### Dials, second look (§82), 2026-12-02
+
+- **FIX, small, no further look.** All six fixes are in.
+- **Remaining:** (1) "reverse" is likely white specks on black (§44 light dots), not the designer's near/far swap, so ask him that as the one question and keep the swap; (2) at night, "how many" at its maximum gives a grey sky with black oval gaps (saucer), so cap it; (3) softness stops at 40 %; (4) the copied text carries the drawing density.
+- **Calls:**
+  - Softness capped at 40 %: 100 % is a grey render, against §10.
+  - "Finer can't go further" is true at 3× (0.9 device-px floor, speck 1.25 px). But main.js steps down to 2× on frames over 36 ms, where the floor is 1.5× bigger on his screen. So ship the density in the copy text and make the panel line conditional.
+  - Nudges below the fold; the strip stays 36 %.
+- **Calibration:** read his words against his own history. "Reverse" had a meaning here before (light dots).

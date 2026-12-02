@@ -59,3 +59,43 @@ Once 1 to 6 are done, send me four stills: night with the panel open on two-line
 - Some cloud patterns at night still give a lone pale oval (top left in one seed, and two floating ovals round the tower's head under the lamps tab), which is the saucer read again.
 - By day one seed showed a white S-shaped blob.
 - The tower group by night: the lattice is so faint that a move is hard to see. Maybe the plan should note "easier to place by day".
+
+---
+
+# Second look, 2026-12-02 (after the six fixes and owner.md §82)
+
+**Verdict: FIX. Small, and no further look needed once done.** All six fixes are in:
+- the names sit on two lines and all eleven show;
+- far grain comes first, with the line on near;
+- the ranges are narrowed;
+- the tower plan has the building, canopy and road with no collision;
+- the labels are plain, and both of the designer's own wordings are fine;
+- options.md is 274 words with a line on what isn't a dial yet.
+
+I looked at every new still and ran it myself (iPhone 14, day and night).
+
+## Still wrong
+
+1. **"Reverse" is probably misread.** His history with "reverse" is the night in light dots: white specks on black (owner.md §44, `-night-reversed`). The designer built "swap them", which trades near and far grain. That is a guess, and the likelier reading is the other one. Don't guess: make it the one question on the page: "By 'reverse', do you mean white specks on black, or near and far swapped?" Keep the swap button. Build white-on-black only once he says so. (It moiréd as a dot screen in §44. The random grain now may not, but it has to be checked on his phone.)
+2. **At night, "how many" at its maximum turns the whole sky mid grey, and the gaps become black closed ovals.** That is the saucer read, again (`controls-clouds-night.png`). Cap "how many" at night where gaps stop closing into ovals, or let night use a lower cap than day.
+3. **Softness: stop at 40 %** (call a below). Keep the line.
+4. **Put the drawing density in the copied text** (`window.stat().drawnAt`, e.g. "drawn at 3×"), and make the "finer" line conditional (call b).
+
+## Calls
+
+**a) Softness to 100 %:** stop the dial at 40 %. At 100 % his view (`grain-his-subtlest-night.png`) is a grey 3D render, not "a black and white painting" (§10). That isn't a subtler grain; it's a different product. At 30 to 40 % the specks fade and the picture is still print. That is the "fade" he asked for. A warning line doesn't fix a dial whose far half shows something we would never ship.
+
+**b) "Finer cannot go further": true at 3×, not guaranteed on his phone.**
+- `core/printer.js` `size()` draws at `devicePixelRatio`, which is 3 on his iPhone (2.3 Mpx, under the 5.2 Mpx cap).
+- At 3× a speck is 1.25 device px (`sgP.x`), floored at 0.9 device px. So 72 % is the floor, and smaller would alias and crawl. In emulation it stays at 3× (I checked `drawnAt`).
+- But `core/main.js` steps down to 2× when frames run over 36 ms. Night is the heavy case. At 2× the same floor is 50 % bigger on his screen, and the panel line "finer than one pixel of your phone" would be false.
+- Nobody knows which he gets. Designer: add the density to the copy text, and say "finer than one pixel" only when it is drawing at 3×. If he turns out to be at 2×, the finer he wants is real and the work is frame rate, so he stays at 3×. It is not a new dial.
+
+**c) Nudges:** keep the strip at 36 % and let the nudges sit below the fold. Dragging the dot is the main gesture and the plan is in view. A strip covering 46 % of Safari's 664 px view costs the thing he is looking at. One short scroll for half-metre nudges is fine.
+
+## Fine as is
+
+- The day cloud extreme (darkness 28, more 25) reads as an overcast day, not night.
+- Horizon glow capped at 40.
+- The tower range is extended.
+- Names on two lines at 11 px are small but legible.
