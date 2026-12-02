@@ -14,6 +14,9 @@
 - Grain, after your screenshot: your phone was drawing at lower sharpness, which made every speck half again as big. Three new dials in the grain group: "sharpness" (automatic, sharper, sharpest), "specks running together" and "blotches in the ground and walls". The group also says how sharply the page is drawing right now and how many frames a second it is getting.
 - The tower now copies the way the panel reads ("25 left, 25 back"). The swap button is gone.
 
+- Far things stay solid now. From far out the station was going see-through, with the mountains showing through it; that came from an old rule that faded the lot away near the edge of the world, not from the pale dials. The station, canopy, tower and fence now hold their shape at any distance and only get paler.
+- The tower no longer fires by day. Night is unchanged.
+
 ## One thing to answer
 
-With sharpness on sharpest, is the grain fine enough, and what does the panel say for frames a second while you look around?
+From far out, does the station now stay solid, and do the pale dials do what you expect?

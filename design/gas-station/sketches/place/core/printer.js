@@ -61,7 +61,10 @@ ${SKY}
 #endif
       
       else if(lit){vec4 w=inv*vec4(v*2.-1.,d*2.-1.,1.);vec3 p=w.xyz/w.w;float dist=distance(p,eye);tn=1.-c.r;gso=gT.z+(gT.w-gT.z)*smoothstep(gD*.5,gD*2.,dist);
-        if(dist>80.){float inLot=step(abs(p.x),34.)*step(-3.3,-p.z)*step(-p.z,56.);tn=mix(tn,skyT(dir),max(smoothstep(80.,110.,dist)*inLot,p.y<.05?smoothstep(90.,125.,dist):0.));}${AIRG}}   // the lot and what stands on it are lost by 110 m (so the place can come round again unseen). the open ground goes plain at the same distance. the road and its poles are not lost: they repeat
+        float inLot=step(abs(p.x),34.)*step(-3.3,-p.z)*step(-p.z,56.);if(p.y<.05){if(dist>80.)tn=mix(tn,skyT(dir),max(smoothstep(80.,110.,dist)*inLot,smoothstep(90.,125.,dist)));}else{float sw=inLot*(1.-smoothstep(0.,20.,129.-max(abs(eye.x),abs(eye.z))));if(sw>0.)tn=mix(tn,skyT(dir),sw);}${AIRG}}   // the lot's ground is lost by 110 m and the open ground goes plain by 125 m, as before. WHAT STANDS on the lot (the station, canopy, tower, fence) is no longer faded into the sky behind it
+        // with distance: that mix let the mountains and the sky show through and left only the edges of the faces, so far things looked see-through (owner.md 85: "things are disappearing. They become
+        // translucent"). It stays solid; how pale it goes with distance is the paler air's (AIRG, next, and its dials). It is let go only in the last 20 m before the world's edge (129 m from the middle,
+        // where you come round to the other side), so it is gone at the moment you cross and nothing jumps. The road and its poles are not lost: they repeat
       if(tn>=0.)ink=sgOn<.5?grainInk(tn):printN(tn,d>=.99999?skyU(dir,gT.y):c.b,gso);}
     float g=f<-.5?0.:(fract(sin(dot(floor(v*res/pxs),vec2(12.9898,78.233)))*43758.5453)-.5)*.02;
     vec3 pap=paper*(1.+.34*(gr-.5)*grey*step(d,.99998)*step(.19,c.a)*step(c.a,.6));                // paper look: each thing's own paper in real grey under the ink. the open ground, the road and the sky stay plain                                               // paper look: each thing's own paper, in real grey, under the ink

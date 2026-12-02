@@ -85,3 +85,28 @@ The tool is `tools/controls/controls.js` (one file, CSS inside), with `README.md
 ## Not checked by real touch
 
 Driven with CDP touch events on an emulated iPhone 14 (Chromium): opening by a real tap, dragging the plan's dot, dragging a slider, swiping on and above the panel, tabs and buttons by tap. Not checked: Safari on a real phone (pointer capture on the track, the clipboard read prompt, the native scroll of the list under the station's own touch handling), and the frame rate on his phone.
+
+## "Paler air far off": what each dial really does (owner.md 84, 85: "things are disappearing. They become translucent")
+
+Checked from his exact view (day, x 5, n −107.6, facing 0.6°, looking −8.5°, clouds 8146, his settings-2), moving each dial across its range. The table gives the mean change in brightness, in 0–255 steps, against his settings.
+
+| moved to | sky and mountains | the station, 115–130 m off | far ground and rocks | near ground |
+|---|---|---|---|---|
+| how pale 0 | 0 | −1.6 | +0.2 | 0 |
+| how pale 100 % | 0 | +0.3 | −0.1 | 0 |
+| starts at 10 m | +0.2 | +4.7 | +1.5 | 0 |
+| fully pale by 30 m | +0.6 | +15.6 | +0.9 | 0 |
+
+**The fault: the dials barely move anything, because the station was already being dissolved.** Before the air touched it, the printer faded everything standing on the lot into *the sky behind it* between 80 and 110 m (`core/printer.js`). That was put there so the lot is gone before you walk off the world's edge and come round to the other side. The mountains and sky then show through the station, and only the edges between its faces stay visible, as broken outlines. That is the "translucent" he sees. The paler air acts on that already see-through picture, so it has almost nothing left to change.
+
+**Fixed.** What stands on the lot (station, canopy, tower, fence) now stays solid at any distance, and how pale it goes is the paler air's job and his dials'. It is let go only in the last 20 m before the world's edge, so it is gone at the moment you cross and nothing jumps. The lot's ground and the open ground fade as before. The default stills (arrival, day and night) are unchanged, 0 differing pixels. The picture changes only once you stand more than 80 m from the station.
+
+**Each dial, by day** (`air.dayfrom`, `air.dayfull`, `air.dayhow`):
+- *starts at*: where paling begins. Works now.
+- *fully pale by*: where it reaches "how pale". If set nearer than "starts at", it is held at 1 m beyond it, and it never does nothing.
+- *how pale*: shown as a straight percentage of the copied value (0.83 is 83 %). His screenshot shows 76 %, so he moved it after copying.
+
+**What a person would expect but isn't so (decisions, for the director):**
+- **The mountains don't take part.** They are painted in the sky and keep their own tones (the "mountains" group), which hold the approved night ladder. My call is to leave them out: their distance is fixed, so a distance dial would only shift their tone again, and the mountains group already does that.
+- **By day "paler" moves things toward the far ground's tone** ("day light: far ground and sky: how dark", 24 % for him). It is not toward white. A sunlit wall that is lighter than that gets slightly *darker* as it goes far. My call is to keep it: it is what makes far things sit into the far floor. The label could say "fades into the far ground" instead of "paler"; that is left for the director.
+- **By day and at night are separate dials** (night: starts at, fully pale by, how pale, darkness of the air). Only the hour you are in shows. This is unchanged.
