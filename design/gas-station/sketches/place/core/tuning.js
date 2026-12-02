@@ -4,7 +4,7 @@
 //
 // WHERE DIALS COME FROM: nobody keeps a list here. An element declares its own dials in an optional `controls(k)` (README.md, "Controls"); a core module that owns something
 // adjustable does the same (core/look.js: the grain; core/printer.js: the paler air, the moon, the day's light; core/glow.js: every glow). Each returns groups:
-//   [{ group: 'tower', label: 'tower', order: 1, note: '…', dials: [{ id, label, kind: 'slider' (default) | 'pad' | 'toggle' | 'choice' | 'counter' | 'buttons', value, …, set(v) }] }]
+//   [{ group: 'tower', label: 'tower', order: 1, note: '…', dials: [{ id, label, kind: 'slider' (default) | 'pad' | 'toggle' | 'choice' | 'counter' | 'buttons' | 'text' (a line of words between dials: `text`), value, …, set(v) }] }]
 // `value` is today's number, read from the thing itself; `set(v)` changes the thing at once, a uniform or a position, never a rebuilt shader. Groups with the same id are joined.
 // Lower `order` comes first: the four he asked for by name (tower 1, grain 2, horizon glow 3, clouds 4), then the rest.
 //
@@ -34,6 +34,7 @@ export function startTuning() {
         case 'toggle': G.toggle(d.id, o); break;
         case 'choice': G.choice(d.id, o); break;
         case 'counter': G.counter(d.id, o); break;
+        case 'text': G.text(d.id, { text: d.text }); break;
         case 'buttons': G.buttons(d.id, { label: d.label, buttons: d.buttons.map(b => ({ label: b.label, onClick: () => b.run(api) })) }); break;
         default: G.slider(d.id, o); } } }
   panel.on('open', () => { document.body.classList.add('dials-open'); trigger?.setAttribute('aria-expanded', 'true'); });

@@ -64,13 +64,20 @@ export const NV = !(HASH.includes('oldnight') || Q.has('oldnight'));
 export const GT = { gT: { value: new T.Vector4(1, 1, 0, 0) }, gD: { value: 25 } };
 // the grain's dials, for the panel (core/tuning.js). Two properties are worth a dial, size and softness, at two distances, plus where far begins: five in all. The tone (how much ink) is not a dial:
 // it is what keeps the approved lights and darks in their order, so every dial here keeps each tone's share of ink (concepts/controls/research.md)
-export const controls = () => { const u = GT.gT.value, sz = v => v === 1 ? 'as now' : Math.round(v * 100) + ' %', so = v => v === 0 ? 'as now (crisp)' : Math.round(v * 100) + ' %';
+export const controls = () => { const u = GT.gT.value, sz = v => v === 1 ? 'as now' : Math.round(v * 100) + ' %', so = v => v === 0 ? 'as now (crisp)' : Math.round(v * 100) + (v > .3 ? ' %, grey' : ' %');
   return [{ group: 'grain', label: 'grain', order: 2, note: 'Far: the station from the road, and beyond.', dials: [
-    { id: 'near-size', label: 'near: speck size', min: .7, max: 1.6, step: .01, value: 1, format: sz, set: v => { u.x = v; } },
-    { id: 'near-soft', label: 'near: softness', min: 0, max: .5, step: .01, value: 0, format: so, set: v => { u.z = v; } },
+    // far first: it is what he sees from the road. Near is the ground at his feet, under the strip from where he arrives, so its line says where to look (judge.md, fix 2)
     { id: 'far-size', label: 'far: speck size', min: .7, max: 1.6, step: .01, value: 1, format: sz, set: v => { u.y = v; } },
-    { id: 'far-soft', label: 'far: softness', min: 0, max: .5, step: .01, value: 0, format: so, set: v => { u.w = v; } },
-    { id: 'far-from', label: 'far begins at', min: 5, max: 120, step: 1, value: 25, format: v => v + ' m', set: v => { GT.gD.value = v; } } ] }]; };
+    { id: 'far-soft', label: 'far: softness', min: 0, max: 1, step: .01, value: 0, format: so, set: v => { u.w = v; } },
+    { id: 'far-from', label: 'far begins at', min: 5, max: 120, step: 1, value: 25, format: v => v + ' m', set: v => { GT.gD.value = v; } },
+    { id: 'near-line', kind: 'text', text: 'Near: the ground within 25 m of you. From the road it is under this strip: pinch forward to see it.' },
+    { id: 'near-size', label: 'near: speck size', min: .7, max: 1.6, step: .01, value: 1, format: sz, set: v => { u.x = v; } },
+    { id: 'near-soft', label: 'near: softness', min: 0, max: 1, step: .01, value: 0, format: so, set: v => { u.z = v; } },
+    // SUBTLER STILL (owner.md 82: "I wish the grain got even subtler... finer and fade options? Or reverse?"). Finer is already at its end: under 72 % a speck would be smaller than one of his
+    // phone's pixels (the .9 px floor in sgU's callers), so nothing changes past it. Fade is softness, now open to 100 % (bare tone), where the specks go to grey: past about 30 % it is no
+    // longer the black and white painting, and the line says so. Reverse is the swap: near takes far's grain and far takes near's. Existing values keep their meaning; only the ends moved
+    { id: 'limits', kind: 'text', text: 'Speck size stops at 72 %: finer than one pixel of your phone. Softness past 30 % fades the specks into grey, so it is no longer black and white.' },
+    { id: 'swap', kind: 'buttons', label: 'near and far', buttons: [{ label: 'swap them', run: api => { const g = k => api.get('grain.' + k), a = [g('near-size'), g('near-soft'), g('far-size'), g('far-soft')]; api.set('grain.near-size', a[2]); api.set('grain.near-soft', a[3]); api.set('grain.far-size', a[0]); api.set('grain.far-soft', a[1]); } }] } ] }]; };
 const MS = [num('mk0', .10), num('mkc', .07)].map(x => x.toFixed(4));   // the moon's shoulder: light (as three sums it) under mk0 is left alone; above, it bends over toward mk0 + mkc
 const MOONF = NV ? `float moonF(float e){return e<${MS[0]}?e:${MS[0]}+${MS[1]}*(1.-exp(-(e-${MS[0]})/${MS[1]}));}` : 'float moonF(float e){return e;}';
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);

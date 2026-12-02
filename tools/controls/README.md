@@ -2,7 +2,7 @@
 
 A small panel of live dials for any web page. One ES module, `controls.js`, with its CSS inside it. No dependencies, no build step. It knows nothing about the page that uses it.
 
-It is made for a phone held upright: a strip at the bottom of the screen, a third of its height, so the page above stays in view. One group of dials shows at a time, picked from a row of names along its top. It works with a mouse as well.
+It is made for a phone held upright: a strip at the bottom of the screen, a third of its height, so the page above stays in view. One group of dials shows at a time, picked from the names along its top. The names wrap onto as many lines as they need, so every group can be seen at once; nothing is hidden off the edge. It works with a mouse as well.
 
 Its first user is the gas station prototype (`design/gas-station/sketches/place/core/tuning.js`). `example.html` here is a page with two shapes and nothing else. It shows the panel working on its own.
 
@@ -47,7 +47,8 @@ Controls. Each takes an id and `{ label, value, onChange }`, plus:
 | `group.toggle(id, { on, off })` | Two words. |
 | `group.choice(id, { options: [value, …] or [{ value, label }, …] })` | One of several. |
 | `group.counter(id, { button, zero })` | A whole number that a button steps up, e.g. "new pattern". `zero` is what to call 0. |
-| `group.button(id, { label, onClick })`, `group.buttons(id, { label, buttons: [{ label, onClick }] })` | Actions with no value. |
+| `group.button(id, { label, onClick })`, `group.buttons(id, { label, buttons: [{ label, onClick }] })` | Actions with no value. In `buttons` the label sits on the same line as its buttons and wraps under it only when the line is too short. |
+| `group.text(id, { text })` | A line of plain words between dials, e.g. to say what the next few are about. Returns `{ text(words) }` to change it. Not a value: it is never saved or copied. |
 
 Every value has a key, `group.control` (for example `sun.size`).
 
@@ -80,7 +81,7 @@ A host that listens in the capture phase must ignore events on the panel. A host
 document.addEventListener('touchmove', e => { if (!panel.owns(e.target)) e.preventDefault(); }, { passive: false, capture: true });
 ```
 
-Sliders and the pad use pointer events with pointer capture and `touch-action: none`. The list of dials scrolls up and down (`pan-y`). The row of group names scrolls sideways.
+Sliders and the pad use pointer events with pointer capture and `touch-action: none`. The list of dials scrolls up and down (`pan-y`). The group names don't scroll: they wrap.
 
 ## Theming
 
@@ -91,6 +92,8 @@ body .ctl-root {
   --ctl-bg: rgba(20,19,18,.94); --ctl-fg: #d8d2c4; --ctl-dim: #8d877b; --ctl-accent: #d8d2c4;
   --ctl-line: rgba(201,195,182,.16); --ctl-track: rgba(201,195,182,.28);
   --ctl-font: "Courier New", monospace; --ctl-size: 12px; --ctl-height: 36vh; --ctl-pad: 16px;
+  --ctl-tab-gap: 5px;   /* space each side of a group name; make it smaller to fit more names on a line */
+  --ctl-tab-size: 11px; /* the group names' type size (the panel's own size if not set) */
 }
 ```
 

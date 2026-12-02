@@ -13,7 +13,8 @@
   #dbg{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top,0px));font:11px/1.5 monospace;color:#8a857a;background:rgba(20,19,18,.55);pointer-events:none;white-space:pre}
   #stroke{position:fixed;inset:0;background:#141312;transform:scaleX(0);transform-origin:left;pointer-events:none}
   /* the panel of dials (core/tuning.js; the tool is tools/controls/): the bar's own dark ground and type */
-  body .ctl-root{--ctl-bg:rgba(20,19,18,.94);--ctl-fg:#d8d2c4;--ctl-dim:#8d877b;--ctl-accent:#d8d2c4;--ctl-line:rgba(201,195,182,.16);--ctl-track:rgba(201,195,182,.28);--ctl-font:"Courier 10 Pitch","Courier New",monospace;--ctl-size:12px;--ctl-height:36vh}
+  body .ctl-root{--ctl-bg:rgba(20,19,18,.94);--ctl-fg:#d8d2c4;--ctl-dim:#8d877b;--ctl-accent:#d8d2c4;--ctl-line:rgba(201,195,182,.16);--ctl-track:rgba(201,195,182,.28);--ctl-font:"Courier 10 Pitch","Courier New",monospace;--ctl-size:12px;--ctl-height:max(36vh,304px);--ctl-tab-size:11px;--ctl-tab-gap:4px}
+  /* every group name on two lines (11px names, 4px apart); the strip never under 304 px, so the tower's plan, its nudges and "rings / a bolt" all show when it opens (judge.md, fixes 1 and 4) */
   body.dials-open #note{visibility:hidden}
 </style>
 <div id="note"><span id="views"><a data-view="place">the place</a> · <a data-view="together">together</a> · <a data-view="pump">pump</a> · <a data-view="slab">slab</a></span><span id="looks"> &nbsp; <a data-look="brush">brush</a> · <a data-look="cut">cut</a> · <a data-look="dot">dot</a> &nbsp; <a data-t="tall">short/tall</a> · <a data-t="lit">drawn once/lit by the hour</a></span><br><a data-hour="day">day</a> · <a data-hour="night">night</a><span id="opts"> · <button id="adjust" aria-expanded="false">adjust</button></span><br><span id="hint"></span><span id="tiltwrap" hidden> · <button id="tilt">tilt</button></span></div>

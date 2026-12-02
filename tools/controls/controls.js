@@ -17,14 +17,13 @@ const CSS = `
 .ctl-root *{box-sizing:border-box}
 :where(.ctl-root) button{all:unset;cursor:pointer;touch-action:manipulation;color:inherit;font:inherit}   
 :where(.ctl-root) button:focus-visible,.ctl-track:focus-visible,.ctl-pad:focus-visible{outline:1px dashed var(--ctl-accent);outline-offset:2px}
-.ctl-tabs{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;flex:none;padding:0 calc(var(--ctl-pad) - 8px);border-bottom:1px solid var(--ctl-line);touch-action:pan-x;scrollbar-width:none}
-.ctl-tabs::-webkit-scrollbar{display:none}
-.ctl-tab{flex:none;padding:9px 8px 8px;color:var(--ctl-dim);white-space:nowrap}
+.ctl-tabs{display:flex;flex-wrap:wrap;gap:0;flex:none;padding:3px calc(var(--ctl-pad) - var(--ctl-tab-gap,5px)) 3px;border-bottom:1px solid var(--ctl-line)}
+.ctl-tab{flex:none;padding:6px var(--ctl-tab-gap,5px) 6px;color:var(--ctl-dim);white-space:nowrap;font-size:var(--ctl-tab-size,inherit)}
 .ctl-tab.on{color:var(--ctl-fg);text-decoration:underline;text-underline-offset:4px}
 .ctl-tab.changed::after,.ctl-label.changed::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ctl-accent);vertical-align:middle}
 .ctl-tab.changed::after{margin-left:4px}
 .ctl-label.changed::before{margin-right:6px}
-.ctl-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px var(--ctl-pad) 8px;touch-action:pan-y;overscroll-behavior:contain}
+.ctl-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px var(--ctl-pad) 6px;touch-action:pan-y;overscroll-behavior:contain}
 .ctl-note{color:var(--ctl-dim);padding:8px 0 2px}
 .ctl-row{padding:6px 0 2px}
 .ctl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:20px}
@@ -42,6 +41,9 @@ const CSS = `
 .ctl-choice{padding:9px 0;color:var(--ctl-dim)}
 .ctl-choice.on{color:var(--ctl-fg);text-decoration:underline;text-underline-offset:4px}
 .ctl-act{padding:9px 0;text-decoration:underline;text-underline-offset:4px}
+.ctl-acts{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;padding-top:2px}
+.ctl-acts>.ctl-act{padding:7px 0}
+.ctl-acts>.ctl-act-label{flex:none}
 .ctl-pad{position:relative;width:100%;height:150px;margin-top:6px;border:1px solid var(--ctl-line);touch-action:none;cursor:crosshair}
 .ctl-pad canvas{position:absolute;inset:0;width:100%;height:100%}
 .ctl-foot{flex:none;display:flex;gap:2px 16px;flex-wrap:wrap;align-items:center;padding:2px var(--ctl-pad);border-top:1px solid var(--ctl-line)}
@@ -104,7 +106,7 @@ export function createPanel(opt = {}) {
   addEventListener('pagehide', () => { if (saveT) saveNow(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && saveT) saveNow(); });
   function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 2200); }
   function markTabs() { for (const g of groups) g.tab.classList.toggle('changed', g.controls.some(c => c.changed())); }
-  function show(g) { active = g; for (const x of groups) { x.tab.classList.toggle('on', x === g); x.box.hidden = x !== g; } if (g) { const t = g.tab, L = t.offsetLeft, R = L + t.offsetWidth; if (L < tabs.scrollLeft) tabs.scrollLeft = L - 8; else if (R > tabs.scrollLeft + tabs.clientWidth) tabs.scrollLeft = R - tabs.clientWidth + 8; body.scrollTop = 0; g.refresh(); } }
+  function show(g) { active = g; for (const x of groups) { x.tab.classList.toggle('on', x === g); x.box.hidden = x !== g; } if (g) { body.scrollTop = 0; g.refresh(); } }
 
   // ---- a control: the part every kind shares. kind-specific drawing is in `draw` (makes the row) and `paint` (shows the value)
   function control(g, id, o, kind, draw, paint, norm) {
@@ -185,7 +187,10 @@ export function createPanel(opt = {}) {
     // button: an action, no value: { label, onClick() }
     g.button = (cid, s) => { const row = el('div', 'ctl-row'); row.appendChild(fb(s.label || cid, () => s.onClick && s.onClick(), 'ctl-act')); g.box.appendChild(row); return { row }; };
     // buttons: a row of actions, no value: { label, buttons: [{ label, onClick() }, ...] }
-    g.buttons = (cid, s) => { const row = el('div', 'ctl-row'), b = el('div', 'ctl-choices'); if (s.label) row.appendChild(el('div', 'ctl-head', s.label)); for (const x of s.buttons || []) b.appendChild(fb(x.label, () => x.onClick && x.onClick(), 'ctl-act')); row.appendChild(b); g.box.appendChild(row); return { row }; };
+    // the label sits on the same line as its buttons, so a row of actions takes one line; it wraps only when the line is too short
+    g.buttons = (cid, s) => { const row = el('div', 'ctl-row ctl-acts'); if (s.label) row.appendChild(el('span', 'ctl-act-label', s.label)); for (const x of s.buttons || []) row.appendChild(fb(x.label, () => x.onClick && x.onClick(), 'ctl-act')); g.box.appendChild(row); return { row }; };
+    // text: a line of plain words between dials, e.g. to say what the next few are about: { text }. text(id, words) on the returned object changes it
+    g.text = (cid, s = {}) => { const row = el('div', 'ctl-note', s.text || ''); g.box.appendChild(row); return { row, text: t => { row.textContent = t || ''; } }; };
     groups.push(g); if (!active) active = g; return g;
   }
 

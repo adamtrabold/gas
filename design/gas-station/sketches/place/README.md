@@ -154,7 +154,7 @@ controls(k) {
 ```
 
 - `value` is today's number, read from the thing. `set(v)` changes the thing at once: a uniform, a position, a light's intensity. Never something that rebuilds a shader or the geometry.
-- Kinds: `slider` (the default: `min max step format`), `pad` (a point on a plan: `x y step draw`), `toggle`, `choice`, `counter` (a whole number stepped by a button, e.g. a new pattern), `buttons` (actions: `buttons: [{ label, run(api) }]`; `api.get(key)` and `api.set(key, v)` reach any dial).
+- Kinds: `slider` (the default: `min max step format`), `pad` (a point on a plan: `x y step draw`), `toggle`, `choice`, `counter` (a whole number stepped by a button, e.g. a new pattern), `buttons` (actions: `buttons: [{ label, run(api) }]`; `api.get(key)` and `api.set(key, v)` reach any dial), `text` (a line of plain words between dials: `text: '…'`; not a value).
 - Groups with the same id are joined, so several elements can add to `lamps`. `order` sorts them. The four he asked for by name come first (tower 1, grain 2, horizon glow 3, clouds 4), the rest after (10 and up).
 - Labels are plain words. Each dial's key is `group.id` (`tower.at`, `grain.near-size`). Keys are what the copied text and the `?tune=` link carry, so don't rename one lightly.
 - If a dial's starting number is rounded or worked out (an angle, a 1 − tone), make `set` put back the exact original when it is given the starting value. Reset has to give the approved picture, pixel for pixel.

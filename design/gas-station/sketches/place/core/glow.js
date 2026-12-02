@@ -30,4 +30,4 @@ export function glow(at, size = 1, strength = 1) {
   return { mesh: m, at: p, set(t) { u.str.value = t * K; all.forEach(o => { o.visible = t > 0; }); } };
 }
 // the dials (core/tuning.js): every glow at once, stronger or weaker. One number shared by all of them
-export const controls = () => ON ? [{ group: 'lamps', label: 'lamps', order: 11, dials: [{ id: 'glow', label: 'every glow (the noir glow round lit things)', min: 0, max: 2, step: .05, value: 1, format: v => v === 1 ? 'as now' : 'x' + v.toFixed(2), set: v => { GK.value = v; } }] }] : [];
+export const controls = () => ON ? [{ group: 'lamps', label: 'lamps', order: 11, dials: [{ id: 'glow', label: 'glow round every light', min: 0, max: 2, step: .05, value: 1, format: v => v === 1 ? 'as now' : 'x' + v.toFixed(2), set: v => { GK.value = v; } }] }] : [];

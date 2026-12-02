@@ -113,11 +113,15 @@ export default {
   controls(k) {
     const st = this.st; if (!st || !st.moveTo) return [];
     const { BX0, BX1, FN, BN, NIGHT } = k, now = () => performance.now() / 1000, go = kind => { if (!st.kind && !st.hold && !st.STILL) this.fire(st, kind, now()); };
-    const plan = (g, w, h, P) => { const r = (x0, x1, n0, n1) => { const [a, b] = P(x0, n1), [c, d] = P(x1, n0); g.strokeRect(a, b, c - a, d - b); };
-      r(BX0, BX1, FN, BN); g.font = '11px "Courier New", monospace'; const [bx, by] = P((BX0 + BX1) / 2 - 4, (FN + BN) / 2 - 1.5); g.fillText('station', bx, by); const [rx, ry] = P(-19, 13); g.textBaseline = 'bottom'; g.fillText('road this way', rx, ry - 2); };
+    // the plan under the dot: the building, the canopy (dashed) and the road's near edge, so he can place the tower against things. Squashed north to south to stay short (judge.md, fix 4)
+    const RN = -3.4, plan = (g, w, h, P) => { const r = (x0, x1, n0, n1) => { const [a, b] = P(x0, n1), [c, d] = P(x1, n0); g.strokeRect(a, b, c - a, d - b); };
+      r(BX0, BX1, FN, BN); g.setLineDash([2, 2]); r(-2, 7.15, 9, 15.85); g.setLineDash([]);
+      const [, ry] = P(0, RN); g.beginPath(); g.moveTo(0, ry); g.lineTo(w, ry); g.stroke(); g.globalAlpha = .35; g.fillRect(0, ry, w, h - ry); g.globalAlpha = 1;
+      g.font = '10px "Courier New", monospace'; g.textBaseline = 'middle'; g.textAlign = 'right'; const [sx, sy] = P(BX0 - 1, (FN + BN) / 2); g.fillText('station', sx, sy);
+      g.textAlign = 'left'; g.textBaseline = 'bottom'; const [rx] = P(-19.5, 0); g.fillText('road this way', rx, ry - 2); };
     return [
       { group: 'tower', label: 'tower', order: 1, dials: [
-        { id: 'at', kind: 'pad', label: 'drag the dot to move it', x: [-20, 40], y: [13, 73], step: .5, value: [TX, TN], height: 118, draw: plan, format: ([x, n]) => (x === TX && n === TN ? 'as now' : `${+Math.abs(x - TX).toFixed(1)} ${x >= TX ? 'right' : 'left'}, ${+Math.abs(n - TN).toFixed(1)} ${n >= TN ? 'back' : 'nearer'}`), set: ([x, n]) => st.moveTo(x, n) },
+        { id: 'at', kind: 'pad', label: 'drag the dot to move it', x: [-20, 40], y: [-6, 85], step: .5, value: [TX, TN], height: 90, draw: plan, format: ([x, n]) => (x === TX && n === TN ? 'as now' : `${+Math.abs(x - TX).toFixed(1)} ${x >= TX ? 'right' : 'left'}, ${+Math.abs(n - TN).toFixed(1)} ${n >= TN ? 'back' : 'nearer'}`), set: ([x, n]) => st.moveTo(x, n) },
         { id: 'nudge', kind: 'buttons', label: 'nudge half a metre', buttons: [['left', [-.5, 0]], ['right', [.5, 0]], ['back', [0, .5]], ['nearer', [0, -.5]]].map(([l, d]) => ({ label: l, run: api => { const v = api.get('tower.at'); api.set('tower.at', [v[0] + d[0], v[1] + d[1]]); } })) },
         { id: 'fire', kind: 'buttons', label: 'make it go now', buttons: [{ label: 'rings', run: () => go('waves') }, { label: 'a bolt', run: () => go('bolt') }] } ] },
       { group: 'tower-firing', label: 'tower firing', order: 10, note: NIGHT ? '' : 'The light and the glow only show at night.', dials: [

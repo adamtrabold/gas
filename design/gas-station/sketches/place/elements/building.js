@@ -29,7 +29,7 @@ export default {
   controls() { const bm = this.blade; if (!bm) return []; const pc = v => Math.round(v * 100) + ' % pale';
     return [{ group: 'building', label: 'building', order: 12, dials: [
       { id: 'blade', label: 'the angled shape: how pale', min: 0, max: 1, step: .01, value: bm[0].tone(), format: pc, set: v => bm[0].setTone(v) },
-      { id: 'cap', label: 'its edge: how pale', min: 0, max: 1, step: .01, value: bm[1].tone(), format: pc, set: v => bm[1].setTone(v) } ] }]; },
+      { id: 'cap', label: 'the angled shape\'s edge: how pale', min: 0, max: 1, step: .01, value: bm[1].tone(), format: pc, set: v => bm[1].setTone(v) } ] }]; },
   build(k) {
     if (k.OLDB) return buildOld(k);
     const { T, TEAM, WT, AX0, AX1, SU, inkMat, scene, v, Wm, parts } = k;

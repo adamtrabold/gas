@@ -254,13 +254,16 @@ export default {
     if (OLD) return [];
     const HZ0 = U.hzB.value, pc = v => Math.round(v * 100) + ' %', sgn = v => (v > 0 ? '+' : '') + Math.round(v * 100);
     const vec = (o, i) => v => { const a = o.value.slice(); a[i] = v; o.value = a; };
+    // RANGES set by the worst corner of each pair, not each dial alone (judge.md, fix 3; measured on ?still&cseed=45000 from the arrival, patterns 1 and 2, `how many` at its most):
+    // at night the brightest clouds (.10) stay darker than the lamp-lit ground and the sky stays darker than the moonlit land; by day the darkest cloud (.28) stays lighter than the
+    // mountains' shade; the horizon glow at its brightest (.40) stays darker than the moonlit ground at every height. Past these, night read as day, day as night, night as a stormy dusk
     const hz = [
-      { id: 'bright', label: 'brightness', min: .05, max: .6, step: .01, value: +(1 - U.hzB.value).toFixed(2), format: v => Math.round(v * 100), set: v => { U.hzB.value = v === +(1 - HZ0).toFixed(2) ? HZ0 : 1 - v; } },
+      { id: 'bright', label: 'brightness', min: .05, max: .4, step: .01, value: +(1 - U.hzB.value).toFixed(2), format: v => Math.round(v * 100), set: v => { U.hzB.value = v === +(1 - HZ0).toFixed(2) ? HZ0 : 1 - v; } },
       { id: 'height', label: 'how high it climbs', min: .03, max: .9, step: .01, value: U.hzH.value, format: v => Math.round(v * 57.3) + '°', set: v => { U.hzH.value = v; } } ];
     const cl = [
       { id: 'amount', label: 'how many', min: -.25, max: .25, step: .01, value: 0, format: v => v === 0 ? 'as now' : (v > 0 ? 'more ' : 'fewer ') + Math.round(Math.abs(v) * 100), set: v => { U.cA.value = -v; } },
-      { id: 'night', label: 'brightness at night', min: -.25, max: .3, step: .01, value: 0, format: v => v === 0 ? 'as now' : sgn(v), set: v => { U.cN.value = -v; } },
-      { id: 'day', label: 'darkness by day', min: 0, max: .6, step: .01, value: 0, format: v => v === 0 ? 'as now' : sgn(v), set: v => { U.cDy.value = v; } },
+      { id: 'night', label: 'brightness at night', min: -.25, max: .1, step: .01, value: 0, format: v => v === 0 ? 'as now' : sgn(v), set: v => { U.cN.value = -v; } },
+      { id: 'day', label: 'darkness by day', min: 0, max: .28, step: .01, value: 0, format: v => v === 0 ? 'as now' : sgn(v), set: v => { U.cDy.value = v; } },
       { id: 'speed', label: 'how fast they drift', min: 0, max: 8, step: .1, value: 1, format: v => v === 1 ? 'as now' : 'x' + v, set: v => { const t = k.printerTime(); U.cT0.value += t * (U.cSpd.value - v); U.cSpd.value = v; } },
       { id: 'pattern', kind: 'counter', label: 'pattern', button: 'new pattern', value: 0, zero: 'new each visit', set: v => { if (!v) { U.cOff.value = [0, 0]; return; } let s = (v * 2654435761) % 2147483647 || 1; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; U.cOff.value = [r() * 200 - 100 - CS[0], r() * 200 - 100 - CS[1]]; } } ];
     const mt = [

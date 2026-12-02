@@ -104,11 +104,11 @@ export const controls = () => {
       { id: 'height', label: 'how high it stands', min: 5, max: 75, step: .5, value: el0, format: deg, set: v => { el = v; apply(); } },
       { id: 'light', label: 'how much it lights', min: 0, max: 4, step: .05, value: MOONI, format: v => v === MOONI ? 'as now' : 'x' + (v / MOONI).toFixed(2), set: v => { mi = v; apply(); } },
       { id: 'size', label: 'how big it looks', min: 2, max: 30, step: .5, value: +(u.moonR.value * 2 / RAD).toFixed(1), format: deg, set: (v, d) => { u.moonR.value = v / 2 * RAD; } } ] }); }
-  if (!NIGHT && GR) { const D = SU.sgD.value, Qv = SU.sgQ.value, sky0 = u.skyA.value.x, hemi0 = hemi.intensity;
+  if (!NIGHT && GR) { const D = SU.sgD.value, F0 = D.x, Qv = SU.sgQ.value, sky0 = u.skyA.value.x, hemi0 = hemi.intensity;
     out.push({ group: 'daylight', label: 'day light', order: 23, dials: [
-      { id: 'floor', label: 'tone left in full sun', min: 0, max: .3, step: .005, value: D.x, format: pc, set: v => { D.x = v; } },
-      { id: 'reach', label: 'how far sunlight spreads', min: .3, max: 3, step: .05, value: D.y, format: v => v.toFixed(2), set: v => { D.y = v; } },
-      { id: 'curve', label: 'light and shade apart', min: 1, max: 5, step: .05, value: Qv.z, format: v => v.toFixed(2), set: v => { Qv.z = v; } },
+      { id: 'floor', label: 'sunlit things: how white', min: 0, max: .3, step: .005, value: D.x, format: v => v === F0 ? 'as now' : (v < F0 ? 'whiter, ' : 'greyer, ') + pc(v) + ' grey', set: v => { D.x = v; } },
+      { id: 'reach', label: 'how much sun it takes to turn white', min: .3, max: 3, step: .05, value: D.y, format: v => v.toFixed(2), set: v => { D.y = v; } },
+      { id: 'curve', label: 'sun and shade: how far apart', min: 1, max: 5, step: .05, value: Qv.z, format: v => v.toFixed(2), set: v => { Qv.z = v; } },
       { id: 'skylight', label: 'light in the shade', min: 0, max: 3, step: .05, value: hemi0, format: v => v.toFixed(2), set: v => { hemi.intensity = v; } },
-      { id: 'far', label: 'tone of the far floor and sky', min: 0, max: .6, step: .01, value: sky0, format: pc, set: v => { u.skyA.value.x = v; } } ] }); }
+      { id: 'far', label: 'far ground and sky: how dark', min: 0, max: .6, step: .01, value: sky0, format: pc, set: v => { u.skyA.value.x = v; } } ] }); }
   return out; };
