@@ -5,6 +5,7 @@ import { scene } from './stage.js';
 import { addLights } from './lights.js';
 import { k, layer, things } from './kit.js';
 import { ELEMENTS } from '../elements/index.js';
+import { makeCopies } from './copies.js';
 
 const NEVER_HIDDEN = ['ground', 'sky'];
 export function buildPlace() {
@@ -16,5 +17,6 @@ export function buildPlace() {
   // behind #team everything is shown (unless a pump is being shown alone). lights are never put away here
   if (!TEAM || SOLO) { const show = ELEMENTS.filter(e => (e.shownIn || []).includes(STUDY)).map(e => e.layer || e.name), hide = (Q.get('hide') || '').split(',').concat(VIEWER ? VEL.view.hide || [] : []);
     scene.children.forEach(o => { const l = o.userData.layer; if (!o.isLight && !NEVER_HIDDEN.includes(l) && (!show.includes(l) || hide.includes(l))) o.visible = false; }); }
+  makeCopies();   // the station, the tower and the road side drawn also at their copy beyond the world's edge, in the last 20 m before it (core/copies.js)
   (Q.get('seen') || '').split(',').forEach(n => { if (things[n]) things[n].userData.marks.visible = true; });
 }

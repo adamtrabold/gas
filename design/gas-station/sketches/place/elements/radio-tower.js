@@ -89,7 +89,7 @@ export default {
     const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.BufferAttribute(pos, 3)); rg.setAttribute('normal', new T.BufferAttribute(nor, 3)); rg.setAttribute('uv', new T.BufferAttribute(new Float32Array(NR * VR * 2), 2)); rg.setIndex(idx);
     // the rings give their own light (a dark stuff that glows), so they read the same in any light: pale grain on the night, darker than the day sky. they fade by thinning and breaking, so the grain stays grain
     const waveM = inkMat('plaster', { tone: 0, bare: 1, amb: 0 }); waveM.emissive.setScalar(NIGHT ? num('wavenight', .34) : num('waveday', .1));
-    const rip = new T.Mesh(rg, waveM); rip.castShadow = false; rip.frustumCulled = false; rip.visible = false; scene.add(rip);
+    const rip = new T.Mesh(rg, waveM); rip.castShadow = false; rip.userData.noCopy = true; rip.frustumCulled = false; rip.visible = false; scene.add(rip);
     // ---- THE SPARKS: thin ribbons of bare paper (paint), laid square to you, rebuilt each frame while it goes. One mesh, one draw call. Their shapes change 18 times a second, from a stream seeded by the moment, so a still repeats
     const SMAX = 1400, spos = new Float32Array(SMAX * 4 * 3), sidx = []; for (let i = 0; i < SMAX; i++) { const a = i * 4; sidx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3, a, a + 2, a + 1, a + 2, a + 3, a + 1); }
     const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(spos, 3)); sg.setIndex(sidx); sg.setDrawRange(0, 0);
@@ -102,6 +102,7 @@ export default {
     let L = null; if (NIGHT && num('boltlight', 1)) { L = new T.SpotLight(0xffffff, 0, 0, 1.25, .35, 2); L.position.copy(v(TX + 1.4, TN - 1.4, HUB - .3)); L.target.position.copy(v(1, 10, 0));   /* aimed where it always was, the roof and the back lot (x 1, n 10), wherever the tower stands */ L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = 1; L.shadow.camera.far = 140; L.shadow.bias = -.002; L.shadow.radius = 2; L.shadow.autoUpdate = false; L.shadow.needsUpdate = true; scene.add(L, L.target); lamp(L, 6); }
     const lbase = L ? L.position.clone() : null;
     // move it, live: x and n are where its middle stands. Everything that is the tower's goes with it: the feet, the lattice, the hut, the lamp, the glows, the rings and sparks (their mesh), the light (it keeps its aim), the power wire's end, what is solid
+    st.where = () => [TX + OX, TN + ON];   // where its middle stands now (core/copies.js draws its copy beyond the world's edge)
     st.moveTo = (x, n) => { OX = x - TX; ON = n - TN; const d = new T.Vector3(OX, 0, -ON); mine.forEach((o, i) => o.position.copy(base[i]).add(d)); glows.forEach((g, i) => g.at.copy(gbase[i]).add(d)); if (L) { L.position.copy(lbase).add(d); L.shadow.needsUpdate = true; } pwire(x, n); k.refreshSolid?.(); };
     const PEAK = num('boltl', 1500), EVERY = Math.max(5, num('every', 75)), t0 = performance.now() / 1000, r = rng(53);
     Object.assign(st, { waveM, T, rip, pos, rg, spark, spos, sg, rods, rodTips, Wst, gLamp, gSpark, gBolt, globe, globeOff, L, PEAK, r, kind: null, at: t0 + 15 + Math.max(0, -Math.log(1 - r() * .999) * EVERY * .5), every: EVERY, ring: 12, gap: () => Math.max(20, -Math.log(1 - r() * .999) * st.every), NIGHT, STILL, VIEWER, LIT });

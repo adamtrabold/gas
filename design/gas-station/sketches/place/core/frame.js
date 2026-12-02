@@ -9,6 +9,7 @@ import { k, things, lamps } from './kit.js';
 import { quad, ps, pc, rt } from './printer.js';
 import { controlsStep, you } from './controls.js';
 import { ELEMENTS } from '../elements/index.js';
+import { copiesStep } from './copies.js';
 import { BENCH, benchPre, renderFrame } from './bench.js';
 
 let last = performance.now();
@@ -17,7 +18,8 @@ export function step(now) {
   if (!STILL && !VIEWER) controlsStep(dt, now);
   if (BENCH.on) benchPre(dt);                                   // the speed test's steady turn (core/bench.js); nothing otherwise
   const { heading, pitch, lean, lamp, inside } = you;
-  for (const e of ELEMENTS) if (e.frame) e.frame(k, you);                 // each element's own business, every frame
+  for (const e of ELEMENTS) if (e.frame) e.frame(k, you);
+  copiesStep(EYE.x, -EYE.z);                                    // the station, tower and road side also drawn at their copy beyond the world's edge, when it is near (core/copies.js)                 // each element's own business, every frame
   cam.position.set(EYE.x - Math.sin(heading) * lean, EYE.y, EYE.z - Math.cos(heading) * lean); cam.rotation.set(pitch, heading, 0, 'YXZ'); cam.updateMatrixWorld();   // (lean: at the end of a pinch the view leans in a little past the stop and comes back)
   sun.target.position.set(SOLO ? PX : NEAR ? -4 : 0, 0, SOLO ? -11.5 : -8); if (PLACE) sun.target.position.set(-3 + Math.round(Math.max(-40, Math.min(40, EYE.x + 3)) / 2) * 2, 0, -8 + Math.round(Math.max(-40, Math.min(40, EYE.z + 8)) / 2) * 2);   /* in the place the sun's shadows are worked out round you, so the poles down the road throw theirs too; near the lot, round the lot */ sun.position.copy(sun.target.position).addScaledVector(FARL, 150);          // fixed to the lot, so nothing about the shadow moves with you
   const fw = new T.Vector3(0, 0, -1).applyEuler(cam.rotation), rg = new T.Vector3(1, 0, 0).applyEuler(cam.rotation);

@@ -13,6 +13,7 @@ import { num } from './routes.js';
 import { scene, v } from './stage.js';
 import { NIGHT } from './lights.js';
 
+export const GLOWS = [];
 const K = num('glow', 1), ON = NIGHT && K > 0, GEO = new T.PlaneGeometry(2, 2), GK = { value: 1 };   // GK: every glow at once, from the panel (controls, below); 1 as built
 const VS = `uniform vec3 at;uniform float size,push;varying vec2 q;void main(){q=position.xy;vec4 m=viewMatrix*vec4(at,1.);m.xy+=position.xy*size;m.z+=push;gl_Position=projectionMatrix*m;}`;
 const VSK = `uniform vec3 at;uniform float size;varying vec2 q;void main(){q=position.xy;vec4 m=viewMatrix*vec4(at,1.);m.xy+=position.xy*size;gl_Position=projectionMatrix*m;gl_Position.z=.99999*gl_Position.w;}`;   // the sky mark: only where nothing nearer stands
@@ -27,6 +28,7 @@ export function glow(at, size = 1, strength = 1) {
   const m = new T.Mesh(GEO, new T.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, ...MAXB, blendEquationAlpha: T.MaxEquation }));   // its light: red up, alpha untouched
   const s = new T.Mesh(GEO, new T.ShaderMaterial({ uniforms: u, vertexShader: VSK, fragmentShader: FSK, ...MAXB, blendEquationAlpha: T.MinEquation }));   // its mark on the sky: colour untouched, alpha to 0
   const g = new T.Group(), all = [m, s]; all.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = 10 + i; o.castShadow = o.receiveShadow = false; o.visible = strength > 0; g.add(o); }); if (ON) { scene.add(g); globalThis.GAS_GLOW = true; }   // (the group is what the views show and put away with the element that asked; the glow itself goes out when its strength is 0)
+  if (ON) GLOWS.push({ at: p, u, all, g });   // (core/copies.js draws each one again at the copy of the lot beyond the world's edge)
   return { mesh: m, at: p, set(t) { u.str.value = t * K; all.forEach(o => { o.visible = t > 0; }); } };
 }
 // the dials (core/tuning.js): every glow at once, stronger or weaker. One number shared by all of them

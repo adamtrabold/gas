@@ -17,6 +17,6 @@ export default {
   build(k) {
     const { T, scene, v, Wr } = k;
     // the road: worn blacktop, a band of long dry strokes running east and west between you and the sign
-    { const r = new T.Mesh(new T.PlaneGeometry(720, 6.4, 120, 2), Wr); r.rotation.x = -Math.PI / 2; r.position.copy(v(0, -6.6, .006)); r.receiveShadow = true; scene.add(r); }
+    { const r = new T.Mesh(new T.PlaneGeometry(720, 6.4, 120, 2), Wr); r.rotation.x = -Math.PI / 2; r.position.copy(v(0, -6.6, .006)); r.receiveShadow = true; r.userData.edgeN = true; scene.add(r); }
   },
 };

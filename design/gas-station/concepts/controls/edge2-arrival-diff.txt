@@ -1,0 +1,9 @@
+Arrival (#place-day, #place-night, ?still=1, cseed 8146, iPhone 14 at 3x = 1170 x 1992), HEAD (before) vs working tree (after), final code:
+differing pixels: day 0 of 2330640, night 0 of 2330640
+Also 0 differing: his settings at his arrival spot (x 5, n -107.59, head 0.6, pitch -8.5) day 0, night 0; mid-world day (x 3, n -40, head 200) 0; mid-world night with his settings (x -20, n 10, head 90) 0.
+Run twice on HEAD alone: 0 differing (the still is deterministic).
+Draw calls in the scene pass (HEAD -> now): arrival 186 -> 186; arrival looking back 95 -> 107; n -125 facing south 95 -> 143; n -125 facing north 186 -> 192; n 128 facing south 188 -> 194; mid-world 181 -> 181.
+edge2-<view>-<set>-<mode>.png: left before (HEAD), right after (red bar between).
+edge2-cross-*: left one step before the edge (0.4 m short: n 128.6 / x 128.6), right one step after it (n -128.6 / x -128.6), both with the new code. S/W: facing the station; nN: facing north.
+edge2-cross-nS-def-day-oldcode.png: the same crossing pair on HEAD, for contrast (station gone on the far side).
+edge2-zoneend-*: n -109.5 | n -108.5 (where the station's copy stops being drawn). edge2-towerfade-his-day: n -41.5 | n -39.5 (where his tower's copy stops).

@@ -12,6 +12,6 @@ export default {
     xs.forEach((x, i) => { o.scale.set(1, 1, 1); o.position.copy(v(x, PN, PH / 2)); o.rotation.set(0, 0, lean[i % 6]); o.updateMatrix(); pim.setMatrixAt(i, o.matrix); o.position.copy(v(x, PN, PH - .5)); o.rotation.set(0, 0, 0); o.updateMatrix(); aim.setMatrixAt(i, o.matrix);
       if (i) [-1.1, 1.1].forEach(dn => { wire(wim, v(xs[i - 1], PN + dn, PH - .42), v(x, PN + dn, PH - .42), .9 + .25 * (dn > 0), wi, SEG); wi += SEG; }); });
     const dim = new T.InstancedMesh(new T.BoxGeometry(1, .03, .03), K, 12); wire(dim, v(-21.5, PN + 1.1, PH - .42), v(BX0 + .15, FN + .1, BH + .2), .8, 0, 12);
-    [pim, aim, wim, dim].forEach(m => { m.frustumCulled = false; m.castShadow = true; m.receiveShadow = !!m.material.isInk; scene.add(m); });
+    [pim, aim, wim, dim].forEach(m => { m.userData.edgeN = m !== dim; /* drawn also at the copy beyond the world's edge in n (core/copies.js); the drop wire to the building is not */ m.frustumCulled = false; m.castShadow = true; m.receiveShadow = !!m.material.isInk; scene.add(m); });
   },
 };
