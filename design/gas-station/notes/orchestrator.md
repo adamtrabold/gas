@@ -56,3 +56,8 @@ He gets pictures (ordinary markdown image syntax), a sentence or two each, PROPO
 - Standing rule (owner.md 67): what the owner asked for goes on the default station once the director passes it — no address word. Address words are only for choosing between options (e.g. flat clouds) or for candidates he has not seen.
 - Standing rule (owner.md 70): never ask the owner to type a word into the address. Options to try get buttons on the page, like the existing ones.
 - Standing rule (owner.md 78): for matters of degree he can judge himself (placement, grain, amounts), give him live controls on the station page, not option buttons or pages of test stills. His settings come back to us by a copy button.
+
+## 2026-12-02, new orchestrator (after §87)
+- Git user was reset to the harness default in the fresh clone; set repo config back to Adam Trabold <adamtrabold@users.noreply.github.com>. Check this at the start of every session.
+- Frame-rate work started. Measuring two ways: a read-only audit of every pass and per-pixel cost (concepts/fps/audit.md, sonnet, separate worktree) and an on-phone measuring button in the grain group that switches one thing off at a time and puts ms per variant into the copy text (sonnet builder, main tree, core/ + tools/controls/). Nobody else edits core/ meanwhile. Director (opus, worktree) judging the two unjudged live changes (far solid, tower not firing by day) and open calls 1–5 → concepts/controls/judge-2.md.
+- Plan: ship the button (it leaves the picture unchanged) with the director's look, ask him to run it day and night, then fix in order of measured cost, each fix proved pixel-identical.
