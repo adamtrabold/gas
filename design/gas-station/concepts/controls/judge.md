@@ -99,3 +99,41 @@ I looked at every new still and ran it myself (iPhone 14, day and night).
 - Horizon glow capped at 40.
 - The tower range is extended.
 - Names on two lines at 11 px are small but legible.
+
+---
+
+# Third look, 2026-12-02 (owner.md §83, his phone draws at 2×)
+
+His screenshot settles the question. His phone fell back to 2× and the canvas is stretched 1.5×, so the clumps he sees are real and no speck dial could reach them. The designer found the cause. Publishing is fine: the defaults are unchanged.
+
+## 1. Labels and order
+
+- "specks running together", "blotches in the ground and walls" and "sharpness: automatic / always sharp" are plain and his kind of words. Good.
+- **Order:** the group now runs to about ten rows, and the levers that answer his complaint are at the bottom. Reorder as:
+  1. sharpness, with its live line;
+  2. specks running together;
+  3. blotches;
+  4. far size and softness;
+  5. near (its line, then size and softness);
+  6. far begins at;
+  7. the softness limit line.
+- **The live line says "dots a point".** That is our unit. Say "Drawing at two thirds of your screen's sharpness, because the phone fell behind: every speck is half again as big" and "Drawing at your screen's full sharpness."
+
+## 2. The three stills (cropped at true pixels: wall, posts, open ground)
+
+- **As now at 2×:** worm clumps of 3–6 px. This is what he called big.
+- **Quietest at 2×:** fewer clumps, but each speck is a visible square doubled up. That is stair-stepped and digital, and doesn't fix his complaint. Sharpness is the lever, not the clump dial.
+- **Quietest at 3×:** fine, crisp, still two values. Yes, it is a black and white painting at the speck. But with blotches at none the open ground is one even TV static, with no matter left in it. DKNG's Mezzo has some gathering in it. Flat static was his "too gritty" (§44) and my look-judge-4 blocker.
+- **Default I would set:** sharp; specks running together about 35 %; blotches about 70 %. Clumps carry the "big" read and blotches carry the ground. **But let his own settings set it.** Ask him to send his settings after trying "always sharp", and make that the default.
+
+## 3. "Always sharp" as default
+
+**Not yet.** Measure first, on his phone, at night, standing in the lot, turning:
+- frame time at 3× held against 2×;
+- whether it stutters while he swipes, not only standing still.
+
+Put the frame rate and density in the copied text so his next "copy" carries them. The automatic step-down drops at 36 ms, which is 28 fps. If 3× runs at 20–28, automatic would drop anyway.
+
+Consider an in-between step: 3 → 2.5 → 2 instead of 3 → 2. At 2.5 the penalty would be 1.2× instead of 1.5×.
+
+If 3× holds 30 fps or more while turning, make it the default. If it doesn't, the work is frame rate, not dials.

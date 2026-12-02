@@ -337,3 +337,12 @@ Read these before judging anything.
   - "Finer can't go further" is true at 3× (0.9 device-px floor, speck 1.25 px). But main.js steps down to 2× on frames over 36 ms, where the floor is 1.5× bigger on his screen. So ship the density in the copy text and make the panel line conditional.
   - Nudges below the fold; the strip stays 36 %.
 - **Calibration:** read his words against his own history. "Reverse" had a meaning here before (light dots).
+
+### Dials, third look (§83), 2026-12-02
+
+- His phone draws at 2× (canvas stretched 1.5×), so the clumps he sees were out of reach of any dial. The new dials are fine to publish.
+- **Order:** sharpness first, then running together, then blotches, then far, then near. Replace "dots a point" with plain words.
+- **Stills:** quietest at 2× is still stair-stepped; quietest at 3× is fine and two-value. With blotches at none, the ground is flat TV static (the §44 / look-judge-4 fault).
+- **Default I would set:** sharp, clumps about 35 %, blotches about 70 %. Better: his own settings after he tries "always sharp".
+- **"Always sharp" as default:** not until frame time at 3× against 2× is measured on his phone at night while turning. Put the fps and density in the copy text. Consider a 2.5× step.
+- **Calibration:** emulation draws at 3× and his phone did not. Every grain judgement needs his real density.
