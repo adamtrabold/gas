@@ -647,6 +647,10 @@ Orchestrator's note, not his words: the copied `tower.at = -14, 73` and his "25 
 
 Settings: `concepts/controls/owner-settings-2.txt`. Screenshot: `concepts/controls/owner-phone-2.png` (day, far out across the road looking back at the station, "paler air far off" open: starts at 91 m, fully pale by 300 m, how pale 76 %). First real measurement from his phone: full sharpness, about 25 frames a second.
 
+## 85. What is wrong with pale; 60 frames a second (verbatim)
+
+Asked what he expected the pale dials to do: "It looks like things are disappearing . They become translucent. Also I want 60fps so let's make that top priority after we make these tweaks and hand off"
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
