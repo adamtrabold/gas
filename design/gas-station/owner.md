@@ -615,6 +615,12 @@ After the night values pass:
 
 "Add controls for the horizon glow and clouds too"
 
+## 80. The controls as a reusable tool (verbatim)
+
+"I want this to be a reusable control layer for other things I might build so let's make this a modular tool"
+
+(The control panel is to be built as a self-contained tool he can drop into other projects, not something wired into the gas station.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
