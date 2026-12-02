@@ -64,24 +64,30 @@ export const NV = !(HASH.includes('oldnight') || Q.has('oldnight'));
 export const GT = { gT: { value: new T.Vector4(1, 1, 0, 0) }, gD: { value: 25 }, gK: { value: new T.Vector2(1, 1) } };   // gK (owner.md 83): x how much of the next coarser size goes into the grain (the clumps), y how strong the materials' mottle is; 1, 1 as built
 // the grain's dials, for the panel (core/tuning.js). Two properties are worth a dial, size and softness, at two distances, plus where far begins: five in all. The tone (how much ink) is not a dial:
 // it is what keeps the approved lights and darks in their order, so every dial here keeps each tone's share of ink (concepts/controls/research.md)
-export const controls = () => { const u = GT.gT.value, sz = v => v === 1 ? 'as now' : Math.round(v * 100) + ' %', so = v => v === 0 ? 'as now (crisp)' : Math.round(v * 100) + (v > .3 ? ' %, grey' : ' %');
-  return [{ group: 'grain', label: 'grain', order: 2, note: 'Far: the station from the road, and beyond.', dials: [
-    // far first: it is what he sees from the road. Near is the ground at his feet, under the strip from where he arrives, so its line says where to look (judge.md, fix 2)
+export const controls = k => { const u = GT.gT.value, sz = v => v === 1 ? 'as now' : Math.round(v * 100) + ' %', so = v => v === 0 ? 'as now (crisp)' : Math.round(v * 100) + (v > .3 ? ' %, grey' : ' %'),
+    pc = v => v === 1 ? 'as now' : v === 0 ? 'none' : Math.round(v * 100) + ' %';
+  // HOW SHARPLY IT IS DRAWING, first (owner.md 83: "even super fine looks big"; judge.md third look). His phone draws at the screen's density until frames run long, then at two thirds of it
+  // (core/printer.js stepDown): every speck and clump is then half again as big, and the finest speck 82 %, not 72 %. The line says which, in words, with the frame rate measured while the
+  // panel is open (core/tuning.js). "sharper" holds 2.5 on a 3x screen (specks 1.2 times as big), "sharpest" the full density; both may stutter. k.drawing, k.holdSharp, k.fps: core/tuning.js
+  const D = k && k.drawing, frac = r => Math.abs(r - 2 / 3) < .01 ? 'two thirds' : Math.abs(r - 5 / 6) < .01 ? 'five sixths' : Math.abs(r - .75) < .01 ? 'three quarters' : Math.round(r * 100) + ' %',
+    line = () => { if (!D) return ''; const { now, full } = D(), fps = k.fps && k.fps(), f = fps ? ` About ${fps} frames a second.` : '', fl = Math.ceil(.9 / SU.sgP.value.x * 100);
+      return now >= full - .01 ? `Drawing at your screen's full sharpness. Finest speck: ${fl} %.${f}` : `Drawing at ${frac(now / full)} of your screen's sharpness${k.sharpness && k.sharpness() !== 'auto' ? '' : ', because the phone fell behind'}: every speck is ${+(full / now).toFixed(2)} times as big. Finest speck: ${fl} %.${f}`; };
+  return [{ group: 'grain', label: 'grain', order: 2, dials: [
+    ...(D ? [{ id: 'drawing', kind: 'text', text: line },
+      { id: 'sharpness', kind: 'choice', label: 'sharpness', options: [{ value: 'auto', label: 'automatic' }, { value: 'sharper', label: 'sharper' }, { value: 'sharp', label: 'sharpest' }], value: 'auto', set: v => k.holdSharp(v) }] : []),
+    // OWNER.MD 83: two things in the grain that had no dial. The clumps: each speck is a blend of three sizes, and the coarser one runs specks together into worms (concepts/grain/research.md);
+    // this turns that size down, to none. The mottle: a material's own coarser blotches under the grain. Both 1 as built. With less of the coarser size the speck can step in size as you walk
+    { id: 'clumps', label: 'specks running together', min: 0, max: 1, step: .01, value: 1, format: pc, set: v => { GT.gK.value.x = v; } },
+    { id: 'mottle', label: 'blotches in the ground and walls', min: 0, max: 1, step: .01, value: 1, format: pc, set: v => { GT.gK.value.y = v; } },
+    // far, then near (judge.md fix 2), then where far begins (third look). Softness stops at 40 % (second look: past that it is a grey render, not a painting); existing values keep their meaning
+    { id: 'far-line', kind: 'text', text: 'Far: the station from the road, and beyond.' },
     { id: 'far-size', label: 'far: speck size', min: .7, max: 1.6, step: .01, value: 1, format: sz, set: v => { u.y = v; } },
     { id: 'far-soft', label: 'far: softness', min: 0, max: .4, step: .01, value: 0, format: so, set: v => { u.w = v; } },
-    { id: 'far-from', label: 'far begins at', min: 5, max: 120, step: 1, value: 25, format: v => v + ' m', set: v => { GT.gD.value = v; } },
     { id: 'near-line', kind: 'text', text: 'Near: the ground within 25 m of you. From the road it is under this strip: pinch forward to see it.' },
     { id: 'near-size', label: 'near: speck size', min: .7, max: 1.6, step: .01, value: 1, format: sz, set: v => { u.x = v; } },
     { id: 'near-soft', label: 'near: softness', min: 0, max: .4, step: .01, value: 0, format: so, set: v => { u.z = v; } },
-    // SUBTLER STILL (owner.md 82: "I wish the grain got even subtler... finer and fade options? Or reverse?"). Finer is already at its end: under 72 % a speck would be smaller than one of his
-    // phone's pixels (the .9 px floor in sgU's callers), so nothing changes past it. Fade is softness, open to 40 % (judge.md second look: past that it is a grey render, not a painting); past
-    // about 30 % the specks start to fade toward grey, and the line says so. How sharply it is drawing, and the floor that goes with it, is the line under these, from core/printer.js. ("Reverse", a swap of near and far, was withdrawn: owner.md 83.) Existing values keep their meaning; only the ends moved
-    // OWNER.MD 83 ("is there some grain I can't edit? Because even super fine looks big"): two things in the grain that had no dial. The clumps: each speck is a blend of three sizes, and
-    // the coarser one is what runs specks together into worms (concepts/grain/research.md); this turns that size down, to none. The mottle: a material's own coarser blotches under the grain.
-    // Both 1 as built. With less of the coarser size the speck can step in size as you walk (the blend is what hid it): that is the cost, not yet seen on his phone
-    { id: 'clumps', label: 'specks running together', min: 0, max: 1, step: .01, value: 1, format: v => v === 1 ? 'as now' : v === 0 ? 'none' : Math.round(v * 100) + ' %', set: v => { GT.gK.value.x = v; } },
-    { id: 'mottle', label: 'blotches in the ground and walls', min: 0, max: 1, step: .01, value: 1, format: v => v === 1 ? 'as now' : v === 0 ? 'none' : Math.round(v * 100) + ' %', set: v => { GT.gK.value.y = v; } },
-    { id: 'limits', kind: 'text', text: 'Softness stops at 40 %. Past about 30 % the specks start to fade toward grey.' } ] }]; };
+    { id: 'limits', kind: 'text', text: 'Softness stops at 40 %. Past about 30 % the specks start to fade toward grey.' },
+    { id: 'far-from', label: 'far begins at', min: 5, max: 120, step: 1, value: 25, format: v => v + ' m', set: v => { GT.gD.value = v; } } ] }]; };
 const MS = [num('mk0', .10), num('mkc', .07)].map(x => x.toFixed(4));   // the moon's shoulder: light (as three sums it) under mk0 is left alone; above, it bends over toward mk0 + mkc
 const MOONF = NV ? `float moonF(float e){return e<${MS[0]}?e:${MS[0]}+${MS[1]}*(1.-exp(-(e-${MS[0]})/${MS[1]}));}` : 'float moonF(float e){return e;}';
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);

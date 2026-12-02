@@ -80,8 +80,10 @@ export const ps = new T.Scene(), pc = new T.Camera(); ps.add(quad); export let r
 const STEPS = () => { const m = Math.min(num('dpr', 3), devicePixelRatio || 1); return m >= 3 ? [m, m * 2 / 3] : m >= 2 ? [m, m * .75] : [m]; }, FLOOR = () => STEPS().length - 1; let RES = num('res', 1), STEP = 0;
 export const stepDown = () => { if (HOLD || STEP >= FLOOR() || Q.has('res')) return false; STEP++; size(); return true; };
 // owner.md 83: the panel can hold the full density ("sharpness: always sharp"), even if frames then run long. Off (automatic) is as before
-let HOLD = false; export const holdSharp = on => { HOLD = !!on; if (HOLD && STEP) { STEP = 0; size(); } };   // one clean step down in density, if there is one left. the frame loop asks for it when frames run long
-export function size() { const w = innerWidth, h = innerHeight, st = STEPS(); let d = st[Math.min(STEP, st.length - 1)]; while (d * d * w * h > num('maxpx', 5.2e6) && d > 1.01) d = d > 2.01 ? 2 : d > 1.51 ? 1.5 : 1; d *= RES; DPX = d; quad.material.uniforms.gpx.value = SG ? num('gpx', d >= 2.5 ? 2 : d >= 1.4 ? 1.5 : 1) : 2; R.setPixelRatio(d); R.setSize(w, h); cam.aspect = w / h; cam.fov = FOV(); cam.updateProjectionMatrix(); rt?.dispose();
+// 'auto' as before; 'sharp' holds the screen's full density; 'sharper' holds 2.5 (on a 3x screen: specks 1.2 times as big instead of 1.5 at the 2x fallback). Never above the screen's own
+let HOLD = false, FORCE = 0; export const holdSharp = v => { const was = [HOLD, FORCE, STEP]; HOLD = v === 'sharp' || v === 'sharper'; FORCE = v === 'sharper' ? 2.5 : 0; if (HOLD) STEP = 0; if (was[0] !== HOLD || was[1] !== FORCE || was[2] !== STEP) size(); };
+export const drawing = () => ({ now: DPX, full: STEPS()[0] });   // one clean step down in density, if there is one left. the frame loop asks for it when frames run long
+export function size() { const w = innerWidth, h = innerHeight, st = STEPS(); let d = st[Math.min(STEP, st.length - 1)]; if (FORCE) d = Math.min(FORCE, st[0]); while (d * d * w * h > num('maxpx', 5.2e6) && d > 1.01) d = d > 2.01 ? 2 : d > 1.51 ? 1.5 : 1; d *= RES; DPX = d; quad.material.uniforms.gpx.value = SG ? num('gpx', d >= 2.5 ? 2 : d >= 1.4 ? 1.5 : 1) : 2; R.setPixelRatio(d); R.setSize(w, h); cam.aspect = w / h; cam.fov = FOV(); cam.updateProjectionMatrix(); rt?.dispose();
   const W = R.domElement.width, H = R.domElement.height; rt = new T.WebGLRenderTarget(W, H, { samples: num('msaa', 4), minFilter: T.NearestFilter, magFilter: T.NearestFilter }); rt.depthTexture = new T.DepthTexture(W, H); const u = quad.material.uniforms; u.res.value.set(W, H); SU.pxa.value = 2 * Math.tan(FOV() / 2 * RAD) / H; SU.sgP.value.x = num('gpx', d >= 2.5 ? 1.25 : d >= 1.4 ? 1.1 : 1); SU.pxs.value = d; dispatchEvent(new Event('drawdensity')); }   // (finegrain, core/look.js: smaller specks, never under .9 px, where they would alias)
 addEventListener('resize', size); size();
 
@@ -89,14 +91,6 @@ addEventListener('resize', size); size();
 // With nothing changed nothing here runs. A dial put back to where it started puts back the exact number it started from (reset), not a rounded one.
 export const controls = () => {
   const u = quad.material.uniforms, A = u.airA.value, B = u.airB.value, pc = v => Math.round(v * 100) + ' %', m = v => v + ' m', deg = v => v + '°', out = [];
-  // HOW SHARPLY IT IS DRAWING, in the grain group (owner.md 83: "even super fine looks big"). His phone draws at 3 dots a point until frames run long, then at 2 (stepDown, above): then every
-  // speck and clump is half again as big on his screen and the finest speck is 82 %, not 72 %. The line says which, live; "always sharp" holds the full density (it may stutter)
-  if (GR) { const line = () => { const full = STEPS()[0], d = DPX, fl = Math.ceil(.9 / SU.sgP.value.x * 100), x = n => +n.toFixed(2);
-      return d >= full - .01 ? `Drawing at full sharpness (${x(d)} dots a point). Speck size stops at ${fl} %: finer would be smaller than one pixel.`
-        : `Drawing at ${x(d)} dots a point, not ${x(full)}: the phone fell behind, so every speck is ${full / d === 1.5 ? 'half again' : x(full / d) + ' times'} as big. Speck size stops at ${fl} %. "always sharp" holds ${x(full)}, though it may stutter.`; };
-    out.push({ group: 'grain', label: 'grain', order: 2, dials: [
-      { id: 'drawing', kind: 'text', text: line },
-      { id: 'sharpness', kind: 'choice', label: 'sharpness', options: [{ value: 'auto', label: 'automatic' }, { value: 'sharp', label: 'always sharp' }], value: 'auto', set: v => holdSharp(v === 'sharp') } ] }); }
   if (DEPTH.air && GR) out.push({ group: 'air', label: 'paler air far off', order: 21, note: NIGHT ? 'At night far things fade toward the air\'s tone.' : 'By day only things past about 65 m fade.', dials: NIGHT ? [
     { id: 'from', label: 'starts at', min: 0, max: 80, step: 1, value: A.y, format: m, set: v => { A.y = Math.min(v, A.z - 1); } },
     { id: 'full', label: 'fully pale by', min: 20, max: 250, step: 1, value: A.z, format: m, set: v => { A.z = Math.max(v, A.y + 1); } },

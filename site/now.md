@@ -11,9 +11,9 @@
 - Near and far: the paler air far off, with the band as it was (your pick). The horizon buttons are gone.
 - The night: the glow behind the mountains and the clouds are turned down, and moonlit walls no longer come out as bright as lamp light. Before and after under "options", then "the night".
 - Controls: tap "adjust" at the bottom of the station page. Dials for the tower, grain, horizon glow, clouds and more; "copy" gives you your settings as text to send back, and "reset all" restores the picture as it was.
-- Grain, after your screenshot: your phone was drawing at lower sharpness, which made every speck half again as big. Three new dials in the grain group: "sharpness" (automatic, or always sharp), "specks running together" and "blotches in the ground and walls". The group also says how sharply the page is drawing right now.
+- Grain, after your screenshot: your phone was drawing at lower sharpness, which made every speck half again as big. Three new dials in the grain group: "sharpness" (automatic, sharper, sharpest), "specks running together" and "blotches in the ground and walls". The group also says how sharply the page is drawing right now and how many frames a second it is getting.
 - The tower now copies the way the panel reads ("25 left, 25 back"). The swap button is gone.
 
 ## One thing to answer
 
-With sharpness on always sharp and specks running together at none, is the grain fine enough, and does it still move smoothly?
+With sharpness on sharpest, is the grain fine enough, and what does the panel say for frames a second while you look around?
