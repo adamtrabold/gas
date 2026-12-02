@@ -95,7 +95,7 @@ addEventListener('resize', size); size();
 // With nothing changed nothing here runs. A dial put back to where it started puts back the exact number it started from (reset), not a rounded one.
 export const controls = () => {
   const u = quad.material.uniforms, A = u.airA.value, B = u.airB.value, pc = v => Math.round(v * 100) + ' %', m = v => v + ' m', deg = v => v + '°', out = [];
-  if (DEPTH.air && GR) out.push({ group: 'air', label: 'paler air far off', order: 21, note: NIGHT ? 'At night far things fade toward the air\'s tone.' : 'By day only things past about 65 m fade.', dials: NIGHT ? [
+  if (DEPTH.air && GR) out.push({ group: 'air', label: 'paler air far off', order: 21, note: NIGHT ? 'At night far things fade toward the air\'s tone.' : 'Far things settle into the far ground\'s grey; bright walls dim a little too.', dials: NIGHT ? [
     { id: 'from', label: 'starts at', min: 0, max: 80, step: 1, value: A.y, format: m, set: v => { A.y = Math.min(v, A.z - 1); } },
     { id: 'full', label: 'fully pale by', min: 20, max: 250, step: 1, value: A.z, format: m, set: v => { A.z = Math.max(v, A.y + 1); } },
     { id: 'how', label: 'how pale', min: 0, max: 1, step: .01, value: A.w, format: pc, set: v => { A.w = v; } },
