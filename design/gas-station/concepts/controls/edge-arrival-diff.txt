@@ -1,0 +1,4 @@
+Arrival (#place-day, #place-night, ?still=1, iPhone 14 at 2x, clouds 8146): before vs after printer.js change
+differing pixels: day 0 of 1035840, night 0 of 1035840
+Far views (differ, as intended): n-118 day 1356 night 945; n120 day 6181 night 2816; x120 day 2657 night 1459; n120 his settings day 34880 night 32712
+edge-<view>-<set>-<mode>.png: left before, right after (red bar between)
