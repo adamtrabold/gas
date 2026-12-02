@@ -14,4 +14,4 @@ Not a dial yet, because each is made once as the page opens and would have to be
 
 A dot marks anything you've changed. Your settings stay on your phone, by day and at night. To send them to us, tap **copy** and paste it in a message. **reset all** brings back the station as it is today.
 
-Does the strip leave you enough of the picture while you turn the dials?
+By "reverse", do you mean white specks on black, or near and far swapped?

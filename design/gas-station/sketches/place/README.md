@@ -161,7 +161,7 @@ controls(k) {
 
 **What it costs.** Declaring dials costs nothing per frame. With nothing changed no `set` runs, and the station draws the same pixels as without the panel (checked: day and night stills). The panel draws only while open.
 
-**Settings.** Kept on his phone (localStorage `gas-station-dials`). They are carried through day and night and the views, because those are reloads of the same page. **copy** puts a short text on the clipboard: the changed values, a `?tune=` link, and where he stood (place, view, hour, the visit's cloud pattern) with a link that opens exactly that. **paste** reads such a text back. **reset all**, or **reset this** for one group, puts back today's picture. Opening a `?tune=…` link sets those values (they then become his phone's own).
+**Settings.** Kept on his phone (localStorage `gas-station-dials`). They are carried through day and night and the views, because those are reloads of the same page. **copy** puts a short text on the clipboard: the changed values, a `?tune=` link, the drawing density (`drawn at 3x`; core/main.js drops to 2x when frames run long), and where he stood (place, view, hour, the visit's cloud pattern) with a link that opens exactly that. **paste** reads such a text back. **reset all**, or **reset this** for one group, puts back today's picture. Opening a `?tune=…` link sets those values (they then become his phone's own).
 
 ## The dials
 

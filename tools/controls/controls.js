@@ -190,7 +190,7 @@ export function createPanel(opt = {}) {
     // the label sits on the same line as its buttons, so a row of actions takes one line; it wraps only when the line is too short
     g.buttons = (cid, s) => { const row = el('div', 'ctl-row ctl-acts'); if (s.label) row.appendChild(el('span', 'ctl-act-label', s.label)); for (const x of s.buttons || []) row.appendChild(fb(x.label, () => x.onClick && x.onClick(), 'ctl-act')); g.box.appendChild(row); return { row }; };
     // text: a line of plain words between dials, e.g. to say what the next few are about: { text }. text(id, words) on the returned object changes it
-    g.text = (cid, s = {}) => { const row = el('div', 'ctl-note', s.text || ''); g.box.appendChild(row); return { row, text: t => { row.textContent = t || ''; } }; };
+    g.text = (cid, s = {}) => { const row = el('div', 'ctl-note', s.text || ''); row.hidden = !s.text; g.box.appendChild(row); return { row, text: t => { row.textContent = t || ''; row.hidden = !t; } }; };   // empty text: the line is hidden
     groups.push(g); if (!active) active = g; return g;
   }
 

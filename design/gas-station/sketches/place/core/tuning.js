@@ -34,7 +34,7 @@ export function startTuning() {
         case 'toggle': G.toggle(d.id, o); break;
         case 'choice': G.choice(d.id, o); break;
         case 'counter': G.counter(d.id, o); break;
-        case 'text': G.text(d.id, { text: d.text }); break;
+        case 'text': if (typeof d.text === 'function') { const t = G.text(d.id, { text: d.text() }); panel.on('open', () => t.text(d.text())); } else G.text(d.id, { text: d.text }); break;   // a function: worked out again each time the panel opens
         case 'buttons': G.buttons(d.id, { label: d.label, buttons: d.buttons.map(b => ({ label: b.label, onClick: () => b.run(api) })) }); break;
         default: G.slider(d.id, o); } } }
   panel.on('open', () => { document.body.classList.add('dials-open'); trigger?.setAttribute('aria-expanded', 'true'); });
@@ -48,5 +48,6 @@ function seenAt() {
   const u = new URL(location.href); u.search = ''; const q = new URLSearchParams({ x: s.x, n: s.n, head: s.head, pitch: s.pitch }); if (seed != null) q.set('cseed', seed);
   const tune = window.dials?.link(); if (tune) { const t = new URL(tune).searchParams.get('tune'); if (t) q.set('tune', t); }
   u.search = q.toString(); u.hash = STUDY + '-' + MODE;
-  return `seen: ${MODE}, standing at x ${s.x}, n ${s.n}, facing ${s.head}°, looking ${s.pitch}°${seed != null ? ', clouds ' + seed : ''}\nto see it as he did: ${u.href}`;
+  const dpx = window.stat ? window.stat().drawnAt : null;
+  return `${dpx ? 'drawn at ' + dpx + 'x\n' : ''}seen: ${MODE}, standing at x ${s.x}, n ${s.n}, facing ${s.head}°, looking ${s.pitch}°${seed != null ? ', clouds ' + seed : ''}\nto see it as he did: ${u.href}`;
 }

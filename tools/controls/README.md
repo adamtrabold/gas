@@ -48,7 +48,7 @@ Controls. Each takes an id and `{ label, value, onChange }`, plus:
 | `group.choice(id, { options: [value, …] or [{ value, label }, …] })` | One of several. |
 | `group.counter(id, { button, zero })` | A whole number that a button steps up, e.g. "new pattern". `zero` is what to call 0. |
 | `group.button(id, { label, onClick })`, `group.buttons(id, { label, buttons: [{ label, onClick }] })` | Actions with no value. In `buttons` the label sits on the same line as its buttons and wraps under it only when the line is too short. |
-| `group.text(id, { text })` | A line of plain words between dials, e.g. to say what the next few are about. Returns `{ text(words) }` to change it. Not a value: it is never saved or copied. |
+| `group.text(id, { text })` | A line of plain words between dials, e.g. to say what the next few are about. Returns `{ text(words) }` to change it; empty words hide the line. Not a value: it is never saved or copied. |
 
 Every value has a key, `group.control` (for example `sun.size`).
 

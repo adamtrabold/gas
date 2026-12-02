@@ -10,8 +10,9 @@
 - Streetlights are on the station now: three lamps, each with a reason — the lamp post on the slab, a drive light at the lot entrance, and the power company's failing lamp across the road. Pictures under "options", then "streetlights".
 - Near and far: the paler air far off, with the band as it was (your pick). The horizon buttons are gone.
 - The night: the glow behind the mountains and the clouds are turned down, and moonlit walls no longer come out as bright as lamp light. Before and after under "options", then "the night".
-- Controls: tap "adjust" at the bottom of the station page. Dials for the tower, grain, horizon glow, clouds and more; "copy" gives you your settings as text to send back, and "reset all" restores the picture as it was. First version, for trying.
+- Controls: tap "adjust" at the bottom of the station page. Dials for the tower, grain, horizon glow, clouds and more; "copy" gives you your settings as text to send back, and "reset all" restores the picture as it was.
+- Grain, after your settings: softness now goes to 40% (past about 30% the specks start to fade toward grey), and a "swap them" button trades near and far grain. Your settings still load as you left them.
 
 ## One thing to answer
 
-Do the controls work under your thumb on your phone?
+By "reverse", do you mean white specks on black, or near and far swapped?
