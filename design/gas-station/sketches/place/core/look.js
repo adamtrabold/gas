@@ -122,7 +122,7 @@ function youBuild() { const parts = [...HEADS[Y.shape](Y.full), ...BODY(Y.shape 
   parts.forEach(([a, b], i) => { YOU.yA.value[i].set(a[0] * k, a[1] * k, a[2] * k, a[3] * k); YOU.yB.value[i].set(b[0] * k, b[1] * k, b[2] * k, b[3] * k); }); YOU.yN.value = parts.length; }
 youBuild();
 // its dials, for the panel (core/tuning.js): which head (buttons), the guitar or not (buttons), and two of degree
-const SHADOW_PANEL = false;   // director (concepts/shadow/judge.md): the shadow's buttons wait until the hair reads as hair, not a hood
+const SHADOW_PANEL = true;    // director (concepts/shadow/judge-2.md): passed; the hair and guitar buttons go to him, the default stays as it was
 const youControls = () => ({ group: 'shadow', label: 'your shadow', order: 1.5, note: 'The shadow you throw in the sun and under the lamp. Stand with the sun behind you and look down to see it.', dials: [
   { id: 'shape', kind: 'choice', label: 'hair', options: [{ value: 'now', label: 'plain (as before)' }, { value: 'down', label: 'down' }, { value: 'up', label: 'half up, a bun' }, { value: 'beanie', label: 'beanie' }], value: 'now', set: v => { if (HEADS[v]) { Y.shape = v; youBuild(); } } },
   { id: 'back', kind: 'choice', label: 'on your back', options: [{ value: 'none', label: 'nothing' }, { value: 'guitar', label: 'your guitar' }], value: 'none', set: v => { Y.back = v === 'guitar' ? v : 'none'; youBuild(); } },
