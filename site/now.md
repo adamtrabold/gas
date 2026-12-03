@@ -32,4 +32,4 @@
 
 ## One thing to answer
 
-Do you want the globes on the building's corners to stay?
+Do the four globes on the building and canopy feel right?
