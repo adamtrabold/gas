@@ -697,6 +697,12 @@ Full paste saved as `concepts/controls/owner-settings-3.txt`. His words: "new gr
 
 Grain: sharpness sharp, clumps 0.29, mottle 0.26, far-size 0.7, far-soft 0.4, near-size 0.77, near-soft 0.07. Orchestrator's note: the copy reports sharpness at 75 % of full (1.5 of 2) at about 60 fps, night — the step-down had engaged, so this was not full sharpness.
 
+## 95. Make them the defaults; fix the sharpness drop (verbatim)
+
+"yes make these defaults but fix whateveer problem you just mentioned"
+
+Orchestrator's note: "these" = the grain values in §94. "the problem" = his copy showed the page stepped down to 75 % sharpness at night at x -4.08, n -6.16.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
