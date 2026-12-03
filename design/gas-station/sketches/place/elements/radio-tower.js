@@ -22,11 +22,12 @@
 // - The glow of electricity (core/glow.js, owner.md 61) round the hub, the sparks and a bolt, and the real light: a spot light that flickers with the sparks and flashes with a bolt, lighting the tower, the hut,
 //   the roof and the back lot for real (its shadow worked out once as each happening starts). By day the rings are dark grain against the sky, the sparks still paper, and nothing glows.
 // Stills: ?tfire=1 holds a bolt (?tt= seconds in, default .03), ?tfire=2 the ripples alone at ?tt= seconds (default 1.0).
-// WHERE (owner.md 77: "I want the tower to be a but further back from the station and over to the right a bit"): moved from x 2, n 36 to x 11, n 48 (concepts/tower/options.md, the end). As you arrive it stands over the angled roof, its feet behind it, the lattice rising out of it; further right and the rings and bolts are cut by the frame's right edge. Everything that is the tower's
+// WHERE NOW (owner.md 97, 99): x -6.5, n 74 ("17.5 left, 26 back" of the old x 11, n 48): where he had set it with the panel's pad; his setting lived only in his device's remembered dials and was lost when a ?tune= link replaced them, so it is the default now. Read from his screenshot of the pad (concepts/tower).
+// WHERE BEFORE (owner.md 77: "I want the tower to be a but further back from the station and over to the right a bit"): moved from x 2, n 36 to x 11, n 48 (concepts/tower/options.md, the end). As you arrive it stands over the angled roof, its feet behind it, the lattice rising out of it; further right and the rings and bolts are cut by the frame's right edge. Everything that is the tower's
 // is placed from TX, TN, so it all moved with it: the feet, the hut, the feed, the lamp, the glows, the rings and sparks, the spot light, what is solid. The word `oldtower`
 // (#place-night-oldtower) puts it back where it stood, for before/after stills only; no button. It goes once he has seen it.
 const OLDT = /oldtower/i.test(location.hash + location.search);
-const TX = OLDT ? 2 : 11, TN = OLDT ? 36 : 48, HG = 18, HS = 29.5;    // the tower's middle (x, n); the deck's height; the top of the upper tower
+const TX = OLDT ? 2 : -6.5, TN = OLDT ? 36 : 74, HG = 18, HS = 29.5;    // the tower's middle (x, n); the deck's height; the top of the upper tower
 const W0 = 3.7, WG = .55, U0 = 1.25;          // half its width at the foot and at the deck; where the legs leave their insulators
 const hw = u => WG + (W0 - WG) * Math.pow(Math.max(0, 1 - (u - U0) / (HG - U0)), 1.45);   // the legs: splayed at the foot, a steep taper
 const HUB = HS + .65, HOOPS = [HS - 1.7, HS - 3.6, HS - 5.5], HOOPR = .95;
