@@ -113,3 +113,6 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 ## Housekeeping
 
 - Two early commits are authored "Claude"; rewriting them is blocked for the session. Commands were given to the owner.
+
+- [ ] Grain defaults from owner-settings-3 (owner.md §94–95), including sharpness = sharp. Values live in core/look.js — wait for the shadow designer's hand-back, then a builder sets them, director looks, publish.
+- [ ] Sharp ignores the size cap on big screens (§95): builder running on core/printer.js. His "75 %" was the pixel cap on a 2x screen, not the speed step-down.
