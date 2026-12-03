@@ -3,10 +3,12 @@
 
 ## Latest
 
-- Sharpness "sharp" now stays at full sharpness on a big screen. Before, a large window on a computer dropped it to three quarters. Nothing else changes. Your grain settings become the default next, once the director has looked.
+- Your grain settings are now the default for everyone, including "sharpest".
+- Globes on the building's two front corners and on the canopy, no flagpole. Dark pair on the left, pale pair on the right, like the two pillars: the dark globe is black glass with stars between brass crescents, the pale one frosted in a desk-globe ring. At night the building's pale globe burns and the dark one shows pinpoint stars. "adjust", then "globes", to change where, size, height and how many burn.
+- Your shadow: "adjust", then "shadow", for hair (plain, down, half up, beanie) and the guitar. The default is unchanged until you choose.
+- "Sharpest" now stays fully sharp on a big screen too.
 
-- Globes, from your photos: tap "adjust", open "globes" and choose "building corners". Caged globes on fluted pylons at the building's front corners, with a pale flagpole leaning out from a wall bracket. Off by day; at night one burns and one is dead. Dials for size, height and how many burn. Off unless you choose them.
-- Your shadow is being reshaped from your photos; not out yet.
+
 
 - Faster drawing: old drawing styles from earlier rounds were still built into every surface's code, never drawn but slowing every frame. They are cut out, and each surface now carries only its own code. The picture is unchanged.
 
