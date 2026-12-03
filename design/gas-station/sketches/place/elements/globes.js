@@ -121,7 +121,7 @@ export default {
   controls(k) {
     const st = this.st; if (!st) return [];
     const dials = [
-      { id: 'where', kind: 'choice', label: 'globes: where', options: [{ value: 'none', label: 'none' }, { value: 'corners', label: 'building corners' }, { value: 'posts', label: 'posts' }], value: st.place, set: v => this.show(v) },
+      { id: 'where', kind: 'choice', label: 'globes: where', options: [{ value: 'none', label: 'none' }, { value: 'corners', label: 'building corners' }]   /* posts held back by the director (concepts/globes/judge-2.md); still reachable by ?globes=posts */, value: st.place, set: v => this.show(v) },
       { id: 'size', label: 'globes: how big', min: .25, max: .9, step: .01, value: D0, format: v => Math.round(v * 100) + ' cm across', set: v => { st.size = v; this.show(st.place); } },
       { id: 'height', label: 'globes: how high', min: -1.5, max: 2.5, step: .05, value: 0, format: v => v === 0 ? 'as built' : (v > 0 ? '+' : '') + v.toFixed(2) + ' m', set: v => { st.dh = v; this.show(st.place); } },
     ];

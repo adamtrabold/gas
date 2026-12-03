@@ -3,6 +3,9 @@
 
 ## Latest
 
+- Globes, from your photos: tap "adjust", open "globes" and choose "building corners". Caged globes on fluted pylons at the building's front corners, with a pale flagpole leaning out from a wall bracket. Off by day; at night one burns and one is dead. Dials for size, height and how many burn. Off unless you choose them.
+- Your shadow is being reshaped from your photos; not out yet.
+
 - Faster drawing: old drawing styles from earlier rounds were still built into every surface's code, never drawn but slowing every frame. They are cut out, and each surface now carries only its own code. The picture is unchanged.
 
 - Speed test, round two: your results showed the time goes on drawing the ground with edge smoothing on. The test now splits that into its parts. Same steps as before; it may take a little longer.
@@ -25,4 +28,4 @@
 
 ## One thing to answer
 
-Can you run the speed test once more, at night, and send me the copy?
+Do you want the globes on the building's corners to stay?
