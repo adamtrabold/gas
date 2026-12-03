@@ -5,7 +5,7 @@
 // THREE PLACES, chosen by buttons in the panel ("globes: where"), and none:
 //   corners  two fluted pylons at the building's front corners, rising a metre over the roof edge, a caged globe on each; an empty slanted flagpole by the west one (photos 41, 43).
 //            The pylons on THIS building are PROPOSED: the photos' building is not a gas station.
-//   canopy   the same caged globes on short fluted plinths on the canopy's two front corners (PROPOSED: the photos have no canopy).
+//   canopy   (off the buttons, director: reached only by ?globes=canopy; code kept) the same caged globes on short fluted plinths on the canopy's two front corners (PROPOSED: the photos have no canopy).
 //   posts    two caged globes on black posts at the lot's front edge, either side of the drive in under the canopy (photo 42; the pair and the places are PROPOSED).
 //   none     nothing is shown: the picture is the one before, pixel for pixel (checked, day and night).
 // THE LIGHT (a design call; research.md): by day the globes are off, frosted glass in the sun. At night the power is still on, so a globe burns: its glass is the light (flat paper white, as the other bulbs),
@@ -36,7 +36,7 @@ export default {
     const { T, scene, Q, num, inkMat, glow, Wm, Wt, LIT, NIGHT } = k;
     const R = D0 / 2;
     // ---- THE STUFFS, shared by every place: plaster (the building's own), dark painted steel (caps, cages, posts), pale metal (the flagpole), frosted glass dark and lit, the moths
-    const M = { plaster: Wm, dark: inkMat('steel', { tone: .3, fine: .6, round: [.6, .3], rust: .5 }), post: inkMat('steel', { tone: .3, vert: true, round: [.45, 3.5], fine: .6, rust: .5 }), pale: Wt, glass: inkMat('glass', { tone: .86, fine: .5, round: [1.4, .7] }),
+    const M = { plaster: Wm, dark: inkMat('steel', { tone: .3, fine: .6, round: [.6, .3], rust: .5 }), post: inkMat('steel', { tone: .3, vert: true, round: [.45, 3.5], fine: .6, rust: .5 }), pale: inkMat('steel', { tone: .92, round: [.12, 3], fine: .6 }), glass: inkMat('glass', { tone: .86, fine: .5, round: [1.4, .7] }),
       moths: inkMat('glass', { tone: .42, fine: .5, round: [1.4, .3] }), lit: LIT };
     // geometry helpers: x, n, u in metres (three's y is up, its z is -n)
     const at = (g, x, n, u) => g.translate(x, u, -n);
@@ -45,11 +45,13 @@ export default {
     const tube = (G, pts, rad, seg = 16) => G.push(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(([x, n, u]) => new T.Vector3(x, u, -n))), seg, rad, 6, false));
     const ring = (G, rad, tub, u) => G.push(new T.TorusGeometry(rad, tub, 6, 40).rotateX(Math.PI / 2).translate(0, u, 0));
     // ---- THE HEAD, in its own frame (foot at 0): a fitter, a cup, the globe sitting in it, an open cage of six ribs with two rings (photo 42; 41 and 43 the same, seen from further)
-    const CU = .17, GC = CU + R * .82, CR = R + .022;   // the cup's rim, the globe's middle, the cage's radius
+    const CU = .17, GC = CU + R * .82;   // the cup's rim, the globe's middle
+    // the cage is a BASKET that stands off the glass (photos 42, 43): its ribs swell out from the cup to a middle ring a hand's width clear of the globe, then flare to a top ring wider than the glass there
+    const ribR = th => R * (1.13 + .2 * Math.pow((143 - th) / 96, 2));   // the rib's distance from the globe's middle at polar angle th (degrees): 1.13 R low down, 1.33 R at the top ring
+    const ribP = (a, th) => { const r = ribR(th), t = th * Math.PI / 180; return [Math.cos(a) * Math.sin(t) * r, Math.sin(a) * Math.sin(t) * r, GC + Math.cos(t) * r]; };
     const cage = []; cyl(cage, .045, .06, .1, 0, 0, 0); cyl(cage, .1, .05, .07, 0, 0, .1, 24);
-    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, pts = []; for (let j = 0; j <= 8; j++) { const th = (155 - j * 13.5) * Math.PI / 180, rr = CR * (1 + .12 * Math.max(0, (j - 4) / 4)); pts.push([Math.cos(a) * Math.sin(th) * rr, Math.sin(a) * Math.sin(th) * rr, GC + Math.cos(th) * CR]); }
-      tube(cage, pts, .007, 12); }
-    ring(cage, CR, .008, GC); ring(cage, CR * 1.12 * Math.sin(47 * Math.PI / 180), .01, GC + Math.cos(47 * Math.PI / 180) * CR);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, pts = [[Math.cos(a) * .095, Math.sin(a) * .095, CU - .005]]; for (let j = 0; j <= 8; j++) pts.push(ribP(a, 143 - j * 12)); tube(cage, pts, .009, 12); }
+    for (const th of [90, 47]) { const [rx, , rz] = ribP(0, th); ring(cage, rx, th === 47 ? .012 : .01, rz); }
     const headG = { cage: merge(T, cage), globe: new T.SphereGeometry(R, 28, 18).translate(0, GC, 0), moths: new T.SphereGeometry(R * 1.006, 28, 5, 0, Math.PI * 2, Math.PI * .7, Math.PI * .3).translate(0, GC, 0) };
     // ---- THE BODIES: what each place stands on, built from its base (so height is a stretch of the shaft and a lift of the top)
     const bodies = {
@@ -74,13 +76,18 @@ export default {
       const shaftMat = name === 'posts' ? M.post : M.plaster;
       const shaft = new T.Mesh(merge(T, G.shaft), shaftMat); shaft.position.y = base; shaft.castShadow = shaft.receiveShadow = true;
       const top = new T.Mesh(merge(T, G.top), M.dark); top.position.y = base + H; top.castShadow = top.receiveShadow = true; grp.add(shaft, top);
-      // the empty flagpole by the west pylon: a bracket on the front wall, a pale tapered pole leaning out over the lot and away from the pylon, a ball on top, its rope down to a cleat (photos 41, 43). No flag
-      if (name === 'corners') { const F = [], fx = -10.05, fn = 15.98, fu = 3.05, L = 6.2, lean = 30 * Math.PI / 180, tx = fx + Math.sin(lean) * L * .5, tn = fn - Math.sin(lean) * L * .866, tu = fu + Math.cos(lean) * L;
-        const pole = new T.CylinderGeometry(.03, .055, L, 12); pole.translate(0, L / 2, 0); const dir = new T.Vector3(tx - fx, tu - fu, -(tn - fn)).normalize(); pole.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), dir)); F.push(at(pole, fx, fn, fu));
-        F.push(at(new T.SphereGeometry(.075, 14, 10), tx, tn, tu + .06)); tube(F, [[fx, fn, fu], [fx + .02, fn - .02, fu - .5], [fx + .05, fn - .05, fu - 1.2]], .008, 4);
-        tube(F, [[tx, tn, tu], [(tx + fx) / 2, (tn + fn) / 2 - .05, (tu + 1.6) / 2], [fx + .3, fn - .03, 1.6]], .006, 20);   // (the rope hangs nearly straight: it is tied off)
+      // the empty flagpole by the west pylon (photos 41, 43): a pale pole on a pale triangular plate (point down) on the front wall about two thirds up, leaning 30 degrees out over the bays and away from the pylon, a ball on top, its rope down to a cleat. No flag
+      if (name === 'corners') { const F = [], fx = -10.05, fn = 15.98, fu = 3.0, L = 6.2, lean = 30 * Math.PI / 180, az = 40 * Math.PI / 180;   // az: which way it leans, 0 straight out from the wall, 90 along it (away from the pylon)
+        const dx = Math.sin(lean) * Math.sin(az), dn = -Math.sin(lean) * Math.cos(az), du = Math.cos(lean), px = fx, pn = fn - .075, pu = fu + .12;   // the pole's foot stands a hand off the wall on the plate's top
+        const tx = px + dx * L, tn = pn + dn * L, tu = pu + du * L;
+        const pole = new T.CylinderGeometry(.034, .06, L, 12); pole.translate(0, L / 2, 0); pole.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(dx, du, -dn).normalize())); F.push(at(pole, px, pn, pu));
+        F.push(at(new T.SphereGeometry(.085, 14, 10), tx, tn, tu + .07));
+        // the plate: a flat triangle, wide at the top, point down, hard on the wall, with a short sleeve the pole's foot sits in
+        const tri = new T.Shape(); tri.moveTo(-.3, 0); tri.lineTo(.3, 0); tri.lineTo(0, -.56); tri.closePath(); F.push(at(new T.ExtrudeGeometry(tri, { depth: .05, bevelEnabled: false }), fx, fn, fu + .1));
+        cyl(F, .07, .07, .16, px, pn, pu - .08, 12);
+        tube(F, [[tx, tn, tu], [(tx + px) / 2, (tn + pn) / 2 - .05, (tu + 1.6) / 2], [fx + .3, fn - .03, 1.6]], .006, 20);   // (the rope hangs nearly straight: it is tied off)
         const fm = new T.Mesh(merge(T, F), M.pale); fm.castShadow = fm.receiveShadow = true; grp.add(fm);
-        const br = []; box(br, .3, .08, .5, fx, fn - .04, fu - .35); box(br, .06, .05, .12, fx + .3, fn - .03, 1.55); const bm = new T.Mesh(merge(T, br), M.dark); bm.castShadow = bm.receiveShadow = true; grp.add(bm); }
+        const br = []; box(br, .06, .05, .12, fx + .3, fn - .03, 1.55); const bm = new T.Mesh(merge(T, br), M.dark); bm.castShadow = bm.receiveShadow = true; grp.add(bm); }
       // the heads: instanced, so two globes or ten are one draw each. Lit ones and dead ones are two meshes of the same globe
       const N = S.heads.length, I = key => { const m = new T.InstancedMesh(headG[key === 'lit' || key === 'dead' ? 'globe' : key], key === 'lit' ? M.lit : key === 'dead' ? M.glass : key === 'moths' ? M.moths : M.dark, N); m.receiveShadow = true; m.castShadow = false; m.frustumCulled = false; grp.add(m); return m; };
       const P = { S, grp, shaft, top, H, base, cage: I('cage'), lit: I('lit'), dead: I('dead'), moths: I('moths'), glows: [] };
@@ -114,7 +121,7 @@ export default {
   controls(k) {
     const st = this.st; if (!st) return [];
     const dials = [
-      { id: 'where', kind: 'choice', label: 'globes: where', options: [{ value: 'none', label: 'none' }, { value: 'corners', label: 'building corners' }, { value: 'canopy', label: 'canopy' }, { value: 'posts', label: 'posts' }], value: st.place, set: v => this.show(v) },
+      { id: 'where', kind: 'choice', label: 'globes: where', options: [{ value: 'none', label: 'none' }, { value: 'corners', label: 'building corners' }, { value: 'posts', label: 'posts' }], value: st.place, set: v => this.show(v) },
       { id: 'size', label: 'globes: how big', min: .25, max: .9, step: .01, value: D0, format: v => Math.round(v * 100) + ' cm across', set: v => { st.size = v; this.show(st.place); } },
       { id: 'height', label: 'globes: how high', min: -1.5, max: 2.5, step: .05, value: 0, format: v => v === 0 ? 'as built' : (v > 0 ? '+' : '') + v.toFixed(2) + ' m', set: v => { st.dh = v; this.show(st.place); } },
     ];
