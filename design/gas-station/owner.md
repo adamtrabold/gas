@@ -721,6 +721,12 @@ Orchestrator's note: the second answers the director's judge-5 ("the pale pair r
 
 Picture (not saved; it reached the session only inline): a night still of the building from the front left, with the angled shape rising behind the canopy. He drew a red line from the shape's point straight down, nearly vertical, to the building's far back corner at ground level. Now the shape's back edge slants back in to meet the wall partway up, a little behind the corner. He wants that back edge to run from the point down to the corner and end on the ground there. "wafer" = the angled shape (elements/building.js, BLADE).
 
+## 99. Where he had put the tower (verbatim, with a screenshot of the placement pad)
+
+"i had moved it to like here ish -- roughly 1/3rd from the left edge of the building and back a bit"
+
+Picture (not saved; inline only): the panel's tower pad. The dot sits about a quarter to a third of the way along the station outline from its left end, and well above it (further back). Orchestrator's note: his pad setting lived only in that device's remembered dials, and opening any ?tune= link replaces those (tools/controls/controls.js), which is how it was lost. It becomes the default.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
