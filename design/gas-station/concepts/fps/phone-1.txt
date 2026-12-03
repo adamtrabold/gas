@@ -1,0 +1,31 @@
+Owner's speed test results, 2026-12-03, his iPhone, sharpest (3 of 3), drawing 1320 x 2208 px, panel open. Verbatim excerpt of the copied text.
+
+DAY (x 0, n -21, facing 1.3°)
+as is (start): 37.3 ms average, 42.0 worst, script 1.1 ms
+shadow maps kept, not redrawn: 40.5 ms average, 43.0 worst, script 3.3 ms
+last pass a plain copy: 36.2 ms average, 41.0 worst, script 1.9 ms
+scene pass without multisampling: 16.7 ms average, 20.0 worst, script 4.7 ms
+scene pass not redrawn: 16.7 ms average, 18.0 worst, script 0.4 ms
+paper textures not anisotropic: 35.8 ms average, 42.0 worst, script 1.2 ms
+ground not drawn: 16.7 ms average, 21.0 worst, script 0.4 ms
+last pass without grain and sky maths: 37.5 ms average, 44.0 worst, script 1.9 ms
+turning on the spot, as is: 30.8 ms average, 35.0 worst, script 1.1 ms
+drawing density 2 (a reference point only): 19.3 ms average, 21.0 worst, script 0.4 ms
+as is (end): 41.5 ms average, 46.0 worst, script 2.9 ms
+
+NIGHT (x 0, n -21, facing 4°)
+as is (start): 40.8 ms average, 48.0 worst, script 1.0 ms
+shadow maps kept, not redrawn: 47.9 ms average, 101.0 worst, script 2.1 ms
+last pass a plain copy: 39.6 ms average, 47.0 worst, script 2.5 ms
+scene pass without multisampling: 16.7 ms average, 17.0 worst, script 5.0 ms
+scene pass not redrawn: 16.7 ms average, 19.0 worst, script 1.1 ms
+paper textures not anisotropic: 38.3 ms average, 45.0 worst, script 1.5 ms
+ground not drawn: 19.2 ms average, 21.0 worst, script 0.5 ms
+last pass without grain and sky maths: 38.7 ms average, 45.0 worst, script 2.3 ms
+turning on the spot, as is: 30.9 ms average, 42.0 worst, script 1.5 ms
+drawing density 2 (a reference point only): 21.7 ms average, 24.0 worst, script 0.5 ms
+as is (end): 43.6 ms average, 58.0 worst, script 2.2 ms
+
+Not capped at 30 (lightest variant 16.7 ms = 60 fps). No GPU timer.
+
+READING (orchestrator): the scene pass is the whole cost; the grain pass, shadows and script are not. Two single switches each reach 60 (16.7 is the screen's ceiling, so they may be cheaper still): multisampling off, and ground not drawn. So the cost is the ground drawn into the 4x multisampled target. Next: split that (ground shader parts vs multisampling vs depth) without changing the picture.

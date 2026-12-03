@@ -661,6 +661,10 @@ Asked what he expected the pale dials to do: "It looks like things are disappear
 
 Still open with him, to raise one at a time after the frame-rate work: "Whether the station now stays solid from far out, and whether the pale dials do what I expect." / "My latest control settings are in design/gas-station/concepts/controls/owner-settings-2.txt. They are not the defaults yet and I have not called them final." / "I still want subtler grain. I am at the stops on softness and speck size."
 
+## 88. Speed test results, day and night (2026-12-03)
+
+Asked how to run it, then sent both copies. Kept verbatim (results part) in `concepts/fps/phone-1.txt`. Day as is 37–42 ms (about 24 fps), night 41–44 ms (about 23 fps), at full sharpness.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
