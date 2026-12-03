@@ -665,6 +665,10 @@ Still open with him, to raise one at a time after the frame-rate work: "Whether 
 
 Asked how to run it, then sent both copies. Kept verbatim (results part) in `concepts/fps/phone-1.txt`. Day as is 37–42 ms (about 24 fps), night 41–44 ms (about 23 fps), at full sharpness.
 
+## 89. Speed test after the two fixes (2026-12-03)
+
+Night, full sharpness: "about 59 frames a second"; as is 16.7 ms average. Kept in `concepts/fps/phone-3.txt`. (Rounds before: `phone-1.txt`, `phone-2.txt`.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

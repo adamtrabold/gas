@@ -1,0 +1,8 @@
+Owner's speed test after fixes 1 and 2, 2026-12-03, his iPhone, NIGHT, sharpest (3 of 3), 1320 x 2208 px, panel open. Verbatim excerpt.
+
+sharpness: full (3 of 3), about 59 frames a second
+as is (start): 16.7 ms average, 22.0 worst, script 0.9 ms
+(every variant: 16.6–16.7 ms average, 17–19 ms worst — all at the 60 fps ceiling)
+as is (end): 16.7 ms average, 23.0 worst, script 4.9 ms
+
+READING (orchestrator): 60 fps at night, standing at arrival, full sharpness, picture unchanged. From about 40 ms. Not yet measured: day, turning, walking, from across the road, inside. Worst frames 22–23 ms show occasional single misses.
