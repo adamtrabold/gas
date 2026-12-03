@@ -61,11 +61,13 @@ export const NV = !(HASH.includes('oldnight') || Q.has('oldnight'));
 // and where far begins. Uniforms only, so dragging never rebuilds a shader. At the defaults (size 1, softness 0) every pixel is as it was (the old "finer" is size .72, "softer" softness .2).
 // gT: x near size, y far size (x the speck size, never under .9 px), z near softness, w far softness (0 as now: pure two values; .2: the speck at 80 % of its contrast). gD: where far begins, metres (near
 // is under half of it, far over twice it, eased between). The sky and the land past the ground count as far.
-export const GT = { gT: { value: new T.Vector4(1, 1, 0, 0) }, gD: { value: 25 }, gK: { value: new T.Vector2(1, 1) } };   // gK (owner.md 83): x how much of the next coarser size goes into the grain (the clumps), y how strong the materials' mottle is; 1, 1 as built
+export const GT = { gT: { value: new T.Vector4(.77, .7, .07, .4) }, gD: { value: 25 }, gK: { value: new T.Vector2(.29, .26) } };   // gK (owner.md 83): x how much of the next coarser size goes into the grain (the clumps), y how strong the materials' mottle is; owner.md 95: .29, .26 are the defaults (were 1, 1)
 // the grain's dials, for the panel (core/tuning.js). Two properties are worth a dial, size and softness, at two distances, plus where far begins: five in all. The tone (how much ink) is not a dial:
 // it is what keeps the approved lights and darks in their order, so every dial here keeps each tone's share of ink (concepts/controls/research.md)
-export const controls = k => { const u = GT.gT.value, sz = v => v === 1 ? 'as now' : Math.round(v * 100) + ' %', so = v => v === 0 ? 'as now (crisp)' : Math.round(v * 100) + (v > .3 ? ' %, grey' : ' %'),
-    pc = v => v === 1 ? 'as now' : v === 0 ? 'none' : Math.round(v * 100) + ' %';
+export const controls = k => { const u = GT.gT.value, D0 = { 'far-size': .7, 'far-soft': .4, 'near-size': .77, 'near-soft': .07, clumps: .29, mottle: .26 },   // owner.md 95: the defaults (before: size 1, softness 0, clumps 1, mottle 1); 'as now' means 'at the default'
+    sz = d => v => v === D0[d] ? 'as now' : Math.round(v * 100) + ' %', so = d => v => v === D0[d] ? 'as now' : v === 0 ? '0 % (crisp)' : Math.round(v * 100) + (v > .3 ? ' %, grey' : ' %'),
+    pc = d => v => v === D0[d] ? 'as now' : v === 0 ? 'none' : Math.round(v * 100) + ' %';
+  // OWNER.MD 95: 'sharpest' is the default (core/tuning.js holds it at start): no automatic step down on the phone, by his word; frames may run long. "automatic" is still one tap away.
   // HOW SHARPLY IT IS DRAWING, first (owner.md 83: "even super fine looks big"; judge.md third look). His phone draws at the screen's density until frames run long, then at two thirds of it
   // (core/printer.js stepDown): every speck and clump is then half again as big, and the finest speck 82 %, not 72 %. The line says which, in words, with the frame rate measured while the
   // panel is open (core/tuning.js). "sharper" holds 2.5 on a 3x screen (specks 1.2 times as big), "sharpest" the full density; both may stutter. k.drawing, k.holdSharp, k.fps: core/tuning.js
@@ -75,18 +77,18 @@ export const controls = k => { const u = GT.gT.value, sz = v => v === 1 ? 'as no
   return [{ group: 'grain', label: 'grain', order: 2, dials: [
     ...(D ? [{ id: 'drawing', kind: 'text', text: line },
       ...(k.bench ? [{ id: 'bench-line', kind: 'text', text: k.bench.line }, { id: 'bench', kind: 'buttons', label: 'speed test', buttons: [{ label: 'measure, about 30 s', run: () => k.bench.start() }, { label: 'stop', run: () => k.bench.stop() }] }] : []),   // core/bench.js: the speed test, its live line and its button; the result is also in the copied text
-      { id: 'sharpness', kind: 'choice', label: 'sharpness', options: [{ value: 'auto', label: 'automatic' }, { value: 'sharper', label: 'sharper' }, { value: 'sharp', label: 'sharpest' }], value: 'auto', set: v => k.holdSharp(v) }] : []),
+      { id: 'sharpness', kind: 'choice', label: 'sharpness', options: [{ value: 'auto', label: 'automatic' }, { value: 'sharper', label: 'sharper' }, { value: 'sharp', label: 'sharpest' }], value: 'sharp', set: v => k.holdSharp(v) }] : []),
     // OWNER.MD 83: two things in the grain that had no dial. The clumps: each speck is a blend of three sizes, and the coarser one runs specks together into worms (concepts/grain/research.md);
     // this turns that size down, to none. The mottle: a material's own coarser blotches under the grain. Both 1 as built. With less of the coarser size the speck can step in size as you walk
-    { id: 'clumps', label: 'specks running together', min: 0, max: 1, step: .01, value: 1, format: pc, set: v => { GT.gK.value.x = v; } },
-    { id: 'mottle', label: 'blotches in the ground and walls', min: 0, max: 1, step: .01, value: 1, format: pc, set: v => { GT.gK.value.y = v; } },
+    { id: 'clumps', label: 'specks running together', min: 0, max: 1, step: .01, value: .29, format: pc('clumps'), set: v => { GT.gK.value.x = v; } },
+    { id: 'mottle', label: 'blotches in the ground and walls', min: 0, max: 1, step: .01, value: .26, format: pc('mottle'), set: v => { GT.gK.value.y = v; } },
     // far, then near (judge.md fix 2), then where far begins (third look). Softness stops at 40 % (second look: past that it is a grey render, not a painting); existing values keep their meaning
     { id: 'far-line', kind: 'text', text: 'Far: the station from the road, and beyond.' },
-    { id: 'far-size', label: 'far: speck size', min: .7, max: 1.6, step: .01, value: 1, format: sz, set: v => { u.y = v; } },
-    { id: 'far-soft', label: 'far: softness', min: 0, max: .4, step: .01, value: 0, format: so, set: v => { u.w = v; } },
+    { id: 'far-size', label: 'far: speck size', min: .7, max: 1.6, step: .01, value: .7, format: sz('far-size'), set: v => { u.y = v; } },
+    { id: 'far-soft', label: 'far: softness', min: 0, max: .4, step: .01, value: .4, format: so('far-soft'), set: v => { u.w = v; } },
     { id: 'near-line', kind: 'text', text: 'Near: the ground within 25 m of you. From the road it is under this strip: pinch forward to see it.' },
-    { id: 'near-size', label: 'near: speck size', min: .7, max: 1.6, step: .01, value: 1, format: sz, set: v => { u.x = v; } },
-    { id: 'near-soft', label: 'near: softness', min: 0, max: .4, step: .01, value: 0, format: so, set: v => { u.z = v; } },
+    { id: 'near-size', label: 'near: speck size', min: .7, max: 1.6, step: .01, value: .77, format: sz('near-size'), set: v => { u.x = v; } },
+    { id: 'near-soft', label: 'near: softness', min: 0, max: .4, step: .01, value: .07, format: so('near-soft'), set: v => { u.z = v; } },
     { id: 'limits', kind: 'text', text: 'Softness stops at 40 %. Past about 30 % the specks start to fade toward grey.' },
     { id: 'far-from', label: 'far begins at', min: 5, max: 120, step: 1, value: 25, format: v => v + ' m', set: v => { GT.gD.value = v; } } ] }, ...(SHADOW_PANEL ? [youControls()] : [])]; };
 // YOUR SHADOW (owner.md 90: "I'd like to work on the shape of my shadow to be more like me"; 91: his photos, kept out of the repository). You are never drawn: your shadow is

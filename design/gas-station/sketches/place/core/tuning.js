@@ -24,7 +24,8 @@ export function startTuning() {
   k.printerTime = printerTime;
   // the drawing's sharpness and the frame rate, for the grain group's first line and the copied text (owner.md 83; judge.md third look). Frames are counted only while the panel is open:
   // the average over the last two seconds, refreshed every two seconds, so the number holds still
-  let mode = 'auto'; k.drawing = drawing; k.holdSharp = v => { mode = v; holdSharp(v); }; k.sharpness = () => mode; k.fps = () => FPS; k.bench = { start: benchStart, stop: benchStop, line: benchLine };   // the speed test (core/bench.js): one button and its live line, in the grain group (core/look.js)
+  let mode = 'sharp'; holdSharp('sharp'); k.drawing = drawing;   // owner.md 95: 'sharpest' by default, no automatic step down (the panel's sharpness dial starts on it)
+  k.holdSharp = v => { mode = v; holdSharp(v); }; k.sharpness = () => mode; k.fps = () => FPS; k.bench = { start: benchStart, stop: benchStop, line: benchLine };   // the speed test (core/bench.js): one button and its live line, in the grain group (core/look.js)
   const specs = [grainControls(k), airControls(k), glowControls(k), ...ELEMENTS.filter(e => e.controls && (inView(e) || e.layer === 'sky')).map(e => e.controls(k))].flat().filter(Boolean);
   const groups = new Map(); for (const g of specs) { if (!g.dials?.length) continue; const have = groups.get(g.group); if (have) { have.dials.push(...g.dials); have.note ||= g.note; have.order = Math.min(have.order, g.order ?? 50); } else groups.set(g.group, { ...g, dials: g.dials.slice(), order: g.order ?? 50 }); }
   const trigger = document.getElementById('adjust');
