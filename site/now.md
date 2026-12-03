@@ -3,6 +3,8 @@
 
 ## Latest
 
+- Globes: "how tall" dials for the building pillars and the canopy pillars. The canopy globes now stand over the canopy posts.
+
 - Your grain settings are now the default for everyone, including "sharpest".
 - Globes on the building's two front corners and on the canopy, no flagpole. Dark pair on the left, pale pair on the right, like the two pillars: the dark globe is black glass with stars between brass crescents, the pale one frosted in a desk-globe ring. At night the building's pale globe burns and the dark one shows pinpoint stars. "adjust", then "globes", to change where, size, height and how many burn.
 - Your shadow: "adjust", then "shadow", for hair (plain, down, half up, beanie) and the guitar. The default is unchanged until you choose.
@@ -32,4 +34,4 @@
 
 ## One thing to answer
 
-Do the four globes on the building and canopy feel right?
+How tall do you want the globe pillars? Set them under "adjust", then "globes", and send the copy.
