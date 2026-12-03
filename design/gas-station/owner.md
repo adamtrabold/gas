@@ -669,6 +669,12 @@ Asked how to run it, then sent both copies. Kept verbatim (results part) in `con
 
 Night, full sharpness: "about 59 frames a second"; as is 16.7 ms average. Kept in `concepts/fps/phone-3.txt`. (Rounds before: `phone-1.txt`, `phone-2.txt`.)
 
+## 90. Speed is good enough for now; globes; my shadow more like me (verbatim, with three photos)
+
+"It's looking pretty good. I think we can pause on speed improvements right now. What else were we trying to do? I have a couple of items for the outside. I took some inspo pictures of some globes on an old building that I was thinking would be cool to add to this gas station and also I'd like to work on the shape of my shadow to be more like me"
+
+Photos: `inspo/41-deco-globes-pylon-flagpole.jpg`, `inspo/42-globe-lamp-post-caged.jpg`, `inspo/43-deco-building-two-globes.jpg` (a streamline white building with blue trim: frosted globe lamps in open metal cages, on top of fluted square pylons at the corners; slanted flagpoles with ball tops; one caged globe on a black post). Orchestrator's note: the shadow today is a simple figure of rounded parts (head, body, arms, legs) worked out in core/look.js `youD`.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
