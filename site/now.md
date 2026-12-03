@@ -3,6 +3,8 @@
 
 ## Latest
 
+- The angled shape: its back edge now drops nearly straight down to the building's far corner and stands on the ground there. Its point sits above the end wall, a little higher than before.
+
 - Your tower is back where you put it with the dot, and that spot is now the default, so it stays put. (The panel remembers your settings only on one device, and opening a link with settings replaces them.)
 
 - Globes: "how tall" dials for the building pillars and the canopy pillars. The canopy globes now stand over the canopy posts.

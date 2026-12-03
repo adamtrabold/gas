@@ -26,3 +26,10 @@
 5. Day and night both.
 
 Keep the old point behind a dial (PROPOSED) only if the stills leave it in doubt. Otherwise the new point is the default once I pass it.
+
+## Re-shoot: point at (7.0, 21.5, 11). **Pass.**
+
+- **Front left at night (his view):** the back edge now drops nearly straight down from the point to the canopy. The canopy's corner post carries the line the rest of the way to the ground. Together they read as his red line. This is the change he asked for, and he will see it.
+- **Arrival, day and night:** the shape is now a clear upright sail behind the canopy. There is about a globe's width of gap between its edge and the pale globe. That gap is tight but clean, and nothing touches. Do not let it shrink.
+- **East of the canopy and the east end:** the edge stands nearly upright and lands on the corner. It leans forward a little, and the end window is clear.
+- **Not fully checked:** where the post meets the edge from front left depends on where you stand. That is fine as long as it is not mistaken for a fault. Use the new arrival picture as the reference for the default from now on.
