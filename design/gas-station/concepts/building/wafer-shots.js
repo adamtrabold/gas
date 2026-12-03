@@ -3,13 +3,16 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium, devices } = require('playwright');
 const root = process.env.ROOT || path.join(__dirname, '../../../..'), pre = process.argv[2] || 'wafer-corner', outDir = process.argv[3] || __dirname, only = process.argv[4] || null;
+// arrival; front left of the building (his still, owner.md 98); in front east of the canopy; the east end. Each by day and night
 const SHOTS = [
   ['arrival-day', '?still#place-day'],
   ['arrival-night', '?still#place-night'],
-  ['frontleft-night', '?still&x=-14&n=-14&head=-38&pitch=8#place-night'],   // front left of the building, looking at the angled shape over the canopy
-  ['frontright-night', '?still&x=20&n=2&head=30&pitch=10#place-night'],     // in front, east of the canopy, looking back at the shape and the far back corner
+  ['frontleft-day', '?still&x=-16&n=-10&head=-42&pitch=8#place-day'],
+  ['frontleft-night', '?still&x=-16&n=-10&head=-42&pitch=8#place-night'],
   ['frontright-day', '?still&x=20&n=2&head=30&pitch=10#place-day'],
+  ['frontright-night', '?still&x=20&n=2&head=30&pitch=10#place-night'],
   ['end-day', '?still&x=30&n=14&head=80&pitch=6#place-day'],
+  ['end-night', '?still&x=30&n=14&head=80&pitch=6#place-night'],
 ];
 const types = { '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.html': 'text/html', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0].split('#')[0]); fs.readFile(path.join(root, u), (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(u)] || 'application/octet-stream' }); r.end(d); }); }).listen(0, async () => {
