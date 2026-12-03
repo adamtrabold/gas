@@ -679,6 +679,12 @@ Photos: `inspo/41-deco-globes-pylon-flagpole.jpg`, `inspo/42-globe-lamp-post-cag
 
 Sent in answer to "a full-length photo of yourself standing". Not committed: the repository is public. Kept only in the session scratchpad. What they show, for the shadow: long straight hair, centre parting, reaching past the shoulders; sometimes worn half up in a small bun on top of the head (side view); a short beard; in one a knit beanie; in two he plays an acoustic guitar. None is full length, so height and build are not shown.
 
+## 92. Globes on both building corners and the canopy; tarot and Masonic (verbatim, with two pictures)
+
+"i kinda want globes on the left and right corners of the building and the canopy. i want them to feel liek references to the tarot and masonic symbolism as well as the era's aesthetic"
+
+Pictures: `inspo/44-masonic-globes-search.webp` (a page of image results for Masonic globes: pairs of columns, each topped with a globe — one celestial with stars and zodiac signs, one terrestrial; brass and wood; capitals with leaves), `inspo/45-tarot-high-priestess-pillars.webp` (the High Priestess card: a figure seated between a black pillar marked B and a white pillar marked J, a crescent moon at her feet). Orchestrator's note: this overrides the director's "canopy: do not offer" (§92 is newer and his).
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
