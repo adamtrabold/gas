@@ -675,6 +675,10 @@ Night, full sharpness: "about 59 frames a second"; as is 16.7 ms average. Kept i
 
 Photos: `inspo/41-deco-globes-pylon-flagpole.jpg`, `inspo/42-globe-lamp-post-caged.jpg`, `inspo/43-deco-building-two-globes.jpg` (a streamline white building with blue trim: frosted globe lamps in open metal cages, on top of fluted square pylons at the corners; slanted flagpoles with ball tops; one caged globe on a black post). Orchestrator's note: the shadow today is a simple figure of rounded parts (head, body, arms, legs) worked out in core/look.js `youD`.
 
+## 91. Photos of himself for the shadow (five photos, no words)
+
+Sent in answer to "a full-length photo of yourself standing". Not committed: the repository is public. Kept only in the session scratchpad. What they show, for the shadow: long straight hair, centre parting, reaching past the shoulders; sometimes worn half up in a small bun on top of the head (side view); a short beard; in one a knit beanie; in two he plays an acoustic guitar. None is full length, so height and build are not shown.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
