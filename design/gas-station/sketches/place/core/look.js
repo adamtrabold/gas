@@ -136,12 +136,12 @@ const SHADOW = T.ShaderChunk.shadowmap_pars_fragment.replace('float getShadow(',
     sc.xyz/=sc.w;sc.z+=bias;if(sc.x<0.||sc.x>1.||sc.y<0.||sc.y>1.||sc.z>1.)return 1.;
     if(radius<8.)return mix(1.,blS(m,sz,sc.xy,sc.z),si);
     // the sun: its shadow is read along the mark, eight times over about a metre. so along a mark the tone comes on slowly and each mark stops in its own place; across the marks the edge is the last mark
-    if(grainU>.5){vec2 e=1.2/sz;return mix(1.,(blS(m,sz,sc.xy+e*vec2(.5,.25),sc.z)+blS(m,sz,sc.xy+e*vec2(-.25,.5),sc.z)+blS(m,sz,sc.xy+e*vec2(-.5,-.25),sc.z)+blS(m,sz,sc.xy+e*vec2(.25,-.5),sc.z))*.25,si);}if(dotsU>.5)return 1.;vec3 dS=(smat*vec4(gDir,0.)).xyz*(radius*.01);float s=0.;
+    if(grainU>.5){vec2 e=1.2/sz;return mix(1.,(blS(m,sz,sc.xy+e*vec2(.5,.25),sc.z)+blS(m,sz,sc.xy+e*vec2(-.25,.5),sc.z)+blS(m,sz,sc.xy+e*vec2(-.5,-.25),sc.z)+blS(m,sz,sc.xy+e*vec2(.25,-.5),sc.z))*.25,si);}${GR ? 'return 1.;}' : `if(dotsU>.5)return 1.;vec3 dS=(smat*vec4(gDir,0.)).xyz*(radius*.01);float s=0.;
     for(int i=0;i<8;i++){float k=(float(i)+.5)/4.-1.;vec3 q=sc.xyz+dS*k;s+=blS(m,sz,q.xy,q.z);}
-    float gy=0.;for(int i=0;i<6;i++)gy+=youSh(vWp+gDir*((float(i)-2.5)*.16));gYou=mix(1.,gy/6.,clamp(s/8.*1.5-.25,0.,1.));return mix(1.,s/8.,si);}   // your shadow is read along the mark too, so its lines end raggedly, like any other shadow's
+    float gy=0.;for(int i=0;i<6;i++)gy+=youSh(vWp+gDir*((float(i)-2.5)*.16));gYou=mix(1.,gy/6.,clamp(s/8.*1.5-.25,0.,1.));return mix(1.,s/8.,si);}`}   // your shadow is read along the mark too, so its lines end raggedly, like any other shadow's
 #endif
 
-  // ---- SHADE IN DOTS. One hand: the light's tone is dots too. What tells shade from dirt is the kind of dot: a thing's own dots are loose, of every size, where its rust and stains are;
+  ${GR ? '' : `// ---- SHADE IN DOTS. One hand: the light's tone is dots too. What tells shade from dirt is the kind of dot: a thing's own dots are loose, of every size, where its rust and stains are;
   // the light's dots are a SCREEN: small, all one size, evenly spaced, laid in rows along the sun. Tone is how many of the screen's places are filled, then how big the dots are, then black.
   // Each dot asks, at its own centre, whether it is in shade. So a dot is whole or absent, never sliced, and a shadow's edge is made of whole dots. Just inside the edge the screen is filled and heavier: a rim.
   // shGap: metres between a point and whatever stands between it and the sun (under 0: nothing does). Shade is heavier close under what casts it and lighter far from it.
@@ -153,21 +153,23 @@ const SHADOW = T.ShaderChunk.shadowmap_pars_fragment.replace('float getShadow(',
     return -1.;
   #endif
   }
+  `}
   float capD(vec3 p,vec3 a,vec3 b,float r,vec3 sD){vec3 pa=p-a,ba=b-a;pa-=sD*dot(pa,sD);vec3 bq=ba-sD*dot(ba,sD);float h=clamp(dot(pa,bq)/max(dot(bq,bq),1e-5),0.,1.);return dot(mix(a,b,h)-p,sD)>.03?length(pa-bq*h)-r:1e3;}
   float youD(vec3 p,vec3 sD){vec3 F=youF,U=vec3(0.,1.,0.),Rr=vec3(youR.x,0.,youR.y);if(distance(p.xz,F.xz)>14.)return 1e3;   // how far outside the outline of your shadow (under 0: inside it)
     return min(min(min(capD(p,F+U*1.6,F+U*1.61,.115,sD),capD(p,F+U*.92,F+U*1.3,.19,sD)),min(capD(p,F+U*1.38-Rr*.16,F+U*1.38+Rr*.16,.09,sD),capD(p,F-Rr*.1+U*.08,F-Rr*.11+U*.85,.085,sD))),min(min(capD(p,F+Rr*.1+U*.08,F+Rr*.11+U*.85,.085,sD),capD(p,F-Rr*.22+U*1.33,F-Rr*.21+U*.86,.06,sD)),capD(p,F+Rr*.22+U*1.33,F+Rr*.21+U*.86,.06,sD)));}
-  float shadeAt(vec3 w,vec3 n,float e){float g=shGap(w,n);
+  ${GR ? '' : `float shadeAt(vec3 w,vec3 n,float e){float g=shGap(w,n);
     if(g>0.){float t=mix(shT.x,shT.y,smoothstep(.15,3.2,g));if(min(min(shGap(w+gA*e,n),shGap(w-gA*e,n)),min(shGap(w+gB*e,n),shGap(w-gB*e,n)))<=0.)t=max(t,shT.z);return t;}
     if(youOn>.5&&youD(w,sunD)<0.)return shT.w;return 0.;}
   // the screen. p: the place on the surface, metres. tp: the tone here. per>.5: by day on a flat surface, each dot looks up its own shade.
   // A dot has a place, an order and a size for good. The screen is spaced by the phone's own points; walking away, every other dot shrinks out and the rest stay exactly where they were
   // (the same dots that go first when the tone gets lighter: tone and distance thin the screen the same way). scr: gap in points, how far a dot may sit off its place (0 a ruled screen, .6 a hand's), the screen's angle to the sun, 1 if size carries the tone.
   float gScr=0.,gLamp=0.,gMT=0.,gFar=0.;
+  `}
   // NIGHT. nDark: how dark it is here, from the light that really arrives: 0 in full lamplight, 1 where no light reaches. Moonlit open ground is a little over half way.
   // nMap: that, as the screen's tone. Dark dots (1): a light screen in the pool of the lamp, a close one where there is no light. Light dots (2): how much paper, on black: a thin scatter with no light, most in the pool.
   // gFar: far ground under the moon pales toward the horizon (the desert floor at a low angle catches the moon), so there is a horizon, and the far ground is never a screen seen edge on
   float nDark(float l){return pow(1.-clamp(l/nightB.z,0.,1.),nightB.w);}
-  float nMap(float l,float vis){float dk=nDark(l+gMT*vis),fr=gFar;return nnK>1.5?(nightT.z+(nightB.y-nightT.z)*pow(1.-dk,nightC.x))*(1.-fr):mix(mix(nightB.x,nightT.x,dk),1.,fr);}   // far ground at night ends in black, in both nights (the director): the moonlit floor reads near you and is lost into the dark further out
+  ${GR ? '' : `  float nMap(float l,float vis){float dk=nDark(l+gMT*vis),fr=gFar;return nnK>1.5?(nightT.z+(nightB.y-nightT.z)*pow(1.-dk,nightC.x))*(1.-fr):mix(mix(nightB.x,nightT.x,dk),1.,fr);}   // far ground at night ends in black, in both nights (the director): the moonlit floor reads near you and is lost into the dark further out
   float moonVis(vec3 w,vec3 n){return (gMT<=0.||shGap(w,n)>0.||(youOn>.5&&youD(w,sunD)<0.))?0.:1.;}
   float screenDots(vec2 p0,float tp,float per,vec3 n,float seed){float ca=cos(scr.z),sa=sin(scr.z);vec2 p=vec2(p0.x*ca+p0.y*sa,-p0.x*sa+p0.y*ca);
     vec2 jx=dFdx(p),jy=dFdy(p);float det=jx.x*jy.y-jx.y*jy.x,F=dot(jx,jx)+dot(jy,jy),D=max(abs(det),1e-14),s1=sqrt(.5*(F+sqrt(max(F*F-4.*D*D,0.)))),an=s1*s1/D;   // how slanted the surface is to the eye: 1 square on, 10 at ten to one (worked out properly, so turning the screen does not hide it)
@@ -186,6 +188,7 @@ const SHADOW = T.ShaderChunk.shadowmap_pars_fragment.replace('float getShadow(',
         float d=scr.w>.5?1.:min(1.,tc/scrB.z)*(1.-thP),rho=scr.w>.5?scrB.y*1.06*sqrt(tc):mix(scrB.x,scrB.y,smoothstep(scrB.z,1.,tc)),gr=scr.w>.5?(lv==0?(4.*k4-1.)/3.:1.):clamp((d*k4/ord-1.)*5.+.5,0.,1.);   // a ruled screen thins evenly: every other dot shrinks together as you back away, and the screen keeps its tone. a hand's thins dot by dot
         float rp=rho*gpx*(.94+.12*fract(h*9.7))*sqrt(gr);cov=max(cov,clamp(rp-max(length(iJ*dl)/scrB.w,length(dl)*iso)+.5,0.,1.)*step(.35,rp));}}
     return thP>0.?cov:mix(cov,step(thr,tp),thin);}
+  `}
 `;
 // EVERY KIND OF STUFF a surface can be made of. A material is declared where it belongs: the ones several elements share are in materials.js; the ones
 // that are one element's own (the road's blacktop, the slab's concrete, the canopy's fascia, the desert's dirt) are in that element's file, under
@@ -208,7 +211,7 @@ function benchEdit(src, v) {
   if (v === 'nograinread') return BENCH_CUT(src, 'float gk=gzF(ds),u=wd<.998?sgU(gM,max(max(min(.9,sgP.x),sgP.x*gk)*mix(gKm,1.,far)*m,sgP.y*m/cs),1.):0.;gn=wd>.002?sgMix(u,skyU(vd,gk),wd):u;', 'gn=.5;');   // the grain's own noise reads (sgU, skyU) on the surface
   if (v === 'nohash') { src = BENCH_CUT(src, 'float dh2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}', 'float dh2(vec2 p){return .5;}'); return BENCH_CUT(src, 'float dn2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(dh2(i),dh2(i+vec2(1.,0.)),f.x),mix(dh2(i+vec2(0.,1.)),dh2(i+vec2(1.,1.)),f.x),f.y);}', 'float dn2(vec2 x){return .5;}'); }   // the hash noises (drift, mottle, pebbles, the shoulder) are a constant
   if (v === 'nodiscard') return BENCH_CUT(src, 'if(e<0.)discard;}', '}');   // the slab's edge cut-out is not in the program at all
-  if (v === 'nodead') { const a = src.indexOf('if(pick>.5&&isT<.5&&nightU<.5)tone*=dayK;'), k = 'tb>=0.?tb:max(tone,tO),', b = src.indexOf(k, a), e = src.indexOf(');', b) + 2; if (a < 0 || b < 0) throw new Error('speed test: earlier-look code not found'); return src.slice(0, a) + src.slice(e); }   // everything after the grain block's return (the earlier looks), cut out
+  // (no 'nodead' any more: in the grain look the earlier looks' code is no longer compiled into any ink, so 'as is' is that program already)
   throw new Error('speed test: no variant called ' + v);
 }
 T.DefaultLoadingManager.onLoad = () => { window.papersLoaded = true; };
@@ -216,21 +219,21 @@ T.DefaultLoadingManager.onLoad = () => { window.papersLoaded = true; };
 export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift = false, vert = false, round = null, fine = 1, thing = 0, rust = 0, seed = null, slab = null, kerb = null, stain = 0, bare = 0, flat = 0, under = 0 } = o0) {   // thing 1: drawn once. thing 2: drawn once and takes no shade (the canopy, which makes it). slab: [x0, x1, z0, z1], a ragged-edged floor. kerb: [cx, cz, half w, half d]. bare: no marks of its own (not drawn yet)   // fine under 1: a small thing wears its marks closer together, so a narrow face still has room for several
   const m = new T.MeshLambertMaterial({ color: new T.Color(tone, tone, tone) }); m.isInk = true; m.isThing = !!thing; if (!KIND[kind]) throw new Error('no material is called "' + kind + '"'); const { mk, paper: pap, paperSize: gsz, paperGrey: [pk, ps] } = KIND[kind]; const papT = paper(pap);
   const mtU = { value: tone }; m.tone = () => mtU.value; m.setTone = t => { mtU.value = t; m.color.setRGB(t, t, t); };   // how pale the stuff is, changeable live (a dial: core/tuning.js). Its uniform is kept here so the change lands on the compiled shader
-  m.customProgramCacheKey = () => 'ink' + (m.benchV || '');   // the speed test (core/bench.js): the same one program for every ink as ever; a speed-test twin (benchV set) gets its own, so nothing leaks into the default
+  m.customProgramCacheKey = () => 'ink' + (GR ? 'g' : '') + (m.benchV || '');   // the speed test (core/bench.js): the same one program for every ink as ever; a speed-test twin (benchV set) gets its own, so nothing leaks into the default
   m.twin = tag => { const t = inkMat(kind, o0); t.benchV = tag; t.setTone(mtU.value); return t; };
   m.onBeforeCompile = sh => {
-    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', T.ShaderChunk.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', 'float dotNL = pick>.5&&isT>.5&&grainU<.5 ? .8 : saturate( dot( geometryNormal, directLight.direction ) );'));   // (one program serves every inkMat, so this is switched by uniform, not by text)   // a thing is drawn once: at night a lamp shows that drawing whichever way the face is turned; it does not shade it again
-    Object.assign(sh.uniforms, SU, { mk: { value: mk }, gk: { value: fine }, isT: { value: thing }, rustK: { value: rust }, seedK: { value: new T.Vector2(...(seed || [0, 0])) }, mt: mtU, slabR: { value: new T.Vector4(...(slab || [0, 0, 0, 0])) }, slabOn: { value: slab ? 1 : 0 }, kerbR: { value: new T.Vector4(...(kerb || [0, 0, 0, 0])) }, kerbOn: { value: kerb ? 1 : 0 }, stainK: { value: stain }, gKm: { value: KIND[kind].grainK ?? (COARSE.includes(kind) ? num('gco', 1.4) : 1) }, bareK: { value: bare }, flatK: { value: flat }, underK: { value: under }, pkk: { value: new T.Vector2(PICK ? pk : 1, PICK ? ps : 0) }, grain: { value: papT }, gsz: { value: gsz }, amb: { value: amb }, drift: { value: drift ? 1 : 0 }, vert: { value: vert ? 1 : 0 }, along: { value: along || new T.Vector2(0, 0) }, uvS: { value: new T.Vector2(...(round || [0, 0])) } });
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', T.ShaderChunk.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', 'float dotNL = ' + (GR ? '' : 'pick>.5&&isT>.5&&grainU<.5 ? .8 : ') + 'saturate( dot( geometryNormal, directLight.direction ) );'));   // (one program serves every inkMat, so this is switched by uniform, not by text)   // a thing is drawn once: at night a lamp shows that drawing whichever way the face is turned; it does not shade it again
+    Object.assign(sh.uniforms, SU, { gYouK: { value: 1 }, mk: { value: mk }, gk: { value: fine }, isT: { value: thing }, rustK: { value: rust }, seedK: { value: new T.Vector2(...(seed || [0, 0])) }, mt: mtU, slabR: { value: new T.Vector4(...(slab || [0, 0, 0, 0])) }, slabOn: { value: slab ? 1 : 0 }, kerbR: { value: new T.Vector4(...(kerb || [0, 0, 0, 0])) }, kerbOn: { value: kerb ? 1 : 0 }, stainK: { value: stain }, gKm: { value: KIND[kind].grainK ?? (COARSE.includes(kind) ? num('gco', 1.4) : 1) }, bareK: { value: bare }, flatK: { value: flat }, underK: { value: under }, pkk: { value: new T.Vector2(PICK ? pk : 1, PICK ? ps : 0) }, grain: { value: papT }, gsz: { value: gsz }, amb: { value: amb }, drift: { value: drift ? 1 : 0 }, vert: { value: vert ? 1 : 0 }, along: { value: along || new T.Vector2(0, 0) }, uvS: { value: new T.Vector2(...(round || [0, 0])) } });
     if (NV) {   // the moon's shoulder (NIGHT VALUES, above), on the one directional light (the moon at night), after its shadow, before it is summed
       const LB = T.ShaderChunk.lights_fragment_begin, at = LB.indexOf('RE_Direct(', LB.indexOf('NUM_DIR_LIGHTS > 0'));
       sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', LB.slice(0, at) + 'if(nightU>.5&&grainU>.5){float me=saturate(dot(geometryNormal,directLight.direction))*directLight.color.r*mt*.3183099;directLight.color*=moonF(me)/max(me,1e-6);}\n\t\t' + LB.slice(at));
     }
     sh.vertexShader = 'varying vec3 vWp;varying vec3 vWn;varying vec2 vUv2;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n\n#ifdef USE_INSTANCING\nvWp=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*objectNormal);\n#else\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(modelMatrix)*objectNormal);\n#endif\nvUv2=uv;');
-    sh.fragmentShader = `varying vec3 vWp;varying vec3 vWn;varying vec2 vUv2;uniform sampler2D grain;uniform vec3 sunA;uniform mat4 smat;uniform vec4 lampP[4],LK,LK2,LK3;uniform int nl,mk;uniform float amb,drift,youOn,vert,pxs,gsz,texOn,grainOn,TEXP,gk,stip,wear,own,nightU,isT,rustK,mt,pick,veil,veilYou,shadeDots,oldStip,stG,structOn,slabOn,kerbOn,stainK,bareK,flatK;uniform vec2 along,youR,uvS,cbTop,pkk,stP;uniform float dayK,dotsU,nnK,underK,moonK,grainU,gKm,sgOn,pxa;uniform sampler2D bnT,bnZt;uniform vec4 sgP,sgQ,sgD;uniform vec4 grT;uniform vec4 scr,scrB,shT,nightT,nightB,nightC;uniform vec2 seedK;uniform vec3 sunD,youF;uniform vec4 cRect,bRect,slabR,kerbR;
-      vec3 gDir,gA,gB;float gYou=1.,gFlat=0.;vec2 gP,gM;void where0();float spots0(vec2 p,float gap,float dens,float rad,float seed);
+    sh.fragmentShader = `varying vec3 vWp;varying vec3 vWn;varying vec2 vUv2;uniform sampler2D grain;uniform vec3 sunA;uniform mat4 smat;uniform vec4 lampP[4],LK,LK2,LK3;uniform int nl,mk;uniform float gYouK,amb,drift,youOn,vert,pxs,gsz,texOn,grainOn,TEXP,gk,stip,wear,own,nightU,isT,rustK,mt,pick,veil,veilYou,shadeDots,oldStip,stG,structOn,slabOn,kerbOn,stainK,bareK,flatK;uniform vec2 along,youR,uvS,cbTop,pkk,stP;uniform float dayK,dotsU,nnK,underK,moonK,grainU,gKm,sgOn,pxa;uniform sampler2D bnT,bnZt;uniform vec4 sgP,sgQ,sgD;uniform vec4 grT;uniform vec4 scr,scrB,shT,nightT,nightB,nightC;uniform vec2 seedK;uniform vec3 sunD,youF;uniform vec4 cRect,bRect,slabR,kerbR;
+      vec3 gDir,gA,gB;float gYou=1.,gFlat=0.;vec2 gP,gM;void where0();${GR ? '' : 'float spots0(vec2 p,float gap,float dens,float rad,float seed);'}
       ` + SGL + (NV ? MOONF : '') + `
-      float h1(float n){return fract(sin(n*127.1+.7)*43758.5453);}
-      float n1(float x,float s){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i+s*57.3),h1(i+1.+s*57.3),f);}
+      ${GR ? '' : `float h1(float n){return fract(sin(n*127.1+.7)*43758.5453);}
+      float n1(float x,float s){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i+s*57.3),h1(i+1.+s*57.3),f);}`}
       float dh2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float dn2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(dh2(i),dh2(i+vec2(1.,0.)),f.x),mix(dh2(i+vec2(0.,1.)),dh2(i+vec2(1.,1.)),f.x),f.y);}
       // your shadow. you are never drawn; this is the shape that keeps the sun off things: a head, shoulders, a body, arms, two legs
       float capS(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;pa-=sunD*dot(pa,sunD);vec3 bq=ba-sunD*dot(ba,sunD);float h=clamp(dot(pa,bq)/max(dot(bq,bq),1e-5),0.,1.);return dot(mix(a,b,h)-p,sunD)>.03?smoothstep(r-.02,r+.03,length(pa-bq*h)):1.;}
@@ -243,11 +246,11 @@ export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift =
       float structSh(vec3 p){return structOn>.5?max(roofSh(p,cRect,cbTop.x),roofSh(p,bRect,cbTop.y)):0.;}
       void where0(){vec3 n=normalize(vWn);
         if(uvS.x>0.){gP=vUv2*uvS;gDir=normalize(cross(n,vec3(0.,1.,0.))+vec3(1e-4,0.,0.));if(vert>.5){gP=gP.yx;gDir=vec3(0.,1.,0.);}}                       // round things: round the form, or up it
-        else if(abs(n.y)>.7){vec2 p=vWp.xz;int best=-1;float bd=1e9;for(int i=0;i<4;i++){if(i>=nl||dot(along,along)>0.||dotsU>.5)break;float d=distance(p,lampP[i].xz);if(d<lampP[i].w&&d<bd){bd=d;best=i;}}
+        else if(abs(n.y)>.7){vec2 p=vWp.xz;int best=-1;float bd=1e9;${GR ? '' : 'for(int i=0;i<4;i++){if(i>=nl||dot(along,along)>0.||dotsU>.5)break;float d=distance(p,lampP[i].xz);if(d<lampP[i].w&&d<bd){bd=d;best=i;}}'}
           if(best>=0){vec2 r=p-lampP[best].xz;gP=vec2(log(max(bd,.05))*2.4,atan(r.y,r.x)*2.4);gDir=vec3(r.x,0.,r.y)/max(bd,.05);}                                     // under a fixed lamp: laid away from it
           else{vec2 a=dot(along,along)>0.?along:sunA.xz;gP=vec2(dot(p,a),dot(p,vec2(-a.y,a.x)));gDir=vec3(a.x,0.,a.y);gA=gDir;gB=vec3(-a.y,0.,a.x);gFlat=1.;}}                                               // flat things: along the sun
         else{vec3 t=normalize(cross(n,vec3(0.,1.,0.)));float u=dot(vWp,t),w=vWp.y;gP=vec2(u*.94+w*.34,-u*.34+w*.94);gDir=normalize(t*.94+vec3(0.,.34,0.));gA=gDir;gB=-t*.34+vec3(0.,.94,0.);if(vert>.5){gP=vec2(w,u);gDir=vec3(0.,1.,0.);gA=gDir;gB=t;}gFlat=1.;}}  // walls: along the wall, leaning
-      // one family of marks, running along p.x. a: how much of the family is drawn (0 none; 1 every line, swollen shut). gap: how far apart, in screen points.
+      ${GR ? '' : `// one family of marks, running along p.x. a: how much of the family is drawn (0 none; 1 every line, swollen shut). gap: how far apart, in screen points.
       // the lines are spaced by the screen: as you come closer a new line grows between each pair, and the old ones stay where they were. each line keeps its own length, load and wander for good
       float fam(vec2 p,float a,float wsh,float gap,float seed,float g){if(a<=0.)return 0.;
         float fw=max(fwidth(p.y),1e-6),L=log2(fw*gap*pxs),o=floor(L),f=L-o,S=exp2(o),y=p.y/S,j0=floor(y),cov=0.;
@@ -277,21 +280,22 @@ export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift =
         for(int k=0;k<2;k++){float S=exp2(o+float(k)),wgt=k==0?1.-f:f;vec2 c=floor(p/S);float h=dh2(c+seed),hb=dh2(c*1.7+seed+3.1);if(h>dens)continue;
           vec2 ctr=(c+.25+.5*vec2(hb,fract(hb*7.3)))*S;float r=rad*S*(.5+hb)*sqrt(wgt);vec2 q=(p-ctr)*vec2(1.,1.+hb);cov=max(cov,clamp((r-length(q))/fw+.5,0.,1.));}
         return cov;}
+      `}
       // a ruled thing that is really there (a joint, a rib): every W metres, never thinner than a line can be, let go when they crowd
       float ruled(float y,float W,float wd,float brk){float fw=max(fwidth(y),1e-6),d=abs(fract(y/W+.5)-.5)*W,hw=max(wd*.5,.55*pxs*fw);return clamp((hw-d)/fw+.5,0.,1.)*smoothstep(4.,9.,W/(fw*pxs))*step(.22,brk);}
       // cracks in a slab: the borders between big uneven cells, straight and angular, as concrete breaks
       float crk(vec2 w){vec2 p=w/2.3+vec2(dn2(w*.9),dn2(w*.9+5.))*.22,ip=floor(p),fp=fract(p);float f1=9.,f2=9.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j)),c=o+vec2(dh2(ip+o),dh2(ip+o+7.7))-fp;float d=dot(c,c);if(d<f1){f2=f1;f1=d;}else if(d<f2)f2=d;}return sqrt(f2)-sqrt(f1);}
       float ambK(){vec3 p=vWp;if(bareK>.5)return amb;return (p.x>${BX0 + .1}&&p.x<${BX1 - .1}&&-p.z>${FN + .1}&&-p.z<${BN - .1}&&p.y<${BH + .05})?0.:amb;}                       // no sky gets indoors
-      ` + sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', SHADOW).replace('void main() {', 'void main() {\nwhere();')
+      ` + sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', SHADOW).replace('void main() {', 'void main() {\nwhere();' + (GR ? 'gYou=gYouK;' : ''))
       .replace('#include <lights_fragment_end>', '#if defined( RE_IndirectDiffuse )\nirradiance*=ambK();\n#endif\n#include <lights_fragment_end>')
       .replace('#include <dithering_fragment>', `#include <dithering_fragment>
         float lO=gl_FragColor.r,dK=1.;
-        if(drift>.5&&bareK<.5){float nn=-vWp.z,lot=smoothstep(-18.,-14.,vWp.x)*(1.-smoothstep(12.,16.,vWp.x))*smoothstep(-4.,-2.,nn)*(1.-smoothstep(26.,30.,nn));dK=mix(1.,grainU>.5?.8:.45,smoothstep(.58,.7,dn2(vWp.xz/vec2(14.,6.))*.65+dn2(vWp.xz/3.1+7.)*.35)*(1.-lot)*smoothstep(5.,9.,distance(vWp.xz,vec2(2.6,21.))));lO*=dK;}   // the desert floor: drifts of darker ground
+        if(drift>.5&&bareK<.5){float nn=-vWp.z,lot=smoothstep(-18.,-14.,vWp.x)*(1.-smoothstep(12.,16.,vWp.x))*smoothstep(-4.,-2.,nn)*(1.-smoothstep(26.,30.,nn));dK=mix(1.,${GR ? '.8' : 'grainU>.5?.8:.45'},smoothstep(.58,.7,dn2(vWp.xz/vec2(14.,6.))*.65+dn2(vWp.xz/3.1+7.)*.35)*(1.-lot)*smoothstep(5.,9.,distance(vWp.xz,vec2(2.6,21.))));lO*=dK;}   // the desert floor: drifts of darker ground
         if(youOn>.5)lO=mix(min(lO,pick>.5?.16:.05),lO,gYou);   // your shadow shows only where the sun would otherwise reach
         float tone=pow(1.-clamp((lO-.012)/.9,0.,1.),TEXP);                                           // 0 paper, 1 black
         vec3 nW=normalize(vWn);float tO=0.,tf=pow(1.-clamp((mt*(clamp(dot(nW,normalize(vec3(-.8,.5,.35))),0.,1.)*1.3+.14)-.012)/.9,0.,1.),TEXP);
         if(slabOn>.5){vec2 w=vWp.xz;float e=min(min(w.x-slabR.x,slabR.y-w.x),min(w.y-slabR.z,slabR.w-w.y))-dn2(w*.45)*1.3-dn2(w*2.1)*.4+.25;if(e<0.)discard;}   // the slab's edge: broken, giving way to dirt
-        if(grainU>.5){   // ---- GRAIN (owner.md 46). No dots, no screens, no lines: this pass hands on a TONE (0 paper, 1 black) and the last pass prints it as fine grain. The tone is real light (sun, sky, moon, lamps, every shadow, yours too)
+        ${GR ? '' : 'if(grainU>.5)'}{   // ---- GRAIN (owner.md 46). No dots, no screens, no lines: this pass hands on a TONE (0 paper, 1 black) and the last pass prints it as fine grain. The tone is real light (sun, sky, moon, lamps, every shadow, yours too)
           // times MATTER, which is fixed to the thing and never reads the light: mottle, stains, rust, joints, cracks, sand, and the surface's own paper (the scan in paper/, his "paper on each part").
           float pg=texture2D(grain,gM/gsz).r*.65+texture2D(grain,gM/(gsz*.31)+.37).r*.35,fwm=max(max(fwidth(gM.x),fwidth(gM.y)),1e-6),L=lO,t,ys=youOn>.5?youSh(vWp):1.;
           if(nightU>.5){float m3=${NV ? 'moonF(moonK*mt*clamp(dot(nW,sunD),0.,1.))*dK' : 'moonK*mt*dK*clamp(dot(nW,sunD),0.,1.)'};L=max(L-m3*(1.-ys),0.);if(nl>0&&youD(vWp,normalize(lampP[0].xyz-vWp))<0.)L=min(L,m3*ys);t=mix(nightB.x,nightT.x,nDark(L));}
@@ -307,7 +311,7 @@ export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift =
           float gn=t;   // b: in the screen grain (#…-screen) the tone again; in the surface grain, this point's grain: the threshold the printer prints its tone against
           if(sgOn>.5){vec3 V=vWp-cameraPosition;float ds=length(V);vec3 vd=V/ds;float cs=max(abs(dot(nW,vd)),.02),m=ds*pxa,far=smoothstep(sgQ.x,sgQ.y,ds),wd=max(smoothstep(sgP.z,sgP.w,1./cs),far);   // m: metres a pixel covers here, square on; 1/cs: how foreshortened
             float gk=gzF(ds),u=wd<.998?sgU(gM,max(max(min(.9,sgP.x),sgP.x*gk)*mix(gKm,1.,far)*m,sgP.y*m/cs),1.):0.;gn=wd>.002?sgMix(u,skyU(vd,gk),wd):u;}
-          gl_FragColor=vec4(1.-t,clamp(.5+(pg-.5)*pkk.x+pkk.y,0.,1.),gn,drift>.5||dot(along,along)>0.?.18:slabOn>.5||flatK>.5?.2:isT<.5?.225:.25);return;}
+          gl_FragColor=vec4(1.-t,clamp(.5+(pg-.5)*pkk.x+pkk.y,0.,1.),gn,drift>.5||dot(along,along)>0.?.18:slabOn>.5||flatK>.5?.2:isT<.5?.225:.25);return;}${GR ? '' : `
         if(pick>.5&&isT<.5&&nightU<.5)tone*=dayK;
         if(pick>.5){if(isT>.5){tO=tf;if(nightU<.5){float sh=isT>1.5?0.:structSh(vWp)*veil;if(youOn>.5)sh=max(sh,(1.-youSh(vWp))*veilYou);tone=sh*.6;}}}   // the picks. a thing keeps its own shading (tO, in dots) at every hour. by day the light only lays a veil of lines over it where a roof or you stand in the sun's way; at night the dark is added
         float tl=tone;if(pick>.5&&isT>.5&&nightU>.5){tO=max(tO,tone);tl=0.;}                    // at night the dark comes onto a thing as its own dots packing closer, then black. never as lines: lines are for the ground and the walls
@@ -341,7 +345,7 @@ export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift =
         if(stainK>.5){float sp=dn2(gM*.55+3.)*.65+dn2(gM*2.4)*.35;tx=max(tx,spots(gM,2.8,smoothstep(.5,.72,sp)*.6,.3,46.));}                                 // stained: patches of closer dots
         if(rustK>.5){float low=clamp(1.1-(vWp.y-.14)*1.6/rustK,0.,1.),pat=dn2(gM*vec2(5.,2.5))*.6+dn2(gM*13.)*.4;tx=max(tx,spots(gM,2.6,low*low*.9*step(.38,pat)+.05,.3,21.));float bl=step(.66-low*.2,pat)*step(.3,low);tx=max(tx,pick>.5?spots(gM+2.2,2.1,bl*.95,.3,22.):bl*step(.3,g));}   // rust: coming up from the base in patches, and through the seams. in the picks a patch is packed dots, not a pool of ink   // rust: coming up from the base in patches, and through the seams
         ink=max(ink,tx*smoothstep(-.4,.5,tk));ink*=smoothstep(wear-.07,wear+.07,g*.55+dn2(gM*11.)*.45);if(pick>.5)ink=max(ink,sk*step(.6,so));if(rev>.5)ink=1.-ink;   // (reversed night: every mark made so far is paper, and what is left is black)   // the print is worn: ink drops out where the paper is low
-        gl_FragColor=vec4(1.-ink,clamp(.5+(g-.5)*pkk.x+pkk.y,0.,1.),tb>=0.?tb:max(tone,tO),drift>.5||dot(along,along)>0.?.18:slabOn>.5||flatK>.5?.2:isT<.5?.225:.25);`);   // r: paper left. g: the paper's grain. b: tone, for the weight of the contour. a: under .6 is a drawn surface, not paint; .18 is ground and road, which get no contour
+        gl_FragColor=vec4(1.-ink,clamp(.5+(g-.5)*pkk.x+pkk.y,0.,1.),tb>=0.?tb:max(tone,tO),drift>.5||dot(along,along)>0.?.18:slabOn>.5||flatK>.5?.2:isT<.5?.225:.25);`}`);   // r: paper left. g: the paper's grain. b: tone, for the weight of the contour. a: under .6 is a drawn surface, not paint; .18 is ground and road, which get no contour
     if (m.benchV) sh.fragmentShader = benchEdit(sh.fragmentShader, m.benchV);   // the speed test's twins only (core/bench.js); an ordinary ink never has benchV, so its shader text is not touched
   };
   return m;

@@ -51,7 +51,6 @@ const VARIANTS = [
   groundTwin('nograinread', 'ground without grain-noise reads'),
   groundTwin('nohash', 'ground without hash noises (drift, mottle, pebbles)'),
   groundTwin('nodiscard', 'ground without discard in its program'),
-  groundTwin('nodead', 'ground without the earlier looks\' dead code'),
   { id: 'msaa2', label: 'multisampling 2 instead of 4 (a reference point only)', settle: 1200, on() { altRt(2); }, off: altOff },
   { id: 'nopanel', label: 'panel hidden', on() { saved.pe = panelEl(); if (saved.pe) { saved.pd = saved.pe.style.display; saved.pe.style.display = 'none'; } }, off() { if (saved.pe) saved.pe.style.display = saved.pd; saved.pe = null; } },
   { id: 'msaa', label: 'scene pass without multisampling', settle: 1200, on() { altRt(0); }, off: altOff },
