@@ -727,6 +727,12 @@ Picture (not saved; it reached the session only inline): a night still of the bu
 
 Picture (not saved; inline only): the panel's tower pad. The dot sits about a quarter to a third of the way along the station outline from its left end, and well above it (further back). Orchestrator's note: his pad setting lived only in that device's remembered dials, and opening any ?tune= link replaces those (tools/controls/controls.js), which is how it was lost. It becomes the default.
 
+## 100. Keep the triangle as it was; only its bottom point goes to the corner (verbatim)
+
+"No I want the triangle at the same angle and stuff just the point to go to the building corner"
+
+Orchestrator's note: answers the published version (point moved over the end wall, higher). He wants the triangle's top edge and point as before; only the back-bottom point moves to the building's far corner at the ground. That is the designer's first version (point unchanged), which the director had seen; its only objection was the front-left lean, which this overrides.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
