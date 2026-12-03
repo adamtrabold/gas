@@ -685,6 +685,12 @@ Sent in answer to "a full-length photo of yourself standing". Not committed: the
 
 Pictures: `inspo/44-masonic-globes-search.webp` (a page of image results for Masonic globes: pairs of columns, each topped with a globe — one celestial with stars and zodiac signs, one terrestrial; brass and wood; capitals with leaves), `inspo/45-tarot-high-priestess-pillars.webp` (the High Priestess card: a figure seated between a black pillar marked B and a white pillar marked J, a crescent moon at her feet). Orchestrator's note: this overrides the director's "canopy: do not offer" (§92 is newer and his).
 
+## 93. Drop the flagpole (verbatim)
+
+"i dont like the flagpole drop that"
+
+Orchestrator's note: refers to the pale pole on a wall bracket leaning 30° that carries the corner globes (live).
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
