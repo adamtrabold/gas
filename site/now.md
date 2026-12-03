@@ -3,7 +3,7 @@
 
 ## Latest
 
-- Faster drawing: old drawing styles from earlier rounds were still built into every surface's code, never drawn but slowing every frame. They are cut out. The picture is unchanged.
+- Faster drawing: old drawing styles from earlier rounds were still built into every surface's code, never drawn but slowing every frame. They are cut out, and each surface now carries only its own code. The picture is unchanged.
 
 - Speed test, round two: your results showed the time goes on drawing the ground with edge smoothing on. The test now splits that into its parts. Same steps as before; it may take a little longer.
 

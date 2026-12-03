@@ -28,7 +28,15 @@ const gpuPoll = () => { if (!ext) return; const bad = gl.getParameter(ext.GPU_DI
   for (const p of pend) { if (!gl.getQueryParameter(p.q, gl.QUERY_RESULT_AVAILABLE)) { keep.push(p); continue; } if (!bad && p.v) (p.v.gpu[p.name] ||= []).push(gl.getQueryParameter(p.q, gl.QUERY_RESULT) / 1e6); gl.deleteQuery(p.q); } pend = keep; };
 
 // the last line of the frame (core/frame.js). Not running: the old line, word for word
+// ONE-TIME PRECOMPILE (before the first frame is drawn): every ink is its own program in the grain look (core/look.js), and three compiles a program the first time an object that uses it is drawn,
+// which on a phone is a hitch of a frame or more when you turn or walk up to something. So every material in the scene, hidden ones too (compile walks all objects), is compiled here, in the real
+// target's state, and so is the last pass. Nothing is drawn, so not a pixel changes.
+let warmed = false;
+function precompile(scene) {
+  warmed = true; const prev = R.getRenderTarget();
+  try { R.setRenderTarget(rt); R.compile(scene, cam); R.setRenderTarget(null); R.compile(ps, pc); } catch (e) { console.error('precompile', e); } finally { R.setRenderTarget(prev); } }
 export function renderFrame(scene) {
+  if (!warmed) precompile(scene);
   if (!BENCH.on) { R.setRenderTarget(rt); R.render(scene, cam); R.setRenderTarget(null); R.render(ps, pc); return; }
   const tgt = BENCH.alt || rt, u = quad.material.uniforms; u.t.value = tgt.texture; u.td.value = tgt.depthTexture;
   let a = performance.now(); gpuBegin('scene'); if (!BENCH.skipScene) { R.setRenderTarget(tgt); R.render(scene, cam); } gpuEnd(); R.setRenderTarget(null);
@@ -50,7 +58,6 @@ const VARIANTS = [
   groundTwin('nopaper', 'ground without paper texture reads'),
   groundTwin('nograinread', 'ground without grain-noise reads'),
   groundTwin('nohash', 'ground without hash noises (drift, mottle, pebbles)'),
-  groundTwin('nodiscard', 'ground without discard in its program'),
   { id: 'msaa2', label: 'multisampling 2 instead of 4 (a reference point only)', settle: 1200, on() { altRt(2); }, off: altOff },
   { id: 'nopanel', label: 'panel hidden', on() { saved.pe = panelEl(); if (saved.pe) { saved.pd = saved.pe.style.display; saved.pe.style.display = 'none'; } }, off() { if (saved.pe) saved.pe.style.display = saved.pd; saved.pe = null; } },
   { id: 'msaa', label: 'scene pass without multisampling', settle: 1200, on() { altRt(0); }, off: altOff },

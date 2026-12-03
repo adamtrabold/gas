@@ -210,7 +210,6 @@ function benchEdit(src, v) {
   if (v === 'nopaper') { if (src.split(BENCH_PAPER).length < 2) throw new Error('speed test: paper reads not found'); return src.split(BENCH_PAPER).join('.5'); }   // the paper's two reads, wherever they are
   if (v === 'nograinread') return BENCH_CUT(src, 'float gk=gzF(ds),u=wd<.998?sgU(gM,max(max(min(.9,sgP.x),sgP.x*gk)*mix(gKm,1.,far)*m,sgP.y*m/cs),1.):0.;gn=wd>.002?sgMix(u,skyU(vd,gk),wd):u;', 'gn=.5;');   // the grain's own noise reads (sgU, skyU) on the surface
   if (v === 'nohash') { src = BENCH_CUT(src, 'float dh2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}', 'float dh2(vec2 p){return .5;}'); return BENCH_CUT(src, 'float dn2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(dh2(i),dh2(i+vec2(1.,0.)),f.x),mix(dh2(i+vec2(0.,1.)),dh2(i+vec2(1.,1.)),f.x),f.y);}', 'float dn2(vec2 x){return .5;}'); }   // the hash noises (drift, mottle, pebbles, the shoulder) are a constant
-  if (v === 'nodiscard') return BENCH_CUT(src, 'if(e<0.)discard;}', '}');   // the slab's edge cut-out is not in the program at all
   // (no 'nodead' any more: in the grain look the earlier looks' code is no longer compiled into any ink, so 'as is' is that program already)
   throw new Error('speed test: no variant called ' + v);
 }
@@ -219,7 +218,10 @@ T.DefaultLoadingManager.onLoad = () => { window.papersLoaded = true; };
 export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift = false, vert = false, round = null, fine = 1, thing = 0, rust = 0, seed = null, slab = null, kerb = null, stain = 0, bare = 0, flat = 0, under = 0 } = o0) {   // thing 1: drawn once. thing 2: drawn once and takes no shade (the canopy, which makes it). slab: [x0, x1, z0, z1], a ragged-edged floor. kerb: [cx, cz, half w, half d]. bare: no marks of its own (not drawn yet)   // fine under 1: a small thing wears its marks closer together, so a narrow face still has room for several
   const m = new T.MeshLambertMaterial({ color: new T.Color(tone, tone, tone) }); m.isInk = true; m.isThing = !!thing; if (!KIND[kind]) throw new Error('no material is called "' + kind + '"'); const { mk, paper: pap, paperSize: gsz, paperGrey: [pk, ps] } = KIND[kind]; const papT = paper(pap);
   const mtU = { value: tone }; m.tone = () => mtU.value; m.setTone = t => { mtU.value = t; m.color.setRGB(t, t, t); };   // how pale the stuff is, changeable live (a dial: core/tuning.js). Its uniform is kept here so the change lands on the compiled shader
-  m.customProgramCacheKey = () => 'ink' + (GR ? 'g' : '') + (m.benchV || '');   // the speed test (core/bench.js): the same one program for every ink as ever; a speed-test twin (benchV set) gets its own, so nothing leaks into the default
+  // in the grain look each ink is built for what it is: its own stuff's block only, the hour that is drawn, and the slab/kerb/drift/bare/you branches it has (all fixed per material or per page). The key says which
+  const own = part => { const e = Object.values(KIND).find(q => q.mk === mk); return e && e[part] ? '{\n' + e[part] + '\n}' : ''; };
+  const keyG = GR ? 'g' + mk + (drift ? 'd' : '') + (slab ? 's' : '') + (kerb ? 'k' : '') + (bare > .5 ? 'b' : '') : '';
+  m.customProgramCacheKey = () => 'ink' + keyG + (GR && SU.nightU.value > .5 ? 'n' : '') + (GR && SU.youOn.value > .5 ? 'y' : '') + (m.benchV || '');   // the speed test (core/bench.js): the same one program for every ink as ever; a speed-test twin (benchV set) gets its own, so nothing leaks into the default
   m.twin = tag => { const t = inkMat(kind, o0); t.benchV = tag; t.setTone(mtU.value); return t; };
   m.onBeforeCompile = sh => {
     sh.fragmentShader = sh.fragmentShader.replace('#include <lights_lambert_pars_fragment>', T.ShaderChunk.lights_lambert_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', 'float dotNL = ' + (GR ? '' : 'pick>.5&&isT>.5&&grainU<.5 ? .8 : ') + 'saturate( dot( geometryNormal, directLight.direction ) );'));   // (one program serves every inkMat, so this is switched by uniform, not by text)   // a thing is drawn once: at night a lamp shows that drawing whichever way the face is turned; it does not shade it again
@@ -303,7 +305,7 @@ export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift =
             if(sgOn>.5)t=mix(sgD.x,1.,pow(1.-clamp((L-.012)/sgD.y,0.,1.),sgQ.z))*(1.-smoothstep(sgD.z,sgD.w,L));}   // the day, after owner.md 49 ("too much blinding highlights"): sunlit stuff keeps a floor of tone (sgD.x) and the light is spread over a longer reach (sgD.y), so only light past sgD.z to sgD.w, the few brightest faces, is bare paper
           float tm=0.,ln=0.,lt=0.,f31=clamp(.5/(31.*fwm)-1.,0.,1.),f9=clamp(.5/(9.*fwm)-1.,0.,1.),mo=((dn2(gM*31.)-.5)*f31*.6+(dn2(gM*9.)-.5)*f9*.4)*gK.y,lotF=1.-smoothstep(85.,105.,max(abs(vWp.x),abs(vWp.z)));vec2 w=vWp.xz;   // mottle: a material's own coarser grain, let go before it is finer than the screen can hold (so it never sparkles)
           if(bareK<.5){
-          ${GRAIN}
+          ${GR ? own('grain') : GRAIN}
           if(stainK>.5){float sp=dn2(gM*.55+3.)*.65+dn2(gM*2.4)*.35;tm+=smoothstep(.5,.72,sp)*.22;}
           if(rustK>.5){float low=clamp(1.1-(vWp.y-.14)*1.6/rustK,0.,1.),pat=dn2(gM*vec2(5.,2.5))*.6+dn2(gM*13.)*.4;tm+=low*low*.3*smoothstep(.3,.5,pat)+smoothstep(.64-low*.2,.68-low*.2,pat)*step(.3,low)*.3;}   // rust: flat patches with a hard edge, coming up from the base
           }
@@ -346,6 +348,8 @@ export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift =
         if(rustK>.5){float low=clamp(1.1-(vWp.y-.14)*1.6/rustK,0.,1.),pat=dn2(gM*vec2(5.,2.5))*.6+dn2(gM*13.)*.4;tx=max(tx,spots(gM,2.6,low*low*.9*step(.38,pat)+.05,.3,21.));float bl=step(.66-low*.2,pat)*step(.3,low);tx=max(tx,pick>.5?spots(gM+2.2,2.1,bl*.95,.3,22.):bl*step(.3,g));}   // rust: coming up from the base in patches, and through the seams. in the picks a patch is packed dots, not a pool of ink   // rust: coming up from the base in patches, and through the seams
         ink=max(ink,tx*smoothstep(-.4,.5,tk));ink*=smoothstep(wear-.07,wear+.07,g*.55+dn2(gM*11.)*.45);if(pick>.5)ink=max(ink,sk*step(.6,so));if(rev>.5)ink=1.-ink;   // (reversed night: every mark made so far is paper, and what is left is black)   // the print is worn: ink drops out where the paper is low
         gl_FragColor=vec4(1.-ink,clamp(.5+(g-.5)*pkk.x+pkk.y,0.,1.),tb>=0.?tb:max(tone,tO),drift>.5||dot(along,along)>0.?.18:slabOn>.5||flatK>.5?.2:isT<.5?.225:.25);`}`);   // r: paper left. g: the paper's grain. b: tone, for the weight of the contour. a: under .6 is a drawn surface, not paint; .18 is ground and road, which get no contour
+    if (GR) { const fix = { nightU: SU.nightU.value, drift: drift ? 1 : 0, slabOn: slab ? 1 : 0, kerbOn: kerb ? 1 : 0, youOn: SU.youOn.value, bareK: bare };   // branches this ink can never take: a literal, so the program has no code for them
+      sh.fragmentShader = sh.fragmentShader.replace(/\b(nightU|drift|slabOn|kerbOn|youOn|bareK)(>|<)\.5/g, (_, n, o) => String(o === '>' ? fix[n] > .5 : fix[n] < .5)); }
     if (m.benchV) sh.fragmentShader = benchEdit(sh.fragmentShader, m.benchV);   // the speed test's twins only (core/bench.js); an ordinary ink never has benchV, so its shader text is not touched
   };
   return m;
