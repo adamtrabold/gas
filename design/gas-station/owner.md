@@ -733,6 +733,12 @@ Picture (not saved; inline only): the panel's tower pad. The dot sits about a qu
 
 Orchestrator's note: answers the published version (point moved over the end wall, higher). He wants the triangle's top edge and point as before; only the back-bottom point moves to the building's far corner at the ground. That is the designer's first version (point unchanged), which the director had seen; its only objection was the front-left lean, which this overrides.
 
+## 101. Put the top point back (verbatim)
+
+"I like where the top point was before so just put that point back"
+
+Orchestrator's note: ambiguous — "before" may mean the version published just before (point over the east end wall, 11 m up) or an older one. Asked him which.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
