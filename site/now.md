@@ -3,6 +3,8 @@
 
 ## Latest
 
+- Speed test, round two: your results showed the time goes on drawing the ground with edge smoothing on. The test now splits that into its parts. Same steps as before; it may take a little longer.
+
 - Speed test: tap "adjust", open the grain group, set sharpness to "sharpest", then tap "measure, about 30 s" and hold the phone still. It switches one part of the drawing off at a time and times each; the picture flickers oddly while it runs and comes back as it was. The result goes into "copy". The picture is otherwise unchanged.
 
 - The building you chose, and said yes to, is on the station: the black point behind the canopy, cutting the building, stopping off the ground at the back corner. Pictures under "options", then "the building".
@@ -21,4 +23,4 @@
 
 ## One thing to answer
 
-Can you run the speed test once by day and once by night, and send me both copies?
+Can you run the speed test again, once by day and once by night, and send me both copies?
