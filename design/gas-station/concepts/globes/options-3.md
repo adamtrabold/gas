@@ -37,3 +37,20 @@ The power is still on. The building's pale globe burns: the glass is the light, 
 - "how many burn" counts from the building's pale globe, so with "canopy only" and one burning, nothing burns.
 - `elements/index.js`'s comment still says caged globes, none by default (not mine to edit).
 - Not checked on a real iPhone.
+
+## Fixes after judge-3
+
+The director ruled "fix" (`judge-3.md`). What changed in `globes.js`:
+
+1. **The canopy's globes stand on short pylons now, not stepped plinths.** The plinths made a head on shoulders. Each pylon is the building's pylon in small: a .36 m fluted shaft on a low base course, 1.3 m over the roof edge with its crown, and the brass band and crown points sized down to the 45 cm globe. Dark on the west, plaster on the east, as before. Close up it reads as a pillar (`globes3b-close-day`, `globes3b-near-day`).
+2. **The building's pylons are taller, so the pale globes stack.** The ruling asked for 1.2 m more. But the canopy's new pylons lift its globe .7 m, and with only 1.2 m the two pale globes still sat level from the road, with the building's lost on the pale edge of the black angled shape. So the building's pair went up 1.9 m: their globes now stand 2.8 m over the roof edge, which keeps 1.2 m between the two pale globes. From the road the building's pale globe stands clear above the black shape and the canopy's sits lower down inside it (`globes3b-arrival-day`). Both pylons went up the same, so the pair stays equal, and neither left its corner. The director should check the taller pylons.
+3. **"how many burn" counts only the globes on show.** With "canopy only" and one burning, the canopy's pale globe burns (`globes3b-canopy-lit1-night`). With one place showing, the dial reads none, the pale one, the pair.
+4. The globes comment in `elements/index.js` now says what is built.
+
+**Stills** (iPhone 14, `?still&cseed=3`): `globes3b-arrival-day`, `globes3b-arrival-night`, `globes3b-close-day`, `globes3b-close-night`, `globes3b-near-day`, `globes3b-canopy-lit1-night`. The close stills are taken from `x=2.5&n=-8&head=6&pitch=12`, the near one from `x=3&n=-3&head=4&pitch=14`.
+
+**None is still pixel-identical** to the live station (commit `1dc56c4`, the one before round 3): `?globes=none` against it, `#place-day` and `#place-night`. 0 pixels differ in either.
+
+**Cost** is the same as round 3: 185 draw calls by day, 261 at night at arrival. Still no new light or shader program, and the meshes are the same. A few hundred triangles more for the canopy pylons' flutes and crowns.
+
+Open: `DEFAULT` is still `'both'` in the code, so do not publish until the director passes it.
