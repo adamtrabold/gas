@@ -715,6 +715,12 @@ Orchestrator's note: "these" = the grain values in §94. "the problem" = his cop
 
 Orchestrator's note: the second answers the director's judge-5 ("the pale pair reads as eyes"); the 0.7 m canopy-pillar fix is cancelled, default stays 1.3 m, heights are his on the dials.
 
+## 98. The angled shape should cut to the far corner and end at the ground (verbatim, with a marked-up still)
+
+"also wafer should "cut" to the far corner and terminate at the ground at that corner"
+
+Picture (not saved; it reached the session only inline): a night still of the building from the front left, with the angled shape rising behind the canopy. He drew a red line from the shape's point straight down, nearly vertical, to the building's far back corner at ground level. Now the shape's back edge slants back in to meet the wall partway up, a little behind the corner. He wants that back edge to run from the point down to the corner and end on the ground there. "wafer" = the angled shape (elements/building.js, BLADE).
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
