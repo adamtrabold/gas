@@ -707,6 +707,14 @@ Orchestrator's note: "these" = the grain values in §94. "the problem" = his cop
 
 "i want size adjustment again -- too tall. also i want to align them on the canopy with the canopy pillars"
 
+## 97. Why did the tower move; eyes are fine (verbatim)
+
+"why did my tower move?"
+
+"them reading as eyes is not a problem imo"
+
+Orchestrator's note: the second answers the director's judge-5 ("the pale pair reads as eyes"); the 0.7 m canopy-pillar fix is cancelled, default stays 1.3 m, heights are his on the dials.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
