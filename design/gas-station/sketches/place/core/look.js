@@ -92,27 +92,31 @@ export const controls = k => { const u = GT.gT.value, sz = v => v === 1 ? 'as no
 // YOUR SHADOW (owner.md 90: "I'd like to work on the shape of my shadow to be more like me"; 91: his photos, kept out of the repository). You are never drawn: your shadow is
 // the outline of a figure made of a few capsules (a segment with a radius; a part may taper, r at one end and r2 at the other), tested against every ground pixel within 14 m, for
 // the sun, the moon and the canopy lamp (youD, youSh in the shaders). The parts live in uniforms, so a button or a dial here changes the shadow with no shader rebuilt.
-// Each part: [s, h, f, r] at one end and [s, h, f, r2] at the other, in metres: s to your right, h up from your feet, f forward. Cost: one test per part (today's figure 7).
+// Each part: [s, h, f, r] at one end and [s, h, f, r2] at the other, in metres: s to your right, h up from your feet, f forward. Cost: one test per part (the plain figure 7, his hair 9, half up and beanie 10, the guitar 2 more).
 // concepts/shadow/options.md has the reasoning and the stills. Height and build are not in his photos: kept as before (about 1.72 m), the height dial is a guess, PROPOSED.
-const YN = 10, YOU = { yA: { value: Array.from({ length: YN }, () => new T.Vector4()) }, yB: { value: Array.from({ length: YN }, () => new T.Vector4()) }, yN: { value: 0 } };
+const YN = 12, YOU = { yA: { value: Array.from({ length: YN }, () => new T.Vector4()) }, yB: { value: Array.from({ length: YN }, () => new T.Vector4()) }, yN: { value: 0 } };
 Object.assign(SU, YOU);
-const BODY = [   // shoulders, body, two legs, two arms: as before
-  [[0, .92, 0, .19], [0, 1.3, 0, .19]], [[-.16, 1.38, 0, .09], [.16, 1.38, 0, .09]], [[-.1, .08, 0, .085], [-.11, .85, 0, .085]], [[.1, .08, 0, .085], [.11, .85, 0, .085]],
+const BODY = n => [   // body, shoulders, two legs, two arms: as before, except that with his hair the body's top is 8 cm lower (n; the shoulders still make the top) and the shoulders 3 cm further back, so side-on there is a neck under the beard
+  [[0, .92, 0, .19], [0, 1.3 - n, 0, .19]], [[-.16, 1.38, -n * .4, .09], [.16, 1.38, -n * .4, .09]], [[-.1, .08, 0, .085], [-.11, .85, 0, .085]], [[.1, .08, 0, .085], [.11, .85, 0, .085]],
   [[-.22, 1.33, 0, .06], [-.21, .86, 0, .06]], [[.22, 1.33, 0, .06], [.21, .86, 0, .06]]];
-// the head and hair. His hair is long, straight, parted in the middle and past his shoulders, so the head runs down into it with no neck: one part, round on top and wider at the
-// shoulders (f leans it back: the face stays upright in profile, the hair falls down the back). Half up: the sides pulled back a little and a small bun on the crown, toward the back.
-// The beanie (his own, a soft knit one, round and not pointed): a crown a little wider than the head, slouched back, the hair below it
-const hair = (w, top = 1.6, r = .112) => [[0, top, -.01, r], [0, 1.4, -.05, .17 + .03 * (w - 1)]];
+// the head and hair (director, judge.md: "the hair hangs straight, about head width, from a round crown, with the shoulders stepping out past it"; "side-on, a notch under the
+// chin with the beard edge in front, and hair falling behind"). A capsule is round, so a wide part is as deep as it is wide: one part as wide as his hair would fill his neck
+// side-on. So: the head is one part from the round crown down to the chin, the chin end forward (the beard's upright edge, with a notch under it at the neck); his hair is two
+// thin parts side by side behind it, together about head width, hanging straight (they never flare: a flare is a hood) and slanting back so that side-on they fall behind the
+// shoulders, ending a hand below the shoulder line. Half up: the hair narrower at the top where it is pulled back, and a small bun at the back of the crown. The beanie (his own,
+// a soft knit one, round and not pointed): a crown a little wider than the head, slouched back, the hair hanging below it
+const HEAD = [[0, 1.62, 0, .105], [0, 1.535, .06, .07]],
+  hair = (w, top = 1.6, s0 = .045) => [-1, 1].map(d => [[d * s0, top, -.03, .055], [d * .045 * (1 + .4 * (w - 1)), 1.3, -.16, .055 + .012 * (w - 1)]]);   // the two overlap down the middle: no gap of light
 const HEADS = {
   now: () => [[[0, 1.6, 0, .115], [0, 1.61, 0, .115]]],
-  down: w => [hair(w)],
-  up: w => [hair(w, 1.6, .108), [[0, 1.72, -.11, .065], [0, 1.72, -.11, .065]]],
-  beanie: w => [hair(w, 1.56, .112), [[0, 1.655, -.005, .145], [0, 1.69, -.04, .125]]] };
+  down: w => [HEAD, ...hair(w)],
+  up: w => [HEAD, ...hair(w, 1.6, .03), [[0, 1.72, -.1, .062], [0, 1.72, -.1, .062]]],
+  beanie: w => [HEAD, ...hair(w, 1.56), [[0, 1.655, .005, .14], [0, 1.69, -.03, .122]]] };
 // his guitar on his back, neck up past his left shoulder, the headstock above his head. A guitar is flat and a capsule is round, so the body is drawn as its lower bout lying
 // across your back at the hips, showing past your right hip from behind and not too thick side-on; then the neck. Two parts
 const GUITAR = [[[-.02, 1.02, -.25, .11], [.19, .96, -.25, .13]], [[0, 1.1, -.25, .028], [-.27, 1.88, -.24, .042]]];
 const Y = { shape: 'now', back: 'none', tall: 1, full: 1 };
-function youBuild() { const parts = [...HEADS[Y.shape](Y.full), ...BODY, ...(Y.back === 'guitar' ? GUITAR : [])], k = Y.tall;
+function youBuild() { const parts = [...HEADS[Y.shape](Y.full), ...BODY(Y.shape === 'now' ? 0 : .08), ...(Y.back === 'guitar' ? GUITAR : [])], k = Y.tall;
   parts.forEach(([a, b], i) => { YOU.yA.value[i].set(a[0] * k, a[1] * k, a[2] * k, a[3] * k); YOU.yB.value[i].set(b[0] * k, b[1] * k, b[2] * k, b[3] * k); }); YOU.yN.value = parts.length; }
 youBuild();
 // its dials, for the panel (core/tuning.js): which head (buttons), the guitar or not (buttons), and two of degree
