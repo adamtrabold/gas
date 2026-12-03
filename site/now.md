@@ -3,6 +3,8 @@
 
 ## Latest
 
+- Sharpness "sharp" now stays at full sharpness on a big screen. Before, a large window on a computer dropped it to three quarters. Nothing else changes. Your grain settings become the default next, once the director has looked.
+
 - Globes, from your photos: tap "adjust", open "globes" and choose "building corners". Caged globes on fluted pylons at the building's front corners, with a pale flagpole leaning out from a wall bracket. Off by day; at night one burns and one is dead. Dials for size, height and how many burn. Off unless you choose them.
 - Your shadow is being reshaped from your photos; not out yet.
 
