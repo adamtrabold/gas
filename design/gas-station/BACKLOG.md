@@ -3,7 +3,13 @@
 Kept by the orchestrator. One line per item: what, why, who, state. Newest decisions from the owner are in `owner.md`; this is the work that follows from them.
 States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what) · LATER · DONE.
 
-## Now (owner §85–87, 2026-12-02)
+## Now (owner §90, 2026-12-03)
+
+- Speed: PAUSED by him at 60 fps night arrival ("pretty good"). Not measured: day, turning, walking, across the road, inside.
+- Globes from his photos (inspo 41–43): visual designer NOW → concepts/globes/; options as buttons, degree as dials; director before he sees it.
+- His shadow "more like me": BLOCKED on a full-length photo of him (asked). Shadow shape is core/look.js youD.
+
+## Earlier now (owner §85–87, 2026-12-02)
 
 - 60 frames a second on his iPhone at full sharpness, picture unchanged. Audit of every pass (concepts/fps/audit.md) — builder, NOW. On-phone measuring button in the grain group — builder, NOW. Then fixes in order of measured cost — NEXT.
 - Edge let-go still shows what is behind (director judge-2, change 1 fail 6/10): near any world edge the station is mixed into the sky; seen glassy at n -118, and from n 120 at 65–105 m. Never show what is behind on any route; must cover the tower wherever he puts it; nothing jumps when crossing the edge. Proof stills n -118, n 120, x 120, day and night. First try failed (judge-3, 5/10: his tower went translucent; backed out). Try 2 (copies beyond the edge) live quietly; try 3 failed and reverted (judge-5). The repeat is HIS concept call → NEXT after frame rate: designers propose 2–3 edge options, director judges, buttons for him. See notes/orchestrator.md.
