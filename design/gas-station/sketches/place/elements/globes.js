@@ -28,7 +28,11 @@ const GLOW = [1.7, .8];                 // the halo's radius (m, for a .6 m glob
 const CROOF = 4.4, CPY = 1.3;           // the canopy's roof edge (canopy.js C.top) and how far its pylons stand over it, crown included
 const BU = 7.2;                         // the foot of the building's globes: 2.8 m over its roof edge. judge-3 asked for 1.2 m more than round 3's 5.3 with the canopy's globe where it was; the canopy's
                                         // new pylons lift its globe .7 m, so the building's goes up 1.9 m to keep the 1.2 m between them that makes the two pale globes a stack from the road, not eyes
-const HEADS = [[7, 16, BU, 1, 'building'], [-11, 16, BU, 0, 'building'], [6.9, 9.25, CROOF + CPY, 1, 'canopy'], [-1.75, 9.25, CROOF + CPY, 0, 'canopy']];
+const BH0 = BU - CROOF;                 // how far the building's pylons stand over its roof edge as built (2.8 m): the dial's default
+// the canopy's support posts, x and n, as canopy.js C.posts (west, east; its roof is over them): each canopy pylon stands directly above one (owner.md 96). canopy.js does not export them, so they are copied: change both together
+const CPOSTS = [[-1.3, 9.7], [6.3, 9.7]];
+// u is not fixed any more: the height dials move it (see st.u)
+const HEADS = [[7, 16, BU, 1, 'building'], [-11, 16, BU, 0, 'building'], [CPOSTS[1][0], CPOSTS[1][1], CROOF + CPY, 1, 'canopy'], [CPOSTS[0][0], CPOSTS[0][1], CROOF + CPY, 0, 'canopy']];
 const LIT0 = 2;
 export default {
   name: 'globes',
@@ -82,14 +86,14 @@ export default {
       } else {   // the canopy's: the same pylon in small on the roof edge. A .36 m shaft on a low base course, two flutes a face; the band, core and crown at the smaller globe's size (DC/D0)
         const b = CROOF, c = DC / D0, top = u - .3 * c, w = .36, h = w / 2;
         box(G, .46, .46, .1, x, n, b); box(G, w, w, top - .1 * c - b, x, n, b);
-        for (const sd of [-1, 1]) for (const o of [-.075, .075]) { box(G, .032, .025, top - b - .42, x + o, n + sd * (h + .01), b + .2); box(G, .025, .032, top - b - .42, x + sd * (h + .01), n + o, b + .2); }
+        if (top - b - .42 > .05) for (const sd of [-1, 1]) for (const o of [-.075, .075]) { box(G, .032, .025, top - b - .42, x + o, n + sd * (h + .01), b + .2); box(G, .025, .032, top - b - .42, x + sd * (h + .01), n + o, b + .2); }   // (no flutes on a stub)
         box(B, .46, .46, .08 * c, x, n, top - .1 * c); box(G, .46 * c, .46 * c, .32 * c, x, n, top - .02 * c);
         for (const sd of [-1, 1]) for (const o of [-.15, 0, .15]) for (const ax of [0, 1]) {
           const g = new T.ConeGeometry(.12 * c, .26 * c, 4).rotateY(Math.PI / 4), e = .225;
           B.push(ax ? at(g, x + sd * e, n + o, top + .11 * c) : at(g, x + o, n + sd * e, top + .11 * c)); }
         cyl(B, .1 * c, .13 * c, .06 * c, x, n, u - .06 * c);
       } };
-    const st = this.st = { NIGHT, place: START(k), size: 1, lit: Q.has('globelit') ? Math.round(num('globelit', LIT0)) : LIT0, GC };
+    const st = this.st = { NIGHT, place: START(k), size: 1, hb: BH0, hc: CPY, lit: Q.has('globelit') ? Math.round(num('globelit', LIT0)) : LIT0, GC };
     // ONE MESH PER STUFF for all four heads and their bodies, laid out head by head in HEADS' order (the building's first). Which heads show, and which burn, is then a run of each mesh
     // (its draw range): the places and the burning order are both runs from one end, so their overlap is always one run. Six meshes by day, at most eight at night, however many heads
     const KEYS = ['black', 'plaster', 'brass', 'ink', 'star', 'glass'];
@@ -98,10 +102,11 @@ export default {
     st.mesh = { black: mk(M.black, true), plaster: mk(M.plaster, true), brass: mk(M.brass, true), ink: mk(M.ink, false),
       starLit: mk(M.lit, false), starDead: mk(M.stud, false), glassLit: mk(M.lit, false), glassDead: mk(M.glass, false) };
     // lay out (again, when "how big" changes): each head's body, then its parts scaled about its foot. Records each head's run [first vertex, count] in each stuff
+    st.u = (s) => s === 'canopy' ? CROOF + st.hc : BU + (st.hb - BH0);   // the foot of a head's globe: its pylon's top, by the height dials
     st.layout = () => {
       const G = Object.fromEntries(KEYS.map(key => [key, []])), run = HEADS.map(() => ({})), o = new T.Matrix4(), vtx = gs => gs.reduce((c, g) => c + (g.index ? g.index.count : g.attributes.position.count), 0);
-      HEADS.forEach(([x, n, u, pale, s], i) => {
-        const start = Object.fromEntries(Object.keys(G).map(key => [key, vtx(G[key])]));
+      HEADS.forEach(([x, n, , pale, s], i) => {
+        const u = st.u(s), start = Object.fromEntries(Object.keys(G).map(key => [key, vtx(G[key])]));
         body(x, n, u, s, pale ? G.plaster : G.black, G.brass);
         const sc = st.size * (s === 'canopy' ? DC / D0 : 1); o.compose(new T.Vector3(x, u, -n), new T.Quaternion(), new T.Vector3(sc, sc, sc));
         for (const [key, g] of Object.entries(HG[pale])) G[key].push(g.clone().applyMatrix4(o));
@@ -112,7 +117,7 @@ export default {
       st.run = run;
     };
     st.layout();
-    st.glows = NIGHT ? HEADS.map(([x, n, u, pale]) => pale ? glow(k.v(x, n, u + GC), GLOW[0], 0) : null) : [];
+    st.glows = NIGHT ? HEADS.map(([x, n, , pale, s]) => pale ? glow(k.v(x, n, st.u(s) + GC), GLOW[0], 0) : null) : [];
     this.show(st.place);
   },
   // put the chosen place up and say which heads burn: sets each mesh's run and each glow's strength. Nothing is rebuilt
@@ -125,7 +130,7 @@ export default {
       HEADS.forEach((h, i) => { const [s, c] = st.run[i][m.key]; if (c && want[name](i)) { a = Math.min(a, s); b = Math.max(b, s + c); } });
       m.visible = b > a; m.geometry.setDrawRange(m.visible ? a : 0, m.visible ? b - a : 0);
     }
-    HEADS.forEach(([x, n, u, pale, s], i) => { const g = st.glows[i]; if (!g) return; const sc = st.size * (s === 'canopy' ? DC / D0 : 1);
+    HEADS.forEach(([x, n, , pale, s], i) => { const g = st.glows[i]; if (!g) return; const u = st.u(s), sc = st.size * (s === 'canopy' ? DC / D0 : 1);
       g.at.set(x, u + st.GC * sc, -n); g.mesh.material.uniforms.size.value = GLOW[0] * sc; g.set(on(i) && lit(i) ? GLOW[1] : 0); });
   },
   // THE DIALS (README.md, "Controls"): where (buttons), how big, and at night how many burn
@@ -134,6 +139,8 @@ export default {
     const dials = [
       { id: 'where', kind: 'choice', label: 'globes: where', options: [{ value: 'none', label: 'none' }, { value: 'both', label: 'building and canopy' }, { value: 'building', label: 'building only' }, { value: 'canopy', label: 'canopy only' }], value: st.place, set: v => this.show(v) },
       { id: 'size', label: 'globes: how big', min: .5, max: 1.6, step: .01, value: 1, format: v => Math.round(v * D0 * 100) + ' cm across', set: v => { st.size = v; st.layout(); this.show(st.place); } },
+      { id: 'bheight', label: 'building pillars: how tall', min: .8, max: 4, step: .05, value: BH0, format: v => v.toFixed(1) + ' m', set: v => { st.hb = v; st.layout(); this.show(st.place); } },
+      { id: 'cheight', label: 'canopy pillars: how tall', min: .4, max: 2, step: .05, value: CPY, format: v => v.toFixed(1) + ' m', set: v => { st.hc = v; st.layout(); this.show(st.place); } },
     ];
     if (st.NIGHT) dials.push({ id: 'lit', label: 'globes: how many burn', min: 0, max: 4, step: 1, value: st.lit, format: v => (st.place === 'both' ? ['none', 'the pale one', 'the building\'s pair', 'and the canopy\'s pale one', 'all four'] : ['none', 'the pale one', 'the pair', 'the pair', 'the pair'])[v], set: v => { st.lit = v; this.show(st.place); } });
     return [{ group: 'globes', label: 'globes', order: 13, dials }];
