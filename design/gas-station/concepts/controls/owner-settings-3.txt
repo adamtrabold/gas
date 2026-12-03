@@ -1,0 +1,20 @@
+new grain settings gas station settings
+grain.sharpness = sharp
+grain.clumps = 0.29
+grain.mottle = 0.26
+grain.far-size = 0.7
+grain.far-soft = 0.4
+grain.near-size = 0.77
+grain.near-soft = 0.07
+globes.where = corners
+globes.size = 0.55
+globes.height = -0.55
+globes.lit = 2
+
+link: https://adamtrabold.github.io/gas/try/?tune=grain.sharpness%3Asharp%3Bgrain.clumps%3A0.29%3Bgrain.mottle%3A0.26%3Bgrain.far-size%3A0.7%3Bgrain.far-soft%3A0.4%3Bgrain.near-size%3A0.77%3Bgrain.near-soft%3A0.07%3Bglobes.where%3Acorners%3Bglobes.size%3A0.55%3Bglobes.height%3A-0.55%3Bglobes.lit%3A2#place-night
+
+sharpness: 75 % of full (1.5 of 2), about 60 frames a second
+seen: night, standing at x -4.08, n -6.16, facing 2.7°, looking -13.8°, clouds 87086
+to see it as he did: https://adamtrabold.github.io/gas/try/?x=-4.08&n=-6.16&head=2.7&pitch=-13.8&cseed=87086&tune=grain.sharpness%3Asharp%3Bgrain.clumps%3A0.29%3Bgrain.mottle%3A0.26%3Bgrain.far-size%3A0.7%3Bgrain.far-soft%3A0.4%3Bgrain.near-size%3A0.77%3Bgrain.near-soft%3A0.07%3Bglobes.where%3Acorners%3Bglobes.size%3A0.55%3Bglobes.height%3A-0.55%3Bglobes.lit%3A2#place-night
+
+dont pay attention to any but the grain settings

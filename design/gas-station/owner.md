@@ -691,6 +691,12 @@ Pictures: `inspo/44-masonic-globes-search.webp` (a page of image results for Mas
 
 Orchestrator's note: refers to the pale pole on a wall bracket leaning 30° that carries the corner globes (live).
 
+## 94. New grain settings (verbatim, pasted from the copy button)
+
+Full paste saved as `concepts/controls/owner-settings-3.txt`. His words: "new grain settings" … "dont pay attention to any but the grain settings"
+
+Grain: sharpness sharp, clumps 0.29, mottle 0.26, far-size 0.7, far-soft 0.4, near-size 0.77, near-soft 0.07. Orchestrator's note: the copy reports sharpness at 75 % of full (1.5 of 2) at about 60 fps, night — the step-down had engaged, so this was not full sharpness.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
