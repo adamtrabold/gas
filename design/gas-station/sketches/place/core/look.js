@@ -88,7 +88,39 @@ export const controls = k => { const u = GT.gT.value, sz = v => v === 1 ? 'as no
     { id: 'near-size', label: 'near: speck size', min: .7, max: 1.6, step: .01, value: 1, format: sz, set: v => { u.x = v; } },
     { id: 'near-soft', label: 'near: softness', min: 0, max: .4, step: .01, value: 0, format: so, set: v => { u.z = v; } },
     { id: 'limits', kind: 'text', text: 'Softness stops at 40 %. Past about 30 % the specks start to fade toward grey.' },
-    { id: 'far-from', label: 'far begins at', min: 5, max: 120, step: 1, value: 25, format: v => v + ' m', set: v => { GT.gD.value = v; } } ] }]; };
+    { id: 'far-from', label: 'far begins at', min: 5, max: 120, step: 1, value: 25, format: v => v + ' m', set: v => { GT.gD.value = v; } } ] }, youControls()]; };
+// YOUR SHADOW (owner.md 90: "I'd like to work on the shape of my shadow to be more like me"; 91: his photos, kept out of the repository). You are never drawn: your shadow is
+// the outline of a figure made of a few capsules (a segment with a radius; a part may taper, r at one end and r2 at the other), tested against every ground pixel within 14 m, for
+// the sun, the moon and the canopy lamp (youD, youSh in the shaders). The parts live in uniforms, so a button or a dial here changes the shadow with no shader rebuilt.
+// Each part: [s, h, f, r] at one end and [s, h, f, r2] at the other, in metres: s to your right, h up from your feet, f forward. Cost: one test per part (today's figure 7).
+// concepts/shadow/options.md has the reasoning and the stills. Height and build are not in his photos: kept as before (about 1.72 m), the height dial is a guess, PROPOSED.
+const YN = 10, YOU = { yA: { value: Array.from({ length: YN }, () => new T.Vector4()) }, yB: { value: Array.from({ length: YN }, () => new T.Vector4()) }, yN: { value: 0 } };
+Object.assign(SU, YOU);
+const BODY = [   // shoulders, body, two legs, two arms: as before
+  [[0, .92, 0, .19], [0, 1.3, 0, .19]], [[-.16, 1.38, 0, .09], [.16, 1.38, 0, .09]], [[-.1, .08, 0, .085], [-.11, .85, 0, .085]], [[.1, .08, 0, .085], [.11, .85, 0, .085]],
+  [[-.22, 1.33, 0, .06], [-.21, .86, 0, .06]], [[.22, 1.33, 0, .06], [.21, .86, 0, .06]]];
+// the head and hair. His hair is long, straight, parted in the middle and past his shoulders, so the head runs down into it with no neck: one part, round on top and wider at the
+// shoulders (f leans it back: the face stays upright in profile, the hair falls down the back). Half up: the sides pulled back a little and a small bun on the crown, toward the back.
+// The beanie (his own, a soft knit one, round and not pointed): a crown a little wider than the head, slouched back, the hair below it
+const hair = (w, top = 1.6, r = .112) => [[0, top, -.01, r], [0, 1.4, -.05, .17 + .03 * (w - 1)]];
+const HEADS = {
+  now: () => [[[0, 1.6, 0, .115], [0, 1.61, 0, .115]]],
+  down: w => [hair(w)],
+  up: w => [hair(w, 1.6, .108), [[0, 1.72, -.11, .065], [0, 1.72, -.11, .065]]],
+  beanie: w => [hair(w, 1.56, .112), [[0, 1.655, -.005, .145], [0, 1.69, -.04, .125]]] };
+// his guitar on his back, neck up past his left shoulder, the headstock above his head. A guitar is flat and a capsule is round, so the body is drawn as its lower bout lying
+// across your back at the hips, showing past your right hip from behind and not too thick side-on; then the neck. Two parts
+const GUITAR = [[[-.02, 1.02, -.25, .11], [.19, .96, -.25, .13]], [[0, 1.1, -.25, .028], [-.27, 1.88, -.24, .042]]];
+const Y = { shape: 'now', back: 'none', tall: 1, full: 1 };
+function youBuild() { const parts = [...HEADS[Y.shape](Y.full), ...BODY, ...(Y.back === 'guitar' ? GUITAR : [])], k = Y.tall;
+  parts.forEach(([a, b], i) => { YOU.yA.value[i].set(a[0] * k, a[1] * k, a[2] * k, a[3] * k); YOU.yB.value[i].set(b[0] * k, b[1] * k, b[2] * k, b[3] * k); }); YOU.yN.value = parts.length; }
+youBuild();
+// its dials, for the panel (core/tuning.js): which head (buttons), the guitar or not (buttons), and two of degree
+const youControls = () => ({ group: 'shadow', label: 'your shadow', order: 1.5, note: 'The shadow you throw in the sun and under the lamp. Stand with the sun behind you and look down to see it.', dials: [
+  { id: 'shape', kind: 'choice', label: 'hair', options: [{ value: 'now', label: 'plain (as before)' }, { value: 'down', label: 'down' }, { value: 'up', label: 'half up, a bun' }, { value: 'beanie', label: 'beanie' }], value: 'now', set: v => { if (HEADS[v]) { Y.shape = v; youBuild(); } } },
+  { id: 'back', kind: 'choice', label: 'on your back', options: [{ value: 'none', label: 'nothing' }, { value: 'guitar', label: 'your guitar' }], value: 'none', set: v => { Y.back = v === 'guitar' ? v : 'none'; youBuild(); } },
+  { id: 'full', label: 'hair: how full at the shoulders', min: 0, max: 2, step: .05, value: 1, format: v => v === 1 ? 'as drawn' : Math.round(v * 100) + ' %', set: v => { Y.full = v; youBuild(); } },
+  { id: 'tall', label: 'how tall (a guess)', min: .9, max: 1.12, step: .01, value: 1, format: v => v === 1 ? 'as now, about 1.72 m' : 'about ' + (1.72 * v).toFixed(2) + ' m', set: v => { Y.tall = v; youBuild(); } } ] });
 const MS = [num('mk0', .10), num('mkc', .07)].map(x => x.toFixed(4));   // the moon's shoulder: light (as three sums it) under mk0 is left alone; above, it bends over toward mk0 + mkc
 const MOONF = NV ? `float moonF(float e){return e<${MS[0]}?e:${MS[0]}+${MS[1]}*(1.-exp(-(e-${MS[0]})/${MS[1]}));}` : 'float moonF(float e){return e;}';
 export const BNZ = (() => { const N = 128, M = N * N; let a = new Float32Array(M), s = 12345; for (let i = 0; i < M; i++) a[i] = (s = (s * 16807) % 2147483647) / 2147483647; const k = [], KR = 4, sg = num('bnsig', 1.5); for (let i = -KR; i <= KR; i++) k.push(Math.exp(-i * i / (2 * sg * sg))); const ks = k.reduce((p, q) => p + q, 0), tmp = new Float32Array(M), bl = new Float32Array(M), idx = new Uint32Array(M);
@@ -154,9 +186,9 @@ const SHADOW = T.ShaderChunk.shadowmap_pars_fragment.replace('float getShadow(',
   #endif
   }
   `}
-  float capD(vec3 p,vec3 a,vec3 b,float r,vec3 sD){vec3 pa=p-a,ba=b-a;pa-=sD*dot(pa,sD);vec3 bq=ba-sD*dot(ba,sD);float h=clamp(dot(pa,bq)/max(dot(bq,bq),1e-5),0.,1.);return dot(mix(a,b,h)-p,sD)>.03?length(pa-bq*h)-r:1e3;}
-  float youD(vec3 p,vec3 sD){vec3 F=youF,U=vec3(0.,1.,0.),Rr=vec3(youR.x,0.,youR.y);if(distance(p.xz,F.xz)>14.)return 1e3;   // how far outside the outline of your shadow (under 0: inside it)
-    return min(min(min(capD(p,F+U*1.6,F+U*1.61,.115,sD),capD(p,F+U*.92,F+U*1.3,.19,sD)),min(capD(p,F+U*1.38-Rr*.16,F+U*1.38+Rr*.16,.09,sD),capD(p,F-Rr*.1+U*.08,F-Rr*.11+U*.85,.085,sD))),min(min(capD(p,F+Rr*.1+U*.08,F+Rr*.11+U*.85,.085,sD),capD(p,F-Rr*.22+U*1.33,F-Rr*.21+U*.86,.06,sD)),capD(p,F+Rr*.22+U*1.33,F+Rr*.21+U*.86,.06,sD)));}
+  float capD(vec3 p,vec3 a,vec3 b,float r,float r2,vec3 sD){vec3 pa=p-a,ba=b-a;pa-=sD*dot(pa,sD);vec3 bq=ba-sD*dot(ba,sD);float h=clamp(dot(pa,bq)/max(dot(bq,bq),1e-5),0.,1.);return dot(mix(a,b,h)-p,sD)>.03?length(pa-bq*h)-(r+(r2-r)*h):1e3;}
+  float youD(vec3 p,vec3 sD){vec3 F=youF,U=vec3(0.,1.,0.),Rr=vec3(youR.x,0.,youR.y),Fw=vec3(Rr.z,0.,-Rr.x);if(distance(p.xz,F.xz)>14.)return 1e3;   // how far outside the outline of your shadow (under 0: inside it). the figure: YOU, below
+    float d=1e3;for(int i=0;i<${YN};i++){if(i>=yN)break;vec4 a=yA[i],b=yB[i];d=min(d,capD(p,F+Rr*a.x+U*a.y+Fw*a.z,F+Rr*b.x+U*b.y+Fw*b.z,a.w,b.w,sD));}return d;}
   ${GR ? '' : `float shadeAt(vec3 w,vec3 n,float e){float g=shGap(w,n);
     if(g>0.){float t=mix(shT.x,shT.y,smoothstep(.15,3.2,g));if(min(min(shGap(w+gA*e,n),shGap(w-gA*e,n)),min(shGap(w+gB*e,n),shGap(w-gB*e,n)))<=0.)t=max(t,shT.z);return t;}
     if(youOn>.5&&youD(w,sunD)<0.)return shT.w;return 0.;}
@@ -231,16 +263,16 @@ export function inkMat(kind, o0 = {}, { amb = 1, tone = 1, along = null, drift =
       sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', LB.slice(0, at) + 'if(nightU>.5&&grainU>.5){float me=saturate(dot(geometryNormal,directLight.direction))*directLight.color.r*mt*.3183099;directLight.color*=moonF(me)/max(me,1e-6);}\n\t\t' + LB.slice(at));
     }
     sh.vertexShader = 'varying vec3 vWp;varying vec3 vWn;varying vec2 vUv2;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n\n#ifdef USE_INSTANCING\nvWp=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*objectNormal);\n#else\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;vWn=normalize(mat3(modelMatrix)*objectNormal);\n#endif\nvUv2=uv;');
-    sh.fragmentShader = `varying vec3 vWp;varying vec3 vWn;varying vec2 vUv2;uniform sampler2D grain;uniform vec3 sunA;uniform mat4 smat;uniform vec4 lampP[4],LK,LK2,LK3;uniform int nl,mk;uniform float gYouK,amb,drift,youOn,vert,pxs,gsz,texOn,grainOn,TEXP,gk,stip,wear,own,nightU,isT,rustK,mt,pick,veil,veilYou,shadeDots,oldStip,stG,structOn,slabOn,kerbOn,stainK,bareK,flatK;uniform vec2 along,youR,uvS,cbTop,pkk,stP;uniform float dayK,dotsU,nnK,underK,moonK,grainU,gKm,sgOn,pxa;uniform sampler2D bnT,bnZt;uniform vec4 sgP,sgQ,sgD;uniform vec4 grT;uniform vec4 scr,scrB,shT,nightT,nightB,nightC;uniform vec2 seedK;uniform vec3 sunD,youF;uniform vec4 cRect,bRect,slabR,kerbR;
+    sh.fragmentShader = `varying vec3 vWp;varying vec3 vWn;varying vec2 vUv2;uniform sampler2D grain;uniform vec3 sunA;uniform mat4 smat;uniform vec4 lampP[4],LK,LK2,LK3;uniform int nl,mk;uniform float gYouK,amb,drift,youOn,vert,pxs,gsz,texOn,grainOn,TEXP,gk,stip,wear,own,nightU,isT,rustK,mt,pick,veil,veilYou,shadeDots,oldStip,stG,structOn,slabOn,kerbOn,stainK,bareK,flatK;uniform vec2 along,youR,uvS,cbTop,pkk,stP;uniform float dayK,dotsU,nnK,underK,moonK,grainU,gKm,sgOn,pxa;uniform sampler2D bnT,bnZt;uniform vec4 sgP,sgQ,sgD;uniform vec4 grT;uniform vec4 scr,scrB,shT,nightT,nightB,nightC;uniform vec2 seedK;uniform vec3 sunD,youF;uniform vec4 yA[${YN}],yB[${YN}];uniform int yN;uniform vec4 cRect,bRect,slabR,kerbR;
       vec3 gDir,gA,gB;float gYou=1.,gFlat=0.;vec2 gP,gM;void where0();${GR ? '' : 'float spots0(vec2 p,float gap,float dens,float rad,float seed);'}
       ` + SGL + (NV ? MOONF : '') + `
       ${GR ? '' : `float h1(float n){return fract(sin(n*127.1+.7)*43758.5453);}
       float n1(float x,float s){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i+s*57.3),h1(i+1.+s*57.3),f);}`}
       float dh2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float dn2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(dh2(i),dh2(i+vec2(1.,0.)),f.x),mix(dh2(i+vec2(0.,1.)),dh2(i+vec2(1.,1.)),f.x),f.y);}
-      // your shadow. you are never drawn; this is the shape that keeps the sun off things: a head, shoulders, a body, arms, two legs
-      float capS(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;pa-=sunD*dot(pa,sunD);vec3 bq=ba-sunD*dot(ba,sunD);float h=clamp(dot(pa,bq)/max(dot(bq,bq),1e-5),0.,1.);return dot(mix(a,b,h)-p,sunD)>.03?smoothstep(r-.02,r+.03,length(pa-bq*h)):1.;}
-      float youSh(vec3 p){vec3 F=youF,U=vec3(0.,1.,0.),Rr=vec3(youR.x,0.,youR.y);if(distance(p.xz,F.xz)>14.)return 1.;
-        return capS(p,F+U*1.6,F+U*1.61,.115)*capS(p,F+U*.92,F+U*1.3,.19)*capS(p,F+U*1.38-Rr*.16,F+U*1.38+Rr*.16,.09)*capS(p,F-Rr*.1+U*.08,F-Rr*.11+U*.85,.085)*capS(p,F+Rr*.1+U*.08,F+Rr*.11+U*.85,.085)*capS(p,F-Rr*.22+U*1.33,F-Rr*.21+U*.86,.06)*capS(p,F+Rr*.22+U*1.33,F+Rr*.21+U*.86,.06);}
+      // your shadow. you are never drawn; this is the shape that keeps the sun off things: the parts in YOU (below the grain dials), each a capsule that may taper
+      float capS(vec3 p,vec3 a,vec3 b,float r,float r2){vec3 pa=p-a,ba=b-a;pa-=sunD*dot(pa,sunD);vec3 bq=ba-sunD*dot(ba,sunD);float h=clamp(dot(pa,bq)/max(dot(bq,bq),1e-5),0.,1.);float rh=r+(r2-r)*h;return dot(mix(a,b,h)-p,sunD)>.03?smoothstep(rh-.02,rh+.03,length(pa-bq*h)):1.;}
+      float youSh(vec3 p){vec3 F=youF,U=vec3(0.,1.,0.),Rr=vec3(youR.x,0.,youR.y),Fw=vec3(Rr.z,0.,-Rr.x);if(distance(p.xz,F.xz)>14.)return 1.;
+        float v=1.;for(int i=0;i<${YN};i++){if(i>=yN)break;vec4 a=yA[i],b=yB[i];v*=capS(p,F+Rr*a.x+U*a.y+Fw*a.z,F+Rr*b.x+U*b.y+Fw*b.z,a.w,b.w);}return v;}
       // where this point is on its own surface, in metres (gP), and which way a mark runs there in the world (gDir). marks run along gP.x
       void where(){vec3 n=normalize(vWn);where0();gM=(abs(n.y)>.7&&uvS.x<=0.?vWp.xz:gP)+seedK;}
       // the shade of a flat roof, worked out, not looked up: is the roof between this point and the sun? used for things, which take shade as a veil and never from themselves
