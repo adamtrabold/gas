@@ -29,3 +29,21 @@ Neither is likely enough to keep this under 9.
 ## Next
 
 It can be the default and go to him as something to try. No question is needed beyond "is that connected enough?" if the orchestrator wants one.
+
+---
+
+# Ruling: the light strip under the canopy (107, 108)
+
+**Director, 2026-12-04. Score 9. PASS as default.** (Change is in commit 6e754b0; this clears it.)
+
+Judged against his words: 107 "if the canopy is joined why is there a gap between it and the building"; 108 "your pictures show a clear gap / light coming between the canopy and the building". Judged from `canopy-gap-owner-sees.png` and all ten `canopy-seal-{arrival,frontleft,right,under,west}-{day,night}.png` against their `before` pairs, plus a pixel difference of each pair.
+
+- **The strip is gone in all ten.** Day it was a bright band; night a fainter pale one. In every after-view the top of the front wall now carries on in the same shade as the wall below, so the roof sits straight on the building. From underneath, the saw-toothed bright edge is gone too.
+- **Nothing else moved.** The grain is fixed between runs, so the difference is exact. In every view the changed pixels sit in a thin band at the canopy line, never lower. Pumps, slab, windows, sky and mountains are unchanged.
+- **New shadow shapes.** Only one, and it is right. In the right-side view the canopy post now goes into shade where the roof band crosses it, instead of staying lit down to the strip, so the post reads as running into the roof. The west night view also has a few pixels changed at the far left edge, where the wing meets the wall. Neither is a fault.
+
+## Likely owner objections
+
+1. "Is it still a gap, just a dark one?" Unlikely. The dark band matches the wall's own shade and has no edge of its own.
+
+Not likely enough to keep this under 9. It can go to him to try.
