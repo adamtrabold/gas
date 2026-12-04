@@ -773,6 +773,12 @@ Orchestrator's note: said before at §5 of the first questions ("joined", line 1
 
 "if the canopy is joined why is there a gap between it and the building"
 
+## 108. The gap is in your pictures (verbatim)
+
+"your pictures show a clear gap / light coming between the canopy and the building"
+
+Orchestrator's note: about my renders (saved as concepts/building/canopy-gap-owner-sees.png, from the right of the canopy, and canopy-gap-five-views.png). A pale band of light shows between the canopy's underside and the building's front, above the office windows.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
