@@ -118,6 +118,7 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 - [x] Sharp ignores the size cap on big screens (§95): done, published. His "75 %" was the pixel cap on a 2x screen, not the speed step-down.
 
 - [ ] Speed by day: his phone read about 47 fps by day at full sharpness (§105). Sharpest is now the default, so no step-down. Measure with the speed test by day when he resumes speed work.
-- [ ] Globes round 4 (§105): simpler, like his photos; globe pillars and canopy posts one family, both directions as buttons; heights 0.8 / 0.5. Designer running.
+- [x] Globes round 4 (§105): A built and published (judge-6).
+- [ ] Globes B: canopy posts as fluted plaster pylons, building pylons set into the corners, as a button ("steel posts" / "plaster pylons"); director before shipping (judge-6).
 - [ ] Ask: globes on the canopy only, or the building too (his settings-4 had where = canopy)?
 - [ ] Follow-up (judge-canopy-joined): the older looks' worked-out roof shade leaves out the canopy's new angled part.

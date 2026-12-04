@@ -3,6 +3,8 @@
 
 ## Latest
 
+- Globes, simpler: a plain milk-glass ball in a thin dark cage, on round rusted steel posts that match the canopy's, at your heights (0.8 m by the building, 0.5 m up through the canopy). At night one burns. The other way round, the canopy posts taking the pillar shape, comes later as a button.
+
 - The canopy now reads as part of the building: its left side angles back to the building's roof edge, so the building's band turns and runs on as the canopy's. It covers most of the second bay door; the first bay stays open.
 
 - The angled shape: its point now sits a quarter of the way back from the front wall, at the same height and the same distance out past the end. Its back bottom corner still goes down to the far corner on the ground.

@@ -42,5 +42,5 @@ export const ELEMENTS = [
   radioTower,                                                    // the pirate radio tower out back (owner.md 53), on the station by default; `notower` in the address hides it (and its glow on the canopy lamp and pump globe)
   middle,                                                        // the middle ground: boulder piles and brush between the lot and the ranges (first pass). ?middle=0 leaves it out
   streetlights,                                                  // the lot's lamps: lamp post, drive light, yard light (owner.md 59), on the station by default; `nolights` in the address hides them
-  globes,                                                        // globes on pillars (owner.md 90, 92, 93): a dark and a pale pair on the building's and the canopy's front corners, chosen in the panel; building and canopy by default
+  globes,                                                        // globes (owner.md 90, 92, 93, 96, 105): plain caged milk-glass globes on round steel posts like the canopy's, by the building's front corners and up through the canopy; building and canopy by default, chosen in the panel
 ];
