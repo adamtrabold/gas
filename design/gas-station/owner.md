@@ -769,6 +769,10 @@ Full paste: `concepts/controls/owner-settings-4.txt`. New in it: globes.where = 
 
 Orchestrator's note: said before at §5 of the first questions ("joined", line 126) and in the building brief ("Canopy needs to be connected", line 435). Today the canopy runs n 9 to 15.85 and the building's front wall is at n 16, both 4.4 m high, so a 15 cm gap separates them and it reads as standing on its own.
 
+## 107. A gap between canopy and building (verbatim)
+
+"if the canopy is joined why is there a gap between it and the building"
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
