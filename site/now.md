@@ -3,7 +3,7 @@
 
 ## Latest
 
-- The angled shape is back at its old angle with its point where it was. Only its back bottom corner moved, down to the building's far corner on the ground.
+- The angled shape: its point now sits a quarter of the way back from the front wall, at the same height and the same distance out past the end. Its back bottom corner still goes down to the far corner on the ground.
 
 - Your tower is back where you put it with the dot, and that spot is now the default, so it stays put. (The panel remembers your settings only on one device, and opening a link with settings replaces them.)
 
