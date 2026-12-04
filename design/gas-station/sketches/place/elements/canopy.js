@@ -33,6 +33,10 @@ export default {
     SU.cRect.value.set(C.x0, C.x1, -C.n1, -C.n0); SU.cbTop.value.setX(C.z);
     const Wedge = inkMat('roofedge', { tone: .9, thing: 2 }), Wund = inkMat('plaster', { tone: num('und', 1.2), thing: 2, stain: 1, fine: .75, under: num('under', .5) }), Wroof = inkMat('plaster', { thing: 2 }),
       Wpost = inkMat('steel', { tone: .8, vert: true, round: [1.0, C.z], fine: .6, thing: 1, rust: 1 }), Wlm = inkMat('steel', { tone: .4, thing: 2, fine: .6, round: [.6, .2] }), Wsh = inkMat('steel', { tone: .7, thing: 2, fine: .6, round: [1.3, .2] });
+    // THE SEAL (owner.md 107, 108: "light coming between the canopy and the building"). Three draws a one-sided face's shadow from its back, so the roof's top and its edge band, whose fronts face the sun,
+    // cast nothing: only the underside did, at 3.5 m, level with the top of the front wall. The sun's shadow lets anything within about half a metre of its caster go lit (core/lights.js: bias -.0012 of a 400 m range),
+    // so the sun slid in under the underside and lit the top 0.2 m of the front wall: a pale strip. Both faces of the top and the band now cast, so the shadow starts 0.9 m higher, as a solid roof's would
+    Wroof.shadowSide = Wedge.shadowSide = T.DoubleSide;
     const G = {}, at = (g, x, n, u) => g.translate(x, u, -n), add = (key, g) => (G[key] ||= []).push(g);
     const pl = (key, w, h, x, n, u, rx, ry) => { const g = new T.PlaneGeometry(w, h); if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); add(key, at(g, x, n, u)); };
     const cyl = (key, r0, r1, h, x, n, u, open) => add(key, at(new T.CylinderGeometry(r0, r1, h, 28, 1, !!open), x, n, u + h / 2));

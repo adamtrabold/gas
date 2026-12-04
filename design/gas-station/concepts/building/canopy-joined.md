@@ -22,3 +22,7 @@ The two were already touching: the canopy ran back to the face of the building's
 ## Stills
 
 `canopy-joined-{arrival-day,arrival-night,frontleft-day,close-day}.png`, with `canopy-joined-before-*` from HEAD. Both were rendered from copies of HEAD (the after with only this canopy.js), so the globes work in progress is not in either. Made by `canopy-joined-shots.js` (ROOT=<copy> node canopy-joined-shots.js <prefix> <outdir>). There were no console errors.
+
+## The seal (owner.md 107, 108)
+
+The pale strip above the office windows was sunlight, or moonlight at night, falling on the top 0.2 m of the front wall. It did not pass through a real slot: the geometry was already closed. The cause is how the shadows are drawn. A face casts its shadow from its back side, so only the canopy's underside cast one; its top and its edge band did not. The underside sits at 3.5 m, level with the top of the wall, and the sun's shadow treats anything within about half a metre of what casts it as lit (core/lights.js, bias -.0012 over a 400 m range). That let the light slide under the canopy onto the wall. Fix, in canopy.js only: the canopy's top and its edge band now cast shadows from both sides (`shadowSide = DoubleSide`), so its shadow starts 0.9 m higher, as a solid roof's would. The strip is gone from all five views, by day and night. Nothing else in any of the views changed. Cost: the same meshes and draw calls. Stills: `canopy-seal-{arrival,frontleft,west,under,right}-{day,night}.png`, with `canopy-seal-before-*` from HEAD. Made by `canopy-seal-shots.js`.
