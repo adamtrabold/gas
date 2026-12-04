@@ -739,6 +739,12 @@ Orchestrator's note: answers the published version (point moved over the end wal
 
 Orchestrator's note: ambiguous — "before" may mean the version published just before (point over the east end wall, 11 m up) or an older one. Asked him which.
 
+## 102. The end-wall point is too upright (verbatim)
+
+"It looks much straighter up than now" … "Than before"
+
+Orchestrator's note: about the picture of the end-wall version. He wants the original point (out past the end, b-2 as built), which is what was published last (§100 version). He may have been seeing a cached page.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
