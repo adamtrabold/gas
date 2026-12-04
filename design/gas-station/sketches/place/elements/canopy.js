@@ -5,7 +5,7 @@
 // THE GLOW round the working lamp is asked for by radio-tower.js (it goes with the tower: `notower`), at k.parts.canopyLamp. See elements.md 3.
 const OLD = /oldbuilding/i.test(location.hash + location.search);
 const CX0 = -11.6, CX1 = -2.2, CN0 = 8.4, CZ = 3.9, CFH = .46;                                         // the canopy before (oldbuilding)
-const C = { x0: -2.0, x1: 7.15, n0: 9.0, n1: 15.85, z: 3.5, top: 4.4, posts: [[-1.3, 9.7], [6.3, 9.7]], lamps: [[.3, 'dead'], [2.9, 'on'], [5.5, 'gone']], ln: 12.5 };   // b3d.js: C, POSTS, ZB, ZT. lamps: as before, the working one over the island, half a metre behind the pumps
+const C = { x0: -2.0, x1: 7.15, n0: 9.0, n1: 15.85, xb: -6.8, z: 3.5, top: 4.4, posts: [[-1.3, 9.7], [6.3, 9.7]], lamps: [[.3, 'dead'], [2.9, 'on'], [5.5, 'gone']], ln: 12.5 };   // b3d.js: C, POSTS, ZB, ZT. xb: where the raked west side meets the building's roof edge, over the pier between the bays (owner.md 106; PROPOSED). lamps: as before, the working one over the island, half a metre behind the pumps
 let lampAt = null;
 export default {
   name: 'canopy',
@@ -36,10 +36,13 @@ export default {
     const G = {}, at = (g, x, n, u) => g.translate(x, u, -n), add = (key, g) => (G[key] ||= []).push(g);
     const pl = (key, w, h, x, n, u, rx, ry) => { const g = new T.PlaneGeometry(w, h); if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); add(key, at(g, x, n, u)); };
     const cyl = (key, r0, r1, h, x, n, u, open) => add(key, at(new T.CylinderGeometry(r0, r1, h, 28, 1, !!open), x, n, u + h / 2));
-    // the roof: three edge faces (the fourth runs into the building's edge), the top, the underside
-    const w = C.x1 - C.x0, d = C.n1 - C.n0, cx = (C.x0 + C.x1) / 2, cn = (C.n0 + C.n1) / 2, cu = (C.z + C.top) / 2, h = C.top - C.z;
-    pl('edge', w, h, cx, C.n0, cu); pl('edge', d, h, C.x0, cn, cu, 0, -Math.PI / 2); pl('edge', d, h, C.x1, cn, cu, 0, Math.PI / 2);
-    pl('roof', w, d, cx, cn, C.top, -Math.PI / 2); pl('und', w, d, cx, cn, C.z, Math.PI / 2);
+    // the roof: one with the building's (owner.md 5, 106: "connected"). Three edge faces (the fourth runs into the building's edge), the top, the underside. Its west side is raked (PROPOSED):
+    // it leaves the building's roof edge over the pier between the bays (C.xb) and runs out to the front corner, so the building's band visibly turns and carries on as the canopy's,
+    // seen from where you arrive and from the front left (the DKNG poster's canopy running out of the building, inspo 30). The east side runs on in line with the building's east end.
+    const w = C.x1 - C.x0, d = C.n1 - C.n0, cx = (C.x0 + C.x1) / 2, cn = (C.n0 + C.n1) / 2, cu = (C.z + C.top) / 2, h = C.top - C.z, rk = Math.hypot(C.x0 - C.xb, d);
+    pl('edge', w, h, cx, C.n0, cu); pl('edge', rk, h, (C.x0 + C.xb) / 2, cn, cu, 0, Math.atan2(-d, C.x0 - C.xb)); pl('edge', d, h, C.x1, cn, cu, 0, Math.PI / 2);
+    const plan = s => new T.ShapeGeometry(new T.Shape([[C.x0, C.n0], [C.x1, C.n0], [C.x1, C.n1], [C.xb, C.n1]].map(([x, n]) => new T.Vector2(x, s * n))));
+    { const g = plan(1); g.rotateX(-Math.PI / 2); add('roof', g.translate(0, C.top, 0)); } { const g = plan(-1); g.rotateX(Math.PI / 2); add('und', g.translate(0, C.z, 0)); }
     // the posts: a shaft, two ring collars near the top (b3d.js: 2.7 to 2.84 m and 3.0 to 3.14 m), a plinth
     C.posts.forEach(([x, n]) => { cyl('post', .16, .16, C.z, x, n, 0); cyl('post', .26, .26, .14, x, n, 2.7); cyl('post', .3, .3, .14, x, n, 3.0); cyl('post', .26, .26, .3, x, n, 0); });
     // the lamps: a plate, a stem, an enamel shade, a bulb. west: dead (no bulb). middle: the one that works. east: gone, a stub of flex
