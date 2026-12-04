@@ -751,6 +751,12 @@ Orchestrator's note: about the picture of the end-wall version. He wants the ori
 
 (The §100 version stands: point as built, bottom corner to the far corner on the ground.)
 
+## 104. Top point a little nearer the front (verbatim)
+
+"I want to bring the top point slightly closer to the front of the building like 25% back from the front wall"
+
+Orchestrator's note: the building runs n 16 (front wall) to 24 (back); 25 % back is n 18. The point is at n 20.4 now (55 % back). x and height unchanged.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
