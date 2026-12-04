@@ -757,6 +757,12 @@ Orchestrator's note: about the picture of the end-wall version. He wants the ori
 
 Orchestrator's note: the building runs n 16 (front wall) to 24 (back); 25 % back is n 18. The point is at n 20.4 now (55 % back). x and height unchanged.
 
+## 105. Globe heights, simpler globes, pillars should match (verbatim, with settings)
+
+"I'm thinking like this I think but I'm not sold on globe style yet. It should be simpler like in my inspo and the polar should match the other pillars or vice verse."
+
+Full paste: `concepts/controls/owner-settings-4.txt`. New in it: globes.where = canopy, globes.bheight = 0.8, globes.cheight = 0.5. Orchestrator's notes: "polar" read as "pillar": the globe pillars should match the canopy's posts, or the posts should match the globe pillars. The rest of the paste equals his settings-2 (§84): his phone still remembers that round, so it overrides the newer defaults there (grain mottle .31 and near-soft .4 instead of §94's .26 and .07; tower at x -6, n 82.5, which is 8.5 m further back than the default set from his pad screenshot in §99). Phone reading: full sharpness (3 of 3), about 47 fps, day.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)

@@ -1,0 +1,29 @@
+I'm thinking like this I think but I'm not sold on globe style yet. It should be simpler like in my inspo and the polar should match the other pillars or vice verse.
+
+gas station settings
+tower.at = 0.5 right, 8.5 back
+grain.mottle = 0.31
+grain.near-soft = 0.4
+grain.far-from = 29
+horizon.height = 0.22
+clouds.night = -0.07
+building.blade = 0.33
+building.cap = 0.8
+globes.where = canopy
+globes.bheight = 0.8
+globes.cheight = 0.5
+mountains.far = 1
+mountains.middle = 0.935
+mountains.near = 0.89
+air.dayfrom = 91
+air.dayfull = 300
+air.dayhow = 0.83
+daylight.reach = 1.25
+daylight.curve = 2.65
+daylight.skylight = 1
+daylight.far = 0.24
+
+link: https://adamtrabold.github.io/gas/try/?tune=tower.at%3A-6%2C82.5%3Bgrain.mottle%3A0.31%3Bgrain.near-soft%3A0.4%3Bgrain.far-from%3A29%3Bhorizon.height%3A0.22%3Bclouds.night%3A-0.07%3Bbuilding.blade%3A0.33%3Bbuilding.cap%3A0.8%3Bglobes.where%3Acanopy%3Bglobes.bheight%3A0.8%3Bglobes.cheight%3A0.5%3Bmountains.far%3A1%3Bmountains.middle%3A0.935%3Bmountains.near%3A0.89%3Bair.dayfrom%3A91%3Bair.dayfull%3A300%3Bair.dayhow%3A0.83%3Bdaylight.reach%3A1.25%3Bdaylight.curve%3A2.65%3Bdaylight.skylight%3A1%3Bdaylight.far%3A0.24#place-day
+
+sharpness: full (3 of 3), about 47 frames a second
+seen: day, standing at x -4.18, n 3.41, facing -29.7°, looking -1.7°, clouds 51803
