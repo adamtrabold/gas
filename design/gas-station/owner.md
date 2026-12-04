@@ -745,6 +745,12 @@ Orchestrator's note: ambiguous — "before" may mean the version published just 
 
 Orchestrator's note: about the picture of the end-wall version. He wants the original point (out past the end, b-2 as built), which is what was published last (§100 version). He may have been seeing a cached page.
 
+## 103. The angled shape looks good (verbatim)
+
+"Now it looks good"
+
+(The §100 version stands: point as built, bottom corner to the far corner on the ground.)
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
