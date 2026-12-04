@@ -763,6 +763,12 @@ Orchestrator's note: the building runs n 16 (front wall) to 24 (back); 25 % back
 
 Full paste: `concepts/controls/owner-settings-4.txt`. New in it: globes.where = canopy, globes.bheight = 0.8, globes.cheight = 0.5. Orchestrator's notes: "polar" read as "pillar": the globe pillars should match the canopy's posts, or the posts should match the globe pillars. The rest of the paste equals his settings-2 (§84): his phone still remembers that round, so it overrides the newer defaults there (grain mottle .31 and near-soft .4 instead of §94's .26 and .07; tower at x -6, n 82.5, which is 8.5 m further back than the default set from his pad screenshot in §99). Phone reading: full sharpness (3 of 3), about 47 fps, day.
 
+## 106. The canopy connected to the building (verbatim)
+
+"And also I've said it a bunch but I want the canopy connected to the building"
+
+Orchestrator's note: said before at §5 of the first questions ("joined", line 126) and in the building brief ("Canopy needs to be connected", line 435). Today the canopy runs n 9 to 15.85 and the building's front wall is at n 16, both 4.4 m high, so a 15 cm gap separates them and it reads as standing on its own.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
