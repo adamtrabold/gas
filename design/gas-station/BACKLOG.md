@@ -116,3 +116,7 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 
 - [x] (published) Grain defaults from owner-settings-3 (owner.md §94–95), including sharpness = sharp. Values live in core/look.js — wait for the shadow designer's hand-back, then a builder sets them, director looks, publish.
 - [x] Sharp ignores the size cap on big screens (§95): done, published. His "75 %" was the pixel cap on a 2x screen, not the speed step-down.
+
+- [ ] Speed by day: his phone read about 47 fps by day at full sharpness (§105). Sharpest is now the default, so no step-down. Measure with the speed test by day when he resumes speed work.
+- [ ] Globes round 4 (§105): simpler, like his photos; globe pillars and canopy posts one family, both directions as buttons; heights 0.8 / 0.5. Designer running.
+- [ ] Ask: globes on the canopy only, or the building too (his settings-4 had where = canopy)?
