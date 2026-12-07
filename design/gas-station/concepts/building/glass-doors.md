@@ -26,3 +26,13 @@ Draw calls in the arrival view, counted by `window.cost()` with shadow maps incl
 ## Stills
 
 `glass-doors-{arrival-day,arrival-night,frontleft-day,close-day}.png`, with `glass-doors-before-*` from HEAD (the close before rendered from a HEAD copy). Plus `glass-doors-inside-day.png`. Made by `glass-doors-shots.js`. There were no console errors.
+
+## Director's fixes (judge-glass-doors.md), done
+
+- The section joints are now two 6 cm rails with a 2.5 cm dark gap. They read as five stacked panels from the arrival view (`glass-doors-arrival-day-crop.png`, 2x).
+- The three middle stiles are 3 cm. The edge stiles stay 7 cm.
+- The bottom rail is 18 cm, with a 2 cm weather strip at its foot in the `frame` material (steel 0.5).
+- One lift handle per door: a 0.25 m bar standing 3 cm proud, centred in the second section, in `frame`.
+- Cost: still 180 draw calls by day and 256 at night. About 100 more triangles.
+- Open: in full sun the `frame` steel reads pale, so the weather strip barely shows as a dark line. A darker strip would need its own material, which is one more draw call.
+- The stills were rendered from a copy of HEAD with only this building.js, so the uncommitted globes and pump work is left out.

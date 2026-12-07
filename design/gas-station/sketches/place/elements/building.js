@@ -66,14 +66,16 @@ export default {
     for (let i = 0; i < 5; i++) gl(OFF.e[0] + (OFF.e[1] - OFF.e[0]) * i / 5, OFF.e[0] + (OFF.e[1] - OFF.e[0]) * (i + 1) / 5, SL, TR);
     ge(ENDG[0], ENDG[1], TR + fb, HD); ge(ENDG[0], ENDG[2], SL, TR); ge(ENDG[2], ENDG[1], SL, TR);
     // ---- THE BAY DOORS (owner.md 109: "let's make the garage doors glass"; 52: "more glass"): glass sectional overhead doors of the era, shut, set back a little in the opening.
-    // Five sections 0.6 m high, each four lights across (PROPOSED: the usual full-view door of the 1950s, not from one picture), in thin pale aluminium frames: a wider stile at each
-    // edge, three slim ones between, a deeper rail at the foot, and at each section joint two rails with a hairline between them where the glass shows dark. Behind the frames one
-    // pane per door, the office's glass: dark with its slanting reflections from outside, open from inside. What it stands for is the dark of the empty bay (concepts/building/glass-doors.md)
-    { const dn0 = n0 + .05, dn1 = n0 + .1, sh = HD / 5, st = .07, sm = .045, rl = .045, jt = .012;
+    // Five sections 0.6 m high, each four lights across (PROPOSED: the usual full-view door of the 1950s, not from one picture), in pale aluminium frames. The sections are the strongest
+    // lines (judge-glass-doors.md): at each joint two 6 cm rails with a 2.5 cm dark gap where the glass shows; the edge stiles 7 cm, the three between slim (3 cm); an 18 cm bottom rail
+    // with a dark rubber weather strip at its foot; one lift handle in the second section. Behind the frames one pane per door, the office's glass, darker: the dark of the empty bay
+    { const dn0 = n0 + .05, dn1 = n0 + .1, sh = HD / 5, st = .07, sm = .03, rl = .06, jt = .025;
       BAYS.forEach(([a, b]) => {
         bx('door', a, a + st, dn0, dn1, 0, HD); bx('door', b - st, b, dn0, dn1, 0, HD);                                          // the edge stiles
         for (let j = 1; j < 4; j++) { const x = a + (b - a) * j / 4; bx('door', x - sm / 2, x + sm / 2, dn0, dn1, 0, HD); }      // three slim stiles
-        bx('door', a, b, dn0, dn1, 0, .1); bx('door', a, b, dn0, dn1, HD - .06, HD);                                             // the bottom rail (it takes the weather strip), the top rail
+        bx('door', a, b, dn0, dn1, .02, .18); bx('door', a, b, dn0, dn1, HD - .06, HD);                                          // the bottom rail, the top rail
+        bx('frame', a, b, dn0 - .01, dn1, 0, .02);                                                                               // the weather strip along the foot
+        bx('frame', (a + b) / 2 - .125, (a + b) / 2 + .125, dn0 - .03, dn0, 1.5 * sh - .015, 1.5 * sh + .015);                    // the lift handle, 3 cm proud, in the second section
         for (let i = 1; i < 5; i++) { const u = i * sh; bx('door', a, b, dn0, dn1, u - jt / 2 - rl, u - jt / 2); bx('door', a, b, dn0, dn1, u + jt / 2, u + jt / 2 + rl); }   // the section joints
         pl('bayglass', b - a, HD, (a + b) / 2, n0 + .075, HD / 2); });                                                        // the glass, one pane behind the frames
     }
