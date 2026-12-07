@@ -98,25 +98,34 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 /* ------- the three parts */
 const WD = D.words, cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const OPTS = D.options || [];
-const SECTIONS = [["try","#try",WD.try],["elements","#elements",WD.elements],["how","#how",WD.how]].concat(OPTS.length ? [["options","#options",WD.options]] : []);
+const SECTIONS = [["elements","#elements",WD.elements],["how","#how",WD.how]].concat(OPTS.length ? [["options","#options",WD.options]] : []);
 function header(sel){
+  const sub = sel !== "try";
   return `<header class="band wrap"><div class="hgrid">
     <div class="name brand"><a href="#try">${esc(D.project.name)}</a></div>
-    <div class="sub">${esc(D.project.line)}</div>
-  </div></header><div class="wrap"><nav class="filters" aria-label="Sections">${SECTIONS.map(([k,h,t])=>`<a href="${h}" class="${k===sel?"on":""}">${t}</a>`).join("")}</nav></div>`;
+    ${sub ? `<div class="sub"><a class="u" href="#workshop">workshop</a></div>` : (D.project.line ? `<div class="sub">${esc(D.project.line)}</div>` : "")}
+  </div></header>` + (sub && sel !== "workshop" ? `<div class="wrap"><nav class="filters" aria-label="Sections">${SECTIONS.map(([k,h,t])=>`<a href="${h}" class="${k===sel?"on":""}">${t}</a>`).join("")}</nav></div>` : "");
 }
 function point(t){ return `<p class="purpose">${esc(t)}</p>`; }
-function about(){ return `<footer class="wrap about"><p>Built from the project's repo. Everything else the team keeps is there.</p></footer>`; }
+function about(){ return ""; }
 function jumpList(hs){ return hs.length > 3 ? `<details class="jump"><summary>Contents (${hs.length})</summary>${hs.map(h=>`<a href="#" data-h="${esc(h)}">${esc(h)}</a>`).join("")}</details>` : ""; }
 
 function vTry(){
-  const proto = p => `<section class="proto"><h2><a class="u" href="${p.href}">${esc(p.title)} ›</a></h2><p>${esc(p.line)}</p>
-    ${p.views.map(v=>`<div class="drow"><span class="t"><a href="${p.href}#${v.hash}">${esc(v.hash)}</a></span><span class="c">${esc(v.line)}</span><span class="chips">${p.hours.map(h=>`<a href="${p.href}#${v.hash}-${h}">${esc(h)}</a>`).join("")}</span></div>`).join("")}</section>`;
+  const st = D.protos.find(p => p.key === "station");
   return header("try") + `<main class="wrap wide" style="max-width:1100px">
+    ${st ? `<p style="margin:8px 0 22px"><a class="u" href="${st.href}" style="font-size:34px;font-weight:600;line-height:1.2">${esc(st.title)} ›</a></p>` : ""}
     ${D.note.trim() ? `<div class="doc-html" style="margin-bottom:8px">${D.note}</div>` : ""}
-    ${D.protos.map(proto).join("")}
-    <p class="ink2" style="font-size:12.5px;margin-top:18px">Each opens full screen. Use your browser's back to return here.</p>
-  </main>${about()}`;
+    <p class="ink2" style="font-size:13px;margin-top:28px"><a class="u" href="#workshop">workshop</a></p>
+  </main>`;
+}
+function vWorkshop(){
+  const link = (h,t) => `<div class="drow"><span class="t"><a class="u" href="${h}">${esc(t)}</a></span></div>`;
+  const rows = [];
+  if (D.docs.elements) rows.push(link("#elements", WD.elements));
+  if (HOW.length) rows.push(link("#how", WD.how));
+  D.protos.filter(p => p.key !== "station").forEach(p => rows.push(link(p.href, p.title.replace(/^The /, "").replace(/ page$/, ""))));
+  OPTS.forEach(o => rows.push(link(o.key_route, o.tab)));
+  return header("workshop") + `<main class="wrap wide" style="max-width:700px">${point("The team's working pages. Each opens on its own.")}${rows.join("")}</main>`;
 }
 function vElements(){
   const e = D.docs.elements, l = D.docs.lights; if (!e && !l) return null;
@@ -141,12 +150,13 @@ function vOpts(o){
   </main>${about()}`;
 }
 
-/* ------- router. Addresses of pages the site no longer has land on "try". */
+/* ------- router. Addresses of pages the site no longer has land on the first page. */
 function route(){
   let h = (location.hash || "").slice(1), html = null;
   try { h = decodeURIComponent(h); } catch(e){}
   const opt = OPTS.find(x => x.route === "#" + h || x.key_route === "#" + h);
-  if (h === "elements" || h === "lights") html = vElements();
+  if (h === "workshop") html = vWorkshop();
+  else if (h === "elements" || h === "lights") html = vElements();
   else if (opt) html = vOpts(opt);
   else if (h === "options" && OPTS.length) html = vOpts(OPTS[0]);
   else if (h === "how" || h === "concept") html = vHow(HOW[0]);

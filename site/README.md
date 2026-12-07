@@ -2,25 +2,20 @@
 
 A small viewing site for the gas station project, generated from this repo and published with GitHub Pages.
 It looks and works like the synths-to-go site. It is for the prototypes and for how the place works
-(owner record, section 37), and for option pages the owner chooses between. Four items in the nav, nothing else:
+(owner record, section 37), and for option pages the owner chooses between. The first page is small:
 
-- **try** — the first page. The short note from `site/now.md` at the top, then the prototypes: the station
-  (its views and hours are read from how `sketches/place/core/routes.js` routes its plain `#names`), the
-  controls test page and the sound test page.
-- **elements** — what the place is made of: `elements.md`, then `lights.md` as a section after it. Where the
-  station prototype has a view of one element (`try/#view-pump`), that view is embedded under the element's
-  heading so it can be turned and zoomed (owner record, section 38). See "Elements in 3D" below.
-- **how it works** — `concepts/05-left-on.md` (the concept), `concepts/controls.md` (moving and looking),
-  `concepts/00-shared.md` (the shared place), `sound.md` (sound) and `architecture.md` (how it's built), as tabs
-  under the one item.
-- **options** — web text with pictures, to choose between: `concepts/interior/options.md` ("interior plans"),
-  `concepts/distance/options.md` ("the distance") and `concepts/sign/options.md` ("the sign"), as tabs under the one
-  item. A page shows when its file exists and is skipped silently when it doesn't; with none, the item is not in the nav.
-  See "Option pages" below.
+- **first page** — a large "the station" link to the prototype (`try/`), then the hand-kept note from `site/now.md`,
+  then one quiet **workshop** link. No nav.
+- **workshop** (`#workshop`) — plain links to the rest: **elements** (`elements.md`, then `lights.md`; where the
+  station has a view of one element such as `try/#view-pump`, it is embedded under the heading, see "Elements in 3D"),
+  **how it works** (`concepts/05-left-on.md`, `controls.md`, `00-shared.md`, `sound.md`, `architecture.md`), the
+  **sound test**, and the open option pages: interior plans, the sign and streetlights (streetlights stays until the
+  owner answers it). Answered option pages (distance, building, tower, near and far, the night, the grain) and the
+  controls test page are not published; they stay in the repo.
 
 Everything else stays in the repo and is not published: stills, notes, scores and judgments, the owner
 record, jobs, history, earlier concepts, and everything under `inspo/`. The only pictures published are the ones the
-option pages use, and the prototype's own paper textures. Addresses of pages the site used to have land on "try".
+option pages use, and the prototype's own paper textures. Addresses of pages the site used to have land on the first page.
 
 ## Commands
 

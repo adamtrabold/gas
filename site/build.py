@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the gas station project site from the repo.
 
-    python3 site/build.py        -> site/dist/  (index.html, try/, controls-test/, sound-test/, options/, .nojekyll)
+    python3 site/build.py        -> site/dist/  (index.html, try/, sound-test/, options/, .nojekyll)
 
 Adapted from the synths-to-go site generator: same approach, same look. The site is for the prototypes and for
 how the place works (owner.md 37), plus option pages for him to choose between: web text with pictures. Four parts:
@@ -26,9 +26,9 @@ GS = os.path.join(ROOT, "design/gas-station")
 DIST = os.path.join(HERE, "dist")
 
 # The words the site uses for its parts, in one place.
-WORDS = {"try": "try", "elements": "elements", "how": "how it works", "options": "options"}
+WORDS = {"workshop": "workshop", "elements": "elements", "how": "how it works", "options": "options"}
 NAME = "gas station"
-LINE = "the prototypes, and how the place works"
+LINE = ""
 
 shutil.rmtree(DIST, ignore_errors=True)
 os.makedirs(DIST)
@@ -133,13 +133,10 @@ for key, rel, route, tab in PAGES:
 # Each is an options.md in its own concepts/ folder, with its pictures beside it. A page appears when its file exists and is
 # skipped silently when it doesn't. Only pictures inside that folder, png/svg/jpg, are copied (to options/<key>/); the URL is
 # rewritten to that relative path. Anything else (another folder, inspo/, a missing file, a web address) shows its words only.
-OPTION_PAGES = [("interior", "concepts/interior", "interior plans"), ("distance", "concepts/distance", "the distance"),
-                ("sign", "concepts/sign", "the sign"),
-                ("building", "concepts/building", "the building"), ("tower", "concepts/tower", "the radio tower"),
-                ("streetlights", "concepts/streetlights", "streetlights"),
-                ("depth", "concepts/depth", "near and far"),
-                ("night-values", "concepts/night-values", "the night"),
-                ("grain", "concepts/grain", "the grain")]
+# Answered pages (distance, building, tower, near and far, the night, the grain) are not published: their pictures were most of the
+# site's weight. They stay in the repo. Streetlights stays because the owner has not answered it (owner.md after 59).
+OPTION_PAGES = [("interior", "concepts/interior", "interior plans"), ("sign", "concepts/sign", "the sign"),
+                ("streetlights", "concepts/streetlights", "streetlights")]
 PIC_EXT = (".png", ".svg", ".jpg", ".jpeg")
 options = []
 for key, folder, title in OPTION_PAGES:
@@ -210,18 +207,9 @@ if os.path.isfile(G(PROTO, "index.html")):
     names.sort(key=lambda n: n != first)
     m = re.search(r"^// Views, by name after the #:(.*)$", page, flags=re.M)     # its own words for each view
     said = dict(re.findall(r"([a-z]+) \(([^)]*)\)", m.group(1))) if m else {}
-    protos.append({"key": "station", "title": "The station", "href": "try/",
-                   "line": "The place in 3D. Swipe to look, pinch to move, two fingers to slide, tap to go.",
-                   "views": [{"hash": n, "line": said.get(n, "")} for n in names], "hours": hours})
-CT = "sketches/controls-test/index.html"
-if os.path.isfile(G(CT)) and protos:
-    cpage = rd(CT)
-    assert cpage.count(OLD_IMPORT) == 1, "the controls test page's three.js import has changed: fix it in site/build.py"
-    assert not re.search(r"""(?:src|href)=["'](?!#|https?:)|from\s+['"]\./|fetch\(""", cpage), "the controls test page now loads other files: copy them in site/build.py"
-    os.makedirs(os.path.join(DIST, "controls-test"))
-    open(os.path.join(DIST, "controls-test", "index.html"), "w", encoding="utf-8").write(cpage.replace(OLD_IMPORT, "'../try/vendor/three.module.min.js'"))
-    protos.append({"key": "controls", "title": "The new controls (test page)", "href": "controls-test/",
-                   "line": "A test of the new gestures on stand-in shapes, not the station. Best on a phone.", "views": [], "hours": []})
+    protos.append({"key": "station", "title": "the station", "href": "try/",
+                   "line": "The place in 3D. Swipe to look, pinch to move, tap to go.", "views": [], "hours": []})
+# (the controls test page is no longer published: its controls are built into the station)
 
 # the sound test page: one file, copied as it is. Recordings dropped in a sounds/ folder beside it (its README's slots) go with it
 ST = "sketches/sound-test"
