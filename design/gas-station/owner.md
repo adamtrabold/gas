@@ -795,6 +795,12 @@ Orchestrator's note: the tower stays as live (x -6.5, n 74). Caveat: if his phon
 
 Orchestrator's note: the High Priestess card (inspo/45): black pillar B on the left, white pillar J on the right. From arrival the west pump is on the left.
 
+## 112. Not seeing the pumps yet; clean up the site (verbatim)
+
+"hmm im not seeing it yet. lets clean up the gas page there's a bunch of extra shit in the website at this pint"
+
+Orchestrator's note: "not seeing it yet" answers "Does the dark and light pair feel right?": not convinced yet (or the update had not reached him). The cleanup is the new job.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
