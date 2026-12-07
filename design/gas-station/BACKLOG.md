@@ -120,7 +120,8 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 - [ ] Speed by day: his phone read about 47 fps by day at full sharpness (§105). Sharpest is now the default, so no step-down. Measure with the speed test by day when he resumes speed work.
 - [x] Globes round 4 (§105): A built and published (judge-6).
 - [ ] Globes B: canopy posts as fluted plaster pylons, building pylons set into the corners, as a button ("steel posts" / "plaster pylons"); director before shipping (judge-6).
-- [ ] Ask: globes on the canopy only, or the building too (his settings-4 had where = canopy)?
+- [x] (moot: globes moved to the pumps, §110)
 - [ ] Follow-up (judge-canopy-joined): the older looks' worked-out roof shade leaves out the canopy's new angled part.
 - [ ] Glass doors follow-up (judge-glass-doors): weather strip into the darker bay-glass group so it shows dark in sun.
 - [ ] Pump follow-up (judge-pump-globes): keep the dark pump's pale rust to its bottom quarter. Tower glow height (2.07 m) vs new pump globe: separate small job.
+- [x] Site cleanup (§112) published: first page + workshop, station page row gone, panel open questions + more.
