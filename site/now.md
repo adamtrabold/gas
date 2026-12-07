@@ -3,6 +3,8 @@
 
 ## Latest
 
+- The garage doors are glass now: five stacked glass sections in thin pale frames, with a lift handle and a bottom rail.
+
 - No more light strip between the canopy and the building: the whole canopy now casts its shadow onto the wall.
 
 - Globes, simpler: a plain milk-glass ball in a thin dark cage, on round rusted steel posts that match the canopy's, at your heights (0.8 m by the building, 0.5 m up through the canopy). At night one burns. The other way round, the canopy posts taking the pillar shape, comes later as a button.

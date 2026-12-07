@@ -122,3 +122,4 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 - [ ] Globes B: canopy posts as fluted plaster pylons, building pylons set into the corners, as a button ("steel posts" / "plaster pylons"); director before shipping (judge-6).
 - [ ] Ask: globes on the canopy only, or the building too (his settings-4 had where = canopy)?
 - [ ] Follow-up (judge-canopy-joined): the older looks' worked-out roof shade leaves out the canopy's new angled part.
+- [ ] Glass doors follow-up (judge-glass-doors): weather strip into the darker bay-glass group so it shows dark in sun.

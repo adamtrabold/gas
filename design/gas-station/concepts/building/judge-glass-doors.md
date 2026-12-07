@@ -27,3 +27,13 @@ Judged from `glass-doors-{arrival-day,arrival-night,frontleft-day,close-day,insi
 Same five stills, plus `arrival-day` cropped to the doors at 2x. Pass condition: from the arrival view, without being told, a person sees **two shut garage doors with glass in them**, five panels high, and does not read them as windows. Draw calls stay at 180 by day and 256 at night.
 
 Light count (4 x 5) and darker tone stay PROPOSED; both are fine to show him.
+
+## Re-check (after the four fixes)
+
+**Ruling: pass as default. Score 9.** Based on `glass-doors-arrival-day-crop.png`, `glass-doors-arrival-day.png` and `glass-doors-close-day.png`.
+
+- The section joints now read as doubled pale bands with a dark line between them, and the middle uprights have gone quiet. From arrival the doors look like **five stacked panels with glass in them**, shut garage doors and not windows. The pass condition is met.
+- The bottom rail shows as a solid pale band where the door meets the floor, and the lift handles can just be seen in the close view. That is enough.
+- Glass, tone and draw calls (180 by day, 256 at night) are unchanged. Night still needs nothing.
+
+**One small follow-up, no re-check needed:** the weather strip shows pale in sun. Move its geometry from the `frame` group into the `bayglass` group, which is already dark (0.14). That makes it a dark line along the foot with no new material or draw call. If it ends up in any other material, it comes back to me.
