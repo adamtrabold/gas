@@ -1,4 +1,4 @@
-// THE GLOBES (owner.md 90, 92, 93, 96, 97, 105). 90: "I took some inspo pictures of some globes on an old building that I was thinking would be cool to add to this gas station" (inspo/41, 42, 43).
+// THE GLOBES (owner.md 90, 92, 93, 96, 97, 105; 110 took them off the building and canopy: off by default, see DEFAULT). 90: "I took some inspo pictures of some globes on an old building that I was thinking would be cool to add to this gas station" (inspo/41, 42, 43).
 // 92: "i kinda want globes on the left and right corners of the building and the canopy. i want them to feel liek references to the tarot and masonic symbolism as well as the era's aesthetic"
 // 93: "i dont like the flagpole drop that". 96: "i want size adjustment again -- too tall. also i want to align them on the canopy with the canopy pillars". 97: "them reading as eyes is not a problem imo".
 // 105: "I'm thinking like this I think but I'm not sold on globe style yet. It should be simpler like in my inspo and the polar should match the other pillars or vice verse." (his settings:
@@ -20,7 +20,8 @@
 // Not copied beyond the world's edge (core/copies.js copies a fixed list of layers; adding 'globes' to it is a core edit, not made).
 // Address, for the team's stills only: ?globes=both|building|canopy|none (the starting place), ?globelit=n (0 to 4).
 const PLACES = ['none', 'both', 'building', 'canopy'];
-const DEFAULT = 'both';                 // the place shown on arrival
+const DEFAULT = 'none';                 // the place shown on arrival. owner.md 110: "I actually decided I don't like the globes let's instead make them the top of the gas pumps":
+                                        // the ball now tops the pumps (pump.js); here nothing shows unless the panel's "globes: where" puts them back. Kept, not retired, so his dials and stills still work
 const D0 = .6, DC = .45;                // globe diameters as built, metres: the building's pair, the canopy's
 const GLOW = [1.7, .8];                 // the halo's radius (m, for a .6 m globe) and strength round a burning globe
 const ROOF = 4.4;                       // the roof edge of the building and the canopy alike (building.js W.top, canopy.js C.top)
