@@ -779,6 +779,12 @@ Orchestrator's note: said before at §5 of the first questions ("joined", line 1
 
 Orchestrator's note: about my renders (saved as concepts/building/canopy-gap-owner-sees.png, from the right of the canopy, and canopy-gap-five-views.png). A pale band of light shows between the canopy's underside and the building's front, above the office windows.
 
+## 109. Tower is good; glass garage doors (verbatim)
+
+"The tower is good let's make the garage doors glass"
+
+Orchestrator's note: the tower stays as live (x -6.5, n 74). Caveat: if his phone still remembers settings-2, what he sees there is x -6, n 82.5; he has not said he reset.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
