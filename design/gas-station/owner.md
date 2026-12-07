@@ -789,6 +789,12 @@ Orchestrator's note: the tower stays as live (x -6.5, n 74). Caveat: if his phon
 
 "I actually decided I don't like the globes let's instead make them the top of the gas pumps"
 
+## 111. One pump light, one dark, like the tarot (verbatim)
+
+"One gas pump should be light and one dark like the tarot"
+
+Orchestrator's note: the High Priestess card (inspo/45): black pillar B on the left, white pillar J on the right. From arrival the west pump is on the left.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
