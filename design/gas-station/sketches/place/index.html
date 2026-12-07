@@ -17,7 +17,7 @@
   /* every group name on two lines (11px names, 4px apart) (judge.md, fix 1) */
   body.dials-open #note{visibility:hidden}
 </style>
-<div id="note"><span id="views"><a data-view="place">the place</a> · <a data-view="together">together</a> · <a data-view="pump">pump</a> · <a data-view="slab">slab</a></span><span id="looks"> &nbsp; <a data-look="brush">brush</a> · <a data-look="cut">cut</a> · <a data-look="dot">dot</a> &nbsp; <a data-t="tall">short/tall</a> · <a data-t="lit">drawn once/lit by the hour</a></span><br><a data-hour="day">day</a> · <a data-hour="night">night</a><span id="opts"> · <button id="adjust" aria-expanded="false">adjust</button></span><br><span id="hint"></span><span id="tiltwrap" hidden> · <button id="tilt">tilt</button></span></div>
+<div id="note"><span id="views"><a data-view="pump" id="v-pump">the pumps</a><a data-view="place" id="v-place">back to the place</a> &nbsp; </span><span id="looks"> &nbsp; <a data-look="brush">brush</a> · <a data-look="cut">cut</a> · <a data-look="dot">dot</a> &nbsp; <a data-t="tall">short/tall</a> · <a data-t="lit">drawn once/lit by the hour</a></span><br><a data-hour="day">day</a> · <a data-hour="night">night</a><span id="opts"> · <button id="adjust" aria-expanded="false">adjust</button></span><br><span id="hint"></span><span id="tiltwrap" hidden> · <button id="tilt">tilt</button></span></div>
 <div id="dbg"></div><div id="stroke"></div>
 <!-- The page is markup and a boot line. The place itself is in core/ (the look, the lights, the controls, the routes) and elements/ (one file each). README.md says where everything is. -->
 <script type="module" src="core/main.js"></script>

@@ -10,7 +10,7 @@
 //
 // What it costs: declaring dials adds nothing to a frame. With nothing changed, no `set` is ever called and the picture is the one approved, pixel for pixel. The panel draws only while open.
 import { createPanel } from '../../../../../tools/controls/controls.js';
-import { VIEWER, TEAM, MODE, STUDY, inView } from './routes.js';
+import { VIEWER, TEAM, MODE, STUDY, HASH, Q, inView } from './routes.js';
 import { k } from './kit.js';
 import { printerTime, drawing, holdSharp } from './printer.js';
 import { controls as grainControls } from './look.js';
@@ -31,9 +31,18 @@ export function startTuning() {
   const trigger = document.getElementById('adjust');
   const panel = createPanel({ storageKey: 'gas-station-dials', urlParam: 'tune', trigger, title: 'gas station settings', extra: () => [seenAt(), benchText()].filter(Boolean).join('\n') });
   const api = { get: key => panel.control(key)?.value, set: (key, v) => panel.control(key)?.set(v) };
-  for (const g of [...groups.values()].sort((a, b) => a.order - b.order)) {
-    const G = panel.group(g.group, { label: g.label, note: g.note });
-    for (const d of g.dials) { const o = { ...d, onChange: d.set };
+  // HIS ROW (owner.md 112, concepts/site/judge-cleanup.md 1, 2): the open questions first (a group joins OPEN while its question is open, and moves to the settled ones once he answers it), then "more", which folds
+  // the settled groups. Group ids and dial ids are untouched, so copy, paste, ?tune= and remembered settings work as before; the copy button copies every group, folded or not.
+  // For the team, by address: #alldials (or ?alldials) puts back the globes, the speed test and the grain's measurement lines.
+  const ALLD = HASH.includes('alldials') || Q.has('alldials'), OPEN = ['pumps', 'shadow', 'grain'], TEAMDIALS = new Set(['drawing', 'bench-line', 'bench', 'far-line', 'near-line', 'limits']);
+  const ordered = [...groups.values()].filter(g => ALLD || g.group !== 'globes').sort((a, b) => (OPEN.indexOf(a.group) + 1 || 99) - (OPEN.indexOf(b.group) + 1 || 99) || a.order - b.order);
+  if (!ALLD) document.querySelectorAll('[data-ctl-panel] .ctl-foot button').forEach(b => { if (b.textContent === 'paste' || b.textContent === 'reset this') b.style.display = 'none'; });   // his footer: copy, reset all, close
+  const settled = []; let moreTab = null;
+  for (const g of ordered) {
+    const isOpen = OPEN.includes(g.group);
+    if (!isOpen && !moreTab) { moreTab = panel.group('more', { label: 'more' }); moreTab.tab.classList.add('ctl-more'); }
+    const G = panel.group(g.group, { label: g.label, note: g.note }); if (!isOpen) settled.push(G);
+    for (const d of g.dials) { if (!ALLD && g.group === 'grain' && TEAMDIALS.has(d.id)) continue; const o = { ...d, onChange: d.set };
       switch (d.kind || 'slider') {
         case 'pad': G.pad(d.id, o); break;
         case 'toggle': G.toggle(d.id, o); break;
@@ -42,6 +51,13 @@ export function startTuning() {
         case 'text': if (typeof d.text === 'function') { const t = G.text(d.id, { text: d.text() }), re = () => t.text(d.text()); panel.on('open', re); addEventListener('drawdensity', re); addEventListener('dialsfps', re); addEventListener('benchstate', re); } else G.text(d.id, { text: d.text }); break;   // a function: worked out again each time the panel opens and whenever the drawing's density changes (core/printer.js size())
         case 'buttons': G.buttons(d.id, { label: d.label, buttons: d.buttons.map(b => ({ label: b.label, onClick: () => b.run(api) })) }); break;
         default: G.slider(d.id, o); } } }
+  if (moreTab) {   // "more" is a button in the row, not a page: it unfolds the settled groups and folds them again
+    const mt = moreTab.tab.cloneNode(true), base = settled.map(G => G.tab); let unfolded = false;
+    const fold = on => { unfolded = on; mt.textContent = on ? 'fewer' : 'more'; mt.classList.toggle('on', false); for (const t of base) t.style.display = on ? '' : 'none'; if (!on) { const a = panel.groups().find(x => x.tab.classList.contains('on')); if (a && settled.includes(a)) panel.show(ordered[0].group); } };
+    const mark = () => mt.classList.toggle('changed', !unfolded && settled.some(G => G.controls.some(c => c.changed())));
+    moreTab.box.remove(); moreTab.tab.replaceWith(mt); mt.addEventListener('click', () => { fold(!unfolded); mark(); }); fold(false);
+    panel.on('close', () => { fold(false); mark(); }); panel.on('change', mark); panel.on('open', mark);
+  }
   panel.on('open', () => { startFps(); document.body.classList.add('dials-open'); trigger?.setAttribute('aria-expanded', 'true'); });
   panel.on('close', () => { stopFps(); document.body.classList.remove('dials-open'); trigger?.setAttribute('aria-expanded', 'false'); });
   window.dials = panel;   // for checking from the console and the scripts
