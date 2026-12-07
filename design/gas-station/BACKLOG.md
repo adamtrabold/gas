@@ -123,3 +123,4 @@ States: NOW (someone is on it) · NEXT (ready to start) · BLOCKED (says on what
 - [ ] Ask: globes on the canopy only, or the building too (his settings-4 had where = canopy)?
 - [ ] Follow-up (judge-canopy-joined): the older looks' worked-out roof shade leaves out the canopy's new angled part.
 - [ ] Glass doors follow-up (judge-glass-doors): weather strip into the darker bay-glass group so it shows dark in sun.
+- [ ] Pump follow-up (judge-pump-globes): keep the dark pump's pale rust to its bottom quarter. Tower glow height (2.07 m) vs new pump globe: separate small job.

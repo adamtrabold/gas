@@ -31,3 +31,14 @@ Do not change the brand, the roundel or the crack, and leave the globes off the 
 
 ## Re-judge on
 The same eight stills, plus one arrival still at golden hour if the hour dial allows. A 9 needs the pair to read as dark-left, light-right at arrival, day and night, before you notice the globes.
+
+## Re-judge after the four fixes: pass as the default. Score 9.
+
+Judged from the four retaken stills (arrival and close, day and night).
+
+- **The pair reads straight away.** From arrival by day and by night, a white pump stands on the right and a dark one on the left, before any lettering can be read. Close up, the white pump stays paper white under the roof and in the drive light, and the dark pump is ink. Dark on the left and pale on the right, as on the card.
+- **Night.** The pale globe burns. The dead globe now shows as a dim ball with a faint rim, not a missing head.
+- **Brand.** LLANO on both pumps, unchanged. The crack and the roundel are unchanged.
+- **The one weak spot:** from arrival by day, the dark ball's crescent is barely there against the windows. The dark body carries the read, so this does not block the pass.
+
+**Optional follow-up, not a condition of the pass:** close up, the dark pump's pale rust patches climb to about half its height, which greys its lower body. Keep them to the bottom quarter, above the base, so the dark pillar stays solid ink.

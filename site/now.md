@@ -3,6 +3,8 @@
 
 ## Latest
 
+- The globes are off the building and canopy and now top the pumps: a round milk-glass globe with LLANO painted on. The left pump is dark, the right one light, like the two pillars. At night the light globe burns and the dark one stays dim. (The building and canopy globes are still in the panel under "globes" if you want to compare.)
+
 - The garage doors are glass now: five stacked glass sections in thin pale frames, with a lift handle and a bottom rail.
 
 - No more light strip between the canopy and the building: the whole canopy now casts its shadow onto the wall.
@@ -46,4 +48,4 @@
 
 ## One thing to answer
 
-How tall do you want the globe pillars? Set them under "adjust", then "globes", and send the copy.
+Does the dark pump and light pump pair feel right?
