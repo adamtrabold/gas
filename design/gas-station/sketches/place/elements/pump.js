@@ -9,7 +9,7 @@ export default {
   view: { study: 'pump', hide: [], orbit: OLD ? [-8.2, 1.06, -11.5, 5.4, 1.7, 10, .55, .1] : [2.0, 1.06, -12, 5.4, 1.7, 10, .55, .1] },
   solid: k => k.VIEW === 'pump' ? [[k.PX, k.IN, .75]] : k.PUMPS.map(x => [x, k.IN, .75]),
   build(k) {
-    const { T, Q, TEAM, TALL, SOLO, PICK, NN, CANLIT, GR, TAU, NIGHT, LIT, inkMat, v, K, things, box, plane, thing, mark, rod, IN, PUMPS } = k;
+    const { T, Q, TEAM, TALL, SOLO, PICK, NN, CANLIT, GR, TAU, NIGHT, LIT, SUN, inkMat, v, K, things, box, plane, thing, mark, rod, IN, PUMPS } = k;
     // the pump's body is rounded in plan (a squared-off oval) so the light turns across it; dome: the shoulder that closes it
     const supG = (a, b, h, dome) => { const g = dome ? new T.SphereGeometry(1, 56, 14, 0, TAU, 0, Math.PI / 2) : new T.CylinderGeometry(1, 1, h, 72, 1, true), P = g.attributes.position, Nn = g.attributes.normal;
       for (let i = 0; i < P.count; i++) { const X = P.getX(i), Z = P.getZ(i), rho = Math.hypot(X, Z), th = Math.atan2(Z, X), c = Math.cos(th), s = Math.sin(th), x = a * Math.sign(c) * Math.sqrt(Math.abs(c)), z = b * Math.sign(s) * Math.sqrt(Math.abs(s));
@@ -37,12 +37,33 @@ export default {
       if (NN && dead && ink === '#fff') m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', 'gl_FragColor.rgb=1.-gl_FragColor.rgb;'); }; return m; };
     // a cap of the ball, A from its pole, facing +z (south, the road); its uv laid flat across it so the roundel is not stretched round the curve
     const capG = (r, A) => { const g = new T.SphereGeometry(r, 28, 7, 0, TAU, 0, A).rotateX(Math.PI / 2), P = g.attributes.position, U = g.attributes.uv, k = .47 / (r * Math.sin(A)); for (let i = 0; i < P.count; i++) U.setXY(i, .5 + P.getX(i) * k, .5 + P.getY(i) * k); return g; };
-    // THE BALL'S GLASS: flat paint like the faces (one MeshBasic program the page already has), its light painted on: milk glass is bright in any light, palest high up and greying toward the cup,
-    // with a soft sheen up on the sun's side; the dark glass is near black with that sheen as its one bright place, so it still reads round against the dark windows. at night the dark one loses its sheen
-    const ballM = (dark, night) => { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d'), L = dark ? (night ? [18, 18] : [26, 58]) : [255, 200];
-      const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, `rgb(${L[0]},${L[0]},${L[0]})`); gr.addColorStop(.45, `rgb(${L[0]},${L[0]},${L[0]})`); gr.addColorStop(1, `rgb(${L[1]},${L[1]},${L[1]})`); g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
-      if (dark && !night) { const h = g.createRadialGradient(96, 34, 2, 96, 34, 30); h.addColorStop(0, 'rgba(235,235,235,.95)'); h.addColorStop(1, 'rgba(235,235,235,0)'); g.fillStyle = h; g.fillRect(0, 0, 256, 128); }
-      const tx = new T.CanvasTexture(c); tx.colorSpace = T.NoColorSpace; return new T.MeshBasicMaterial({ map: tx }); };
+    // PAINTED LIGHT (owner.md 18 D: a thing keeps its own shading at every hour; 111: one pump light, one dark, like the two pillars). The pair's bodies and balls are flat paint, the one MeshBasic
+    // program the page's plates already use, with their turn into shade painted in: f(x, y) gives how much ink (0 paper, 1 black) at each texel; dots: stippled, as the hand (18 B3), else smooth
+    const paint = (W, Hh, f, dots, sd = 1) => { const c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'), im = g.createImageData(W, Hh), d = im.data; let r = Math.floor(sd * 9301 + 49297);
+      const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+      for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) { const k = Math.min(1, Math.max(0, f(x / W, y / Hh))), o = (y * W + x) * 4, val = dots ? (rnd() < k ? 0 : 255) : Math.round(255 * (1 - k)); d[o] = d[o + 1] = d[o + 2] = val; d[o + 3] = 255; }
+      g.putImageData(im, 0, 0); const tx = new T.CanvasTexture(c); tx.colorSpace = T.NoColorSpace; tx.anisotropy = 8; const m = new T.MeshBasicMaterial({ map: tx });
+      if (NN && !CANLIT) m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', 'gl_FragColor.rgb=1.-gl_FragColor.rgb;'); }; return m; };
+    const SUNF = new T.Vector3(SUN.x, 0, SUN.z).normalize();   // the day's sun, flat: which side of a pump is the lit edge, kept at every hour
+    // a value noise for rust and stains, seeded per pump
+    const vn = (x, y, sx, sy) => { const h = (i, j) => { const q = Math.sin(i * 127.1 + j * 311.7 + sx * 7.3 + sy * 3.1) * 43758.5453; return q - Math.floor(q); }, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), w = fy * fy * (3 - 2 * fy);
+      return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - w) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * w; };
+    // THE BODY's paint, round the form: uv.x is the distance round (supG), so each column's facing is read off the geometry. light: paper on the lit edge, no darker than a third ink on the far one,
+    // its low rust dark patches; dark: solid ink, a few paper dots of sheen on the lit edge, its rust paler patches coming up from the base, its stains (the rust shows as rust does on black paint)
+    const bodyM = (geo, Hm, dark, rust, stain, seed) => { const U = geo.attributes.uv, Nn = geo.attributes.normal, col = []; for (let i = 0; i < U.count && (i === 0 || U.getX(i) > U.getX(i - 1)); i++) col.push([U.getX(i), Nn.getX(i) * SUNF.x + Nn.getZ(i) * SUNF.z]);
+      const face = x => { let j = 1; while (j < col.length - 1 && col[j][0] < x) j++; const [x0, d0] = col[j - 1], [x1, d1] = col[j]; return d0 + (d1 - d0) * Math.min(1, Math.max(0, (x - x0) / Math.max(x1 - x0, 1e-6))); };
+      const cache = []; for (let i = 0; i < 512; i++) cache.push(face(i / 512));
+      return paint(512, 256, (x, y) => { const d = cache[Math.floor(x * 512)], hgt = (1 - y) * Hm + .16, low = Math.min(1, Math.max(0, 1.1 - hgt * 1.6 / Math.max(rust, .01))), pat = vn(x * 18 + seed[0], y * 6 + seed[1], 1, 2) * .6 + vn(x * 47, y * 16, 3, seed[0]) * .4;
+        const hard = rust > .5 && pat > .66 - low * .2 && low > .3, soft = rust > .5 && pat > .38 ? low * low : 0, st = stain > .5 && vn(x * 6 + 3, y * 2.2, seed[1], 5) > .62;   // as the ink's rust (core/look.js): hard patches and a softer bloom, up from the base
+        if (dark) return hard ? .45 : (st ? .86 : 1 - .32 * Math.max(0, d) ** 4) - .3 * soft;
+        return hard ? .85 : .02 + .31 * ((1 - d) / 2) ** 1.3 + .35 * soft; }, true, 1 + seed[0] * 3); };
+    // THE BALL'S GLASS, painted the same way, smooth (glass, not paint). milk glass: palest high up, greying toward the cup. dark glass: near black, with a pale crescent on the shoulder that faces the
+    // road and the sun's side, wide enough to hold at arrival, so the ball is a dark round against the dark windows and not a hole. at night the dead one keeps a faint rim toward the lit globe and the drive light
+    const ballM = (dark, night) => { const L = new T.Vector3(-.35, 1, .55).normalize(), E = new T.Vector3(1, .15, .35).normalize(), q = new T.Vector3();
+      return paint(256, 128, (x, y) => { const ph = x * TAU, th = y * Math.PI; q.set(-Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th));
+        if (!dark) return y * .22;
+        if (night) return 1 - .5 * Math.min(1, Math.max(0, (q.dot(E) - .6) / .15));
+        return .97 - .75 * Math.min(1, Math.max(0, (q.dot(L) - .74) / .1)); }, false); };
     // the neck and the cup the ball sits in, one turned piece
     const neckG = r => new T.LatheGeometry([[0, 0], [.055, 0], [.05, .02], [.045, .08], [r * .42, .12], [r * .5, .135], [r * .46, .14]].map(q => new T.Vector2(q[0], q[1])), 20);
     const plateM = txt => cv(512, 160, (g, w, h) => { g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, w - 20, h - 20, 34); g.stroke(); g.font = 'bold 84px "DejaVu Serif",serif'; g.fillText(txt.split('').join(' '), w / 2, h / 2 + 4, 420); worn(g, w, h, 40); });
@@ -58,8 +79,8 @@ export default {
     const pump = (name, x, tall, brand, grade, s = 1, cracked = false, wr = [[0, 0], 1, .56, 0], dark = false) => thing(name, x, IN, g => { const seed = wr[0];
       const Wbase = inkMat('steel', { tone: dark ? .1 : .22, vert: true, round: [perim(.345, .25), .16], fine: .6, thing: 1, rust: wr[1], seed }), Wrim = inkMat('steel', { tone: .7, round: [1.7, .15], fine: .6, thing: 1, seed }), Wh = inkMat('rubber', { tone: .34, round: [2.6, .12], thing: 1, fine: .6, seed }), Wt2 = inkMat('steel', { tone: .35, thing: 1, fine: .6, seed }); const n = IN, a = tall ? .25 : .31, b = tall ? .2 : .215, H = tall ? 1.72 : 1.36, B = .16, per = perim(a, b), z0 = .14 + B;
       const put = (m, px, pn, pu, ry = 0) => { m.position.copy(v(px, pn, pu)); m.rotation.y = ry; g.add(m); return m; }, ink = m => { m.castShadow = true; m.receiveShadow = !PICK || !!GR; return m; };
-      const Wbody = inkMat('steel', { tone: wr[2], vert: true, round: [per, H], fine: .6, thing: dark ? 1 : 2, rust: wr[1], stain: wr[3], seed }), Wtop = inkMat('steel', { tone: wr[2], round: [per, .5], fine: .6, thing: dark ? 1 : 2, stain: wr[3], seed });
-      ink(put(new T.Mesh(supG(a + .035, b + .035, B, 0), Wbase), x, n, .14 + B / 2)); ink(put(new T.Mesh(supG(a, b, H, 0), Wbody), x, n, z0 + H / 2)); let top = z0 + H;
+      const bodyG = supG(a, b, H, 0), Wbody = bodyM(bodyG, H, dark, wr[1], wr[3], seed), Wtop = paint(64, 64, () => dark ? 1 : .08, true, 7);   // the pair's paint (111): see bodyM
+      ink(put(new T.Mesh(supG(a + .035, b + .035, B, 0), Wbase), x, n, .14 + B / 2)); ink(put(new T.Mesh(bodyG, Wbody), x, n, z0 + H / 2)); let top = z0 + H;
       if (tall) { ink(put(new T.Mesh(supG(a, b, .05, 1), Wtop), x, n, top)); ink(put(new T.Mesh(supG(a * .72, b * .8, .15, 0), Wbody), x, n, top + .075)); top += .15; ink(put(new T.Mesh(supG(a * .72, b * .8, .06, 1), Wtop), x, n, top)); top += .04; }
       else { ink(put(new T.Mesh(supG(a, b, .055, 1), Wtop), x, n, top)); top += .045; }   // his Route 66 pump is nearly flat on top, with a rounded edge
       // THE GLOBE (owner.md 110, 111): the globes' milk-glass ball (globes.js, round 4) brought down onto the pump's neck, no cage. the dark pump's ball is dark glass. one burns at night: the pale one

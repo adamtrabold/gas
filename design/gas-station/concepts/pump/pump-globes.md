@@ -12,20 +12,24 @@ His words. 110: "I actually decided I don't like the globes let's instead make t
 
 ## Light and dark (111), all PROPOSED in its details
 
-The High Priestess card has the dark pillar on the left and the pale one on the right. From arrival the west pump is on the left, so:
+The High Priestess card has the dark pillar on the left and the pale one on the right. From arrival the west pump is on the left, so it is the dark one. This is round 2, after the director's 6 (`judge-pump-globes.md`): the two bodies had come out nearly the same value.
 
-- **West: the dark pump.** Its body is dark paint, with a darker base. Its globe is dark glass with white lettering. In daylight a soft sheen sits up on one shoulder, so the dark ball still reads as round against the dark shop windows. It keeps its heavy rust and stains, which show as solid black patches against the dotted dark-grey paint.
-  - The body is set to a dark grey, not black. The look can only add ink for rust, so on black paint the rust would vanish.
-- **East: the light pump.** Its paint is near white and its base stays dark. It does not take the canopy's veil of shade, so it holds pale under the roof. Its globe is milk glass, palest high up and greying toward the cup, with black lettering. It keeps its light rust low on the base.
-- **At night the light globe burns and the dark one is dead.** The burning globe is flat paper white with its lettering, and the dark one disappears into the night. This flips the old arrangement, where the west globe was the lit one. It matches the card, and it matches round 4's pair, where the east globe burned. `k.parts.pumpGlobe`, the glow hook that `radio-tower.js` reads, now points at the east globe.
-  - The tower's glow still uses a fixed height of 2.07 m. The new ball's centre is at about 2.02 m, which is inside the ball. That file is not mine.
+- **The bodies are flat paint now, with their light painted in** (owner.md 18 D: a thing keeps its own shading at every hour). They use the same flat material as the pump's plates. The turn into shade is stippled into the paint, following the side the day's sun lights, and it stays the same at every hour.
+  - **East, the light pump:** paper white on its lit edge, falling to no more than about a third ink on the far side. It reads pale under the canopy, and pale at night. Its rust is low dark patches near the base, with a softer bloom above them.
+  - **West, the dark pump:** solid ink, with a few paper dots of sheen on its lit edge. Its rust comes up from the base as paler patches, the way rust shows on black paint, and its stains are faint.
+  - The pump tops are painted the same as each body, near white or solid black. The bases stay dark on both.
+- **The dark ball by day** is near-black glass with a pale crescent on the shoulder that faces the road and the sun's side. The crescent is wide enough to hold at arrival, so the ball reads as a dark round in front of the dark windows, not a hole. White lettering sits on it.
+- **The milk-glass ball** is palest high up and greys toward the cup. Its lettering is black.
+- **At night the light globe burns** and is flat paper white. **The dead dark globe** keeps a faint pale rim on the side toward the burning globe and the drive light, so it reads as an unlit ball, not a missing one.
+  - This flips the old arrangement, where the west globe was the lit one. `k.parts.pumpGlobe` now points at the east globe.
+  - The tower's glow height (a fixed 2.07 m) is left alone. It is a separate job.
 - No card letters or card art are copied.
 
 ## Stills
 
 All are iPhone 14 with `cseed=3`. The "before" stills come from HEAD and the others from HEAD plus these two files. The working tree's in-progress `building.js` is left out of both.
 
-- **Arrival:** `pump-globes-before-arrival-day.png` and `-night`, then `pump-globes-arrival-day.png` and `-night`.
+- **Arrival** (round 2 overwrote the four "after" stills): `pump-globes-before-arrival-day.png` and `-night`, then `pump-globes-arrival-day.png` and `-night`.
 - **Close**, standing in front of the island: `pump-globes-before-close-day.png` and `-night`, then `pump-globes-close-day.png` and `-night`.
 - **Script:** `pump-globes-shots.js`. Set `ROOT` to a copy of the repo, and add the `tools/` folder to that copy, or the panel's 404 stalls the page.
 
@@ -33,15 +37,15 @@ All are iPhone 14 with `cseed=3`. The "before" stills come from HEAD and the oth
 
 | | day calls | day triangles | night calls | night triangles |
 |---|---|---|---|---|
-| HEAD | 181 | 250.8k | 253 | 356.8k |
-| now | 175 | 243.7k | 242 | 345.7k |
+| HEAD before round 1 | 181 | 250.8k | 253 | 356.8k |
+| round 1 (b19129a) | 176 | 244.3k | 241 to 243 | 346.1k to 346.5k |
+| round 2 (now) | 176 | 244.3k | 243 | 346.5k |
 
-- The building and canopy globes are gone from the default.
-- Each pump still draws its globe in one mesh plus two faces, the same count as before.
-- The ball's glass is a flat textured basic material, the same program as the pump's painted plates. No new light and no new shader program.
-- The ball adds about 3k triangles to the two pumps and their copy beyond the edge.
+- Round 2 costs the same as round 1. Night readings in this sandbox vary from run to run, and one run read 303 calls for round 2 against 243 for round 1. In the other run, round 2 read exactly what round 1 read.
+- The bodies and balls went from lit inks to flat textured basic paint, which is the program the plates already use. That is cheaper to draw, not dearer.
+- No new light and no new shader program. Each pump adds three small textures, painted once at load.
 
 ## Open
 
-- From arrival the light pump's body reads mid-grey, because it is under the canopy. The contrast between the two pumps is carried mostly by the globes. Making the body read whiter would need the look itself (core) to change.
-- Do both pumps keep LLANO, or does the dark one get a second brand?
+- Flat paint takes no cast shadow, so the light pump stays pale even where the hose or the canopy would shade it. That is D1 read strictly. A painted shadow could follow if he wants one.
+- The dark ball's pale crescent crosses the top of the roundel's sun rays when seen close.
