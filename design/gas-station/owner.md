@@ -785,6 +785,10 @@ Orchestrator's note: about my renders (saved as concepts/building/canopy-gap-own
 
 Orchestrator's note: the tower stays as live (x -6.5, n 74). Caveat: if his phone still remembers settings-2, what he sees there is x -6, n 82.5; he has not said he reset.
 
+## 110. No globes on the building or canopy; make them the pump tops (verbatim)
+
+"I actually decided I don't like the globes let's instead make them the top of the gas pumps"
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
