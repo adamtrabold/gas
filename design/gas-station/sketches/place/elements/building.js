@@ -65,10 +65,21 @@ export default {
     [OFF.w, OFF.d, OFF.e].forEach(([a, b]) => gl(a, b, TR + fb, HD)); gl(OFF.w[0], OFF.w[1], SL, TR); gl(OFF.d[0], OFF.d[1], 0, TR);
     for (let i = 0; i < 5; i++) gl(OFF.e[0] + (OFF.e[1] - OFF.e[0]) * i / 5, OFF.e[0] + (OFF.e[1] - OFF.e[0]) * (i + 1) / 5, SL, TR);
     ge(ENDG[0], ENDG[1], TR + fb, HD); ge(ENDG[0], ENDG[2], SL, TR); ge(ENDG[2], ENDG[1], SL, TR);
-    // ---- THE BAY DOORS: overhead doors of five panels, shut, set back a little in the opening; the dark between the panels is the bay behind
-    BAYS.forEach(([a, b]) => { for (let i = 0; i < 5; i++) bx('door', a, b, n0 + .05, n0 + .095, i * HD / 5 + .014, (i + 1) * HD / 5 - .014); });
-    const MAT = { wall: Wm, edge: inkMat('roofedge', { tone: .9 }), roof: Wm, frame: inkMat('steel', { tone: .5, rust: .6, fine: .6 }), glass: inkMat('glass', { tone: .55, fine: .6 }), door: inkMat('steel', { tone: .9, rust: .35, stain: .5, fine: .7 }) };
-    for (const [key, gs] of Object.entries(G)) { const m = new T.Mesh(merge(T, gs), MAT[key]); m.castShadow = key !== 'glass'; m.receiveShadow = true; scene.add(m); }
+    // ---- THE BAY DOORS (owner.md 109: "let's make the garage doors glass"; 52: "more glass"): glass sectional overhead doors of the era, shut, set back a little in the opening.
+    // Five sections 0.6 m high, each four lights across (PROPOSED: the usual full-view door of the 1950s, not from one picture), in thin pale aluminium frames: a wider stile at each
+    // edge, three slim ones between, a deeper rail at the foot, and at each section joint two rails with a hairline between them where the glass shows dark. Behind the frames one
+    // pane per door, the office's glass: dark with its slanting reflections from outside, open from inside. What it stands for is the dark of the empty bay (concepts/building/glass-doors.md)
+    { const dn0 = n0 + .05, dn1 = n0 + .1, sh = HD / 5, st = .07, sm = .045, rl = .045, jt = .012;
+      BAYS.forEach(([a, b]) => {
+        bx('door', a, a + st, dn0, dn1, 0, HD); bx('door', b - st, b, dn0, dn1, 0, HD);                                          // the edge stiles
+        for (let j = 1; j < 4; j++) { const x = a + (b - a) * j / 4; bx('door', x - sm / 2, x + sm / 2, dn0, dn1, 0, HD); }      // three slim stiles
+        bx('door', a, b, dn0, dn1, 0, .1); bx('door', a, b, dn0, dn1, HD - .06, HD);                                             // the bottom rail (it takes the weather strip), the top rail
+        for (let i = 1; i < 5; i++) { const u = i * sh; bx('door', a, b, dn0, dn1, u - jt / 2 - rl, u - jt / 2); bx('door', a, b, dn0, dn1, u + jt / 2, u + jt / 2 + rl); }   // the section joints
+        pl('bayglass', b - a, HD, (a + b) / 2, n0 + .075, HD / 2); });                                                        // the glass, one pane behind the frames
+    }
+    const MAT = { wall: Wm, edge: inkMat('roofedge', { tone: .9 }), roof: Wm, frame: inkMat('steel', { tone: .5, rust: .6, fine: .6 }), glass: inkMat('glass', { tone: .55, fine: .6 }), door: inkMat('steel', { tone: .9, rust: .35, stain: .5, fine: .7 }),
+      bayglass: inkMat('glass', { tone: k.num('bayglass', .14), fine: .6 }) };   // the bays' glass: the office's glass, darker (PROPOSED), because it stands in the sun with a dark empty bay behind it, where the office's glass is in the canopy's shade. The same program; one more draw call
+    for (const [key, gs] of Object.entries(G)) { const m = new T.Mesh(merge(T, gs), MAT[key]); m.castShadow = key !== 'glass' && key !== 'bayglass'; m.receiveShadow = true; scene.add(m); }
     backPlug = new T.Mesh(at(new T.BoxGeometry(AX1 - AX0, H, WT), (AX0 + AX1) / 2, n1 - WT / 2, H / 2), Wm); backPlug.castShadow = backPlug.receiveShadow = true; scene.add(backPlug);   // seen from outside, the back wall is whole
     // ---- THE ANGLED SHAPE: a solid plate through three points and a foot on the ground, 0.2 m thick. Dark painted sheet metal on a steel frame (judge.md, second look): b-2's black. Its shaded face near black, a face the sun or moon reaches mid-dark
     { const P = [BLADE.L, BLADE.T, BLADE.F].map(p => v(...p)), nv = new T.Vector3().crossVectors(P[1].clone().sub(P[0]), P[2].clone().sub(P[0])).normalize(), u = P[1].clone().sub(P[0]).normalize(), w = new T.Vector3().crossVectors(nv, u);
