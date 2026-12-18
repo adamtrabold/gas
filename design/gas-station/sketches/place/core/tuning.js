@@ -58,6 +58,15 @@ export function startTuning() {
     moreTab.box.remove(); moreTab.tab.replaceWith(mt); mt.addEventListener('click', () => { fold(!unfolded); mark(); }); fold(false);
     panel.on('close', () => { fold(false); mark(); }); panel.on('change', mark); panel.on('open', mark);
   }
+  // THE TRIAL OF DIALKIT (owner.md 113): the same dials shown by tools/dialkit/ instead. Off unless he taps "try the new dials" in the panel (remembered on this device) or the address has ?dialkit
+  // (?dialkit=0 puts the old panel back). Nothing loads, and nothing on the page changes, until then. The old panel stays the store: same ids, same `set`, same copy text, ?tune= link and remembered settings.
+  const DK_KEY = 'gas-station-dialkit';
+  const plan = ordered.map(g => ({ id: g.group, label: g.label, open: OPEN.includes(g.group), dials: g.dials.filter(d => ALLD || !(g.group === 'grain' && TEAMDIALS.has(d.id))) }));
+  let dk = null, dkBusy = false;
+  const dkStore = v => { try { v ? localStorage.setItem(DK_KEY, '1') : localStorage.removeItem(DK_KEY); } catch (_) { } };
+  const dkStart = async () => { if (dk || dkBusy) return; dkBusy = true; try { const m = await import('../../../../../tools/dialkit/adapter.js'); dk = await m.startDialKit({ panel, plan, onLeave: () => { dk = null; window.dialkit = null; dkStore(false); } }); window.dialkit = dk; dkStore(true); } catch (e) { console.error(e); } dkBusy = false; };
+  { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'try the new dials'; b.addEventListener('click', dkStart); document.querySelector('[data-ctl-panel] .ctl-foot')?.insertBefore(b, document.querySelector('[data-ctl-panel] .ctl-close')); }
+  { let want = Q.has('dialkit') && Q.get('dialkit') !== '0'; if (Q.get('dialkit') === '0') dkStore(false); else if (!want) { try { want = localStorage.getItem(DK_KEY) === '1'; } catch (_) { } } if (want) dkStart(); }
   panel.on('open', () => { startFps(); document.body.classList.add('dials-open'); trigger?.setAttribute('aria-expanded', 'true'); });
   panel.on('close', () => { stopFps(); document.body.classList.remove('dials-open'); trigger?.setAttribute('aria-expanded', 'false'); });
   window.dials = panel;   // for checking from the console and the scripts
