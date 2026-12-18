@@ -801,6 +801,12 @@ Orchestrator's note: the High Priestess card (inspo/45): black pillar B on the l
 
 Orchestrator's note: "not seeing it yet" answers "Does the dark and light pair feel right?": not convinced yet (or the update had not reached him). The cleanup is the new job.
 
+## 113. Open onto the station; DialKit for the controls (verbatim)
+
+"sure that's fine. i think i'd like to use dialkit for all these settings controls can you help me set that up"
+
+Orchestrator's note: "sure that's fine" answers "Should the site open straight onto the station, with everything else behind one small workshop link?": yes.
+
 ## Still open (asked, not answered)
 
 - Should the time of day do something (choose which work shows), or only change how the place looks and what odd things happen? (Related: he said "no" to choosing what shows in office hours versus at night.)
