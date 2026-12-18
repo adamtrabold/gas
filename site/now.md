@@ -3,6 +3,8 @@
 
 ## Latest
 
+- New dials to try (DialKit): tap "adjust", then "try the new dials" at the bottom. A sheet opens with all the same dials; your copy button and saved settings work in both. It stays on once chosen; the old panel is one tap back.
+
 - The site now opens straight onto the station. This note and the older pages are behind "workshop", top left.
 
 - Cleaned up: the station page is just the place, day, night and adjust, plus "the pumps" to see them up close. The panel opens on what's still open (your shadow, the grain); everything you've settled is under "more". Older pages are behind "workshop".

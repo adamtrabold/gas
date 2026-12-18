@@ -190,12 +190,16 @@ if os.path.isfile(G(PROTO, "index.html")):
     PROTO_TOOL = "'../../../../../tools/controls/controls.js'"
     assert srcs.get("core/tuning.js", "").count(PROTO_TOOL) == 1, "the station prototype's import of the control tool has changed (fix PROTO_TOOL in site/build.py)"
     srcs["core/tuning.js"] = srcs["core/tuning.js"].replace(PROTO_TOOL, "'../tools/controls.js'")
+    # the trial of DialKit: tools/dialkit/ (adapter.js and its vendor/ folder), imported in one place, core/tuning.js, behind a switch
+    PROTO_DK = "'../../../../../tools/dialkit/adapter.js'"
+    assert srcs["core/tuning.js"].count(PROTO_DK) == 1, "the station prototype's import of the DialKit adapter has changed (fix PROTO_DK in site/build.py)"
+    srcs["core/tuning.js"] = srcs["core/tuning.js"].replace(PROTO_DK, "'../tools/dialkit/adapter.js'")
     for f, s in srcs.items():   # the build stops if the prototype starts loading a file that isn't copied
         refs = re.findall(r"""^\s*(?:(?:import|export)\b[^'"\n;]*?\bfrom|import)\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]""", s, flags=re.M) if f.endswith(".js") else re.findall(r"""(?:src|href)=["'](?!#|https?:)([^"']+)["']""", s)
         for r in refs:
             if isinstance(r, tuple): r = r[0] or r[1]
             want = os.path.normpath(os.path.join(os.path.dirname(f), r)).replace(os.sep, "/")
-            assert want in srcs or want in ("vendor/three.module.min.js", "tools/controls.js"), f"the station prototype's {f} loads {r}, which site/build.py doesn't copy"
+            assert want in srcs or want in ("vendor/three.module.min.js", "tools/controls.js", "tools/dialkit/adapter.js"), f"the station prototype's {f} loads {r}, which site/build.py doesn't copy"
     ROOT_STATION = None   # the same page, for the site's address itself (written below, once the workshop's old addresses are known)
     for f, s in srcs.items():
         os.makedirs(os.path.dirname(os.path.join(WALK, f)), exist_ok=True)
@@ -206,6 +210,7 @@ if os.path.isfile(G(PROTO, "index.html")):
     page = srcs["core/routes.js"]   # where the page routes its plain #names (the views and hours below are read from it)
     shutil.copyfile(G("sketches/ink-is-shadow/vendor/three.module.min.js"), os.path.join(WALK, "vendor", "three.module.min.js"))
     os.makedirs(os.path.join(WALK, "tools")); shutil.copyfile(os.path.join(ROOT, "tools", "controls", "controls.js"), os.path.join(WALK, "tools", "controls.js"))
+    shutil.copytree(os.path.join(ROOT, "tools", "dialkit"), os.path.join(WALK, "tools", "dialkit"), ignore=shutil.ignore_patterns("README.md"))   # served from try/, which the root page also loads from (<base href="try/">)
     for f in sorted(os.listdir(G(PROTO, "paper"))):
         if f.endswith(".png"): shutil.copyfile(G(PROTO, "paper", f), os.path.join(WALK, "paper", f))
     # the folder used to be walk/: old links still work, name after the # included
