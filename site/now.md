@@ -3,6 +3,8 @@
 
 ## Latest
 
+- The site now opens straight onto the station. This note and the older pages are behind "workshop", top left.
+
 - Cleaned up: the station page is just the place, day, night and adjust, plus "the pumps" to see them up close. The panel opens on what's still open (your shadow, the grain); everything you've settled is under "more". Older pages are behind "workshop".
 
 - The pumps carry the globes now: round milk glass with LLANO, the left pump dark, the right one light. At night the light one burns.
@@ -11,4 +13,4 @@
 
 ## One thing to answer
 
-Should the site open straight onto the station, with everything else behind one small "workshop" link?
+What would make the dark pump and the light pump read for you?

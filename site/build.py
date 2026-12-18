@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the gas station project site from the repo.
 
-    python3 site/build.py        -> site/dist/  (index.html, try/, sound-test/, options/, .nojekyll)
+    python3 site/build.py        -> site/dist/  (index.html = the station, workshop/, try/, sound-test/, .nojekyll)
 
 Adapted from the synths-to-go site generator: same approach, same look. The site is for the prototypes and for
 how the place works (owner.md 37), plus option pages for him to choose between: web text with pictures. Four parts:
@@ -149,7 +149,7 @@ for key, folder, title in OPTION_PAGES:
               and "inspo" not in f.lower() and os.path.isfile(f))
         if not ok: return f'<span class="ref">[picture: {html.escape(alt)}]</span>'
         rel = os.path.relpath(f, base).replace(os.sep, "/")
-        out = os.path.join(DIST, "options", key, rel)
+        out = os.path.join(DIST, "workshop", "options", key, rel)
         os.makedirs(os.path.dirname(out), exist_ok=True); shutil.copyfile(f, out)
         url = f"options/{key}/{rel}"
         return f'<a class="pic" href="{html.escape(url)}"><img src="{html.escape(url)}" alt="{html.escape(alt)}" loading="lazy"></a>'
@@ -159,6 +159,17 @@ for key, folder, title in OPTION_PAGES:
                     "title": plain(h1(t)) or title, "html": md(t, src=folder + "/options.md", pictures=pictures),
                     "jump": [plain(h) for h, _ in sections(t) if h][:40]})
 if options: options[0]["route"] = "#options"
+
+# ------------------------------------------------------------------ the site opens on the station; one small "workshop" link leads to the rest
+# The link is added here, when the page is copied, so the station's own index.html stays as it is. It is a few words in the top
+# left corner in the page's own type, one line of CSS. "../workshop/" is right both from try/ and from the root (where the page
+# is served with <base href="try/">, so its files are loaded from try/ and not copied twice).
+WORKSHOP_LINK = ('<style>#workshop{position:fixed;left:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:3;font:11px/1.9 "Courier 10 Pitch","Courier New",monospace;'
+                 'color:#c9c3b6;background:rgba(20,19,18,.8);text-decoration:none;padding:2px 8px;touch-action:manipulation;-webkit-touch-callout:none}#workshop:hover{text-decoration:underline}</style>\n'
+                 '<a id="workshop" href="../workshop/">workshop</a>\n')
+def with_workshop_link(page):
+    assert page.count('<div id="dbg">') == 1, "the station's index.html has changed: site/build.py adds the workshop link before its #dbg line"
+    return page.replace('<div id="dbg">', WORKSHOP_LINK + '<div id="dbg">')
 
 # ------------------------------------------------------------------ the prototypes (copied; import path fixed; behaviour untouched)
 OLD_IMPORT = "'../ink-is-shadow/vendor/three.module.min.js'"
@@ -185,8 +196,12 @@ if os.path.isfile(G(PROTO, "index.html")):
             if isinstance(r, tuple): r = r[0] or r[1]
             want = os.path.normpath(os.path.join(os.path.dirname(f), r)).replace(os.sep, "/")
             assert want in srcs or want in ("vendor/three.module.min.js", "tools/controls.js"), f"the station prototype's {f} loads {r}, which site/build.py doesn't copy"
+    ROOT_STATION = None   # the same page, for the site's address itself (written below, once the workshop's old addresses are known)
     for f, s in srcs.items():
         os.makedirs(os.path.dirname(os.path.join(WALK, f)), exist_ok=True)
+        if f == "index.html":
+            ROOT_STATION = s
+            s = with_workshop_link(s)
         open(os.path.join(WALK, f), "w", encoding="utf-8").write(s)
     page = srcs["core/routes.js"]   # where the page routes its plain #names (the views and hours below are read from it)
     shutil.copyfile(G("sketches/ink-is-shadow/vendor/three.module.min.js"), os.path.join(WALK, "vendor", "three.module.min.js"))
@@ -207,7 +222,7 @@ if os.path.isfile(G(PROTO, "index.html")):
     names.sort(key=lambda n: n != first)
     m = re.search(r"^// Views, by name after the #:(.*)$", page, flags=re.M)     # its own words for each view
     said = dict(re.findall(r"([a-z]+) \(([^)]*)\)", m.group(1))) if m else {}
-    protos.append({"key": "station", "title": "the station", "href": "try/",
+    protos.append({"key": "station", "title": "the station", "href": "../try/",
                    "line": "The place in 3D. Swipe to look, pinch to move, tap to go.", "views": [], "hours": []})
 # (the controls test page is no longer published: its controls are built into the station)
 
@@ -222,7 +237,7 @@ if os.path.isfile(G(ST, "index.html")) and protos:
         os.makedirs(os.path.join(DIST, "sound-test", "sounds"))
         for f in sorted(os.listdir(G(ST, "sounds"))):
             if f.lower().endswith((".m4a", ".mp3", ".wav")): shutil.copyfile(G(ST, "sounds", f), os.path.join(DIST, "sound-test", "sounds", f))
-    protos.append({"key": "sound", "title": "The sound test page", "href": "sound-test/",
+    protos.append({"key": "sound", "title": "The sound test page", "href": "../sound-test/",
                    "line": "Generated stand-in sounds. Tap Sound on.", "views": [], "hours": []})
 
 # ------------------------------------------------------------------ elements you can turn round (owner.md 38)
@@ -245,8 +260,8 @@ if "elements" in docs:
             known = re.search(r"\bview\b", proto_src) and (os.environ.get("GAS_LOOK_NOTES") or re.search(rf"['\"`#-]{re.escape(name)}\b", proto_src))
             if v not in embedded and known and re.search(rf"\b{re.escape(want)}", title):
                 embedded.append(v)
-                return (m.group(0) + f'<div class="embed" data-src="try/#{v}"><div class="frame"></div>'
-                        f'<p class="embedbar"><button type="button">Tap to turn it and zoom</button><a class="u" href="try/#{v}">open full screen</a></p></div>')
+                return (m.group(0) + f'<div class="embed" data-src="../try/#{v}"><div class="frame"></div>'
+                        f'<p class="embedbar"><button type="button">Tap to turn it and zoom</button><a class="u" href="../try/#{v}">open full screen</a></p></div>')
         return m.group(0)
     docs["elements"]["html"] = re.sub(r"<h2>(\d+)\.\s*(.*?)</h2>", place, docs["elements"]["html"])
 
@@ -256,7 +271,14 @@ note = md(open(os.path.join(HERE, "now.md"), encoding="utf-8").read())
 data = {"project": {"name": NAME, "line": LINE}, "words": WORDS, "note": note, "protos": protos, "docs": docs, "options": options}
 tpl = open(os.path.join(HERE, "app.html"), encoding="utf-8").read()
 js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(tpl.replace("/*DATA*/", js))
+os.makedirs(os.path.join(DIST, "workshop"), exist_ok=True)
+open(os.path.join(DIST, "workshop", "index.html"), "w", encoding="utf-8").write(tpl.replace("/*DATA*/", js))
+# the address itself: the station. Addresses the site used to have at the root (/#workshop, /#elements, /#how-sound ...) go to the workshop.
+old = sorted({"workshop", "elements", "lights", "how", "concept", "options"} | {d["route"][1:] for d in docs.values()} | {o[k][1:] for o in options for k in ("route", "key_route")})
+if protos:
+    redirect = ('<script>if (' + json.dumps(old) + '.indexOf(decodeURIComponent(location.hash.slice(1))) >= 0) location.replace("../workshop/" + location.hash);</script>\n')
+    head = ROOT_STATION.replace('<title>', '<base href="try/">\n' + redirect + '<title>', 1)
+    open(os.path.join(DIST, "index.html"), "w", encoding="utf-8").write(with_workshop_link(head))
 open(os.path.join(DIST, ".nojekyll"), "w").close()
 
 # safety: the only pictures in the output are the prototype's paper textures and the options pictures copied above
