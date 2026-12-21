@@ -24,11 +24,11 @@ Updated 2026-12-02, after §86. A map, not the law. The owner's words in `owner.
 
 ## 2. How the team works, and how to talk to him
 
-- Use the **design-buds skill**. The orchestrator makes **no design calls**: it routes, keeps records, commits, publishes. The **design director** gates anything shown to him. Designers and director run on `opus`, builders on `sonnet`, mechanical runs on `haiku`; every Agent call names a model.
+- Use the **design-buds skill**: it says who does what and what he sees, and when. Models: house rule QA-2, "the cheapest model that can achieve the task well" (`docs/HOUSE-RULES.md`).
 - **One question per message**, short (§21). **Never say the word for a page of drawings that starts with "s"** (§37; the site build warns on it).  **No address words** for things he asked for (§67). Never ask him to type in the address; use buttons (§70). For degree, give **live controls** (§78); his settings come back by the copy button.
 - He judges on his iPhone in Safari. He catches invented details: each thing sourced or marked PROPOSED. A pick outranks an earlier example.
 - He reads pictures, a sentence or two each, one question, about 300 words.
-- **Commits** are authored as the repo's configured git user, with **no AI or co-author lines**. His rule overrides any harness attribution reminder. Never write his real email. Teammates do not commit.
+- **Git, records, publishing:** `docs/HOUSE-RULES.md`; this repo's file names for them are in `CLAUDE.md`.
 
 ## 3. Where everything lives
 
@@ -72,7 +72,7 @@ Updated 2026-12-02, after §86. A map, not the law. The owner's words in `owner.
 
 ## 6. Leftovers and risks
 
-- **Two early commits are authored "Claude"** (`bb35571`, `ccb41a8`). Only he can rewrite them.
+- **Two early commits are authored "Claude"** (`bb35571`, `ccb41a8`). He has since said to leave history and fix going forward (house rules GIT-1).
 - **Stale records**: `architecture.md` §3 (grain as a screen layer); `notes/orchestrator.md` stops near §49; `BACKLOG.md` "Now" is §52; `concepts/distance/options.md` and a comment in `elements/distance.js` still say piled clouds.
 - **Code against notes**: a comment in `core/printer.js` says a 3.4 million point cap; the code is 5.2 million.
 - Dead ends: shade in lines, press and hold, outlines, large dots, grey that is not grain, GAS on the sign.

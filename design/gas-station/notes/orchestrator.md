@@ -53,7 +53,7 @@
 ## Standing line for every brief that makes something the owner reads (director, round of §50)
 He gets pictures (ordinary markdown image syntax), a sentence or two each, PROPOSED tags, the pick in one line, and one question that lets him mix. About 300 words. Research, sources, route words and file names go in a team file beside it (research.md).
 
-- Standing rule (owner.md 67): what the owner asked for goes on the default station once the director passes it — no address word. Address words are only for choosing between options (e.g. flat clouds) or for candidates he has not seen.
+- Standing rule (owner.md 67): what the owner asked for goes on the default station — no address word. Address words are only for choosing between options (e.g. flat clouds) or for candidates he has not seen.
 - Standing rule (owner.md 70): never ask the owner to type a word into the address. Options to try get buttons on the page, like the existing ones.
 - Standing rule (owner.md 78): for matters of degree he can judge himself (placement, grain, amounts), give him live controls on the station page, not option buttons or pages of test stills. His settings come back to us by a copy button.
 
@@ -71,3 +71,6 @@ He gets pictures (ordinary markdown image syntax), a sentence or two each, PROPO
 - Fix 2 published: each ink compiled with only its own material's grain block and fixed branches folded (programs 14→31 day, 17→34 night; all precompiled before the first frame, 0 links during turn/walk locally). 9-still proof 0 px. Untested: walking inside (aisle lights toggle could link a program). Builder a330… retired (~240k). Waiting on his night speed test.
 
 - Role files moved (2026-12-18): /root/.claude/plugins/synced/2798b83a-4dfd-4d94-82d1-707a1b69285b_ee8d62c2-114b-4c5f-9639-4f8037622e24/design-buds/skills/design-buds/roles/. Point briefs there; the old skills/synced path is gone.
+
+## 2026-12-21, house rules adopted
+- `docs/HOUSE-RULES.md` added (rules only; records stay here). Older entries above on committing and pushing (only the orchestrator commits, push after every change), on the director gating what he sees, and on which model each role gets are history: follow the house rules (GIT-1 to GIT-5, QA-2) and the design-buds skill.
